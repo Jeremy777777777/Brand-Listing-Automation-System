@@ -11,6 +11,8 @@
 
 以上列范围适用于这两份已检查的模板。遇到更新版模板，重新读取 `Template` 的分组标题、字段标签和字段键，再确定对应列。按分组决定填写范围。左侧 `Listing Identity` 的 `SKU`、`Product Type` 和 `Listing Action` 由用户补齐或确认，其他区块也由用户处理。
 
+`Product Identity` 中的 `Product Id Type`（`J8`）和 `Product Id`（`K8`，例如 UPC 或 Amazon ASIN）也由用户填写。AI 填表和候选值计划跳过这两格，保留用户已填的内容。
+
 两份模板的 `Template` 工作表结构如下。
 
 | 行 | 用途 |
@@ -52,7 +54,7 @@
 
 ## 给 AI 使用的填写和检查流程
 
-每次以当前使用的展开版 `.xlsm` 为来源提取字段。检查工具会按字段键读取 `Data Definitions`，查找 `Valid Values` 对应行，并尽可能解析 `Template` 对该机型实际生效的下拉项。字段清单包含单元格、所属区块、字段键、定义、必填状态和允许值，供 AI 逐项查询。 [字段规则读取与检查工具](https://github.com/Jeremy777777777/Brand-Listing-Automation-System/blob/main/scripts/amazon_template_rules.py)
+每次以当前使用的展开版 `.xlsm` 为来源提取字段。检查工具会按字段键读取 `Data Definitions`，查找 `Valid Values` 对应行，并尽可能解析 `Template` 对该机型实际生效的下拉项。字段清单包含单元格、所属区块、字段键、填写方、定义、必填状态和允许值。检查工具会拦下 AI 对用户字段的填写，并把这些字段从 AI 的必填检查中排除。 [字段规则读取与检查工具](https://github.com/Jeremy777777777/Brand-Listing-Automation-System/blob/main/scripts/amazon_template_rules.py)
 
 ```text
 python scripts/amazon_template_rules.py "NOTEBOOK_COMPUTER - Expanded.xlsm"
