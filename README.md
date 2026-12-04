@@ -77,6 +77,8 @@ Choose the Excel template by PC type, then research the specific PC and complete
 
 On the `Template` sheet, the listing assistant fills only the assigned fields in **Product Identity**, **Product Details**, and **Safety & Compliance**. The user supplies `Product Id Type` (`J8`) and `Product Id` (`K8`), including any UPC or Amazon ASIN, as well as fields outside the assigned sections. The user handles price, inventory, and similar sales information in a separate file.
 
+Write `Item Name` (`G8`) in English using the exact brand and original model. Order the verified selling points by their value to buyers for that PC. Keep the Amazon US title within 75 characters including spaces. Record additional confirmed details in `Item Highlight` (`H8`, up to 125 characters) and the applicable Product Details fields. Check the title for length and the listing for complete coverage of necessary product information. [Amazon US title and highlight policy](https://sellercentral.amazon.com/seller-forums/discussions/t/2f40628c-eb97-4b24-b983-cb1e331e06dc)
+
 Write five English Bullet Points in `AG8:AK8`. Lead with the strongest verified selling point and choose the remaining topics from the specific PC’s performance, features, installed configuration, connectivity, and other researched strengths. Handle warranty in its dedicated workbook field when applicable.
 
 Check each proposed value against the field definition and the active template’s allowed values before filling. The [Amazon Excel template guide](docs/amazon-excel-template-guide.md) covers both templates, and the [read-only template checker](scripts/amazon_template_rules.py) extracts field rules and verifies a JSON fill plan.
