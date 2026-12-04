@@ -27,11 +27,11 @@ flowchart TD
     Y --> J
     J -->|Business| K["Use the Business image style<br/>for this PC category"]
     J -->|Gaming| L["Use the Gaming image style<br/>for this PC category"]
-    K --> M["Generate images from researched specs<br/>and the selected style, including one ports image"]
+    K --> M["Generate all 11 images for a new listing<br/>or only the images that changed for a revision"]
     L --> M
-    M --> P["Check all 11 images<br/>against the user’s standards"]
-    P -->|Meet requirements| W["Add all 11 images to 02_IMAGES"]
-    W --> N(["Final package · 1 listing Excel + 11 images<br/>3 Main Images for user selection + 8 Side Images"])
+    M --> P["Check the new or revised images<br/>against the user’s standards"]
+    P -->|Meet requirements| W["Upload approved images to 02_IMAGES"]
+    W --> N(["Initial package · 1 listing Excel + 11 images<br/>Image revision · changed images only"])
 ```
 
 ## Product identification
@@ -84,10 +84,10 @@ When the product already has customization listings or images, add the original-
 
 When delivering a new version for the same Virtual ID, retain the existing `_BRAND_` files and add a version number to the new filenames. For example, a second version could use `VL-XXXX_BRAND_LISTING_v2.xlsx` and `VL-XXXX_BRAND_PT01_v2.png`.
 
-For an image update with unchanged product information, reuse the existing completed brand Excel. Review and upload the revised images using versioned filenames.
+For an image update with unchanged product information, reuse the existing completed brand Excel. Generate, review, and upload a versioned file for each image that changes. Keep the other images in place.
 
 1. When creating a listing Excel, complete and review it. Once it passes review, upload it to `20_PRODUCTS/<Virtual ID>/01_LISTING/` and proceed to image generation.
-2. Generate all 11 images. Review them against the image requirements, then upload the approved images directly to `20_PRODUCTS/<Virtual ID>/02_IMAGES/`.
+2. Generate all 11 images for the initial listing. Review them against the image requirements, then upload the approved images directly to `20_PRODUCTS/<Virtual ID>/02_IMAGES/`. For a revision, upload only the approved images that changed.
 
 ## Final package
 
