@@ -79,6 +79,8 @@ The listing assistant handles both reviews against the user’s standards and up
 
 When the product already has customization listings or images, add the original-brand Excel and images as separate files in the same Virtual ID folder and delivery subfolders. Place `_BRAND_` between the Virtual ID and the deliverable name in every original-brand Excel and image filename. For example, use `VL-XXXX_BRAND_LISTING.xlsx` for the workbook and `VL-XXXX_BRAND_PT01.png` for a side image.
 
+When delivering a new version for the same Virtual ID, retain the existing `_BRAND_` files and add a version number to the new filenames. For example, a second version could use `VL-XXXX_BRAND_LISTING_v2.xlsx` and `VL-XXXX_BRAND_PT01_v2.png`.
+
 1. Complete and review the listing Excel. Once it passes review, upload it to `20_PRODUCTS/<Virtual ID>/01_LISTING/` and proceed to image generation.
 2. Generate all 11 images. Review them against the image requirements, then upload the approved images directly to `20_PRODUCTS/<Virtual ID>/02_IMAGES/`.
 
