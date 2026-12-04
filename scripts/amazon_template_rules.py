@@ -14,9 +14,10 @@ from xml.etree import ElementTree as ET
 SECTIONS = ("Product Identity", "Product Details", "Safety & Compliance")
 PRODUCT_TYPES = {"NOTEBOOK_COMPUTER", "PERSONAL_COMPUTER"}
 USER_FILLED_FIELD_KEYS = {"amzn1.volt.ca.product_id_type", "amzn1.volt.ca.product_id_value"}
-# Amazon US non-media product-title policy, effective July 27, 2026.
+# Amazon US non-media title policy, plus the project cap for descriptions.
 # https://sellercentral.amazon.com/seller-forums/discussions/t/2f40628c-eb97-4b24-b983-cb1e331e06dc
-US_TITLE_TEXT_LIMITS = {"item_name": 75, "title_differentiation": 125}
+# https://sellercentral.amazon.com/seller-forums/discussions/t/5477ea7e-c310-4c7d-be0c-d4e7ea845ee9
+LISTING_TEXT_LIMITS = {"item_name": 75, "title_differentiation": 125, "product_description": 2000}
 PRODUCT_ROW = 8
 REFERENCE_RE = re.compile(r"([A-Z]+)([0-9]+)$")
 RANGE_RE = re.compile(r"(?P<sheet>'(?:[^']|'')+'|[^!]+)!\$?(?P<col>[A-Z]+)\$?(?P<first>\d+)(?::\$?(?P=col)\$?(?P<last>\d+))?$")
@@ -211,7 +212,7 @@ def inspect_template(path):
                 "label": label,
                 "field_key": key,
                 "filled_by": "user" if key in USER_FILLED_FIELD_KEYS else "assistant",
-                "max_characters": US_TITLE_TEXT_LIMITS.get(field_attribute),
+                "max_characters": LISTING_TEXT_LIMITS.get(field_attribute),
                 "definition_match": definition_match,
                 "definition": definition,
                 "validation_types": restrictions,
@@ -250,7 +251,7 @@ def check_plan(rules, plan):
             if not isinstance(value, str):
                 errors.append(f"{address} ({field['label']}): enter text.")
             elif len(value) > limit:
-                errors.append(f"{address} ({field['label']}): {len(value)} characters exceeds the {limit}-character Amazon US limit.")
+                errors.append(f"{address} ({field['label']}): {len(value)} characters exceeds the {limit}-character limit.")
             else:
                 listing_text[field["field_key"].split("[", 1)[0]] = value
         if field["options"] and str(value) not in field["options"]:
@@ -264,8 +265,12 @@ def check_plan(rules, plan):
             errors.append(f"{address} ({field['label']}): enter an integer.")
         if field["definition"] is None:
             review.append(f"{address} ({field['label']}): confirm the field definition manually.")
-    if "title_differentiation" in listing_text and len(listing_text.get("item_name", "")) == US_TITLE_TEXT_LIMITS["item_name"]:
+    if "title_differentiation" in listing_text and len(listing_text.get("item_name", "")) == LISTING_TEXT_LIMITS["item_name"]:
         review.append("The template describes Item Highlight display for titles under 75 characters. Shorten Item Name if the highlight must be shown.")
+    if description := listing_text.get("product_description"):
+        paragraphs = re.split(r"\r?\n[ \t]*\r?\n", description)
+        if sum(bool(paragraph.strip()) for paragraph in paragraphs) != 3:
+            review.append("Product Description: use three English paragraphs for use cases, main features, and configuration, separated by blank lines.")
     for address, field in fields.items():
         if field["filled_by"] == "user":
             continue
