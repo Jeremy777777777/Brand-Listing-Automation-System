@@ -26,9 +26,11 @@ flowchart TD
 
 ## Product identification
 
-Confirm that the product record's Virtual ID exactly matches the input before starting configuration verification. Use that record as the reference for the rest of the run.
+1. Open the [PC Virtual Products page](https://dev.mystore123.com/computers/virtual?s=-createdAt) in the ERP.
+2. Enter the full Virtual ID in the **Search** box at the top of the page and press **Enter**. Supported formats include `VL-XXXX`, `VD-XXXX`, and `VA-XXXX`.
+3. Click the Virtual ID in the result that exactly matches the input. Open the product details and use the displayed configuration as the ERP reference for the rest of the run.
 
-A read-only trial confirmed that the supplied ID resolved to the matching product record and that the product configuration was available for the next step.
+A manual test with an existing laptop record confirmed that the search returned the matching Virtual ID and that the product details displayed its configuration.
 
 ## Configuration verification
 
