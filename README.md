@@ -1,6 +1,6 @@
 # PC Listing Workflow Original Plan
 
-The workflow starts with a product Virtual ID and produces one completed listing Excel and 11 product images. The workflow verifies the PC configuration before research or image generation begins.
+This project creates listings for original manufacturer configurations from brands such as Dell, HP, and Lenovo. The workflow starts with a product Virtual ID and produces one completed listing Excel and 11 product images. The workflow verifies the PC configuration before research or image generation begins.
 
 ## Workflow
 
@@ -20,14 +20,14 @@ flowchart TD
     G --> I["Research the PC and complete the listing Excel<br/>Explain candidate values for unverified required fields"]
     H --> I
     I --> Q["Check the completed Excel<br/>against the user’s standards"]
-    Q -->|Pass| U["Create missing delivery folders<br/>Upload the Excel to 01_LISTING"]
+    Q -->|Pass| U["Create missing delivery folders<br/>Add the Excel to 01_LISTING"]
     U --> J{"2. Classify as Business or Gaming<br/>based on the model’s most common use"}
     J -->|Business| K["Use the Business image style<br/>for this PC category"]
     J -->|Gaming| L["Use the Gaming image style<br/>for this PC category"]
     K --> M["Generate images from researched specs<br/>and the selected style, including one ports image"]
     L --> M
     M --> P["Check all 11 images<br/>against the user’s standards"]
-    P -->|Meet requirements| W["Upload all 11 images to 02_IMAGES"]
+    P -->|Meet requirements| W["Add all 11 images to 02_IMAGES"]
     W --> N(["Final package · 1 listing Excel + 11 images<br/>3 Main Images for user selection + 8 Side Images"])
 ```
 
@@ -76,6 +76,8 @@ After the Excel passes review, classify the PC as Business or Gaming based on th
 ## Review and delivery
 
 The listing assistant handles both reviews against the user’s standards and uploads each deliverable directly after its review passes. Use the folder named for the exact Virtual ID under the company Google Drive’s `20_PRODUCTS` folder. If the product folder is missing, create it under `20_PRODUCTS` using that exact Virtual ID. Create the `01_LISTING` and `02_IMAGES` subfolders if they are missing.
+
+When the product already has customization listings or images, add the original-brand Excel and images as separate files in the same Virtual ID folder and delivery subfolders. Give new files distinct names when there is a naming conflict so the existing customization files remain available.
 
 1. Complete and review the listing Excel. Once it passes review, upload it to `20_PRODUCTS/<Virtual ID>/01_LISTING/` and proceed to image generation.
 2. Generate all 11 images. Review them against the image requirements, then upload the approved images directly to `20_PRODUCTS/<Virtual ID>/02_IMAGES/`.
