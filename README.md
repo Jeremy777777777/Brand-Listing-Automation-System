@@ -27,7 +27,7 @@ flowchart TD
     Y --> J
     J -->|Business| K["Business audience"]
     J -->|Gaming| L["Gaming audience"]
-    K --> Z["Choose a compatible design reference<br/>and find images of the exact original model"]
+    K --> Z["Select a direction from the approved style library<br/>and find images of the exact original model"]
     L --> Z
     Z --> M["Generate 3 Main Images and PT01–PT08<br/>PT08 shows the ports · Revisions cover changed images"]
     M --> P["Check the new or revised images<br/>against the user’s standards"]
@@ -103,7 +103,7 @@ The decisions in this project control product scope, slot assignment, research, 
 
 ### Parallel style references
 
-Business and Gaming remain the audience classifications in this project. Select a compatible design reference for the actual form factor and selling points. Apply this project's image slots and review rules to every style.
+Business and Gaming remain the audience classifications in this project. For each new model, the listing assistant selects a direction from the approved style library based on the model’s audience, form factor, and researched selling points. The assistant then produces the images, reviews them against this project’s standards, and uploads the images that pass.
 
 | Style | Visual direction |
 | --- | --- |
