@@ -15,13 +15,16 @@ flowchart TD
     D -->|All applicable fields match| F{"1. Classify by PC type"}
     E -->|Actual configuration confirmed| R["Resume using the reviewer-confirmed configuration"]
     R --> F
-    F -->|2-in-1 or standard laptop| G["Use the laptop Excel template"]
-    F -->|All-in-One, Tower, or Mini| H["Use the desktop Excel template"]
-    G --> I["Research the PC and complete the listing Excel<br/>Explain candidate values for unverified required fields"]
-    H --> I
+    F -->|2-in-1 or standard laptop| G["Laptop category"]
+    F -->|All-in-One, Tower, or Mini| H["Desktop category"]
+    G --> X{"Image update with a completed brand Excel<br/>and unchanged listing information?"}
+    H --> X
+    X -->|Yes| Y["Reuse the completed brand Excel"]
+    X -->|No| I["Research the PC and complete the category’s listing Excel<br/>Explain candidate values for unverified required fields"]
     I --> Q["Check the completed Excel<br/>against the user’s standards"]
     Q -->|Pass| U["Create missing delivery folders<br/>Add the Excel to 01_LISTING"]
     U --> J{"2. Classify as Business or Gaming<br/>based on the model’s most common use"}
+    Y --> J
     J -->|Business| K["Use the Business image style<br/>for this PC category"]
     J -->|Gaming| L["Use the Gaming image style<br/>for this PC category"]
     K --> M["Generate images from researched specs<br/>and the selected style, including one ports image"]
@@ -71,7 +74,7 @@ Choose the Excel template by PC type, then research the specific PC and complete
 
 If a required Excel field cannot be verified after research, enter the best-supported candidate value in that field. In a note below, identify the field, mark the value as a candidate, and explain the evidence that supports it.
 
-After the Excel passes review, classify the PC as Business or Gaming based on the research into the specific model’s most common use. Use that classification together with the PC category to select the image style, then generate the images using the researched product details.
+Once a reviewed Excel is available, classify the PC as Business or Gaming based on the research into the specific model’s most common use. Use that classification together with the PC category to select the image style, then generate the images using the researched product details.
 
 ## Review and delivery
 
@@ -81,7 +84,9 @@ When the product already has customization listings or images, add the original-
 
 When delivering a new version for the same Virtual ID, retain the existing `_BRAND_` files and add a version number to the new filenames. For example, a second version could use `VL-XXXX_BRAND_LISTING_v2.xlsx` and `VL-XXXX_BRAND_PT01_v2.png`.
 
-1. Complete and review the listing Excel. Once it passes review, upload it to `20_PRODUCTS/<Virtual ID>/01_LISTING/` and proceed to image generation.
+For an image update with unchanged product information, reuse the existing completed brand Excel. Review and upload the revised images using versioned filenames.
+
+1. When creating a listing Excel, complete and review it. Once it passes review, upload it to `20_PRODUCTS/<Virtual ID>/01_LISTING/` and proceed to image generation.
 2. Generate all 11 images. Review them against the image requirements, then upload the approved images directly to `20_PRODUCTS/<Virtual ID>/02_IMAGES/`.
 
 ## Final package
