@@ -27,8 +27,9 @@ flowchart TD
     Y --> J
     J -->|Business| K["Use the Business image style<br/>for this PC category"]
     J -->|Gaming| L["Use the Gaming image style<br/>for this PC category"]
-    K --> M["Generate all 11 images for a new listing<br/>or only the images that changed for a revision"]
-    L --> M
+    K --> Z["Find images of the exact original model"]
+    L --> Z
+    Z --> M["Generate all 11 images for a new listing<br/>or only the images that changed for a revision"]
     M --> P["Check the new or revised images<br/>against the user’s standards"]
     P -->|Meet requirements| W["Upload approved images to 02_IMAGES"]
     W --> N(["Initial package · 1 listing Excel + 11 images<br/>Image revision · changed images only"])
@@ -75,6 +76,12 @@ Choose the Excel template by PC type, then research the specific PC and complete
 If a required Excel field cannot be verified after research, enter the best-supported candidate value in that field. In a note below, identify the field, mark the value as a candidate, and explain the evidence that supports it.
 
 Once a reviewed Excel is available, classify the PC as Business or Gaming based on the research into the specific model’s most common use. Use that classification together with the PC category to select the image style, then generate the images using the researched product details.
+
+## Product image sources
+
+Use images of the exact original manufacturer model for every deliverable. Find product imagery through research on Best Buy, Amazon, and manufacturer websites. Use serial-number lookup to identify the exact model and find matching imagery when it provides a useful lead.
+
+The listing assistant sources the original product imagery during research.
 
 ## Review and delivery
 
