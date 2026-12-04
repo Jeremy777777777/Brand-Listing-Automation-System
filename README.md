@@ -81,7 +81,7 @@ Write `Item Name` (`G8`) in English. Include the exact brand, original model, CP
 
 Write `Product Description` (`AF8`) as three English paragraphs about suitable use cases, main features, and the original configuration. Use the verified strengths and actual specifications of the specific PC. The project checks against a 2,000-character cap including spaces and line breaks, and follows any stricter limit for the relevant Amazon category. [Amazon listing guidance](https://sellercentral.amazon.com/seller-forums/discussions/t/5477ea7e-c310-4c7d-be0c-d4e7ea845ee9)
 
-Write five English Bullet Points in `AG8:AK8`. Lead with the strongest verified selling point and choose the remaining topics from the specific PC’s performance, features, installed configuration, connectivity, and other researched strengths. Handle warranty in its dedicated workbook field when applicable.
+Write five English Bullet Points in `AG8:AK8`. Lead with the strongest verified selling point and choose the remaining topics from the specific PC’s performance, features, installed configuration, connectivity, and other researched strengths. The user fills all `Warranty Description` entries in the workbook’s Safety & Compliance section.
 
 Check each proposed value against the field definition and the active template’s allowed values before filling. The [Amazon Excel template guide](docs/amazon-excel-template-guide.md) covers both templates, and the [read-only template checker](scripts/amazon_template_rules.py) extracts field rules and verifies a JSON fill plan.
 
