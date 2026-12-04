@@ -22,7 +22,7 @@ flowchart TD
     I --> J{"2. Classify as Business or Gaming<br/>based on the model’s most common use"}
     J -->|Business| K["Use the Business image style<br/>for this PC category"]
     J -->|Gaming| L["Use the Gaming image style<br/>for this PC category"]
-    K --> M["Generate images using the researched specs<br/>and the selected image style"]
+    K --> M["Generate images from researched specs<br/>and the selected style, including one ports image"]
     L --> M
     M --> N(["Final package · 1 listing Excel + 11 images<br/>3 Main Images for user selection + 8 Side Images"])
 ```
@@ -73,4 +73,4 @@ Once the research is complete, classify the PC as Business or Gaming based on th
 
 - 1 completed listing Excel
 - 3 Main Image versions saved in the designated delivery location for the user to choose from
-- 8 Side Images
+- 8 Side Images, including one required image showing the PC’s ports. Choose the other seven image topics based on the specific PC’s researched selling points.
