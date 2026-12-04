@@ -1,13 +1,13 @@
 # 原厂 PC 的 Amazon Listing Excel 填写指南
 
-每个 Virtual ID 使用对应的 Amazon 原始模板，另存为 `<Virtual ID>_BRAND_LISTING.xlsm`。在副本里填写 **Product Identity、Product Details、Safety & Compliance** 三个区块。用户补齐其余字段，价格和库存等销售数据由用户在另一份文件里处理。
+每次填写都从对应的 Amazon 展开版模板开始，另存为 `<Virtual ID>_BRAND_LISTING.xlsm`。在副本里填写 **Product Identity、Product Details、Safety & Compliance** 三个区块。用户补齐其余字段，价格和库存等销售数据由用户在另一份文件里处理。
 
 ## 选对模板和位置
 
-| PC 类型 | 原始模板 | Product Identity | Product Details | Safety & Compliance |
+| PC 类型 | 默认填写模板 | Product Identity | Product Details | Safety & Compliance |
 | --- | --- | --- | --- | --- |
-| 普通笔记本、2-in-1 | `NOTEBOOK_COMPUTER (1).xlsm` | `G:U` | `AF:LJ` | `OA:SV` |
-| All-in-One、Tower、Mini | `PERSONAL_COMPUTER.xlsm` | `G:U` | `AF:IB` | `KX:PI` |
+| 普通笔记本、2-in-1 | `NOTEBOOK_COMPUTER - Expanded.xlsm` | `G:U` | `AF:LJ` | `OA:SV` |
+| All-in-One、Tower、Mini | `PERSONAL_COMPUTER - Expanded.xlsm` | `G:U` | `AF:IB` | `KX:PI` |
 
 以上列范围适用于这两份已检查的模板。遇到更新版模板，重新读取 `Template` 的分组标题、字段标签和字段键，再确定对应列。按分组决定填写范围。左侧 `Listing Identity` 的 `SKU`、`Product Type` 和 `Listing Action` 由用户补齐或确认，其他区块也由用户处理。
 
@@ -25,7 +25,7 @@
 
 第 8 行已有偏好设置预填内容。把范围内的预填值逐项和本次原厂机型核对，尤其是品牌、型号、描述和合规值。范围外的预填值保留给用户复核。保留所有工作表、表头、下拉选项、字段校验、格式及行列位置。
 
-开始填写前，在 `.xlsm` 工作副本的 `Template` 页展开三个负责区块内有字段名的隐藏列，方便查看同名字段的多个位置及配套单位。五个 `Bullet Point` 在两份模板里都是 `AG:AK`，交付前确认五列都可见。只调整相关列的显示状态和展开所需的列宽，保留原始模板、隐藏行和范围外的列设置。字段是否适用仍以 `Data Definitions` 和实际产品证据为准。
+两份展开版的 `Template` 页已经显示三个负责区块内有字段名的列，方便查看同名字段的多个位置及配套单位。五个 `Bullet Point` 在两份模板里都是 `AG:AK`，交付前确认五列都可见。展开版保留原始 Amazon 模板的结构、隐藏行、范围外的列设置和数据校验。字段是否适用仍以 `Data Definitions` 和实际产品证据为准。
 
 ## 从各个工作表查填写规则
 
@@ -52,12 +52,12 @@
 
 ## 给 AI 使用的填写和检查流程
 
-每次以当前提供的 `.xlsm` 为来源提取字段。检查工具会按字段键读取 `Data Definitions`，查找 `Valid Values` 对应行，并尽可能解析 `Template` 对该机型实际生效的下拉项。字段清单包含单元格、所属区块、字段键、定义、必填状态和允许值，供 AI 逐项查询。 [字段规则读取与检查工具](https://github.com/Jeremy777777777/Brand-Listing-Automation-System/blob/main/scripts/amazon_template_rules.py)
+每次以当前使用的展开版 `.xlsm` 为来源提取字段。检查工具会按字段键读取 `Data Definitions`，查找 `Valid Values` 对应行，并尽可能解析 `Template` 对该机型实际生效的下拉项。字段清单包含单元格、所属区块、字段键、定义、必填状态和允许值，供 AI 逐项查询。 [字段规则读取与检查工具](https://github.com/Jeremy777777777/Brand-Listing-Automation-System/blob/main/scripts/amazon_template_rules.py)
 
 ```text
-python scripts/amazon_template_rules.py "NOTEBOOK_COMPUTER (1).xlsm"
-python scripts/amazon_template_rules.py "PERSONAL_COMPUTER.xlsm" --field L8 --field LU8 --field LV8
-python scripts/amazon_template_rules.py "NOTEBOOK_COMPUTER (1).xlsm" --check fill-plan.json
+python scripts/amazon_template_rules.py "NOTEBOOK_COMPUTER - Expanded.xlsm"
+python scripts/amazon_template_rules.py "PERSONAL_COMPUTER - Expanded.xlsm" --field L8 --field LU8 --field LV8
+python scripts/amazon_template_rules.py "NOTEBOOK_COMPUTER - Expanded.xlsm" --check fill-plan.json
 ```
 
 AI 先生成 `fill-plan.json`，用 `values` 列出准备写入第 8 行的英文或数字，用 `candidates` 为相应字段提供依据。下方只展示计划的两个字段，实际检查需要提交完整的填写计划。
