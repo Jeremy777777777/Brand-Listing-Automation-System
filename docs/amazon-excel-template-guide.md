@@ -1,0 +1,71 @@
+# 原厂 PC 的 Amazon Listing Excel 填写指南
+
+每个 Virtual ID 使用对应的 Amazon 原始模板，另存为 `<Virtual ID>_BRAND_LISTING.xlsm`。在副本里填写 **Product Identity、Product Details、Safety & Compliance** 三个区块。用户补齐其余字段，价格和库存等销售数据由用户在另一份文件里处理。
+
+## 选对模板和位置
+
+| PC 类型 | 原始模板 | Product Identity | Product Details | Safety & Compliance |
+| --- | --- | --- | --- | --- |
+| 普通笔记本、2-in-1 | `NOTEBOOK_COMPUTER (1).xlsm` | `G:U` | `AF:LJ` | `OA:SV` |
+| All-in-One、Tower、Mini | `PERSONAL_COMPUTER.xlsm` | `G:U` | `AF:IB` | `KX:PI` |
+
+以上列范围适用于这两份已检查的模板。遇到更新版模板，重新读取 `Template` 的分组标题、字段标签和字段键，再确定对应列。按分组决定填写范围。左侧 `Listing Identity` 的 `SKU`、`Product Type` 和 `Listing Action` 由用户补齐或确认，其他区块也由用户处理。
+
+两份模板的 `Template` 工作表结构如下。
+
+| 行 | 用途 |
+| --- | --- |
+| 第 3 行 | 区块标题，按这个标题识别可填写范围。 |
+| 第 4 行 | Excel 显示的字段名，例如 `Item Name`、`Brand Name` 和 `Bullet Point`。 |
+| 第 5 行 | 隐藏的字段键，用于识别同名字段及其顺序。 |
+| 第 6 行 | Amazon 示例。示例值用于理解格式。 |
+| 第 7 行 | 原模板的预填提示。 |
+| 第 8 行 | 第一条产品记录。只在三个指定区块填写这一行。 |
+| 第 9 行 | 第 8 行对应字段的临时依据说明区，使用该字段正下方的同列单元格。 |
+
+第 8 行已有偏好设置预填内容。把范围内的预填值逐项和本次原厂机型核对，尤其是品牌、型号、描述和合规值。范围外的预填值保留给用户复核。保留所有工作表、表头、隐藏行列、下拉选项、字段校验、格式及行列位置。
+
+## 从各个工作表查填写规则
+
+| 工作表 | 怎么用 |
+| --- | --- |
+| `Instructions` | 先确认模板要求和填写流程。两份模板都要求正式产品字段用英文。 |
+| `Data Definitions` | 在 `Field Name` 找到 `Template` 第 5 行的同一字段键，再看 `Accepted Values`、`Example` 和 `Required?`。依次确认填什么、怎样填、何时必填。 |
+| `Valid Values` | 查看同一产品类型和字段的允许选项。枚举按原始英文或原值填写，例如单位使用模板给出的 `Watt Hours`。 |
+| `Browse Data` | 将实际机型匹配到对应分类。笔记本有 `2-in-1-laptop-computers` 和 `standard-laptop-computers`，台式机有 `all-in-one-computers`、`mini-computers` 和 `tower-computers`。填写 `Item Type Keyword` 时，在 `Template` 选择相应的完整下拉项。 |
+| `Images` | 查阅模板附带的图片要求。`Template` 中的图片 URL 属于单独的 `Images` 区块，由用户处理。 |
+
+**填一个字段时，先查定义，再查允许值，最后匹配证据。** `Required` 必须检查完整性。`Conditionally Required` 先判断当前配置是否触发条件，例如产品是否有适用的电池。`Optional` 只填有依据、适用于本机的内容。同名列用字段键区分，例如多条 `Bullet Point` 各有自己的序号。示例、旧预填值和下拉选项只能说明格式或允许范围，产品事实来自本次研究。下拉列表允许的宽泛选项仍须符合该字段更具体的定义和实际配置。
+
+## 候选值和下方注释
+
+1. 必填项完成研究后仍无法核实，且有合理证据时，把**最有依据的候选值**放进第 8 行的目标格。`Safety & Compliance` 同样按这个规则准备待复核的内容。候选值仍须符合字段类型和允许值。有独立单位列时分开填写数字和单位，例如笔记本的电池能量和单位分别是 `PD8`、`PE8`，台式机对应 `LU8`、`LV8`。
+2. 在该格正下方的同列第 9 行注明「候选 · 待确认」、来源、适用机型和仍待确认的原因。例如 `PD8` 的证据放 `PD9`。没有合理候选依据时，正式格先留空，在下方说明缺什么证据。
+3. 下方格允许文本时可直接填写说明。若下拉或数值校验不接受说明文本，就把 Excel **备注（Note）**加在正下方那一格，保留原有校验。
+4. 用户复核候选值，补齐其余字段，清除临时说明文字或备注。清理时只清除说明，不删除整行或调整模板。`Safety & Compliance` 候选值需先确认或更正，再准备上传 Amazon。
+
+## 给 AI 使用的填写和检查流程
+
+每次以当前提供的 `.xlsm` 为来源提取字段。检查工具会按字段键读取 `Data Definitions`，查找 `Valid Values` 对应行，并尽可能解析 `Template` 对该机型实际生效的下拉项。字段清单包含单元格、所属区块、字段键、定义、必填状态和允许值，供 AI 逐项查询。 [字段规则读取与检查工具](https://github.com/Jeremy777777777/Brand-Listing-Automation-System/blob/main/scripts/amazon_template_rules.py)
+
+```text
+python scripts/amazon_template_rules.py "NOTEBOOK_COMPUTER (1).xlsm"
+python scripts/amazon_template_rules.py "PERSONAL_COMPUTER.xlsm" --field L8 --field LU8 --field LV8
+python scripts/amazon_template_rules.py "NOTEBOOK_COMPUTER (1).xlsm" --check fill-plan.json
+```
+
+AI 先生成 `fill-plan.json`，用 `values` 列出准备写入第 8 行的英文或数字，用 `candidates` 为相应字段提供依据。下方只展示计划的两个字段，实际检查需要提交完整的填写计划。
+
+```json
+{
+  "values": {
+    "PD8": 50,
+    "PE8": "Watt Hours"
+  },
+  "candidates": {
+    "PD8": "示例：同一配置的原厂规格列出 50 Wh，仍需确认实际安装的电池。"
+  }
+}
+```
+
+工具通过 `notes_below` 指出说明应落在哪一格，并拦下范围外的单元格、与已解析下拉不匹配的值、部分常见类型和单位错误，以及遗漏的明确必填项。`errors_found` 先修正，`review_required` 先处理候选或人工核对事项。`checked_rules_pass` 表示已通过工具能够检查的规则。写入 `.xlsm` 副本后，仍需核对条件必填项、Excel 本身的校验及用户负责的字段，再由用户清除备注并准备上传。工具只读取模板和填写计划，工作簿由填写流程单独保存。
