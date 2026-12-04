@@ -22,7 +22,7 @@ flowchart TD
     X -->|Yes| Y["Reuse the completed brand Excel"]
     X -->|No| I["Research the PC and complete the category’s listing Excel<br/>Explain candidate values for unverified required fields"]
     I --> Q["Check the completed Excel<br/>against the user’s standards"]
-    Q -->|Pass| U["Create missing delivery folders<br/>Add the Excel to 01_LISTING"]
+    Q -->|Pass| U["Create missing delivery folders<br/>Add the .xlsm to 01_LISTING"]
     U --> J{"2. Classify as Business or Gaming<br/>based on the model’s most common use"}
     Y --> J
     J -->|Business| K["Business audience"]
@@ -73,7 +73,7 @@ If any required field differs or cannot be verified, pause for manual review. On
 | 2-in-1 laptop or standard laptop | `NOTEBOOK_COMPUTER (1).xlsm` | Laptop Business or Laptop Gaming |
 | All-in-One, Tower, or Mini | `PERSONAL_COMPUTER.xlsm` | Desktop Business or Desktop Gaming |
 
-Choose the Excel template by PC type, then research the specific PC and complete the workbook. Use the supplied `.xlsm` workbook for the matching PC category. In either workbook, enter listing data on the `Template` sheet and consult `Data Definitions` and `Valid Values` for field guidance.
+Choose the Excel template by PC type, then research the specific PC and complete the workbook. Use the supplied `.xlsm` workbook for the matching PC category. In either workbook, enter listing data on the `Template` sheet and consult `Data Definitions` and `Valid Values` for field guidance. Preserve the selected Amazon template’s workbook structure and existing field validation. Save the completed workbook in the original `.xlsm` format for use in the Amazon listing interface.
 
 If a required Excel field cannot be verified after research, enter the best-supported candidate value in that field. In a note below, identify the field, mark the value as a candidate, and explain the evidence that supports it.
 
@@ -116,9 +116,9 @@ Business and Gaming remain the audience classifications in this project. For eac
 
 The listing assistant handles both reviews against the user’s standards and uploads each deliverable directly after its review passes. Use the folder named for the exact Virtual ID under the company Google Drive’s `20_PRODUCTS` folder. If the product folder is missing, create it under `20_PRODUCTS` using that exact Virtual ID. Create the `01_LISTING` and `02_IMAGES` subfolders if they are missing.
 
-When the product already has customization listings or images, add the original-brand Excel and images as separate files in the same Virtual ID folder and delivery subfolders. Place `_BRAND_` between the Virtual ID and the deliverable name in every original-brand Excel and image filename. For example, use `VL-XXXX_BRAND_LISTING.xlsx` for the workbook and `VL-XXXX_BRAND_PT01.png` for a side image.
+When the product already has customization listings or images, add the original-brand Excel and images as separate files in the same Virtual ID folder and delivery subfolders. Place `_BRAND_` between the Virtual ID and the deliverable name in every original-brand Excel and image filename. For example, use `VL-XXXX_BRAND_LISTING.xlsm` for the workbook and `VL-XXXX_BRAND_PT01.png` for a side image.
 
-When delivering a new version for the same Virtual ID, retain the existing `_BRAND_` files and add a version number to the new filenames. For example, a second version could use `VL-XXXX_BRAND_LISTING_v2.xlsx` and `VL-XXXX_BRAND_PT01_v2.png`.
+When delivering a new version for the same Virtual ID, retain the existing `_BRAND_` files and add a version number to the new filenames. For example, a second version could use `VL-XXXX_BRAND_LISTING_v2.xlsm` and `VL-XXXX_BRAND_PT01_v2.png`.
 
 For an image update with unchanged product information, reuse the existing completed brand Excel. Generate, review, and upload a versioned file for each image that changes. Keep the other images in place.
 
@@ -127,6 +127,6 @@ For an image update with unchanged product information, reuse the existing compl
 
 ## Final package
 
-- 1 completed listing Excel
+- 1 completed listing Excel in `.xlsm` format
 - 3 Main Image versions saved in the designated delivery location for the user to choose from
 - 8 Side Images. Choose PT01–PT07 based on the specific PC’s researched selling points. PT08 is the required ports image.
