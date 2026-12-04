@@ -24,6 +24,12 @@ flowchart TD
     M --> N(["Final package · 1 listing Excel + 11 images<br/>3 Main Images + 8 Side Images"])
 ```
 
+## Product identification
+
+Confirm that the product record's Virtual ID exactly matches the input before starting configuration verification. Use that record as the reference for the rest of the run.
+
+A read-only trial confirmed that the supplied ID resolved to the matching product record and that the product configuration was available for the next step.
+
 ## Configuration verification
 
 Look up the Virtual ID in ERP and use the resulting product record throughout the workflow. Compare that record with the PC configuration obtained through the serial-number lookup. All five fields must match before the workflow proceeds.
