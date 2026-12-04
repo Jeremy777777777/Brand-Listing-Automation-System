@@ -24,7 +24,7 @@ flowchart TD
     J -->|Gaming| L["Use the Gaming image style<br/>for this PC category"]
     K --> M["Generate images using the researched specs<br/>and the selected image style"]
     L --> M
-    M --> N(["Final package · 1 listing Excel + 11 images<br/>3 Main Images + 8 Side Images"])
+    M --> N(["Final package · 1 listing Excel + 11 images<br/>3 Main Images for user selection + 8 Side Images"])
 ```
 
 ## Product identification
@@ -72,5 +72,5 @@ Once the research is complete, classify the PC as Business or Gaming based on th
 ## Final package
 
 - 1 completed listing Excel
-- 3 Main Images
+- 3 Main Image versions saved in the designated delivery location for the user to choose from
 - 8 Side Images
