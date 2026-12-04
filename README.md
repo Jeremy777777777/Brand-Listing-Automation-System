@@ -7,7 +7,8 @@ The workflow starts with a product Virtual ID and produces one completed listing
 ```mermaid
 flowchart TD
     A(["Input · Product Virtual ID"]) --> B["Look up the Virtual ID in ERP<br/>and lock in the product record"]
-    B --> C["Look up the PC by serial number<br/>and compare its configuration with ERP"]
+    B --> S["Select one Service Tag from the product record"]
+    S --> C["Check the configuration by serial number<br/>Check 2–3 more if the first lookup is insufficient"]
     C --> D{"Do all five required fields match?"}
     D -->|Mismatch or unable to verify| E["Pause for review<br/>A person manually checks the configuration"]
     D -->|All five match| F{"1. Classify by PC type"}
@@ -31,6 +32,14 @@ flowchart TD
 3. Click the Virtual ID in the result that exactly matches the input. Open the product details and use the displayed configuration as the ERP reference for the rest of the run.
 
 A manual test with an existing laptop record confirmed that the search returned the matching Virtual ID and that the product details displayed its configuration.
+
+## Serial number lookup and selection
+
+1. On the matching ERP product's **Overview** tab, find the **Serial Numbers** table. Read the serial numbers from the **Service Tag** column.
+2. Start with one Service Tag associated with the Virtual ID. A currently fulfillable unit or a previously fulfilled unit can be used.
+3. If the first serial-number lookup provides too little information for the configuration check, query two or three additional distinct Service Tags associated with the same Virtual ID, as available.
+
+The Serial Numbers table and Service Tag column were verified on a live ERP product record.
 
 ## Configuration verification
 
