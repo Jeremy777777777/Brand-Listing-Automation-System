@@ -9,9 +9,10 @@ flowchart TD
     A(["Input · Product Virtual ID"]) --> B["Look up the Virtual ID in ERP<br/>and lock in the product record"]
     B --> S["Select one Service Tag from the product record"]
     S --> C["Check the configuration by serial number<br/>Check 2–3 more if the first lookup is insufficient"]
-    C --> D{"Do all five required fields match?"}
+    C --> V["Choose required checks by PC type<br/>Tower or Mini: 3 fields · Laptop or All-in-One: 5 fields"]
+    V --> D{"Do all applicable fields match?"}
     D -->|Mismatch or unable to verify| E["Pause for review<br/>A person manually checks the configuration"]
-    D -->|All five match| F{"1. Classify by PC type"}
+    D -->|All applicable fields match| F{"1. Classify by PC type"}
     E -->|Match confirmed through manual review| F
     F -->|2-in-1 or standard laptop| G["Use the laptop Excel template"]
     F -->|All-in-One, Tower, or Mini| H["Use the desktop Excel template"]
@@ -43,13 +44,14 @@ The Serial Numbers table and Service Tag column were verified on a live ERP prod
 
 ## Configuration verification
 
-Look up the Virtual ID in ERP and use the resulting product record throughout the workflow. Compare that record with the PC configuration obtained through the serial-number lookup. All five fields must match before the workflow proceeds.
+Compare the ERP product record with the configuration obtained through the serial-number lookup. Use the PC type to determine which fields to check. All applicable fields must match before the workflow proceeds.
 
-1. Screen size
-2. Color
-3. CPU
-4. GPU
-5. Maximum display resolution
+| PC type | Required fields |
+| --- | --- |
+| 2-in-1 laptop, standard laptop, or All-in-One | Screen size, color, CPU, GPU, and maximum display resolution |
+| Tower or Mini | Color, CPU, and GPU |
+
+For a Tower or Mini, skip both screen size and maximum display resolution even when the specifications list a maximum resolution for an external display.
 
 If any required field differs or cannot be verified, pause the workflow for a manual check. Resume classification once the reviewer confirms the configuration match. Keep the workflow paused while the match is unresolved.
 
