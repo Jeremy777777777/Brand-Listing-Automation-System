@@ -13,7 +13,8 @@ flowchart TD
     V --> D{"Do all applicable fields match?"}
     D -->|Mismatch or unable to verify| E["Pause for review<br/>A person manually checks the configuration"]
     D -->|All applicable fields match| F{"1. Classify by PC type"}
-    E -->|Match confirmed through manual review| F
+    E -->|Actual configuration confirmed| R["Resume using the reviewer-confirmed configuration"]
+    R --> F
     F -->|2-in-1 or standard laptop| G["Use the laptop Excel template"]
     F -->|All-in-One, Tower, or Mini| H["Use the desktop Excel template"]
     G --> I["Research the PC and complete<br/>the selected listing Excel"]
@@ -30,7 +31,7 @@ flowchart TD
 
 1. Open the [PC Virtual Products page](https://dev.mystore123.com/computers/virtual?s=-createdAt) in the ERP.
 2. Enter the full Virtual ID in the **Search** box at the top of the page and press **Enter**. Supported formats include `VL-XXXX`, `VD-XXXX`, and `VA-XXXX`.
-3. Click the Virtual ID in the result that exactly matches the input. Open the product details and use the displayed configuration as the ERP reference for the rest of the run.
+3. Click the Virtual ID in the result that exactly matches the input. Open the product details and use the displayed configuration as the starting point for verification.
 
 A manual test with an existing laptop record confirmed that the search returned the matching Virtual ID and that the product details displayed its configuration.
 
@@ -44,7 +45,7 @@ The Serial Numbers table and Service Tag column were verified on a live ERP prod
 
 ## Configuration verification
 
-Compare the ERP product record with the configuration obtained through the serial-number lookup. Use the PC type to determine which fields to check. All applicable fields must match before the workflow proceeds.
+Compare the ERP product record with the configuration obtained through the serial-number lookup. Use the PC type to determine which fields to check. Proceed when all applicable fields match or when the reviewer has verified the actual configuration.
 
 | PC type | Required fields |
 | --- | --- |
@@ -53,7 +54,7 @@ Compare the ERP product record with the configuration obtained through the seria
 
 For a Tower or Mini, skip both screen size and maximum display resolution even when the specifications list a maximum resolution for an external display.
 
-If any required field differs or cannot be verified, pause the workflow for a manual check. Resume classification once the reviewer confirms the configuration match. Keep the workflow paused while the match is unresolved.
+If any required field differs or cannot be verified, pause for manual review. Once the reviewer confirms the actual configuration, use the reviewer-confirmed values for the current run and resume classification. The user updates the ERP record manually as a separate step.
 
 ## Classification and research
 
