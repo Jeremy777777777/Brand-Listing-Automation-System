@@ -77,7 +77,9 @@ Choose the Excel template by PC type, then research the specific PC and complete
 
 On the `Template` sheet, the listing assistant fills only **Product Identity**, **Product Details**, and **Safety & Compliance**. The user fills the remaining fields. The user handles price, inventory, and similar sales information in a separate file.
 
-If a required field in one of the assigned Excel sections cannot be verified after research, enter the best-supported candidate value in that field. In a note below, identify the field, mark the value as a candidate, and explain the evidence that supports it.
+Check each proposed value against the field definition and the active template’s allowed values before filling. The [Amazon Excel template guide](docs/amazon-excel-template-guide.md) covers both templates, and the [read-only template checker](scripts/amazon_template_rules.py) extracts field rules and verifies a JSON fill plan.
+
+If a required field in any assigned section, including Safety & Compliance, cannot be verified after research, enter the best-supported candidate in the product cell when the evidence supports one. Put the candidate status and supporting evidence in the cell immediately below, in the same column. If cell validation restricts text, attach the explanation as an Excel note to that lower cell while preserving its existing validation. The user reviews the candidate and clears the temporary explanation before preparing the workbook for Amazon upload.
 
 Once a reviewed Excel is available, classify the PC as Business or Gaming based on the research into the specific model’s most common use. Use that classification together with the PC category to select the image style, then generate the images using the researched product details.
 
