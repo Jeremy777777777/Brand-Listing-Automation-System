@@ -1,6 +1,6 @@
 # PC Listing Workflow Original Plan
 
-This project creates listings for original manufacturer configurations from brands such as Dell, HP, and Lenovo. The workflow starts with a product Virtual ID and produces one completed listing Excel and 11 product images. The workflow verifies the PC configuration before research or image generation begins.
+This project creates listings for original manufacturer configurations from brands such as Dell, HP, and Lenovo. The workflow starts with a product Virtual ID and produces one listing Excel covering the assigned sections and 11 product images. The workflow verifies the PC configuration before research or image generation begins.
 
 ## Workflow
 
@@ -20,7 +20,7 @@ flowchart TD
     G --> X{"Image update with a completed brand Excel<br/>and unchanged listing information?"}
     H --> X
     X -->|Yes| Y["Reuse the completed brand Excel"]
-    X -->|No| I["Research the PC and complete the category’s listing Excel<br/>Explain candidate values for unverified required fields"]
+    X -->|No| I["Research the PC and fill the three assigned Excel sections<br/>Explain candidate values for unverified required fields"]
     I --> Q["Check the completed Excel<br/>against the user’s standards"]
     Q -->|Pass| U["Create missing delivery folders<br/>Add the .xlsm to 01_LISTING"]
     U --> J{"2. Classify as Business or Gaming<br/>based on the model’s most common use"}
@@ -73,9 +73,11 @@ If any required field differs or cannot be verified, pause for manual review. On
 | 2-in-1 laptop or standard laptop | `NOTEBOOK_COMPUTER (1).xlsm` | Laptop Business or Laptop Gaming |
 | All-in-One, Tower, or Mini | `PERSONAL_COMPUTER.xlsm` | Desktop Business or Desktop Gaming |
 
-Choose the Excel template by PC type, then research the specific PC and complete the workbook. Use the supplied `.xlsm` workbook for the matching PC category. In either workbook, enter listing data on the `Template` sheet and consult `Data Definitions` and `Valid Values` for field guidance. Preserve the selected Amazon template’s workbook structure and existing field validation. Save the completed workbook in the original `.xlsm` format for use in the Amazon listing interface.
+Choose the Excel template by PC type, then research the specific PC and complete the workbook. Use the supplied `.xlsm` workbook for the matching PC category. In either workbook, consult `Data Definitions` and `Valid Values` for field guidance. Preserve the selected Amazon template’s workbook structure and existing field validation. Save the completed workbook in the original `.xlsm` format for use in the Amazon listing interface.
 
-If a required Excel field cannot be verified after research, enter the best-supported candidate value in that field. In a note below, identify the field, mark the value as a candidate, and explain the evidence that supports it.
+On the `Template` sheet, the listing assistant fills only **Product Identity**, **Product Details**, and **Safety & Compliance**. The user fills the remaining fields. The user handles price, inventory, and similar sales information in a separate file.
+
+If a required field in one of the assigned Excel sections cannot be verified after research, enter the best-supported candidate value in that field. In a note below, identify the field, mark the value as a candidate, and explain the evidence that supports it.
 
 Once a reviewed Excel is available, classify the PC as Business or Gaming based on the research into the specific model’s most common use. Use that classification together with the PC category to select the image style, then generate the images using the researched product details.
 
@@ -127,6 +129,6 @@ For an image update with unchanged product information, reuse the existing compl
 
 ## Final package
 
-- 1 completed listing Excel in `.xlsm` format
+- 1 listing Excel in `.xlsm` format covering Product Identity, Product Details, and Safety & Compliance
 - 3 Main Image versions saved in the designated delivery location for the user to choose from
 - 8 Side Images. Choose PT01–PT07 based on the specific PC’s researched selling points. PT08 is the required ports image.
