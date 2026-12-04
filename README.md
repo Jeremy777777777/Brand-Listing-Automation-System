@@ -25,11 +25,11 @@ flowchart TD
     Q -->|Pass| U["Create missing delivery folders<br/>Add the Excel to 01_LISTING"]
     U --> J{"2. Classify as Business or Gaming<br/>based on the model’s most common use"}
     Y --> J
-    J -->|Business| K["Use the Business image style<br/>for this PC category"]
-    J -->|Gaming| L["Use the Gaming image style<br/>for this PC category"]
-    K --> Z["Find images of the exact original model"]
+    J -->|Business| K["Business audience"]
+    J -->|Gaming| L["Gaming audience"]
+    K --> Z["Choose a compatible design reference<br/>and find images of the exact original model"]
     L --> Z
-    Z --> M["Generate all 11 images for a new listing<br/>or only the images that changed for a revision"]
+    Z --> M["Generate 3 Main Images and PT01–PT08<br/>PT08 shows the ports · Revisions cover changed images"]
     M --> P["Check the new or revised images<br/>against the user’s standards"]
     P -->|Images that meet requirements| W["Upload approved images to 02_IMAGES"]
     P -->|Missing exact-model imagery| AA["Tell the user which image is pending"]
@@ -85,6 +85,33 @@ Use images of the exact original manufacturer model for every deliverable. Find 
 
 The listing assistant sources the original product imagery during research. If an exact-model source is missing, tell the user which image is pending and what reference is needed. Resume that image when the user supplies a matching source or asks for deeper research.
 
+## Image design rules
+
+The decisions in this project control product scope, slot assignment, research, reviews, and delivery. The rules below carry over the applicable image-production standards and visual references from `create-custom-pc-listing`.
+
+### Main and Side Images
+
+- **MAIN-STRICT** uses a pure white background and shows the complete original machine at its true proportions. Preserve factory marks and keep the image free of added copy, badges, Windows graphics, and marketing overlays. Laptops show the computer alone. Tower, Mini, and All-in-One presentations include a keyboard and mouse in all Main Image versions and ordinary full-product Side Images. Use verified accessories or a documented same-brand visual reference when the exact units are unknown. [Image specification](https://github.com/Jeremy777777777/create-custom-pc-listing/blob/main/references/image-spec.md#L25-L41) · [Accessory policy](https://github.com/Jeremy777777777/create-custom-pc-listing/blob/main/references/confirmed-catalog-defaults.md#L50-L64)
+- **Enhanced Front** and **Enhanced Three-Quarter** use separate, accurate views of the exact model. For a PC with an integrated display, keep added scene and information elements inside its real screen. For a screenless PC, use a separate graphic area clear of the chassis and keep standalone monitors out of the image. Use only genuine brand assets that apply to the product and its verified configuration. [Production recipes](https://github.com/Jeremy777777777/create-custom-pc-listing/blob/main/references/production-recipes.md#L23-L30) · [Form-factor requirements](https://github.com/Jeremy777777777/create-custom-pc-listing/blob/main/references/confirmed-catalog-defaults.md#L107-L113)
+- **PT01–PT07** each explain a researched selling point of the specific original PC. **PT08** is always the ports image. Show the relevant real side, front, or rear views, point labels at the actual openings, and verify port positions, counts, types, and functions. [Port-map requirements](https://github.com/Jeremy777777777/create-custom-pc-listing/blob/main/references/image-spec.md#L39-L41)
+
+### Production and review requirements
+
+- Use the exact model, color, and chassis. Check visible controls, keyboard details, ports, and factory marks against reliable exact-model references. Faithful reproduction requires enough authorized reference imagery to verify each visible detail. Follow this project's pending-image procedure when a required view is unsupported. [Faithful product reproduction](https://github.com/Jeremy777777777/create-custom-pc-listing/blob/main/references/faithful-product-reproduction.md)
+- Preserve the product's proportions and native detail. Use sRGB JPG or PNG with a longest side of 500–10,000 px. Aim for at least 1,000 px when the source detail supports it. The canvas may follow the aspect ratio of the source and layout. [Size and quality specification](https://github.com/Jeremy777777777/create-custom-pc-listing/blob/main/references/image-spec.md#L11-L25)
+- Use verified product claims and original, applicable brand assets. Keep buyer-facing text in English, keep internal IDs and version labels in filenames and records, and use inches when presenting physical dimensions. Review exact text and hardware detail at full size, primary values around 400 px, and the product and visual hierarchy at around 200 px. [Customer-facing content](https://github.com/Jeremy777777777/create-custom-pc-listing/blob/main/references/customer-facing-image-content.md) · [Physical dimensions](https://github.com/Jeremy777777777/create-custom-pc-listing/blob/main/references/dimension-units.md) · [Visual review](https://github.com/Jeremy777777777/create-custom-pc-listing/blob/main/references/image-spec.md#L23-L25)
+
+### Parallel style references
+
+Business and Gaming remain the audience classifications in this project. Select a compatible design reference for the actual form factor and selling points. Apply this project's image slots and review rules to every style.
+
+| Style | Visual direction |
+| --- | --- |
+| **Business Daylight** | Bright workplace photography, natural screen scenes, and a clean hierarchy of verified features. [Daylight Business reference](https://github.com/Jeremy777777777/create-custom-pc-listing/blob/main/references/business-daylight-enhanced-main.md) |
+| **Graphite Business (B17/BG17)** | Laptop style with graphite and navy tones, a prominent accurate product, and focused feature callouts. [Graphite Business reference](https://github.com/Jeremy777777777/create-custom-pc-listing/blob/main/references/business-graphite-design-system.md) |
+| **Gaming (G22/A22/GG22)** | Strong product and game-art hierarchy, with genuine applicable brand assets and supporting imagery that explains verified performance features. [Gaming Main Image reference](https://github.com/Jeremy777777777/create-custom-pc-listing/blob/main/references/gaming-enhanced-main-approved-layout.md) · [Gaming Side Image reference](https://github.com/Jeremy777777777/create-custom-pc-listing/blob/main/references/gaming-visual-explanation.md) |
+| **Mini PC (M/MG)** | A compact-chassis visual option for Mini PCs, with clean studio, everyday desktop, technical studio, and gaming editorial directions. [Mini PC design system](https://github.com/Jeremy777777777/create-custom-pc-listing/blob/main/references/mini-pc-design-system.md) |
+
 ## Review and delivery
 
 The listing assistant handles both reviews against the user’s standards and uploads each deliverable directly after its review passes. Use the folder named for the exact Virtual ID under the company Google Drive’s `20_PRODUCTS` folder. If the product folder is missing, create it under `20_PRODUCTS` using that exact Virtual ID. Create the `01_LISTING` and `02_IMAGES` subfolders if they are missing.
@@ -102,4 +129,4 @@ For an image update with unchanged product information, reuse the existing compl
 
 - 1 completed listing Excel
 - 3 Main Image versions saved in the designated delivery location for the user to choose from
-- 8 Side Images, including one required image showing the PC’s ports. Choose the other seven image topics based on the specific PC’s researched selling points.
+- 8 Side Images. Choose PT01–PT07 based on the specific PC’s researched selling points. PT08 is the required ports image.
