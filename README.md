@@ -20,7 +20,7 @@ flowchart TD
     G --> I["Research the PC and complete the listing Excel<br/>Explain candidate values for unverified required fields"]
     H --> I
     I --> Q["Check the completed Excel<br/>against the user’s standards"]
-    Q -->|Pass| U["Upload the Excel to 01_LISTING"]
+    Q -->|Pass| U["Create missing delivery folders<br/>Upload the Excel to 01_LISTING"]
     U --> J{"2. Classify as Business or Gaming<br/>based on the model’s most common use"}
     J -->|Business| K["Use the Business image style<br/>for this PC category"]
     J -->|Gaming| L["Use the Gaming image style<br/>for this PC category"]
@@ -75,7 +75,7 @@ After the Excel passes review, classify the PC as Business or Gaming based on th
 
 ## Review and delivery
 
-The listing assistant handles both reviews against the user’s standards and uploads each deliverable directly after its review passes. Use the folder named for the exact Virtual ID under the company Google Drive’s `20_PRODUCTS` folder.
+The listing assistant handles both reviews against the user’s standards and uploads each deliverable directly after its review passes. Use the folder named for the exact Virtual ID under the company Google Drive’s `20_PRODUCTS` folder. If the product folder is missing, create it under `20_PRODUCTS` using that exact Virtual ID. Create the `01_LISTING` and `02_IMAGES` subfolders if they are missing.
 
 1. Complete and review the listing Excel. Once it passes review, upload it to `20_PRODUCTS/<Virtual ID>/01_LISTING/` and proceed to image generation.
 2. Generate all 11 images. Review them against the image requirements, then upload the approved images directly to `20_PRODUCTS/<Virtual ID>/02_IMAGES/`.
