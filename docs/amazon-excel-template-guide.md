@@ -11,7 +11,7 @@
 
 以上列范围适用于这两份已检查的模板。遇到更新版模板，重新读取 `Template` 的分组标题、字段标签和字段键，再确定对应列。按分组决定填写范围。左侧 `Listing Identity` 的 `SKU`、`Product Type` 和 `Listing Action` 由用户补齐或确认，其他区块也由用户处理。
 
-`Product Identity` 中的 `Product Id Type`（`J8`）和 `Product Id`（`K8`，例如 UPC 或 Amazon ASIN）也由用户填写。AI 填表和候选值计划跳过这两格，保留用户已填的内容。
+`Product Identity` 中的 `Product Id Type`（`J8`）和 `Product Id`（`K8`，例如 UPC 或 Amazon ASIN）由用户填写。`Safety & Compliance` 中各个 `Warranty Description` 也由用户补充，笔记本模板为 `OB8:OD8`，台式机模板为 `KY8:LA8`。AI 填表和候选值计划跳过这些字段，保留用户已填的内容。
 
 两份模板的 `Template` 工作表结构如下。
 
@@ -49,7 +49,7 @@
 
 ## 原厂版的五条 Bullet Points
 
-在 `AG8:AK8` 各写一条英文 Bullet Point，按这台原厂 PC 的实际卖点排序。第一条写最有购买价值、已核实的卖点。五条可围绕性能、功能、实际装机配置、接口和其他已核实的特点展开，具体主题由研究结果决定。保修如需填写，使用模板单独的保修字段。
+在 `AG8:AK8` 各写一条英文 Bullet Point，按这台原厂 PC 的实际卖点排序。第一条写最有购买价值、已核实的卖点。五条可围绕性能、功能、实际装机配置、接口和其他已核实的特点展开，具体主题由研究结果决定。保修由用户在单独的 `Warranty Description` 字段补充。
 
 ## Product Description 商品描述
 
