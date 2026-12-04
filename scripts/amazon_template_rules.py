@@ -13,7 +13,7 @@ from xml.etree import ElementTree as ET
 
 SECTIONS = ("Product Identity", "Product Details", "Safety & Compliance")
 PRODUCT_TYPES = {"NOTEBOOK_COMPUTER", "PERSONAL_COMPUTER"}
-USER_FILLED_FIELD_KEYS = {"amzn1.volt.ca.product_id_type", "amzn1.volt.ca.product_id_value"}
+USER_FILLED_ATTRIBUTES = {"amzn1.volt.ca.product_id_type", "amzn1.volt.ca.product_id_value", "warranty_description"}
 # Amazon US non-media title policy, plus the project cap for descriptions.
 # https://sellercentral.amazon.com/seller-forums/discussions/t/2f40628c-eb97-4b24-b983-cb1e331e06dc
 # https://sellercentral.amazon.com/seller-forums/discussions/t/5477ea7e-c310-4c7d-be0c-d4e7ea845ee9
@@ -211,7 +211,7 @@ def inspect_template(path):
                 "section": group,
                 "label": label,
                 "field_key": key,
-                "filled_by": "user" if key in USER_FILLED_FIELD_KEYS else "assistant",
+                "filled_by": "user" if field_attribute in USER_FILLED_ATTRIBUTES else "assistant",
                 "max_characters": LISTING_TEXT_LIMITS.get(field_attribute),
                 "definition_match": definition_match,
                 "definition": definition,
