@@ -31,8 +31,10 @@ flowchart TD
     L --> Z
     Z --> M["Generate all 11 images for a new listing<br/>or only the images that changed for a revision"]
     M --> P["Check the new or revised images<br/>against the user’s standards"]
-    P -->|Meet requirements| W["Upload approved images to 02_IMAGES"]
-    W --> N(["Initial package · 1 listing Excel + 11 images<br/>Image revision · changed images only"])
+    P -->|Images that meet requirements| W["Upload approved images to 02_IMAGES"]
+    P -->|Missing exact-model imagery| AA["Tell the user which image is pending"]
+    AA -->|User provides a source or requests deeper research| Z
+    W -->|All required images delivered| N(["Initial package · 1 listing Excel + 11 images<br/>Image revision · changed images only"])
 ```
 
 ## Product identification
@@ -81,7 +83,7 @@ Once a reviewed Excel is available, classify the PC as Business or Gaming based 
 
 Use images of the exact original manufacturer model for every deliverable. Find product imagery through research on Best Buy, Amazon, and manufacturer websites. Use serial-number lookup to identify the exact model and find matching imagery when it provides a useful lead.
 
-The listing assistant sources the original product imagery during research.
+The listing assistant sources the original product imagery during research. If an exact-model source is missing, tell the user which image is pending and what reference is needed. Resume that image when the user supplies a matching source or asks for deeper research.
 
 ## Review and delivery
 
@@ -94,7 +96,7 @@ When delivering a new version for the same Virtual ID, retain the existing `_BRA
 For an image update with unchanged product information, reuse the existing completed brand Excel. Generate, review, and upload a versioned file for each image that changes. Keep the other images in place.
 
 1. When creating a listing Excel, complete and review it. Once it passes review, upload it to `20_PRODUCTS/<Virtual ID>/01_LISTING/` and proceed to image generation.
-2. Generate all 11 images for the initial listing. Review them against the image requirements, then upload the approved images directly to `20_PRODUCTS/<Virtual ID>/02_IMAGES/`. For a revision, upload only the approved images that changed.
+2. Prepare 11 images for the initial listing. Review each available image and upload those that pass directly to `20_PRODUCTS/<Virtual ID>/02_IMAGES/`, even if another image is still pending. Review and upload any pending image once it is ready. For a revision, upload only the approved images that changed.
 
 ## Final package
 
