@@ -13,6 +13,7 @@ from xml.etree import ElementTree as ET
 
 SECTIONS = ("Product Identity", "Product Details", "Safety & Compliance")
 PRODUCT_TYPES = {"NOTEBOOK_COMPUTER", "PERSONAL_COMPUTER"}
+USER_FILLED_FIELD_KEYS = {"amzn1.volt.ca.product_id_type", "amzn1.volt.ca.product_id_value"}
 PRODUCT_ROW = 8
 REFERENCE_RE = re.compile(r"([A-Z]+)([0-9]+)$")
 RANGE_RE = re.compile(r"(?P<sheet>'(?:[^']|'')+'|[^!]+)!\$?(?P<col>[A-Z]+)\$?(?P<first>\d+)(?::\$?(?P=col)\$?(?P<last>\d+))?$")
@@ -205,6 +206,7 @@ def inspect_template(path):
                 "section": group,
                 "label": label,
                 "field_key": key,
+                "filled_by": "user" if key in USER_FILLED_FIELD_KEYS else "assistant",
                 "definition_match": definition_match,
                 "definition": definition,
                 "validation_types": restrictions,
@@ -228,6 +230,9 @@ def check_plan(rules, plan):
         if not field:
             errors.append(f"{address}: outside the three assigned sections on row 8.")
             continue
+        if field["filled_by"] == "user":
+            errors.append(f"{address} ({field['label']}): the user supplies this field.")
+            continue
         if isinstance(value, str) and (value.startswith("=") or value != value.strip()):
             errors.append(f"{address}: provide a literal value without surrounding whitespace.")
             continue
@@ -246,6 +251,8 @@ def check_plan(rules, plan):
         if field["definition"] is None:
             review.append(f"{address} ({field['label']}): confirm the field definition manually.")
     for address, field in fields.items():
+        if field["filled_by"] == "user":
+            continue
         definition = field["definition"]
         if field["definition_match"] == "exact" and definition["requirement"] == "Required" and address not in values:
             errors.append(f"{address} ({field['label']}): required by Data Definitions and missing from the plan.")
@@ -260,12 +267,16 @@ def check_plan(rules, plan):
         if unit in values and quantity not in values:
             errors.append(f"{unit}: the unit needs a corresponding numeric value in {quantity}.")
     for address, evidence in candidates.items():
-        if address not in fields or address not in values or not isinstance(evidence, str) or not evidence.strip():
+        field = fields.get(address)
+        if (
+            not field or field["filled_by"] == "user" or address not in values
+            or not isinstance(evidence, str) or not evidence.strip()
+        ):
             errors.append(f"{address}: a candidate needs an assigned field value and an evidence note.")
             continue
         column = REFERENCE_RE.fullmatch(address)[1]
         notes[f"{column}{rules['note_row']}"] = f"候选 · 待确认 | {evidence.strip()}"
-        review.append(f"{address} ({fields[address]['label']}): resolve the candidate before Amazon submission.")
+        review.append(f"{address} ({field['label']}): resolve the candidate before Amazon submission.")
     status = "errors_found" if errors else "review_required" if review else "checked_rules_pass"
     return {"status": status, "errors": errors, "review": review, "notes_below": notes,
             "remaining_check": "Check conditional requirements, Excel validation, and seller-owned fields before upload."}
