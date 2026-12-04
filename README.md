@@ -70,10 +70,10 @@ If any required field differs or cannot be verified, pause for manual review. On
 
 | PC type | Excel template | Image style options |
 | --- | --- | --- |
-| 2-in-1 laptop or standard laptop | `NOTEBOOK_COMPUTER (1).xlsm` | Laptop Business or Laptop Gaming |
-| All-in-One, Tower, or Mini | `PERSONAL_COMPUTER.xlsm` | Desktop Business or Desktop Gaming |
+| 2-in-1 laptop or standard laptop | `NOTEBOOK_COMPUTER - Expanded.xlsm` | Laptop Business or Laptop Gaming |
+| All-in-One, Tower, or Mini | `PERSONAL_COMPUTER - Expanded.xlsm` | Desktop Business or Desktop Gaming |
 
-Choose the Excel template by PC type, then research the specific PC and complete the workbook. Use the supplied `.xlsm` workbook for the matching PC category. In either workbook, consult `Data Definitions` and `Valid Values` for field guidance. Preserve the selected Amazon template’s workbook structure and existing field validation. Save the completed workbook in the original `.xlsm` format for use in the Amazon listing interface.
+Choose the Excel template by PC type, then research the specific PC and complete the workbook. Start each run from a copy of the matching Expanded `.xlsm` working template. Both Expanded templates retain the original Amazon workbook rules and already show the assigned columns, including all five Bullet Point columns. In either workbook, consult `Data Definitions` and `Valid Values` for field guidance. Preserve the selected Amazon template’s workbook structure and existing field validation. Save the completed workbook in the original `.xlsm` format for use in the Amazon listing interface.
 
 On the `Template` sheet, the listing assistant fills only **Product Identity**, **Product Details**, and **Safety & Compliance**. The user fills the remaining fields. The user handles price, inventory, and similar sales information in a separate file.
 
