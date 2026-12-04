@@ -75,7 +75,7 @@ If any required field differs or cannot be verified, pause for manual review. On
 
 Choose the Excel template by PC type, then research the specific PC and complete the workbook. Start each run from a copy of the matching Expanded `.xlsm` working template. Both Expanded templates retain the original Amazon workbook rules and already show the assigned columns, including all five Bullet Point columns. In either workbook, consult `Data Definitions` and `Valid Values` for field guidance. Preserve the selected Amazon template’s workbook structure and existing field validation. Save the completed workbook in the original `.xlsm` format for use in the Amazon listing interface.
 
-On the `Template` sheet, the listing assistant fills only **Product Identity**, **Product Details**, and **Safety & Compliance**. The user fills the remaining fields. The user handles price, inventory, and similar sales information in a separate file.
+On the `Template` sheet, the listing assistant fills only the assigned fields in **Product Identity**, **Product Details**, and **Safety & Compliance**. The user supplies `Product Id Type` (`J8`) and `Product Id` (`K8`), including any UPC or Amazon ASIN, as well as fields outside the assigned sections. The user handles price, inventory, and similar sales information in a separate file.
 
 Write five English Bullet Points in `AG8:AK8`. Lead with the strongest verified selling point and choose the remaining topics from the specific PC’s performance, features, installed configuration, connectivity, and other researched strengths. Handle warranty in its dedicated workbook field when applicable.
 
