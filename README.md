@@ -1,0 +1,52 @@
+# PC Listing Workflow Original Plan
+
+The workflow starts with a product Virtual ID and produces one completed listing Excel and 11 product images. The workflow verifies the PC configuration before research or image generation begins.
+
+## Workflow
+
+```mermaid
+flowchart TD
+    A(["Input · Product Virtual ID"]) --> B["Look up the Virtual ID in ERP<br/>and lock in the product record"]
+    B --> C["Look up the PC by serial number<br/>and compare its configuration with ERP"]
+    C --> D{"Do all five required fields match?"}
+    D -->|Mismatch or unable to verify| E["Pause for review<br/>A person manually checks the configuration"]
+    D -->|All five match| F{"1. Classify by PC type"}
+    E -->|Match confirmed through manual review| F
+    F -->|2-in-1 or standard laptop| G["Use the laptop Excel template"]
+    F -->|All-in-One, Tower, or Mini| H["Use the desktop Excel template"]
+    G --> I["Research the PC and complete<br/>the selected listing Excel"]
+    H --> I
+    I --> J{"2. Classify the product<br/>as Business or Gaming"}
+    J -->|Business| K["Use the Business image style<br/>for this PC category"]
+    J -->|Gaming| L["Use the Gaming image style<br/>for this PC category"]
+    K --> M["Generate images using the researched specs<br/>and the selected image style"]
+    L --> M
+    M --> N(["Final package · 1 listing Excel + 11 images<br/>3 Main Images + 8 Side Images"])
+```
+
+## Configuration verification
+
+Look up the Virtual ID in ERP and use the resulting product record throughout the workflow. Compare that record with the PC configuration obtained through the serial-number lookup. All five fields must match before the workflow proceeds.
+
+1. Screen size
+2. Color
+3. CPU
+4. GPU
+5. Maximum display resolution
+
+If any required field differs or cannot be verified, pause the workflow for a manual check. Resume classification once the reviewer confirms the configuration match. Keep the workflow paused while the match is unresolved.
+
+## Classification and research
+
+| PC type | Excel template | Image style options |
+| --- | --- | --- |
+| 2-in-1 laptop or standard laptop | Laptop | Laptop Business or Laptop Gaming |
+| All-in-One, Tower, or Mini | Desktop | Desktop Business or Desktop Gaming |
+
+Choose the Excel template by PC type, then research the specific PC and complete the workbook. Once the research is complete, classify the product as Business or Gaming. Use that classification together with the PC category to select the image style, then generate the images using the researched product details.
+
+## Final package
+
+- 1 completed listing Excel
+- 3 Main Images
+- 8 Side Images
