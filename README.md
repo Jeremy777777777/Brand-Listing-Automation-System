@@ -71,9 +71,9 @@ If any required field differs or cannot be verified, pause for manual review. On
 | PC type | Excel template | Image style options |
 | --- | --- | --- |
 | 2-in-1 laptop or standard laptop | `NOTEBOOK_COMPUTER (1).xlsm` | Laptop Business or Laptop Gaming |
-| All-in-One, Tower, or Mini | Desktop | Desktop Business or Desktop Gaming |
+| All-in-One, Tower, or Mini | `PERSONAL_COMPUTER.xlsm` | Desktop Business or Desktop Gaming |
 
-Choose the Excel template by PC type, then research the specific PC and complete the workbook. For notebook listings, use the supplied `.xlsm` workbook as the template. Enter listing data on the `Template` sheet and consult `Data Definitions` and `Valid Values` for field guidance.
+Choose the Excel template by PC type, then research the specific PC and complete the workbook. Use the supplied `.xlsm` workbook for the matching PC category. In either workbook, enter listing data on the `Template` sheet and consult `Data Definitions` and `Valid Values` for field guidance.
 
 If a required Excel field cannot be verified after research, enter the best-supported candidate value in that field. In a note below, identify the field, mark the value as a candidate, and explain the evidence that supports it.
 
