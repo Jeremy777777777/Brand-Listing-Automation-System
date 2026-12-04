@@ -77,7 +77,7 @@ After the Excel passes review, classify the PC as Business or Gaming based on th
 
 The listing assistant handles both reviews against the user’s standards and uploads each deliverable directly after its review passes. Use the folder named for the exact Virtual ID under the company Google Drive’s `20_PRODUCTS` folder. If the product folder is missing, create it under `20_PRODUCTS` using that exact Virtual ID. Create the `01_LISTING` and `02_IMAGES` subfolders if they are missing.
 
-When the product already has customization listings or images, add the original-brand Excel and images as separate files in the same Virtual ID folder and delivery subfolders. Give new files distinct names when there is a naming conflict so the existing customization files remain available.
+When the product already has customization listings or images, add the original-brand Excel and images as separate files in the same Virtual ID folder and delivery subfolders. Place `_BRAND_` between the Virtual ID and the deliverable name in every original-brand Excel and image filename. For example, use `VL-XXXX_BRAND_LISTING.xlsx` for the workbook and `VL-XXXX_BRAND_PT01.png` for a side image.
 
 1. Complete and review the listing Excel. Once it passes review, upload it to `20_PRODUCTS/<Virtual ID>/01_LISTING/` and proceed to image generation.
 2. Generate all 11 images. Review them against the image requirements, then upload the approved images directly to `20_PRODUCTS/<Virtual ID>/02_IMAGES/`.
