@@ -17,7 +17,7 @@ flowchart TD
     R --> F
     F -->|2-in-1 or standard laptop| G["Use the laptop Excel template"]
     F -->|All-in-One, Tower, or Mini| H["Use the desktop Excel template"]
-    G --> I["Research the PC and complete<br/>the selected listing Excel"]
+    G --> I["Research the PC and complete the listing Excel<br/>Explain candidate values for unverified required fields"]
     H --> I
     I --> J{"2. Classify the product<br/>as Business or Gaming"}
     J -->|Business| K["Use the Business image style<br/>for this PC category"]
@@ -63,7 +63,11 @@ If any required field differs or cannot be verified, pause for manual review. On
 | 2-in-1 laptop or standard laptop | Laptop | Laptop Business or Laptop Gaming |
 | All-in-One, Tower, or Mini | Desktop | Desktop Business or Desktop Gaming |
 
-Choose the Excel template by PC type, then research the specific PC and complete the workbook. Once the research is complete, classify the product as Business or Gaming. Use that classification together with the PC category to select the image style, then generate the images using the researched product details.
+Choose the Excel template by PC type, then research the specific PC and complete the workbook.
+
+If a required Excel field cannot be verified after research, enter the best-supported candidate value in that field. In a note below, identify the field, mark the value as a candidate, and explain the evidence that supports it.
+
+Once the research is complete, classify the product as Business or Gaming. Use that classification together with the PC category to select the image style, then generate the images using the researched product details.
 
 ## Final package
 
