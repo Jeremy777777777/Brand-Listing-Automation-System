@@ -19,12 +19,16 @@ flowchart TD
     F -->|All-in-One, Tower, or Mini| H["Use the desktop Excel template"]
     G --> I["Research the PC and complete the listing Excel<br/>Explain candidate values for unverified required fields"]
     H --> I
-    I --> J{"2. Classify as Business or Gaming<br/>based on the model’s most common use"}
+    I --> Q["Review the completed Excel"]
+    Q -->|Pass| U["Upload the Excel"]
+    U --> J{"2. Classify as Business or Gaming<br/>based on the model’s most common use"}
     J -->|Business| K["Use the Business image style<br/>for this PC category"]
     J -->|Gaming| L["Use the Gaming image style<br/>for this PC category"]
     K --> M["Generate images from researched specs<br/>and the selected style, including one ports image"]
     L --> M
-    M --> N(["Final package · 1 listing Excel + 11 images<br/>3 Main Images for user selection + 8 Side Images"])
+    M --> P["Review all 11 images"]
+    P -->|Meet requirements| W["Upload the images"]
+    W --> N(["Final package · 1 listing Excel + 11 images<br/>3 Main Images for user selection + 8 Side Images"])
 ```
 
 ## Product identification
@@ -67,7 +71,12 @@ Choose the Excel template by PC type, then research the specific PC and complete
 
 If a required Excel field cannot be verified after research, enter the best-supported candidate value in that field. In a note below, identify the field, mark the value as a candidate, and explain the evidence that supports it.
 
-Once the research is complete, classify the PC as Business or Gaming based on the research into the specific model’s most common use. Use that classification together with the PC category to select the image style, then generate the images using the researched product details.
+After the Excel passes review, classify the PC as Business or Gaming based on the research into the specific model’s most common use. Use that classification together with the PC category to select the image style, then generate the images using the researched product details.
+
+## Review and delivery
+
+1. Complete and review the listing Excel. Once it passes review, upload it and proceed to image generation.
+2. Generate all 11 images. Review them against the image requirements, then upload the images once they pass.
 
 ## Final package
 
