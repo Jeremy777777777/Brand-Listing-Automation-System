@@ -1,0 +1,298 @@
+"""Read field rules from an original Amazon .xlsm and check a proposed fill plan."""
+
+import argparse
+import json
+import math
+import posixpath
+import re
+import sys
+import zipfile
+from pathlib import Path
+from xml.etree import ElementTree as ET
+
+
+SECTIONS = ("Product Identity", "Product Details", "Safety & Compliance")
+PRODUCT_TYPES = {"NOTEBOOK_COMPUTER", "PERSONAL_COMPUTER"}
+PRODUCT_ROW = 8
+REFERENCE_RE = re.compile(r"([A-Z]+)([0-9]+)$")
+RANGE_RE = re.compile(r"(?P<sheet>'(?:[^']|'')+'|[^!]+)!\$?(?P<col>[A-Z]+)\$?(?P<first>\d+)(?::\$?(?P=col)\$?(?P<last>\d+))?$")
+VALID_VALUES_LABEL_RE = re.compile(r"^(.*?)\s+-\s+\[\s*(.*?)\s*\]$")
+MEASUREMENT_UNITS = {
+    "Screen Size": ("Display Size Unit", "Inches"),
+    "Lithium Battery Energy Content": ("Lithium Battery Energy Content Unit", "Watt Hours"),
+}
+
+
+def column_number(letters):
+    number = 0
+    for letter in letters:
+        number = 26 * number + ord(letter) - ord("A") + 1
+    return number
+
+
+def reference_parts(reference):
+    match = REFERENCE_RE.fullmatch(reference.replace("$", ""))
+    if not match:
+        raise ValueError(f"Unsupported cell reference: {reference}")
+    return column_number(match[1]), int(match[2])
+
+
+def cell_text(cell, shared_strings):
+    value = cell.findtext("./{*}v")
+    if value is not None:
+        return shared_strings[int(value)] if cell.get("t") == "s" else value
+    return "".join(text.text or "" for text in cell.iterfind(".//{*}t"))
+
+
+class TemplateWorkbook:
+    def __init__(self, bundle):
+        workbook = self.xml(bundle, "xl/workbook.xml")
+        relationships = self.xml(bundle, "xl/_rels/workbook.xml.rels")
+        targets = {relationship.get("Id"): relationship.get("Target") for relationship in relationships}
+        self.sheet_paths = {}
+        for sheet in workbook.findall("./{*}sheets/{*}sheet"):
+            rel_id = next(value for key, value in sheet.attrib.items() if key.endswith("}id"))
+            target = targets[rel_id]
+            path = target.lstrip("/") if target.startswith("/") else posixpath.normpath(posixpath.join("xl", target))
+            self.sheet_paths[sheet.get("name")] = path
+        self.defined_names = {
+            item.get("name").casefold(): item.text or ""
+            for item in workbook.findall("./{*}definedNames/{*}definedName")
+            if item.get("localSheetId") is None
+        }
+        self.shared_strings = []
+        if "xl/sharedStrings.xml" in bundle.namelist():
+            self.shared_strings = [cell_text(item, []) for item in self.xml(bundle, "xl/sharedStrings.xml")]
+        self.bundle = bundle
+        self.sheet_cache = {}
+        self.column_cache = {}
+
+    @staticmethod
+    def xml(bundle, path):
+        return ET.fromstring(bundle.read(path))
+
+    def sheet(self, name):
+        if name not in self.sheet_cache:
+            self.sheet_cache[name] = self.xml(self.bundle, self.sheet_paths[name])
+        return self.sheet_cache[name]
+
+    def rows(self, name):
+        for row in self.sheet(name).findall("./{*}sheetData/{*}row"):
+            cells = {}
+            for cell in row.findall("./{*}c"):
+                value = cell_text(cell, self.shared_strings)
+                if value:
+                    cells[REFERENCE_RE.fullmatch(cell.get("r"))[1]] = value
+            yield int(row.get("r")), cells
+
+    def range_values(self, formula):
+        match = RANGE_RE.fullmatch(formula)
+        if not match:
+            return ()
+        sheet = match["sheet"].strip("'").replace("''", "'")
+        if sheet not in self.sheet_paths:
+            return ()
+        if sheet not in self.column_cache:
+            table = {}
+            for row, cells in self.rows(sheet):
+                for column, value in cells.items():
+                    table.setdefault(column, {})[row] = value
+            self.column_cache[sheet] = table
+        column = self.column_cache[sheet].get(match["col"], {})
+        first = int(match["first"])
+        last = int(match["last"] or first)
+        return tuple(value for row, value in column.items() if first <= row <= last)
+
+    def dropdown_values(self, formula, product_type):
+        formula = formula.strip().removeprefix("=")
+        if formula.startswith('"') and formula.endswith('"'):
+            return tuple(formula[1:-1].split(","))
+        if formula.startswith("INDIRECT("):
+            key = re.search(r'&\s*"([^"]+)"\s*\)$', formula)
+            if not key:
+                return ()
+            formula = product_type + key[1]
+        return self.range_values(self.defined_names.get(formula.casefold(), formula))
+
+
+def definitions(workbook):
+    return {
+        values["B"]: {
+            "row": row,
+            "label": values.get("C", ""),
+            "accepted_values": values.get("D", ""),
+            "example": values.get("E", ""),
+            "requirement": values.get("F", ""),
+        }
+        for row, values in workbook.rows("Data Definitions")
+        if row > 2 and "B" in values and "C" in values
+    }
+
+
+def visible_values(workbook, product_type):
+    lists = {}
+    group = ""
+    for row, values in workbook.rows("Valid Values"):
+        group = values.get("A", group)
+        match = VALID_VALUES_LABEL_RE.fullmatch(values.get("B", ""))
+        if match and match[2].strip() in {"", product_type}:
+            items = tuple(value for col, value in values.items() if column_number(col) > 2)
+            if items:
+                lists.setdefault((group, match[1].strip()), []).append((row, items))
+    return lists
+
+
+def validations_by_column(workbook):
+    validations = {}
+    for rule in workbook.sheet("Template").iter():
+        if rule.tag.rsplit("}", 1)[-1] != "dataValidation":
+            continue
+        targets = rule.get("sqref") or rule.findtext("./{*}sqref") or ""
+        formula = rule.findtext("./{*}formula1/{*}f") or rule.findtext("./{*}formula1") or ""
+        for target in targets.split():
+            first, _, last = target.partition(":")
+            left, top = reference_parts(first)
+            right, bottom = reference_parts(last or first)
+            if top <= PRODUCT_ROW <= bottom:
+                for column in range(left, right + 1):
+                    validations.setdefault(column, []).append((rule.get("type", "custom"), formula))
+    return validations
+
+
+def inspect_template(path):
+    if path.suffix.casefold() != ".xlsm":
+        raise ValueError("Use the original .xlsm template for the selected PC category.")
+    with zipfile.ZipFile(path) as bundle:
+        workbook = TemplateWorkbook(bundle)
+        top = {}
+        for row, cells in workbook.rows("Template"):
+            if row > PRODUCT_ROW:
+                break
+            top[row] = cells
+        product_type = top[PRODUCT_ROW].get("B")
+        if product_type not in PRODUCT_TYPES:
+            raise ValueError("B8 must select NOTEBOOK_COMPUTER or PERSONAL_COMPUTER in the user-supplied template.")
+        field_definitions = definitions(workbook)
+        visible_lists = visible_values(workbook, product_type)
+        template_validations = validations_by_column(workbook)
+        fields = {}
+        group = ""
+        for column, label in top[4].items():
+            group = top[3].get(column, group)
+            if group not in SECTIONS:
+                continue
+            key = top[5].get(column, "")
+            definition = field_definitions.get(key)
+            definition_match = "exact" if definition else "missing"
+            if not definition:
+                first_occurrence = re.sub(r"#\d+", "#1", key)
+                first_definition = field_definitions.get(first_occurrence)
+                if first_definition and first_definition["label"] == label:
+                    definition, definition_match = first_definition.copy(), "repeated_field_reference"
+                    if definition["requirement"] == "Required":
+                        definition["requirement"] = "Review repeated entry"
+            rules = template_validations.get(column_number(column), [])
+            restrictions = tuple(dict.fromkeys(kind for kind, _ in rules))
+            options = []
+            option_source = None
+            native_lists = [workbook.dropdown_values(formula, product_type) for kind, formula in rules if kind == "list"]
+            reference_rows = visible_lists.get((group, label), [])
+            if native_lists and all(choices == native_lists[0] for choices in native_lists) and native_lists[0]:
+                options, option_source = list(dict.fromkeys(native_lists[0])), "Template dropdown"
+            elif len(reference_rows) == 1:
+                options, option_source = list(dict.fromkeys(reference_rows[0][1])), "Valid Values"
+            fields[f"{column}{PRODUCT_ROW}"] = {
+                "section": group,
+                "label": label,
+                "field_key": key,
+                "definition_match": definition_match,
+                "definition": definition,
+                "validation_types": restrictions,
+                "option_source": option_source,
+                "options": options,
+                "valid_values_rows": [row for row, _ in reference_rows],
+            }
+        browse = {cells["A"]: cells["B"] for row, cells in workbook.rows("Browse Data") if row > 1 and "A" in cells and "B" in cells}
+        return {"product_type": product_type, "product_row": PRODUCT_ROW, "note_row": PRODUCT_ROW + 1,
+                "sections": SECTIONS, "browse_nodes": browse, "fields": fields}
+
+
+def check_plan(rules, plan):
+    if not isinstance(plan, dict) or not isinstance(plan.get("values"), dict) or not isinstance(plan.get("candidates", {}), dict):
+        raise ValueError('Use a JSON object with "values" and optional "candidates" objects keyed by row 8 cell.')
+    values, candidates = plan["values"], plan.get("candidates", {})
+    fields = rules["fields"]
+    errors, review, notes = [], [], {}
+    for address, value in values.items():
+        field = fields.get(address)
+        if not field:
+            errors.append(f"{address}: outside the three assigned sections on row 8.")
+            continue
+        if isinstance(value, str) and (value.startswith("=") or value != value.strip()):
+            errors.append(f"{address}: provide a literal value without surrounding whitespace.")
+            continue
+        if type(value) not in {str, int, float} or value == "" or (isinstance(value, float) and not math.isfinite(value)):
+            errors.append(f"{address}: provide an explicit nonblank text or numeric value.")
+            continue
+        if field["options"] and str(value) not in field["options"]:
+            errors.append(f"{address} ({field['label']}): value is outside {field['option_source']}.")
+        if "list" in field["validation_types"] and field["option_source"] != "Template dropdown":
+            review.append(f"{address} ({field['label']}): confirm the active Excel dropdown manually.")
+        checks = field["validation_types"]
+        if ("decimal" in checks or field["label"] in MEASUREMENT_UNITS) and type(value) not in {int, float}:
+            errors.append(f"{address} ({field['label']}): enter a number and use the unit field separately.")
+        if "whole" in checks and type(value) is not int:
+            errors.append(f"{address} ({field['label']}): enter an integer.")
+        if field["definition"] is None:
+            review.append(f"{address} ({field['label']}): confirm the field definition manually.")
+    for address, field in fields.items():
+        definition = field["definition"]
+        if field["definition_match"] == "exact" and definition["requirement"] == "Required" and address not in values:
+            errors.append(f"{address} ({field['label']}): required by Data Definitions and missing from the plan.")
+    addresses_by_label = {}
+    for address, field in fields.items():
+        addresses_by_label.setdefault(field["label"], address)
+    for quantity_label, (unit_label, required_unit) in MEASUREMENT_UNITS.items():
+        quantity = addresses_by_label.get(quantity_label)
+        unit = addresses_by_label.get(unit_label)
+        if quantity in values and values.get(unit) != required_unit:
+            errors.append(f"{unit}: Data Definitions requires {required_unit} for {quantity_label} in {quantity}.")
+        if unit in values and quantity not in values:
+            errors.append(f"{unit}: the unit needs a corresponding numeric value in {quantity}.")
+    for address, evidence in candidates.items():
+        if address not in fields or address not in values or not isinstance(evidence, str) or not evidence.strip():
+            errors.append(f"{address}: a candidate needs an assigned field value and an evidence note.")
+            continue
+        column = REFERENCE_RE.fullmatch(address)[1]
+        notes[f"{column}{rules['note_row']}"] = f"候选 · 待确认 | {evidence.strip()}"
+        review.append(f"{address} ({fields[address]['label']}): resolve the candidate before Amazon submission.")
+    status = "errors_found" if errors else "review_required" if review else "checked_rules_pass"
+    return {"status": status, "errors": errors, "review": review, "notes_below": notes,
+            "remaining_check": "Check conditional requirements, Excel validation, and seller-owned fields before upload."}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("template", type=Path, help="The original notebook or desktop .xlsm template")
+    parser.add_argument("--field", action="append", help="Return rules for a specific cell such as L8 (repeatable)")
+    parser.add_argument("--check", type=Path, help="Check a JSON fill plan without modifying the template")
+    args = parser.parse_args()
+    if args.field and args.check:
+        parser.error("Use --field for selective rule inspection or --check to validate a full plan.")
+    try:
+        rules = inspect_template(args.template)
+        if args.check:
+            report = check_plan(rules, json.loads(args.check.read_text(encoding="utf-8-sig")))
+        else:
+            if args.field:
+                requested = [cell.upper() for cell in args.field]
+                rules["fields"] = {cell: rules["fields"][cell] for cell in requested}
+            report = rules
+    except (KeyError, ValueError, OSError, ET.ParseError, zipfile.BadZipFile) as error:
+        parser.exit(2, f"Cannot read template or plan: {error}\n")
+    print(json.dumps(report, ensure_ascii=True, indent=2))
+    return 1 if args.check and report["errors"] else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
