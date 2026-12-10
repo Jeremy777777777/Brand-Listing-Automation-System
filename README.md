@@ -27,7 +27,7 @@ flowchart TD
     Y --> J
     J -->|Business| K["Business audience"]
     J -->|Gaming| L["Gaming audience"]
-    K --> Z["Select a direction from the approved style library<br/>and find images of the exact original model"]
+    K --> Z["Find image references by Business or Gaming and image slot<br/>then gather images for the exact original model"]
     L --> Z
     Z --> M["Generate 3 Main Images and PT01–PT08<br/>PT08 shows the ports · Revisions cover changed images"]
     M --> P["Check the new or revised images<br/>against the user’s standards"]
@@ -98,6 +98,8 @@ The listing assistant sources the original product imagery during research. If a
 ## Image design rules
 
 The decisions in this project control product scope, slot assignment, research, reviews, and delivery. The rules below carry over the applicable image-production standards and visual references from `create-custom-pc-listing`.
+
+Before styling a gallery, use the [shared image reference library](docs/listing-image-reference-library.md). Search Business or Gaming first, then the requested image slot. Rebuild the selected design with the target model's real images and confirmed factory specifications. Use the same guide to synchronize each library addition across Drive and both GitHub repositories.
 
 ### Main and Side Images
 
