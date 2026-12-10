@@ -20,7 +20,8 @@
       },
       "sourceBrandFolders": {
         "laptop": {
-          "dell": "https://drive.google.com/drive/folders/1jz5bvHtnlBVUsls6GMq_XBFu9-VV7GiC"
+          "dell": "https://drive.google.com/drive/folders/1jz5bvHtnlBVUsls6GMq_XBFu9-VV7GiC",
+          "asus": "https://drive.google.com/drive/folders/1TfTThzTYvRwKt_ldr8XUZcZdvuU2GXSu"
         }
       }
     },
@@ -531,6 +532,280 @@
       "recommendedBrands": [
         "Dell"
       ]
+    },
+    {
+      "id": "B0H7JNV2VB-01",
+      "asin": "B0H7JNV2VB",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "ASUS",
+      "recommendedBrands": [
+        "ASUS"
+      ],
+      "sourceProduct": "ASUS Zenbook S14 Laptop (Scandinavian White, Traix Mousepad listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 1,
+      "targetSlots": [
+        "MAIN-ENHANCED-FRONT-CANDIDATE.png"
+      ],
+      "theme": "增强主图｜正面",
+      "palette": "雪白与淡紫",
+      "reuse": "正视角居中，浅紫屏幕图形突出白色机身。将配件独立留在边角，并核对目标款实际随附物。",
+      "imageUrl": "https://drive.google.com/file/d/1IivpHSEOcl_L7XWLSzLCAFx4RcAXDm9u/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0H7JNV2VB",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61Ycse0RRmL._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "48b847c8bb1728dbbb76b73b0845baa707a4a3e67cfe2d4429d86a9620f76022",
+      "storedFilename": "B0H7JNV2VB-01.jpg",
+      "storedSha256": "670532a90ba09cfadadab1dea98a466ce69cbd3973c8a8ba5fc1bbb946b82214",
+      "storedBytes": 264157,
+      "width": 1500,
+      "height": 935
+    },
+    {
+      "id": "B0H7JNV2VB-02",
+      "asin": "B0H7JNV2VB",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "ASUS",
+      "recommendedBrands": [
+        "ASUS"
+      ],
+      "sourceProduct": "ASUS Zenbook S14 Laptop (Scandinavian White, Traix Mousepad listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 2,
+      "targetSlots": [
+        "PT06.png"
+      ],
+      "theme": "键盘与触控板",
+      "palette": "灰色石纹与白",
+      "reuse": "用俯拍呈现完整键盘与触控板，短引线分组讲清键帽和触控板的已确认卖点。",
+      "imageUrl": "https://drive.google.com/file/d/1fGcuDKTcmR6ghuSd2kM6-9mzyaPmrKzx/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0H7JNV2VB",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81fN5nII4wL._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "3c7f178745cb786c300ab03f14c2fa2d0f50379ff2c657bde2dafa32b43f10cb",
+      "storedFilename": "B0H7JNV2VB-02.jpg",
+      "storedSha256": "c92549cd70f01060d6cec02df4f7e715c1a03d76e07534f4dc469685e03a94ae",
+      "storedBytes": 598059,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0H7JNV2VB-03",
+      "asin": "B0H7JNV2VB",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "ASUS",
+      "recommendedBrands": [
+        "ASUS"
+      ],
+      "sourceProduct": "ASUS Zenbook S14 Laptop (Scandinavian White, Traix Mousepad listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 3,
+      "targetSlots": [
+        "PT04.png",
+        "PT01.png"
+      ],
+      "theme": "屏幕体验｜桌面情境",
+      "palette": "暖米色与粉蓝",
+      "reuse": "暖色桌面与高彩度屏幕形成对比。用手部操作传达日常体验，规格和认证集中放在顶部。",
+      "imageUrl": "https://drive.google.com/file/d/1IrWLrJXw80ORU90NTiTYIIWkqLPR2EHN/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0H7JNV2VB",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81h6EMm2ssL._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "c85b5af31cfd64613265c68ae0913cf785b8b884b8eee77c00fc6fc92828a9e4",
+      "storedFilename": "B0H7JNV2VB-03.jpg",
+      "storedSha256": "df22175176d1b12ee9dcde8531e0c2d28697b8454657a79a164fca6026ce6338",
+      "storedBytes": 664325,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0H7JNV2VB-04",
+      "asin": "B0H7JNV2VB",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "ASUS",
+      "recommendedBrands": [
+        "ASUS"
+      ],
+      "sourceProduct": "ASUS Zenbook S14 Laptop (Scandinavian White, Traix Mousepad listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 4,
+      "targetSlots": [
+        "PT08.png"
+      ],
+      "theme": "接口｜双侧标注",
+      "palette": "暖米色与银白",
+      "reuse": "用相对倾斜的两侧机身形成视觉焦点，以短引线对应真实接口，按目标方向和位置逐项核对。",
+      "imageUrl": "https://drive.google.com/file/d/1389AHukpm0BiFZU_E0eacmkQ3kWvm8Bi/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0H7JNV2VB",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61++0Qr3nwL._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "39e2d2c608d9b6ef610cc65e6e4a0e93fd96cac97b3ac4a06e1e5cf3f3027b55",
+      "storedFilename": "B0H7JNV2VB-04.jpg",
+      "storedSha256": "36f77c925c30d72d64f8ad7489651250568d9c65629184d562ffca695dc2e330",
+      "storedBytes": 226764,
+      "width": 1500,
+      "height": 1495
+    },
+    {
+      "id": "B0H7JNV2VB-05",
+      "asin": "B0H7JNV2VB",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "ASUS",
+      "recommendedBrands": [
+        "ASUS"
+      ],
+      "sourceProduct": "ASUS Zenbook S14 Laptop (Scandinavian White, Traix Mousepad listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 5,
+      "targetSlots": [
+        "PT07.png"
+      ],
+      "theme": "机身开合｜侧面近景",
+      "palette": "灰白与自然肤色",
+      "reuse": "低视角保留机身轮廓，用指尖动作说明开盖体验。仅在目标机型实证支持时描述单手开合。",
+      "imageUrl": "https://drive.google.com/file/d/1GUXnPMxKOES6rOmpNXlP0W9IWFgoSxWj/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0H7JNV2VB",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71fqAN9PNPL._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "91b6f47f6bba8b65c6b9b893d510201e7b1808622322f58d3681562e6a5cc997",
+      "storedFilename": "B0H7JNV2VB-05.jpg",
+      "storedSha256": "b2d0b00b0d7f1e436834a3c3a9d156ae4254ca51fd5c83e39be98b8207b314df",
+      "storedBytes": 429584,
+      "width": 1500,
+      "height": 1499
+    },
+    {
+      "id": "B0H7JNV2VB-06",
+      "asin": "B0H7JNV2VB",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "ASUS",
+      "recommendedBrands": [
+        "ASUS"
+      ],
+      "sourceProduct": "ASUS Zenbook S14 Laptop (Scandinavian White, Traix Mousepad listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 6,
+      "targetSlots": [
+        "MAIN-ENHANCED-THREE-QUARTER-CANDIDATE.png",
+        "PT02.png"
+      ],
+      "theme": "增强主图｜三分之四",
+      "palette": "雪白与浅薰衣草",
+      "reuse": "左前方三分之四视角同时露出屏幕、键盘和侧边，白底留白配合克制的屏幕色彩。",
+      "imageUrl": "https://drive.google.com/file/d/1Q8XdlpU96yM__XOALoTz_IM6-hkn6eZE/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0H7JNV2VB",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71qqE-riefL._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "654bbbefb7d17c158bb4a1fbe956cd979c8d5d3021716ff6768f406dab959555",
+      "storedFilename": "B0H7JNV2VB-06.jpg",
+      "storedSha256": "813a8cb1f1583e141a359d9e0aca3a894e3e0c6e6b535e577157c50f8209ef12",
+      "storedBytes": 315015,
+      "width": 1500,
+      "height": 1016
+    },
+    {
+      "id": "B0H7JNV2VB-07",
+      "asin": "B0H7JNV2VB",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "ASUS",
+      "recommendedBrands": [
+        "ASUS"
+      ],
+      "sourceProduct": "ASUS Zenbook S14 Laptop (Scandinavian White, Traix Mousepad listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 7,
+      "targetSlots": [
+        "MAIN-ENHANCED-THREE-QUARTER-CANDIDATE.png",
+        "PT02.png"
+      ],
+      "theme": "产品角度｜浅紫屏幕",
+      "palette": "银白与淡紫",
+      "reuse": "用与另一张相反的三分之四角度呈现键盘透视和窄边框，浅紫屏幕连接两张图的视觉风格。",
+      "imageUrl": "https://drive.google.com/file/d/1V66Hs89qGzOVnmxNTpT1KenVoo5ZXh0Z/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0H7JNV2VB",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71RIV-gcuCL._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "ebb7c0bebaa0ecd9e9fff3ab42565c0bdd1e32ab0b769fd6fb750c6d13ab1e85",
+      "storedFilename": "B0H7JNV2VB-07.jpg",
+      "storedSha256": "bede314c7a2566d0a084cde12d44e551cfbb7fc928484186ac931f0975814896",
+      "storedBytes": 309044,
+      "width": 1500,
+      "height": 1016
+    },
+    {
+      "id": "B0H7JNV2VB-08",
+      "asin": "B0H7JNV2VB",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "ASUS",
+      "recommendedBrands": [
+        "ASUS"
+      ],
+      "sourceProduct": "ASUS Zenbook S14 Laptop (Scandinavian White, Traix Mousepad listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 8,
+      "targetSlots": [
+        "PT08.png"
+      ],
+      "theme": "接口｜闭合侧视",
+      "palette": "白底与银灰",
+      "reuse": "用一上一下的闭合侧视作为接口特写，保留两侧的真实差异。",
+      "imageUrl": "https://drive.google.com/file/d/1Sy4Vm8L1igxWaARSxAELs9DYwi-7DBl5/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0H7JNV2VB",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51YefVjVrZL._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "9547e8482d95b6120b570442834852be8f3a4016102e1add1c72cfe1108d6b0b",
+      "storedFilename": "B0H7JNV2VB-08.jpg",
+      "storedSha256": "00e04943190101d46e461c4e04c09466f4e84082461859bb89edc96fadfca694",
+      "storedBytes": 86990,
+      "width": 1500,
+      "height": 488
+    },
+    {
+      "id": "B0H7JNV2VB-09",
+      "asin": "B0H7JNV2VB",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "ASUS",
+      "recommendedBrands": [
+        "ASUS"
+      ],
+      "sourceProduct": "ASUS Zenbook S14 Laptop (Scandinavian White, Traix Mousepad listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 9,
+      "targetSlots": [
+        "PT02.png",
+        "PT07.png"
+      ],
+      "theme": "机身材质｜背盖与边缘",
+      "palette": "柔白与灰银",
+      "reuse": "以背后三分之四角度展示顶盖纹理、开合层次和侧边细节，保留目标机型的真实材质与标识。",
+      "imageUrl": "https://drive.google.com/file/d/1w1udeBdkiF3lTGBPQ4p641rvOGxFS2DJ/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0H7JNV2VB",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61ryglK7K6L._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "bebde25fa8918b4d632f88130dee068c67d9b68394313845ee87b887efa7b7c9",
+      "storedFilename": "B0H7JNV2VB-09.jpg",
+      "storedSha256": "b66841598807e77e79bd45439e29e6d32e4f6f73b9ed0b2a9538962abb998d0c",
+      "storedBytes": 249939,
+      "width": 1500,
+      "height": 916
     }
   ],
   "formFactors": [
