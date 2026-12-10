@@ -22,7 +22,8 @@
         "laptop": {
           "dell": "https://drive.google.com/drive/folders/1jz5bvHtnlBVUsls6GMq_XBFu9-VV7GiC",
           "asus": "https://drive.google.com/drive/folders/1TfTThzTYvRwKt_ldr8XUZcZdvuU2GXSu",
-          "lg": "https://drive.google.com/drive/folders/1dLL5-cDI6IVpTCG4d4BP7dkA2T1J5eDg"
+          "lg": "https://drive.google.com/drive/folders/1dLL5-cDI6IVpTCG4d4BP7dkA2T1J5eDg",
+          "lenovo": "https://drive.google.com/drive/folders/167RvrwcnQJFHCi2MmyfkY3tRhOZXL6Qn"
         }
       }
     },
@@ -1171,6 +1172,338 @@
       "storedBytes": 405531,
       "width": 1500,
       "height": 1455
+    },
+    {
+      "id": "B0H3TYZVD8-01",
+      "asin": "B0H3TYZVD8",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo IdeaPad Slim 3i 15.3-inch Touchscreen Laptop (32 GB / 1 TB listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 1,
+      "targetSlots": [
+        "MAIN-ENHANCED-FRONT-CANDIDATE.png"
+      ],
+      "theme": "增强主图｜节日配色与配件",
+      "palette": "红金与深蓝机身",
+      "reuse": "用暖色屏幕画面拉开与深色机身的对比。配件陈列在下方，按目标商品随附物与当期主题重做。",
+      "imageUrl": "https://drive.google.com/file/d/1NC4xfg4fnGnvHYam8oZE2EAnyu1_kDnK/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0H3TYZVD8?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71c8aP2+EkL._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "d3a1f7df41f4f4e9f7a7833ca2c0e12b4414d8292683863f64e413d2d0b38422",
+      "storedFilename": "B0H3TYZVD8-01.jpg",
+      "storedSha256": "208bf1e61e1913721ec658171f3188b393577e93c128404b423f29d71acb1a56",
+      "storedBytes": 532749,
+      "width": 1500,
+      "height": 1431
+    },
+    {
+      "id": "B0H3TYZVD8-02",
+      "asin": "B0H3TYZVD8",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo IdeaPad Slim 3i 15.3-inch Touchscreen Laptop (32 GB / 1 TB listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 2,
+      "targetSlots": [
+        "PT07.png"
+      ],
+      "theme": "配件组合｜清单式陈列",
+      "palette": "冷蓝底、荧光绿与白",
+      "reuse": "把配件分组摆在同一台面，以短标签说明名称。配件内容与任何价值主张须按目标商品核实。",
+      "imageUrl": "https://drive.google.com/file/d/1V9hOZ8D_VjbJ9nuNG6wVMmNdTtyoMh6v/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0H3TYZVD8?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61mKTIFCqKL._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "7341bcbc89691906e27fbd57feecd9a81eda8dd9bfdb5dd62dd699d09924fa44",
+      "storedFilename": "B0H3TYZVD8-02.jpg",
+      "storedSha256": "bf86285a4252e18343a33ee1ae779570ed74e121ac351433bf92c0ca1515ff8c",
+      "storedBytes": 334374,
+      "width": 1500,
+      "height": 844
+    },
+    {
+      "id": "B0H3TYZVD8-03",
+      "asin": "B0H3TYZVD8",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo IdeaPad Slim 3i 15.3-inch Touchscreen Laptop (32 GB / 1 TB listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 3,
+      "targetSlots": [
+        "PT02.png"
+      ],
+      "theme": "机身尺寸｜三分之四角度",
+      "palette": "白底、梅紫与深蓝",
+      "reuse": "斜视展示整机，用独立重量卡片和轻细的尺寸引线补充比例。按目标款核实重量和英寸尺寸。",
+      "imageUrl": "https://drive.google.com/file/d/1XaTwboQQO00RSdYSE65kbQH-6ckqaJNH/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0H3TYZVD8?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71UeJEaPlGL._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "222683190dfb912016aeb34c092c6dbef508ffe7d054c7a165f470a898a1ba90",
+      "storedFilename": "B0H3TYZVD8-03.jpg",
+      "storedSha256": "9ef8d08c2a434be5bd2db0ef45e1a7f9966be4004f0db3f467b3214167b9a5f6",
+      "storedBytes": 351837,
+      "width": 1500,
+      "height": 1246
+    },
+    {
+      "id": "B0H3TYZVD8-04",
+      "asin": "B0H3TYZVD8",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo IdeaPad Slim 3i 15.3-inch Touchscreen Laptop (32 GB / 1 TB listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 4,
+      "targetSlots": [
+        "PT03.png"
+      ],
+      "theme": "处理器｜芯片特写",
+      "palette": "蓝紫光与白底",
+      "reuse": "以芯片特写占上半部，下方集中标题与品牌标识，配合目标机型的实际处理器和适用原厂标识。",
+      "imageUrl": "https://drive.google.com/file/d/1XKlMIaylh2z8L23WZOGvEoIzG4xcTBvy/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0H3TYZVD8?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71xX5oUUA1L._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "8b6cae42b736c71a184327273e1cdb50e7a3062eac9e44cf078a3631ddd970b2",
+      "storedFilename": "B0H3TYZVD8-04.jpg",
+      "storedSha256": "3e277e6e605ed037de87373cbff23bdace7947ffef885e3606c59a57dd24af31",
+      "storedBytes": 525642,
+      "width": 1500,
+      "height": 1374
+    },
+    {
+      "id": "B0H3TYZVD8-05",
+      "asin": "B0H3TYZVD8",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo IdeaPad Slim 3i 15.3-inch Touchscreen Laptop (32 GB / 1 TB listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 5,
+      "targetSlots": [
+        "PT04.png"
+      ],
+      "theme": "屏幕｜视觉演示与规格",
+      "palette": "紫色背景与白色信息区",
+      "reuse": "在上半部用彩色屏幕展示视觉效果，下方并排放分辨率、色域与亮度。规格与认证以目标款证据为准。",
+      "imageUrl": "https://drive.google.com/file/d/1fkUoeW3PhwHBgjr5WAXzyGzFbZ4RXGPW/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0H3TYZVD8?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71kb-wGoMVL._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "810f67d665b34b24aaae96ccec7ff5fa450119dafa87e1eb0eae19958f31a920",
+      "storedFilename": "B0H3TYZVD8-05.jpg",
+      "storedSha256": "00e3e59ab8787c4027848fc7f7ae64f5903c491fc299c732cd8b2249a9289df9",
+      "storedBytes": 428367,
+      "width": 1500,
+      "height": 1394
+    },
+    {
+      "id": "B0H3TYZVD8-06",
+      "asin": "B0H3TYZVD8",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo IdeaPad Slim 3i 15.3-inch Touchscreen Laptop (32 GB / 1 TB listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 6,
+      "targetSlots": [
+        "PT02.png",
+        "PT07.png"
+      ],
+      "theme": "便携性｜正背双视角",
+      "palette": "深蓝、紫色光线与白底",
+      "reuse": "用正背双视角呈现薄机身，下方集中重量、厚度和适用认证，保留实际目标款的材质和外观。",
+      "imageUrl": "https://drive.google.com/file/d/12ejqEnehVDvr3QtL7PxZVJWyID4JrMA1/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0H3TYZVD8?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71Rjxubf89L._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "ae91922d884ed1b88d046f1d0d533d865391171628e7d990fa2f6bcf373edb90",
+      "storedFilename": "B0H3TYZVD8-06.jpg",
+      "storedSha256": "f929fc2f16f0da0757dee854f23fa0f513de098f4509365e56f4faad0c03f39b",
+      "storedBytes": 498565,
+      "width": 1500,
+      "height": 1374
+    },
+    {
+      "id": "B0H3TYZVD8-07",
+      "asin": "B0H3TYZVD8",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo IdeaPad Slim 3i 15.3-inch Touchscreen Laptop (32 GB / 1 TB listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 7,
+      "targetSlots": [
+        "PT07.png"
+      ],
+      "theme": "续航与快充｜上下分区",
+      "palette": "紫色场景与白底",
+      "reuse": "上方用轻量场景围绕整机，下方把容量、充电条件和时长分开排版，保留适用限定。",
+      "imageUrl": "https://drive.google.com/file/d/1E7rSJLY06VHqN7I30K2vV6c_lVnRja2F/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0H3TYZVD8?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71qwzYOQn5L._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "f553418b2b9e16222bf3168e96c7b481b49461e3691bf5c4c8eb95454d9bcbff",
+      "storedFilename": "B0H3TYZVD8-07.jpg",
+      "storedSha256": "0f27bfc5496854b59c2099b0bd075b676d1a5cae4c87eec1379229c209282fa8",
+      "storedBytes": 495514,
+      "width": 1500,
+      "height": 1428
+    },
+    {
+      "id": "B0H3TYZVD8-08",
+      "asin": "B0H3TYZVD8",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo IdeaPad Slim 3i 15.3-inch Touchscreen Laptop (32 GB / 1 TB listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 8,
+      "targetSlots": [
+        "PT01.png",
+        "PT03.png"
+      ],
+      "theme": "软件工作流｜悬浮窗口",
+      "palette": "紫罗兰与青蓝点缀",
+      "reuse": "用悬浮窗口解释工作流，把笔记本置于画面中心。软件、权益与 Copilot+ 标志按目标机器单独核验。",
+      "imageUrl": "https://drive.google.com/file/d/1ePIAcrE3WUERzuDV-E6lt8lLpT3ZOzBZ/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0H3TYZVD8?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71cB4VM3TJL._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "2798e3dd8d16590a04f4c4a12b83dcfdb7200046af4088a22b5ea5ec0046bf70",
+      "storedFilename": "B0H3TYZVD8-08.jpg",
+      "storedSha256": "aee693726de1c11a352d8d678cc238e57ea96f220f6dedc574414ef4e3892442",
+      "storedBytes": 415488,
+      "width": 1500,
+      "height": 1309
+    },
+    {
+      "id": "B0H3TYZVD8-09",
+      "asin": "B0H3TYZVD8",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo IdeaPad Slim 3i 15.3-inch Touchscreen Laptop (32 GB / 1 TB listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 9,
+      "targetSlots": [
+        "PT08.png"
+      ],
+      "theme": "接口｜左右侧图与引线",
+      "palette": "白底、深蓝与细紫线",
+      "reuse": "上下分列真实侧视图，短垂线对准每个接口。接口版本与相对位置按目标款核实。",
+      "imageUrl": "https://drive.google.com/file/d/12DRe4_1eAeOSxQLOg8aB4oJ7__ItdMPm/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0H3TYZVD8?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61jXYQNBhzL._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "4521fe8ae950048bdf9e4cf9ef3b94ace760342e3c837df6fa59a82ede66fad0",
+      "storedFilename": "B0H3TYZVD8-09.jpg",
+      "storedSha256": "607b278e71ebe30279df04992d5f3a0ce7ade41a4a9a953dd64558bdf0dfcb4a",
+      "storedBytes": 242373,
+      "width": 1500,
+      "height": 1335
+    },
+    {
+      "id": "B0H3TYZVD8-10",
+      "asin": "B0H3TYZVD8",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo IdeaPad Slim 3i 15.3-inch Touchscreen Laptop (32 GB / 1 TB listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 10,
+      "targetSlots": [
+        "PT02.png"
+      ],
+      "theme": "机身双面｜交叠构图",
+      "palette": "白底与深蓝色",
+      "reuse": "以相对角度的正面和背面展示薄侧边和顶盖，保留目标配色、转轴轮廓和真实标识。",
+      "imageUrl": "https://drive.google.com/file/d/1QC-FtErJcSQLiZe-Im52kKJZzxv-tFvo/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0H3TYZVD8?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71r-0XWokeL._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "5943f44fcd14cbf41a5e40f6a195797b69666b4499d9e90440d49fd7fe5bb468",
+      "storedFilename": "B0H3TYZVD8-10.jpg",
+      "storedSha256": "6ad4a92e7aae061d431c14b4417725317d49c4710141db5ff1780332ab1ebd86",
+      "storedBytes": 341480,
+      "width": 1500,
+      "height": 1377
+    },
+    {
+      "id": "B0H3TYZVD8-11",
+      "asin": "B0H3TYZVD8",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo IdeaPad Slim 3i 15.3-inch Touchscreen Laptop (32 GB / 1 TB listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 11,
+      "targetSlots": [
+        "PT06.png"
+      ],
+      "theme": "键盘｜正俯视",
+      "palette": "白底、深蓝与浅色屏幕",
+      "reuse": "以俯视聚焦完整键盘、触控板和小键盘，屏幕仅露出一条边。按目标机型的真实键位布局重做。",
+      "imageUrl": "https://drive.google.com/file/d/1rHfK4Rgx2N9l7aDQ9zyows6EGkdtmP_I/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0H3TYZVD8?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71dbDY8+3oL._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "1dec3b7fc279e204e96fc10838722346508246c21bf611685b946c44fcf1bea0",
+      "storedFilename": "B0H3TYZVD8-11.jpg",
+      "storedSha256": "1d7afb0a5eb78843ba0df9230b04b3feb6a768b2f64ffa0276d1d481be451206",
+      "storedBytes": 305455,
+      "width": 1500,
+      "height": 1267
     }
   ],
   "formFactors": [
