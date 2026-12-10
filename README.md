@@ -31,7 +31,7 @@ flowchart TD
     L --> Z
     Z --> M["Generate 3 Main Images and PT01–PT08<br/>PT08 shows the ports · Revisions cover changed images"]
     M --> P["Check the new or revised images<br/>against the user’s standards"]
-    P -->|Images that meet requirements| W["Upload approved images to 02_IMAGES"]
+    P -->|Images that meet requirements| W["Upload approved images to 02_IMAGES/brand"]
     P -->|Missing exact-model imagery| AA["Tell the user which image is pending"]
     AA -->|User provides a source or requests deeper research| Z
     W -->|All required images delivered| N(["Initial package · 1 listing Excel + 11 images<br/>Image revision · changed images only"])
@@ -126,14 +126,21 @@ Business and Gaming remain the audience classifications in this project. For eac
 
 The listing assistant handles both reviews against the user’s standards and uploads each deliverable directly after its review passes. Use the folder named for the exact Virtual ID under the company Google Drive’s `20_PRODUCTS` folder. If the product folder is missing, create it under `20_PRODUCTS` using that exact Virtual ID. Create the `01_LISTING` and `02_IMAGES` subfolders if they are missing.
 
-When the product already has customization listings or images, add the original-brand Excel and images as separate files in the same Virtual ID folder and delivery subfolders. Place `_BRAND_` between the Virtual ID and the deliverable name in every original-brand Excel and image filename. For example, use `VL-XXXX_BRAND_LISTING.xlsm` for the workbook and `VL-XXXX_BRAND_PT01.png` for a side image.
+Original-brand and customization deliverables for the same Virtual ID share its product folder. Store both listing workbooks in `01_LISTING` and route images to the child folder for their configuration:
+
+- `20_PRODUCTS/<Virtual ID>/02_IMAGES/brand/` for original-brand images.
+- `20_PRODUCTS/<Virtual ID>/02_IMAGES/customization/` for customization images.
+
+Use the lowercase folder names shown above. Reuse existing child folders and create the applicable child if it is missing. When organizing a product's existing images, move each file by its Drive ID and verify its new parent and original bytes. This preserves the existing file links.
+
+Place `_BRAND_` between the Virtual ID and the deliverable name in every original-brand Excel and image filename. For example, use `VL-XXXX_BRAND_LISTING.xlsm` for the workbook and `VL-XXXX_BRAND_PT01.png` for a side image.
 
 When delivering a new version for the same Virtual ID, retain the existing `_BRAND_` files and add a version number to the new filenames. For example, a second version could use `VL-XXXX_BRAND_LISTING_v2.xlsm` and `VL-XXXX_BRAND_PT01_v2.png`.
 
 For an image update with unchanged product information, reuse the existing completed brand Excel. Generate, review, and upload a versioned file for each image that changes. Keep the other images in place.
 
 1. When creating a listing Excel, complete and review it. Once it passes review, upload it to `20_PRODUCTS/<Virtual ID>/01_LISTING/` and proceed to image generation.
-2. Prepare 11 images for the initial listing. Review each available image and upload those that pass directly to `20_PRODUCTS/<Virtual ID>/02_IMAGES/`, even if another image is still pending. Review and upload any pending image once it is ready. For a revision, upload only the approved images that changed.
+2. Prepare 11 images for the initial listing. Review each available image and upload those that pass directly to `20_PRODUCTS/<Virtual ID>/02_IMAGES/brand/`, even if another image is still pending. Review and upload any pending image once it is ready. For a revision, upload only the approved images that changed.
 
 ## Final package
 
