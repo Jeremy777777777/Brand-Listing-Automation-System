@@ -21,7 +21,8 @@
       "sourceBrandFolders": {
         "laptop": {
           "dell": "https://drive.google.com/drive/folders/1jz5bvHtnlBVUsls6GMq_XBFu9-VV7GiC",
-          "asus": "https://drive.google.com/drive/folders/1TfTThzTYvRwKt_ldr8XUZcZdvuU2GXSu"
+          "asus": "https://drive.google.com/drive/folders/1TfTThzTYvRwKt_ldr8XUZcZdvuU2GXSu",
+          "lg": "https://drive.google.com/drive/folders/1dLL5-cDI6IVpTCG4d4BP7dkA2T1J5eDg"
         }
       }
     },
@@ -806,6 +807,370 @@
       "storedBytes": 249939,
       "width": 1500,
       "height": 916
+    },
+    {
+      "id": "B0HRFB14FG-01",
+      "asin": "B0HRFB14FG",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "LG",
+      "recommendedBrands": [
+        "LG"
+      ],
+      "sourceProduct": "LG gram Book 16 Touchscreen Business Laptop (Black, 16 GB / 1 TB listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 1,
+      "targetSlots": [
+        "MAIN-ENHANCED-FRONT-CANDIDATE.png"
+      ],
+      "theme": "增强主图｜正面与配件",
+      "palette": "彩虹屏幕、黑色机身",
+      "reuse": "高饱和屏幕吸引视线，黑色机身保持主体。配件放在右下角，按目标商品实际随附物重做。",
+      "imageUrl": "https://drive.google.com/file/d/1rDXutqi_mdApvPLq72dqr5lUDRMgvNff/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HRFB14FG?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81kxWKhQY0L._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "72ad86daea25ddfdb6aee0e7d6ff767dd96dd7a46106bc2e02e59b2002b17e3a",
+      "storedFilename": "B0HRFB14FG-01.jpg",
+      "storedSha256": "9d785ee64ff1ce9e17774444817e8e874963630d2efecd1e2822a2fd7b82909d",
+      "storedBytes": 689123,
+      "width": 1500,
+      "height": 1353
+    },
+    {
+      "id": "B0HRFB14FG-02",
+      "asin": "B0HRFB14FG",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "LG",
+      "recommendedBrands": [
+        "LG"
+      ],
+      "sourceProduct": "LG gram Book 16 Touchscreen Business Laptop (Black, 16 GB / 1 TB listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 2,
+      "targetSlots": [
+        "PT03.png"
+      ],
+      "theme": "配置总览｜分行信息",
+      "palette": "黑字白底",
+      "reuse": "将屏幕、处理器、内存和存储分行，底部留给正面实物。此图写 Ryzen AI 7 450，页面标题写 445，数值仅作来源差异记录。",
+      "imageUrl": "https://drive.google.com/file/d/16DsV1581ui62st72MEeSnd4hSRZS7iYP/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HRFB14FG?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51l67uGbiaL._AC_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "1c6ccb3addd47695016a9ae87a4dfdcd6c5350dec8ffada1528b7c9b8cbc4d0c",
+      "storedFilename": "B0HRFB14FG-02.jpg",
+      "storedSha256": "831aec1d440610cc94276fd6e943423fe73eddeefd679c2ee731760fe06e9292",
+      "storedBytes": 129203,
+      "width": 727,
+      "height": 857,
+      "sourceImageNote": "Gallery position 2 displays Ryzen AI 7 450 while this selected listing title identifies Ryzen AI 7 445. Treat this as a layout example. Technical information requires independent verification."
+    },
+    {
+      "id": "B0HRFB14FG-03",
+      "asin": "B0HRFB14FG",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "LG",
+      "recommendedBrands": [
+        "LG"
+      ],
+      "sourceProduct": "LG gram Book 16 Touchscreen Business Laptop (Black, 16 GB / 1 TB listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 3,
+      "targetSlots": [
+        "PT03.png",
+        "PT02.png"
+      ],
+      "theme": "规格总览｜双视角",
+      "palette": "暖象牙白与石墨",
+      "reuse": "上半部并列正面与背盖，下半部用两行网格组合关键规格，减少每格文字并采用目标款已核实数值。",
+      "imageUrl": "https://drive.google.com/file/d/1G4TT3KyePIYYXXFmWla_BY8ZM8MHgM6O/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HRFB14FG?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71uoRLpLtAL._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "d301aa332f934624e3661a9ddfc797a89dc3c243d0e370fd051114e646bc7775",
+      "storedFilename": "B0HRFB14FG-03.jpg",
+      "storedSha256": "2cc094726184394b34043ce06344ab8c07570da77e749184e4fc69834b1f7053",
+      "storedBytes": 314809,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HRFB14FG-04",
+      "asin": "B0HRFB14FG",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "LG",
+      "recommendedBrands": [
+        "LG"
+      ],
+      "sourceProduct": "LG gram Book 16 Touchscreen Business Laptop (Black, 16 GB / 1 TB listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 4,
+      "targetSlots": [
+        "PT03.png"
+      ],
+      "theme": "处理器主题｜金色特写",
+      "palette": "琥珀金与暖棕",
+      "reuse": "芯片特写置下、标题置上，两侧短栏分开处理器与图形卖点。使用目标款适用的原厂标识和规格。",
+      "imageUrl": "https://drive.google.com/file/d/1RS0t3mX6_1BVwpLRhLcM3g0ja5BkxSNA/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HRFB14FG?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/716HlGfwN+L._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "45f225e9bad98f3df3554121350b02b55bb386341e175ec9bbc87ea55a60c503",
+      "storedFilename": "B0HRFB14FG-04.jpg",
+      "storedSha256": "a4d3a7e70ea6ed31023d7306240022da392b4be0bde3f6601a1beb9af500e131",
+      "storedBytes": 426642,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HRFB14FG-05",
+      "asin": "B0HRFB14FG",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "LG",
+      "recommendedBrands": [
+        "LG"
+      ],
+      "sourceProduct": "LG gram Book 16 Touchscreen Business Laptop (Black, 16 GB / 1 TB listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 5,
+      "targetSlots": [
+        "PT07.png"
+      ],
+      "theme": "电池与续航｜数字焦点",
+      "palette": "深蓝与霓虹蓝紫",
+      "reuse": "机身置于环形光带上方，下方突出续航数字，并保留同组测试条件的排版空间。",
+      "imageUrl": "https://drive.google.com/file/d/1-34e0EN_hQAJPt1vCzzj9ImRQgQtGEPV/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HRFB14FG?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61iapksctnL._AC_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "a327cdf27944cd9ab87c231cfe9cd4c8e4155ff680e8d8d5c1c9d731463013fe",
+      "storedFilename": "B0HRFB14FG-05.jpg",
+      "storedSha256": "9dbc629cab2fc8759dbfd7a39a9106a7e3bd3d525e0ca178a6a6dbdd97cd6067",
+      "storedBytes": 171879,
+      "width": 900,
+      "height": 900
+    },
+    {
+      "id": "B0HRFB14FG-06",
+      "asin": "B0HRFB14FG",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "LG",
+      "recommendedBrands": [
+        "LG"
+      ],
+      "sourceProduct": "LG gram Book 16 Touchscreen Business Laptop (Black, 16 GB / 1 TB listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 6,
+      "targetSlots": [
+        "PT08.png"
+      ],
+      "theme": "接口｜左右侧引线",
+      "palette": "黑白高对比",
+      "reuse": "按真实机身两侧分组，用垂直短引线标清接口。图上有独立机型标识，复用布局时逐一核对目标接口。",
+      "imageUrl": "https://drive.google.com/file/d/1s5xCWwxMPJ0RGZjrpXvzFOdD4wXJQgJo/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HRFB14FG?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/511r8EbQEkL._AC_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "9afabeddae70a3dbc7ce7d2a1776e1b7b0d804c5d8a4aaeef0e821ae6ad799ed",
+      "storedFilename": "B0HRFB14FG-06.jpg",
+      "storedSha256": "ba4efdedeb12260aca18e10d6036054926765a7ac2bd42a48cdfe1f17c5c4dd1",
+      "storedBytes": 80989,
+      "width": 900,
+      "height": 796
+    },
+    {
+      "id": "B0HRFB14FG-07",
+      "asin": "B0HRFB14FG",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "LG",
+      "recommendedBrands": [
+        "LG"
+      ],
+      "sourceProduct": "LG gram Book 16 Touchscreen Business Laptop (Black, 16 GB / 1 TB listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 7,
+      "targetSlots": [
+        "PT04.png",
+        "PT01.png"
+      ],
+      "theme": "触控屏｜真实操作",
+      "palette": "暖木色与彩色屏幕",
+      "reuse": "用手指点触与侧前方镜头表现交互，保留可见机身和屏幕。仅适用于已确认支持触控的目标款。",
+      "imageUrl": "https://drive.google.com/file/d/1JPwyX5WmcGOkaX7dO2S56aIvVT8chX9p/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HRFB14FG?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81QOXupdFGL._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "69bebd90fa4d8b50c8769009d99c7ed98bb002231449ceb2f1bdd6d3909aaf54",
+      "storedFilename": "B0HRFB14FG-07.jpg",
+      "storedSha256": "afa6ab74c20efd3b1266514a85e5f3f04ee5d8269ab853a0d29c073e56a1b55d",
+      "storedBytes": 443415,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HRFB14FG-08",
+      "asin": "B0HRFB14FG",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "LG",
+      "recommendedBrands": [
+        "LG"
+      ],
+      "sourceProduct": "LG gram Book 16 Touchscreen Business Laptop (Black, 16 GB / 1 TB listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 8,
+      "targetSlots": [
+        "PT03.png"
+      ],
+      "theme": "端侧与云端功能｜双栏",
+      "palette": "浅灰与粉蓝点缀",
+      "reuse": "以产品居中分隔两类功能，边缘用不同色彩的小图标。依据目标款实证重写本机功能、服务名称和适用条件。",
+      "imageUrl": "https://drive.google.com/file/d/1JIZtM-32_K4kJ0OSDUXPBVGXAuB2KFHm/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HRFB14FG?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71FBG+bWJ4L._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "dbc05610fb577ebd1690da712232b1f7d5f31615d6489fcca46fcda7ad832364",
+      "storedFilename": "B0HRFB14FG-08.jpg",
+      "storedSha256": "0c001735369f4b736b1a25c696d407f6931059365125624c28ebae829b99ce77",
+      "storedBytes": 310381,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HRFB14FG-09",
+      "asin": "B0HRFB14FG",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "LG",
+      "recommendedBrands": [
+        "LG"
+      ],
+      "sourceProduct": "LG gram Book 16 Touchscreen Business Laptop (Black, 16 GB / 1 TB listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 9,
+      "targetSlots": [
+        "PT04.png"
+      ],
+      "theme": "音频｜环绕视觉",
+      "palette": "深蓝黑与冰蓝",
+      "reuse": "围绕设备放置声场示意，留出清晰的标题和限定说明。只在目标配置核验后使用对应音频技术或标识。",
+      "imageUrl": "https://drive.google.com/file/d/139etODZhZS00LOOoKSynKWRzLxFS-Uni/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HRFB14FG?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71ngUM4sBJL._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "d01c319b29c0274bf43205727750d5aa25984818722d693f713972850d2a7d8f",
+      "storedFilename": "B0HRFB14FG-09.jpg",
+      "storedSha256": "781b3bdc5f119d250d9ec6beb444776065321b9575ba577d41828b30c9ce9955",
+      "storedBytes": 325094,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HRFB14FG-10",
+      "asin": "B0HRFB14FG",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "LG",
+      "recommendedBrands": [
+        "LG"
+      ],
+      "sourceProduct": "LG gram Book 16 Touchscreen Business Laptop (Black, 16 GB / 1 TB listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 10,
+      "targetSlots": [
+        "PT04.png"
+      ],
+      "theme": "屏幕空间｜生产力示例",
+      "palette": "米白与多彩界面",
+      "reuse": "正视角配一侧尺寸指示线，用实际工作界面展示屏幕空间，尺寸标签按目标款实测或官方规格制作。",
+      "imageUrl": "https://drive.google.com/file/d/1fb7QhWlJCay3UYm_xtK8oO_dKK6_CQLg/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HRFB14FG?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71Hl0M2rBmL._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "e7a1917f97003bdeda4520589cba5bcec60bf46ca7e34984b7c4d17ababc6dec",
+      "storedFilename": "B0HRFB14FG-10.jpg",
+      "storedSha256": "51006cabd85d77a55adf141601f384b436effd8fd95a2fa9f7a54f84daf2afe0",
+      "storedBytes": 361443,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HRFB14FG-11",
+      "asin": "B0HRFB14FG",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "LG",
+      "recommendedBrands": [
+        "LG"
+      ],
+      "sourceProduct": "LG gram Book 16 Touchscreen Business Laptop (Black, 16 GB / 1 TB listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 11,
+      "targetSlots": [
+        "PT01.png",
+        "PT07.png"
+      ],
+      "theme": "移动办公｜户外生活",
+      "palette": "金色自然光与草绿",
+      "reuse": "人与笔记本放在同一视线高度，借助自然光和坐姿表现移动使用。按目标款真实外观重建。",
+      "imageUrl": "https://drive.google.com/file/d/1aMDcHYZKE6CLsWc6ao3AGI_F4FZF-aMi/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HRFB14FG?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81MOIqvGeAL._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "2dd8eb998649115568e0d3a2916d87a3a65d68053a17d0a3b9f1119eb62ec838",
+      "storedFilename": "B0HRFB14FG-11.jpg",
+      "storedSha256": "c52082cb1c92d62da2d4c9ded8eecd19549013478cdb7e72df01a57e082fe514",
+      "storedBytes": 505374,
+      "width": 1500,
+      "height": 1389
+    },
+    {
+      "id": "B0HRFB14FG-12",
+      "asin": "B0HRFB14FG",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "LG",
+      "recommendedBrands": [
+        "LG"
+      ],
+      "sourceProduct": "LG gram Book 16 Touchscreen Business Laptop (Black, 16 GB / 1 TB listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 12,
+      "targetSlots": [
+        "PT01.png"
+      ],
+      "theme": "移动办公｜室内情境",
+      "palette": "暖木色与深红",
+      "reuse": "利用暖调室内光、侧视打字动作和台面细节呈现办公场景，确保背景陪衬设备且屏幕自然。",
+      "imageUrl": "https://drive.google.com/file/d/1IKkI73nZNwK5bjyifN9sRbheUXgMeom0/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HRFB14FG?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71rvgTaG46L._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "fc3a7cad753820d8adabb96e183eaca920cd66ec63e88ca7d75bc475c209dfa6",
+      "storedFilename": "B0HRFB14FG-12.jpg",
+      "storedSha256": "3a37d4c4f2dc04434391221a6ac14c72ef108cd845addfc5472df53ccf021352",
+      "storedBytes": 405531,
+      "width": 1500,
+      "height": 1455
     }
   ],
   "formFactors": [
