@@ -1,9 +1,10 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "library": "LISTING_IMAGE_REFERENCE_LIBRARY",
   "catalogDate": "2026-12-10",
   "lookupOrder": [
     "designCategory",
+    "formFactor",
     "targetSlot"
   ],
   "driveRoot": "https://drive.google.com/drive/folders/1e-Ort0hBf0fb3IQOrlCMoyvuBDd3Un4Q",
@@ -11,10 +12,18 @@
   "driveSourceRegister": "https://drive.google.com/file/d/1z-6gdhi6HPiOHrWXx4oK_d9QDaJPMlgk/view",
   "categories": {
     "business": {
-      "driveFolder": "https://drive.google.com/drive/folders/1_jnO9S0fdyUtosuftyEaqCQnOH20W5fi"
+      "driveFolder": "https://drive.google.com/drive/folders/1_jnO9S0fdyUtosuftyEaqCQnOH20W5fi",
+      "formFactorFolders": {
+        "desktop": "https://drive.google.com/drive/folders/1EeCdAvmFAJm-vBpIGJSemFbO3R--o8ff",
+        "laptop": "https://drive.google.com/drive/folders/1Knl-ZN1KtpB2toFIBruCmLMGTTnIG0-w"
+      }
     },
     "gaming": {
-      "driveFolder": "https://drive.google.com/drive/folders/1lFp10giP4RcHRFLfCzxPSTBu_lRHXRsz"
+      "driveFolder": "https://drive.google.com/drive/folders/1lFp10giP4RcHRFLfCzxPSTBu_lRHXRsz",
+      "formFactorFolders": {
+        "desktop": "https://drive.google.com/drive/folders/1zbbmQmuioPf_U50vjf2PEQ3oMK4RdHDK",
+        "laptop": "https://drive.google.com/drive/folders/1y4hzIttW4EojGsMGqHrkrSLfqoh9QIdT"
+      }
     }
   },
   "entries": [
@@ -40,7 +49,8 @@
       "storedSha256": "289eea42bad967b98359cfeb4c67ab510feaceaa4ba849c5420d05f27e1e803e",
       "storedBytes": 481205,
       "width": 1491,
-      "height": 1104
+      "height": 1104,
+      "formFactor": "laptop"
     },
     {
       "id": "B0HC5H52VJ-02",
@@ -64,7 +74,8 @@
       "storedSha256": "425bb00164af741a52fb0fae0969c04b2cd3c4feddea7a11f9309bdc268b7920",
       "storedBytes": 519812,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "formFactor": "laptop"
     },
     {
       "id": "B0HC5H52VJ-03",
@@ -88,7 +99,8 @@
       "storedSha256": "02bf3f2a607f0848e7f21509a6f68dfbd4d893209cb6c63f800d2d350a586e60",
       "storedBytes": 647870,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "formFactor": "laptop"
     },
     {
       "id": "B0HC5H52VJ-04",
@@ -114,7 +126,8 @@
       "storedSha256": "de21b2b15bf5ef0276e37b3d094010e1e07a7dfcadbcc43588889537442f493d",
       "storedBytes": 572390,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "formFactor": "laptop"
     },
     {
       "id": "B0HC5H52VJ-05",
@@ -138,7 +151,8 @@
       "storedSha256": "1b056d0583cc4446a270de36bf83d7daf7e143e7862831ad3ece013411384261",
       "storedBytes": 448068,
       "width": 1500,
-      "height": 1415
+      "height": 1415,
+      "formFactor": "laptop"
     },
     {
       "id": "B0HC5H52VJ-06",
@@ -163,7 +177,8 @@
       "storedSha256": "dd16d6364415ba56825886153889282df87878e000b82d8d81495d3fd0c70753",
       "storedBytes": 437817,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "formFactor": "laptop"
     },
     {
       "id": "B0HC5H52VJ-07",
@@ -187,7 +202,8 @@
       "storedSha256": "627da82c34b1ea6e0b9d71ddd9a68ba145d2894202499b64fc4a6a71c62def8f",
       "storedBytes": 365177,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "formFactor": "laptop"
     },
     {
       "id": "B0HC5H52VJ-08",
@@ -211,7 +227,8 @@
       "storedSha256": "e7fb2b92b29256b07b98bd69caa799b962a6bcb4a947e28301a6ce7c4980b337",
       "storedBytes": 523833,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "formFactor": "laptop"
     },
     {
       "id": "B0HQGTL229-01",
@@ -235,7 +252,8 @@
       "storedSha256": "61566c0892e6dc6b7a5f7d5b28e6231f291cacfe0610e4b3cf6bd330b5e016f1",
       "storedBytes": 282621,
       "width": 1186,
-      "height": 738
+      "height": 738,
+      "formFactor": "laptop"
     },
     {
       "id": "B0HQGTL229-02",
@@ -260,7 +278,8 @@
       "storedSha256": "345e53154b2c88004006a9eb6b95a7354ae2202012f7da906e3668de5066175c",
       "storedBytes": 428751,
       "width": 1125,
-      "height": 1500
+      "height": 1500,
+      "formFactor": "laptop"
     },
     {
       "id": "B0HQGTL229-03",
@@ -284,7 +303,8 @@
       "storedSha256": "0e0423321f40df12e97c39184211d34513010fe4503d931015b3b000d118adb0",
       "storedBytes": 420952,
       "width": 1200,
-      "height": 1404
+      "height": 1404,
+      "formFactor": "laptop"
     },
     {
       "id": "B0HQGTL229-04",
@@ -310,7 +330,8 @@
       "storedSha256": "bd25504bb32f0e193c5057ab54341446a91b415eca4dc0e6b57a2f26b4a2a144",
       "storedBytes": 407206,
       "width": 1123,
-      "height": 1500
+      "height": 1500,
+      "formFactor": "laptop"
     },
     {
       "id": "B0HQGTL229-05",
@@ -334,7 +355,8 @@
       "storedSha256": "c6d3095b64dd985f7d739a180c3795d1991db75241c19db499341b5acbf07b32",
       "storedBytes": 381238,
       "width": 1123,
-      "height": 1500
+      "height": 1500,
+      "formFactor": "laptop"
     },
     {
       "id": "B0HQGTL229-06",
@@ -358,7 +380,8 @@
       "storedSha256": "ef1f308848641f381c2f65432205786f46ae7efce2c83f40b9d9836691618718",
       "storedBytes": 365769,
       "width": 1123,
-      "height": 1500
+      "height": 1500,
+      "formFactor": "laptop"
     },
     {
       "id": "B0HQGTL229-07",
@@ -382,7 +405,8 @@
       "storedSha256": "289a40db389cb07a444166042a44280b63b2175a8565c23b29c08e2fc3d189bb",
       "storedBytes": 371049,
       "width": 1123,
-      "height": 1500
+      "height": 1500,
+      "formFactor": "laptop"
     },
     {
       "id": "B0HQGTL229-08",
@@ -406,7 +430,8 @@
       "storedSha256": "46c9f9d69c2e3ab69821bd82b561768be5e842f2f560a5eeabc1c65a399f78a4",
       "storedBytes": 313734,
       "width": 1123,
-      "height": 1500
+      "height": 1500,
+      "formFactor": "laptop"
     },
     {
       "id": "B0HQGTL229-09",
@@ -430,7 +455,12 @@
       "storedSha256": "3b3c59fa8a5964b099712f2a88c0594baf0beecf18ee256c18302602b2737696",
       "storedBytes": 337439,
       "width": 1123,
-      "height": 1500
+      "height": 1500,
+      "formFactor": "laptop"
     }
+  ],
+  "formFactors": [
+    "desktop",
+    "laptop"
   ]
 }

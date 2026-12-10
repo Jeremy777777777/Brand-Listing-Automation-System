@@ -1,4 +1,4 @@
-"""Find category/slot references and verify byte-identical catalog mirrors."""
+"""Find category, form-factor and slot references and verify catalog mirrors."""
 import argparse
 import hashlib
 import json
@@ -6,6 +6,8 @@ from pathlib import Path
 
 DEFAULT_CATALOG = Path(__file__).resolve().parents[1] / 'assets/listing-image-reference-library.json'
 CATEGORIES = ('business', 'gaming')
+FORM_FACTORS = ('desktop', 'laptop')
+LEGACY_FORM_FACTORS = {'Business Laptop': 'laptop', 'Gaming Laptop': 'laptop'}
 SLOTS = ('MAIN-STRICT.jpg', 'MAIN-ENHANCED-FRONT-CANDIDATE.png',
          'MAIN-ENHANCED-THREE-QUARTER-CANDIDATE.png', *(f'PT{i:02}.png' for i in range(1, 9)))
 
@@ -13,13 +15,18 @@ SLOTS = ('MAIN-STRICT.jpg', 'MAIN-ENHANCED-FRONT-CANDIDATE.png',
 def load_catalog(path):
     raw = Path(path).read_bytes()
     catalog = json.loads(raw)
-    if catalog.get('schemaVersion') != 1 or set(catalog.get('categories', {})) != set(CATEGORIES):
-        raise ValueError('Expected the current Business/Gaming reference catalog')
+    version = catalog.get('schemaVersion')
+    if version not in (1, 2) or set(catalog.get('categories', {})) != set(CATEGORIES):
+        raise ValueError('Expected a Business/Gaming reference catalog')
+    if version == 2 and set(catalog.get('formFactors', ())) != set(FORM_FACTORS):
+        raise ValueError('Catalog must list the desktop and laptop categories')
     seen = set()
     for item in catalog['entries']:
         entry_id = item['id']
         if not entry_id or entry_id in seen or item['designCategory'] not in CATEGORIES:
             raise ValueError(f'Invalid or duplicate reference: {entry_id}')
+        if version == 2 and item.get('formFactor') not in FORM_FACTORS:
+            raise ValueError(f'Invalid or missing form factor for {entry_id}')
         if not item['targetSlots'] or not set(item['targetSlots']) <= set(SLOTS):
             raise ValueError(f'Invalid image slot for {entry_id}')
         if any(not item.get(field) for field in ('imageUrl', 'sourcePage', 'reuse', 'storedSha256')):
@@ -28,9 +35,14 @@ def load_catalog(path):
     return raw, catalog
 
 
-def find_references(catalog, category, slot):
+def entry_form_factor(row):
+    return row.get('formFactor') or LEGACY_FORM_FACTORS.get(row.get('referenceDevice'))
+
+
+def find_references(catalog, category, slot, form_factor=None):
     return [row for row in catalog['entries']
-            if row['designCategory'] == category and slot in row['targetSlots']]
+            if row['designCategory'] == category and slot in row['targetSlots']
+            and (form_factor is None or entry_form_factor(row) == form_factor)]
 
 
 def check_sync(paths):
@@ -41,7 +53,12 @@ def check_sync(paths):
             raise ValueError(f'{role} catalog bytes differ from the Drive catalog')
     return {'state': 'REFERENCE_CATALOG_SYNC_VERIFIED', 'sha256': hashlib.sha256(original).hexdigest(),
             'counts': {category: sum(row['designCategory'] == category for row in catalog['entries'])
-                       for category in CATEGORIES}}
+                       for category in CATEGORIES},
+            'formFactorCounts': {
+                category: {form: sum(row['designCategory'] == category and entry_form_factor(row) == form
+                                     for row in catalog['entries']) for form in FORM_FACTORS}
+                for category in CATEGORIES
+            }}
 
 
 def main():
@@ -50,6 +67,7 @@ def main():
     lookup = sub.add_parser('lookup')
     lookup.add_argument('--catalog', type=Path, default=DEFAULT_CATALOG)
     lookup.add_argument('--category', choices=CATEGORIES, required=True)
+    lookup.add_argument('--form-factor', choices=FORM_FACTORS)
     lookup.add_argument('--slot', choices=SLOTS, required=True)
     sync = sub.add_parser('sync-check')
     for flag in ('drive-copy', 'custom-copy', 'brand-copy'):
@@ -58,7 +76,7 @@ def main():
     try:
         if args.command == 'lookup':
             _, catalog = load_catalog(args.catalog)
-            result = find_references(catalog, args.category, args.slot)
+            result = find_references(catalog, args.category, args.slot, args.form_factor)
         else:
             result = check_sync({'Drive': args.drive_copy, 'Customization GitHub': args.custom_copy,
                                  'Brand GitHub': args.brand_copy})
