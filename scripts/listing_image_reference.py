@@ -1,4 +1,4 @@
-"""Find category, form-factor and slot references and verify catalog mirrors."""
+"""Rank image references by category, form factor, slot and brand preference."""
 import argparse
 import hashlib
 import json
@@ -16,21 +16,30 @@ def load_catalog(path):
     raw = Path(path).read_bytes()
     catalog = json.loads(raw)
     version = catalog.get('schemaVersion')
-    if version not in (1, 2) or set(catalog.get('categories', {})) != set(CATEGORIES):
+    if version not in (1, 2, 3) or set(catalog.get('categories', {})) != set(CATEGORIES):
         raise ValueError('Expected a Business/Gaming reference catalog')
-    if version == 2 and set(catalog.get('formFactors', ())) != set(FORM_FACTORS):
+    if version >= 2 and set(catalog.get('formFactors', ())) != set(FORM_FACTORS):
         raise ValueError('Catalog must list the desktop and laptop categories')
     seen = set()
     for item in catalog['entries']:
         entry_id = item['id']
         if not entry_id or entry_id in seen or item['designCategory'] not in CATEGORIES:
             raise ValueError(f'Invalid or duplicate reference: {entry_id}')
-        if version == 2 and item.get('formFactor') not in FORM_FACTORS:
+        if version >= 2 and item.get('formFactor') not in FORM_FACTORS:
             raise ValueError(f'Invalid or missing form factor for {entry_id}')
         if not item['targetSlots'] or not set(item['targetSlots']) <= set(SLOTS):
             raise ValueError(f'Invalid image slot for {entry_id}')
         if any(not item.get(field) for field in ('imageUrl', 'sourcePage', 'reuse', 'storedSha256')):
             raise ValueError(f'Incomplete source or design notes for {entry_id}')
+        if version == 3:
+            source_brand = item.get('sourceBrand')
+            recommendations = item.get('recommendedBrands')
+            if not item.get('asin') or not isinstance(source_brand, str) or not source_brand.strip():
+                raise ValueError(f'Missing source product or brand for {entry_id}')
+            if not isinstance(recommendations, list) or any(
+                not isinstance(brand, str) or not brand.strip() for brand in recommendations
+            ):
+                raise ValueError(f'Invalid recommended brands for {entry_id}')
         seen.add(entry_id)
     return raw, catalog
 
@@ -39,10 +48,24 @@ def entry_form_factor(row):
     return row.get('formFactor') or LEGACY_FORM_FACTORS.get(row.get('referenceDevice'))
 
 
-def find_references(catalog, category, slot, form_factor=None):
-    return [row for row in catalog['entries']
-            if row['designCategory'] == category and slot in row['targetSlots']
-            and (form_factor is None or entry_form_factor(row) == form_factor)]
+def find_references(catalog, category, slot, form_factor=None, brand=None):
+    matches = [row for row in catalog['entries']
+               if row['designCategory'] == category and slot in row['targetSlots']
+               and (form_factor is None or entry_form_factor(row) == form_factor)]
+    if not brand or not brand.strip():
+        return matches
+
+    target = brand.strip().casefold()
+    ranked = ([], [], [])
+    for row in matches:
+        recommended = {value.strip().casefold() for value in row.get('recommendedBrands', ())}
+        if target in recommended:
+            ranked[0].append(dict(row, brandMatch='recommended'))
+        elif target == row.get('sourceBrand', '').strip().casefold():
+            ranked[1].append(dict(row, brandMatch='same-source'))
+        else:
+            ranked[2].append(dict(row, brandMatch='cross-brand' if row.get('sourceBrand') else 'unclassified'))
+    return [row for group in ranked for row in group]
 
 
 def check_sync(paths):
@@ -68,6 +91,7 @@ def main():
     lookup.add_argument('--catalog', type=Path, default=DEFAULT_CATALOG)
     lookup.add_argument('--category', choices=CATEGORIES, required=True)
     lookup.add_argument('--form-factor', choices=FORM_FACTORS)
+    lookup.add_argument('--brand', help='Target brand used for ranking, such as Dell')
     lookup.add_argument('--slot', choices=SLOTS, required=True)
     sync = sub.add_parser('sync-check')
     for flag in ('drive-copy', 'custom-copy', 'brand-copy'):
@@ -76,7 +100,7 @@ def main():
     try:
         if args.command == 'lookup':
             _, catalog = load_catalog(args.catalog)
-            result = find_references(catalog, args.category, args.slot, args.form_factor)
+            result = find_references(catalog, args.category, args.slot, args.form_factor, args.brand)
         else:
             result = check_sync({'Drive': args.drive_copy, 'Customization GitHub': args.custom_copy,
                                  'Brand GitHub': args.brand_copy})

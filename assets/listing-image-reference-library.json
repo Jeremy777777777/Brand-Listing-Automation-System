@@ -1,11 +1,12 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "library": "LISTING_IMAGE_REFERENCE_LIBRARY",
   "catalogDate": "2026-12-10",
   "lookupOrder": [
     "designCategory",
     "formFactor",
-    "targetSlot"
+    "targetSlot",
+    "brandPreference"
   ],
   "driveRoot": "https://drive.google.com/drive/folders/1e-Ort0hBf0fb3IQOrlCMoyvuBDd3Un4Q",
   "driveIndex": "https://docs.google.com/spreadsheets/d/1kLrvpKyQnSODbkmOX-5gw078tTi7cFv41DaZCeTSBcU/edit",
@@ -16,6 +17,11 @@
       "formFactorFolders": {
         "desktop": "https://drive.google.com/drive/folders/1EeCdAvmFAJm-vBpIGJSemFbO3R--o8ff",
         "laptop": "https://drive.google.com/drive/folders/1Knl-ZN1KtpB2toFIBruCmLMGTTnIG0-w"
+      },
+      "sourceBrandFolders": {
+        "laptop": {
+          "dell": "https://drive.google.com/drive/folders/1jz5bvHtnlBVUsls6GMq_XBFu9-VV7GiC"
+        }
       }
     },
     "gaming": {
@@ -50,7 +56,11 @@
       "storedBytes": 481205,
       "width": 1491,
       "height": 1104,
-      "formFactor": "laptop"
+      "formFactor": "laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ]
     },
     {
       "id": "B0HC5H52VJ-02",
@@ -75,7 +85,11 @@
       "storedBytes": 519812,
       "width": 1500,
       "height": 1500,
-      "formFactor": "laptop"
+      "formFactor": "laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ]
     },
     {
       "id": "B0HC5H52VJ-03",
@@ -100,7 +114,11 @@
       "storedBytes": 647870,
       "width": 1500,
       "height": 1500,
-      "formFactor": "laptop"
+      "formFactor": "laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ]
     },
     {
       "id": "B0HC5H52VJ-04",
@@ -127,7 +145,11 @@
       "storedBytes": 572390,
       "width": 1500,
       "height": 1500,
-      "formFactor": "laptop"
+      "formFactor": "laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ]
     },
     {
       "id": "B0HC5H52VJ-05",
@@ -152,7 +174,11 @@
       "storedBytes": 448068,
       "width": 1500,
       "height": 1415,
-      "formFactor": "laptop"
+      "formFactor": "laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ]
     },
     {
       "id": "B0HC5H52VJ-06",
@@ -178,7 +204,11 @@
       "storedBytes": 437817,
       "width": 1500,
       "height": 1500,
-      "formFactor": "laptop"
+      "formFactor": "laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ]
     },
     {
       "id": "B0HC5H52VJ-07",
@@ -203,7 +233,11 @@
       "storedBytes": 365177,
       "width": 1500,
       "height": 1500,
-      "formFactor": "laptop"
+      "formFactor": "laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ]
     },
     {
       "id": "B0HC5H52VJ-08",
@@ -228,7 +262,11 @@
       "storedBytes": 523833,
       "width": 1500,
       "height": 1500,
-      "formFactor": "laptop"
+      "formFactor": "laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ]
     },
     {
       "id": "B0HQGTL229-01",
@@ -253,7 +291,11 @@
       "storedBytes": 282621,
       "width": 1186,
       "height": 738,
-      "formFactor": "laptop"
+      "formFactor": "laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ]
     },
     {
       "id": "B0HQGTL229-02",
@@ -279,7 +321,11 @@
       "storedBytes": 428751,
       "width": 1125,
       "height": 1500,
-      "formFactor": "laptop"
+      "formFactor": "laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ]
     },
     {
       "id": "B0HQGTL229-03",
@@ -304,7 +350,11 @@
       "storedBytes": 420952,
       "width": 1200,
       "height": 1404,
-      "formFactor": "laptop"
+      "formFactor": "laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ]
     },
     {
       "id": "B0HQGTL229-04",
@@ -331,7 +381,11 @@
       "storedBytes": 407206,
       "width": 1123,
       "height": 1500,
-      "formFactor": "laptop"
+      "formFactor": "laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ]
     },
     {
       "id": "B0HQGTL229-05",
@@ -356,7 +410,11 @@
       "storedBytes": 381238,
       "width": 1123,
       "height": 1500,
-      "formFactor": "laptop"
+      "formFactor": "laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ]
     },
     {
       "id": "B0HQGTL229-06",
@@ -381,7 +439,11 @@
       "storedBytes": 365769,
       "width": 1123,
       "height": 1500,
-      "formFactor": "laptop"
+      "formFactor": "laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ]
     },
     {
       "id": "B0HQGTL229-07",
@@ -406,7 +468,11 @@
       "storedBytes": 371049,
       "width": 1123,
       "height": 1500,
-      "formFactor": "laptop"
+      "formFactor": "laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ]
     },
     {
       "id": "B0HQGTL229-08",
@@ -431,7 +497,11 @@
       "storedBytes": 313734,
       "width": 1123,
       "height": 1500,
-      "formFactor": "laptop"
+      "formFactor": "laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ]
     },
     {
       "id": "B0HQGTL229-09",
@@ -456,7 +526,11 @@
       "storedBytes": 337439,
       "width": 1123,
       "height": 1500,
-      "formFactor": "laptop"
+      "formFactor": "laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ]
     }
   ],
   "formFactors": [

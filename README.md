@@ -99,7 +99,7 @@ The listing assistant sources the original product imagery during research. If a
 
 The decisions in this project control product scope, slot assignment, research, reviews, and delivery. The rules below carry over the applicable image-production standards and visual references from `create-custom-pc-listing`.
 
-Before styling a gallery, use the [shared image reference library](docs/listing-image-reference-library.md). Search Business or Gaming first, then desktop or laptop and the requested image slot. Rebuild the selected design with the target model's real images and confirmed factory specifications. Use the same guide to synchronize each library addition across Drive and both GitHub repositories.
+Before styling a gallery, use the [shared image reference library](docs/listing-image-reference-library.md). Search by Business or Gaming, desktop or laptop, and the requested image slot. For each target product, prioritize recommended brands and consider cross-brand design references. Rebuild the selected design with the target model's real images and confirmed factory specifications. Use the same guide to synchronize each library addition across Drive and both GitHub repositories.
 
 ### Main and Side Images
 
