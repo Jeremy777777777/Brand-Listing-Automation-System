@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" color="#102d43">
+  <title>OLED Display</title>
+  <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="7" y="11" width="50" height="38" rx="5"/><path d="M24 55h16m-8-6v6m0-36 2.6 7.4L42 29l-7.4 2.6L32 39l-2.6-7.4L22 29l7.4-2.6L32 19Z"/>
+  </g>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" color="#102d43">
+  <title>Processor</title>
+  <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="14" y="14" width="36" height="36" rx="5"/><rect x="24" y="24" width="16" height="16" rx="2"/><path d="M22 8v6m10-6v6m10-6v6m-20 36v6m10-6v6m10-6v6M8 22h6m-6 10h6m-6 10h6m36-20h6m-6 10h6m-6 10h6"/>
+  </g>
+</svg>

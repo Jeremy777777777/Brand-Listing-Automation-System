@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" color="#102d43">
+  <title>Ethernet</title>
+  <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 17h46v31H43v7H21v-7H9V17Zm7 8h32m-29 0v9m5-9v9m5-9v9m6-9v9m5-9v9m5-9v9"/>
+  </g>
+</svg>

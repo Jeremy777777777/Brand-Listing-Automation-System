@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" color="#102d43">
+  <title>Audio</title>
+  <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 35v-5a20 20 0 0 1 40 0v5M12 32h4a4 4 0 0 1 4 4v11a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V36a4 4 0 0 1 4-4Zm40 0h-4a4 4 0 0 0-4 4v11a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4V36a4 4 0 0 0-4-4Z"/>
+  </g>
+</svg>

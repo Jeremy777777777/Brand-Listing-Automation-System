@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" color="#102d43">
+  <title>Fixed Memory</title>
+  <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 18h39M5 18v25h22m-15 0v5m9-5v5m-8-24h8v10h-8zm14 0h7"/><rect x="34" y="32" width="24" height="20" rx="4"/><path d="M40 32v-5a6 6 0 0 1 12 0v5m-6 8v5"/>
+  </g>
+</svg>

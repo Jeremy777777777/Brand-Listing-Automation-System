@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" color="#102d43">
+  <title>Dual-Display Support</title>
+  <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="5" y="19" width="34" height="28" rx="4"/><rect x="25" y="10" width="34" height="28" rx="4"/><path d="M10 53h14m24-15v6m-8 0h16"/>
+  </g>
+</svg>

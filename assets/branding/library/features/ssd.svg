@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" color="#102d43">
+  <title>SSD Storage</title>
+  <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="7" y="15" width="50" height="34" rx="5"/><path d="M7 39h50m-43-6h10m-9-12h8m-8 22h2m5 0h2m20 0h5"/><rect x="31" y="21" width="16" height="12" rx="2"/>
+  </g>
+</svg>

@@ -1,0 +1,1055 @@
+{
+  "schemaVersion": 1,
+  "authorization": {
+    "status": "USER_CONFIRMED_BRAND_ASSETS_2026_10_29",
+    "scope": "Accurate catalog product marketing using existing hardware and software brand assets; direct user confirmation that brand authorization is resolved.",
+    "softwareEntitlementSeparate": true
+  },
+  "assets": [
+    {
+      "id": "amd-corporate-white",
+      "file": "amd-corporate-white.svg",
+      "brand": "AMD",
+      "identity": "AMD corporate",
+      "sourcePage": "https://www.amd.com/en/partner/browse-by-resource/marketing-materials.html",
+      "url": "https://www.amd.com/content/dam/code/images/header/amd-header-logo.svg",
+      "kind": "HARDWARE_BRAND",
+      "match": {
+        "cpuBrand": "AMD"
+      },
+      "path": "assets/branding/library/amd-corporate-white.svg",
+      "sha256": "637d36ef706c905033ec2de7023b78918bfd2c4e740ad108e2c34461fa17b820",
+      "byteLength": 924,
+      "contentType": "image/svg+xml",
+      "retrievedAtUtc": "2026-10-29T15:48:04.046Z",
+      "authorization": "USER_CONFIRMED_BRAND_ASSETS_2026_10_29",
+      "status": "AVAILABLE_ORIGINAL"
+    },
+    {
+      "id": "intel-core-ultra-7",
+      "file": "intel-core-ultra-7.png",
+      "brand": "Intel",
+      "identity": "Core Ultra 7",
+      "sourcePage": "https://www.intel.com/content/www/us/en/newsroom/news/intel-announces-major-brand-update-upcoming-meteor-lake-launch.html",
+      "url": "https://www.intel.com/content/dam/www/central-libraries/us/en/images/2023-09/core-ultra-7-badge-highrez.png",
+      "kind": "CPU_FAMILY_BADGE",
+      "match": {
+        "cpuBrand": "Intel",
+        "cpuFamily": "Core Ultra",
+        "cpuTier": "7"
+      },
+      "path": "assets/branding/library/intel-core-ultra-7.png",
+      "sha256": "7c6c8a23ec52d4cca1497ad82c4d1bbd4f82c6feaa1b2ba4bbfeff89646be86e",
+      "byteLength": 241781,
+      "contentType": "image/png",
+      "retrievedAtUtc": "2026-10-29T15:48:04.193Z",
+      "authorization": "USER_CONFIRMED_BRAND_ASSETS_2026_10_29",
+      "status": "AVAILABLE_ORIGINAL"
+    },
+    {
+      "id": "windows-11-official",
+      "file": "windows-11-official.png",
+      "brand": "Microsoft",
+      "identity": "Windows 11",
+      "sourcePage": "https://news.microsoft.com/june-24-2021/",
+      "url": "https://msftstories.thesourcemediaassets.com/sites/612/2021/06/Windows-11-Logo-1000x404.png",
+      "kind": "OS_IDENTITY",
+      "match": {
+        "osFamily": "Windows 11"
+      },
+      "path": "assets/branding/library/windows-11-official.png",
+      "sha256": "6cbe028e90bbeb2758c8f43592f1fbe9354b13d484655ea8025f75f0abe7b5b8",
+      "byteLength": 78969,
+      "contentType": "image/png",
+      "retrievedAtUtc": "2026-10-29T15:48:04.235Z",
+      "authorization": "USER_CONFIRMED_BRAND_ASSETS_2026_10_29",
+      "status": "AVAILABLE_ORIGINAL"
+    },
+    {
+      "id": "microsoft-word-fy26",
+      "file": "microsoft-word-fy26.svg",
+      "brand": "Microsoft",
+      "identity": "Word FY26",
+      "sourcePage": "https://www.microsoft.com/en-us/microsoft-365",
+      "url": "https://www.microsoft.com/content/dam/microsoft/bade/images/icons/en-us/m365-app-icons-fy26/Word-Icon-FY26.svg",
+      "kind": "SOFTWARE_IDENTITY",
+      "match": {
+        "software": "Word",
+        "entitlementRequired": true
+      },
+      "status": "LIBRARY_ONLY_REQUIRES_PRODUCT_ENTITLEMENT",
+      "path": "assets/branding/library/microsoft-word-fy26.svg",
+      "sha256": "02bf3ae7245c5f4288e5135a31aa27c458e39ae431dc93d2d8847e5a7c123fdf",
+      "byteLength": 3867,
+      "contentType": "image/svg+xml",
+      "retrievedAtUtc": "2026-10-29T15:48:03.970Z",
+      "authorization": "USER_CONFIRMED_BRAND_ASSETS_2026_10_29"
+    },
+    {
+      "id": "microsoft-excel-fy26",
+      "file": "microsoft-excel-fy26.svg",
+      "brand": "Microsoft",
+      "identity": "Excel FY26",
+      "sourcePage": "https://www.microsoft.com/en-us/microsoft-365",
+      "url": "https://www.microsoft.com/content/dam/microsoft/bade/images/icons/en-us/m365-app-icons-fy26/Excel-Icon-FY26.svg",
+      "kind": "SOFTWARE_IDENTITY",
+      "match": {
+        "software": "Excel",
+        "entitlementRequired": true
+      },
+      "status": "LIBRARY_ONLY_REQUIRES_PRODUCT_ENTITLEMENT",
+      "path": "assets/branding/library/microsoft-excel-fy26.svg",
+      "sha256": "ff01cdad545c6f1c0bff371c1f1758ad228174520c718c679bd454f6b4fcacf8",
+      "byteLength": 4928,
+      "contentType": "image/svg+xml",
+      "retrievedAtUtc": "2026-10-29T15:48:04.079Z",
+      "authorization": "USER_CONFIRMED_BRAND_ASSETS_2026_10_29"
+    },
+    {
+      "id": "microsoft-powerpoint-fy26",
+      "file": "microsoft-powerpoint-fy26.svg",
+      "brand": "Microsoft",
+      "identity": "PowerPoint FY26",
+      "sourcePage": "https://www.microsoft.com/en-us/microsoft-365",
+      "url": "https://www.microsoft.com/content/dam/microsoft/bade/images/icons/en-us/m365-app-icons-fy26/PowerPoint-Icon-FY26.svg",
+      "kind": "SOFTWARE_IDENTITY",
+      "match": {
+        "software": "PowerPoint",
+        "entitlementRequired": true
+      },
+      "status": "LIBRARY_ONLY_REQUIRES_PRODUCT_ENTITLEMENT",
+      "path": "assets/branding/library/microsoft-powerpoint-fy26.svg",
+      "sha256": "9bdf04481c14b24f419bad93903daff9884ad5a4b957a77241ddc0294ce5b423",
+      "byteLength": 6088,
+      "contentType": "image/svg+xml",
+      "retrievedAtUtc": "2026-10-29T15:48:04.193Z",
+      "authorization": "USER_CONFIRMED_BRAND_ASSETS_2026_10_29"
+    },
+    {
+      "id": "microsoft-onenote-fy26",
+      "file": "microsoft-onenote-fy26.svg",
+      "brand": "Microsoft",
+      "identity": "OneNote FY26",
+      "sourcePage": "https://www.microsoft.com/en-us/microsoft-365",
+      "url": "https://www.microsoft.com/content/dam/microsoft/bade/images/icons/en-us/m365-app-icons-fy26/OneNote-Icon-FY26.svg",
+      "kind": "SOFTWARE_IDENTITY",
+      "match": {
+        "software": "OneNote",
+        "entitlementRequired": true
+      },
+      "status": "LIBRARY_ONLY_REQUIRES_PRODUCT_ENTITLEMENT",
+      "path": "assets/branding/library/microsoft-onenote-fy26.svg",
+      "sha256": "81b19719c18dd2889f19aacc2238139d819f97653d0582a9638f107cf7a2e491",
+      "byteLength": 3472,
+      "contentType": "image/svg+xml",
+      "retrievedAtUtc": "2026-10-29T15:48:04.106Z",
+      "authorization": "USER_CONFIRMED_BRAND_ASSETS_2026_10_29"
+    },
+    {
+      "id": "microsoft-copilot-fy26",
+      "file": "microsoft-copilot-fy26.svg",
+      "brand": "Microsoft",
+      "identity": "Microsoft 365 Copilot FY26",
+      "sourcePage": "https://www.microsoft.com/en-us/microsoft-365",
+      "url": "https://www.microsoft.com/content/dam/microsoft/bade/images/icons/en-us/m365-app-icons-fy26/Copilot-Icon-FY26.svg",
+      "kind": "SOFTWARE_IDENTITY",
+      "match": {
+        "software": "Microsoft 365 Copilot",
+        "entitlementRequired": true
+      },
+      "status": "LIBRARY_ONLY_REQUIRES_PRODUCT_ENTITLEMENT",
+      "path": "assets/branding/library/microsoft-copilot-fy26.svg",
+      "sha256": "f16fdf8123d9dc4597561bfc62cebf5bc43262a1301d9acd470c4914e6dd1e1f",
+      "byteLength": 2849,
+      "contentType": "image/svg+xml",
+      "retrievedAtUtc": "2026-10-29T15:48:04.086Z",
+      "authorization": "USER_CONFIRMED_BRAND_ASSETS_2026_10_29"
+    },
+    {
+      "id": "windows-11-pro-approved-lockup",
+      "path": "assets/branding/windows-11-pro-lockup.png",
+      "identity": "Windows 11 Pro lockup",
+      "purpose": "LOCKUP",
+      "brand": "Microsoft",
+      "kind": "OS_IDENTITY",
+      "match": {
+        "osEdition": "Windows 11 Pro"
+      },
+      "sha256": "3a70dbe456a1c2478d46fa0105b3e89b0097854be78fbc0bd4c1888e019a5586",
+      "byteLength": 254440,
+      "contentType": "image/png",
+      "status": "AVAILABLE_APPROVED_MASTER",
+      "authorization": "USER_CONFIRMED_BRAND_ASSETS_2026_10_29",
+      "provenanceReference": "Existing approved catalog Windows 11 Pro master; retained original bytes, no invented official download URL."
+    },
+    {
+      "id": "windows-11-pro-approved-package",
+      "path": "assets/branding/windows-11-pro-package.png",
+      "identity": "Windows 11 Pro graphic package",
+      "purpose": "GRAPHIC_PACKAGE",
+      "brand": "Microsoft",
+      "kind": "OS_IDENTITY",
+      "match": {
+        "osEdition": "Windows 11 Pro"
+      },
+      "sha256": "6f9dc54bdbf084ebe11fb06ec85d610de8ebf766d4ead7781ff5898d6e5c7380",
+      "byteLength": 834157,
+      "contentType": "image/png",
+      "status": "AVAILABLE_APPROVED_MASTER",
+      "authorization": "USER_CONFIRMED_BRAND_ASSETS_2026_10_29",
+      "provenanceReference": "Existing approved catalog Windows 11 Pro master; retained original bytes, no invented official download URL."
+    },
+    {
+      "id": "nvidia-corporate-horizontal",
+      "file": "nvidia-corporate-horizontal.svg",
+      "brand": "NVIDIA",
+      "identity": "NVIDIA corporate",
+      "sourcePage": "https://www.nvidia.com/en-us/about-nvidia/legal-info/logo-brand-usage/",
+      "url": "https://www.nvidia.com/content/nvidiaGDC/us/en_US/about-nvidia/legal-info/logo-brand-usage/_jcr_content/root/responsivegrid/nv_container_392921705/nv_container_412055486/nv_image.coreimg.svg/1776076920317/nvidia-logo-horz.svg",
+      "kind": "HARDWARE_BRAND",
+      "match": {
+        "gpuBrand": "NVIDIA"
+      },
+      "path": "assets/branding/library/nvidia-corporate-horizontal.svg",
+      "sha256": "4325ea0c4078941bce84b2b1c6f045c3daf36de44cfc4c89ac5c49186f4874e8",
+      "byteLength": 2783,
+      "contentType": "image/svg+xml",
+      "retrievedAtUtc": "2026-10-29T21:18:47.653Z",
+      "authorization": "USER_CONFIRMED_BRAND_ASSETS_2026_10_29",
+      "status": "AVAILABLE_ORIGINAL"
+    },
+    {
+      "id": "amd-ryzen-ai",
+      "file": "amd-ryzen-ai-logo.png",
+      "brand": "AMD",
+      "identity": "AMD Ryzen AI",
+      "kind": "CPU_FAMILY_BADGE",
+      "sourcePage": "https://ryzen-ai.com/en/",
+      "url": "https://ryzen-ai.com/assets/logo-large-BofMBsQZ.png",
+      "match": {
+        "cpuBrand": "AMD",
+        "cpuFamily": "Ryzen AI"
+      },
+      "path": "assets/branding/library/amd-ryzen-ai-logo.png",
+      "retrievedOn": "2026-12-10",
+      "contentType": "image/png",
+      "authorization": "USER_CONFIRMED_COMMERCIAL_USE_2026_12_10",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 3115,
+      "sha256": "f54aadfe4e39f49aaa17f81046073d5beb83f528e2c4a328f96c7c918bdd4e90",
+      "contrast": "White artwork for dark backgrounds."
+    },
+    {
+      "id": "amd-ryzen-ai-7",
+      "file": "amd-ryzen-ai-7.svg",
+      "brand": "AMD",
+      "identity": "AMD Ryzen AI 7",
+      "kind": "CPU_FAMILY_BADGE",
+      "sourcePage": "https://www.amd.com/en/products/processors/ai-pc-portfolio-leadership.html",
+      "url": "https://www.amd.com/content/dam/amd/en/images/logos/products/242761389-A_AMD_Ryzen_AI_7_Badge_RGB.svg",
+      "match": {
+        "cpuBrand": "AMD",
+        "cpuFamily": "Ryzen AI",
+        "cpuTier": "7"
+      },
+      "path": "assets/branding/library/amd-ryzen-ai-7.svg",
+      "retrievedOn": "2026-12-10",
+      "contentType": "image/svg+xml",
+      "authorization": "USER_CONFIRMED_COMMERCIAL_USE_2026_12_10",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 4044,
+      "sha256": "2242431f178400e09d52e01b7eb41b2ccb80718b79296a2d69bfefd70abd0690"
+    },
+    {
+      "id": "amd-ryzen-ai-max-plus",
+      "file": "amd-ryzen-ai-max-plus.png",
+      "brand": "AMD",
+      "identity": "AMD Ryzen AI Max+",
+      "kind": "CPU_FAMILY_BADGE",
+      "sourcePage": "https://www.amd.com/en/products/processors/ai-pc-portfolio-leadership.html",
+      "url": "https://www.amd.com/content/dam/amd/en/images/logos/products/242861895-A_AMD_Ryzen_AI_MAX_plus_badge.png",
+      "match": {
+        "cpuBrand": "AMD",
+        "cpuFamily": "Ryzen AI Max+"
+      },
+      "path": "assets/branding/library/amd-ryzen-ai-max-plus.png",
+      "retrievedOn": "2026-12-10",
+      "contentType": "image/png",
+      "authorization": "USER_CONFIRMED_COMMERCIAL_USE_2026_12_10",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 187327,
+      "sha256": "0b16cca9f5ef0b949e5b8040870a4a3bd7e8388403091cd6965073893b60b023"
+    },
+    {
+      "id": "amd-ryzen-ai-pro",
+      "file": "amd-ryzen-ai-pro.svg",
+      "brand": "AMD",
+      "identity": "AMD Ryzen AI PRO",
+      "kind": "CPU_FAMILY_BADGE",
+      "sourcePage": "https://www.amd.com/en/products/processors/ai-pc-portfolio-leadership.html",
+      "url": "https://www.amd.com/content/dam/amd/en/images/logos/products/242470462-A_AMD_Ryzen_AI_PRO_Family_Badge.svg",
+      "match": {
+        "cpuBrand": "AMD",
+        "cpuFamily": "Ryzen AI PRO"
+      },
+      "path": "assets/branding/library/amd-ryzen-ai-pro.svg",
+      "retrievedOn": "2026-12-10",
+      "contentType": "image/svg+xml",
+      "authorization": "USER_CONFIRMED_COMMERCIAL_USE_2026_12_10",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 4493,
+      "sha256": "1750185da6b777e7d85668762c725a371790287cc671075855e92bb4a89eb2d7"
+    },
+    {
+      "id": "amd-ryzen-ai-9",
+      "file": "amd-ryzen-ai-9-hp.png",
+      "brand": "AMD",
+      "identity": "AMD Ryzen AI 9",
+      "kind": "CPU_FAMILY_BADGE",
+      "sourcePage": "https://files.bbystatic.com/j0eOQKOZ0NGs6hnaprGg0A%3D%3D/59b9a8ac-ce21-4263-8c48-e56f1ce26255.pdf#page=1",
+      "url": "https://files.bbystatic.com/j0eOQKOZ0NGs6hnaprGg0A%3D%3D/59b9a8ac-ce21-4263-8c48-e56f1ce26255.pdf",
+      "match": {
+        "cpuBrand": "AMD",
+        "cpuFamily": "Ryzen AI",
+        "cpuTier": "9"
+      },
+      "path": "assets/branding/library/amd-ryzen-ai-9-hp.png",
+      "retrievedOn": "2026-12-10",
+      "contentType": "image/png",
+      "authorization": "USER_CONFIRMED_COMMERCIAL_USE_2026_12_10",
+      "status": "AVAILABLE_DERIVATIVE",
+      "byteLength": 10845,
+      "sha256": "97315a5692970ced23b86a7fcfa139697f0228d295091648d7b955bccc7da500",
+      "provenanceReference": "Left badge only from the HP 16-cc0033dx product sheet, page 1. Rendered in RGB at 220 dpi and cropped to the complete individual badge.",
+      "sourceSha256": "09abf2c04174ba2d7c28e1de0b7ece35e7758ca28fd32beab436d283d8ce4b7e"
+    },
+    {
+      "id": "amd-radeon-graphics",
+      "file": "amd-radeon-graphics-hp.png",
+      "brand": "AMD",
+      "identity": "AMD Radeon Graphics",
+      "kind": "GPU_FAMILY_BADGE",
+      "sourcePage": "https://files.bbystatic.com/j0eOQKOZ0NGs6hnaprGg0A%3D%3D/59b9a8ac-ce21-4263-8c48-e56f1ce26255.pdf#page=1",
+      "url": "https://files.bbystatic.com/j0eOQKOZ0NGs6hnaprGg0A%3D%3D/59b9a8ac-ce21-4263-8c48-e56f1ce26255.pdf",
+      "match": {
+        "gpuBrand": "AMD",
+        "gpuFamily": "Radeon Graphics"
+      },
+      "path": "assets/branding/library/amd-radeon-graphics-hp.png",
+      "retrievedOn": "2026-12-10",
+      "contentType": "image/png",
+      "authorization": "USER_CONFIRMED_COMMERCIAL_USE_2026_12_10",
+      "status": "AVAILABLE_DERIVATIVE",
+      "byteLength": 10717,
+      "sha256": "515ea02abbe0fe82a38b2eb56d4cf09196ced9a27151c5bd9d45e26cabdb802a",
+      "provenanceReference": "Right badge only from the HP 16-cc0033dx product sheet, page 1. Rendered in RGB at 220 dpi and cropped to the complete individual badge.",
+      "sourceSha256": "09abf2c04174ba2d7c28e1de0b7ece35e7758ca28fd32beab436d283d8ce4b7e"
+    },
+    {
+      "id": "amd-ryzen-ai-9-465-radeon-880m",
+      "file": "amd-ryzen-ai-9-radeon-hp.png",
+      "brand": "AMD",
+      "identity": "AMD Ryzen AI 9 and Radeon Graphics",
+      "kind": "CPU_GPU_BADGE",
+      "sourcePage": "https://files.bbystatic.com/j0eOQKOZ0NGs6hnaprGg0A%3D%3D/59b9a8ac-ce21-4263-8c48-e56f1ce26255.pdf#page=1",
+      "url": "https://files.bbystatic.com/j0eOQKOZ0NGs6hnaprGg0A%3D%3D/59b9a8ac-ce21-4263-8c48-e56f1ce26255.pdf",
+      "match": {
+        "cpuBrand": "AMD",
+        "cpuModel": "Ryzen AI 9 465",
+        "gpuBrand": "AMD",
+        "gpuModel": "Radeon 880M"
+      },
+      "path": "assets/branding/library/amd-ryzen-ai-9-radeon-hp.png",
+      "retrievedOn": "2026-12-10",
+      "contentType": "image/png",
+      "authorization": "USER_CONFIRMED_COMMERCIAL_USE_2026_12_10",
+      "status": "AVAILABLE_DERIVATIVE",
+      "byteLength": 29884,
+      "sha256": "09aa1507ded1bbc5a880acff5973d9b8aabb1ba441239b1774a9f2cef3f2213f",
+      "provenanceReference": "Complete side-by-side badge from the HP 16-cc0033dx product sheet, page 1. Rendered in RGB at 220 dpi and cropped at (424, 2200) to 246 by 111 pixels. Model numbers are stated in the product sheet and are not printed on the badge.",
+      "sourceSha256": "09abf2c04174ba2d7c28e1de0b7ece35e7758ca28fd32beab436d283d8ce4b7e"
+    },
+    {
+      "id": "intel-core-ultra-5-series-3",
+      "file": "intel-core-ultra-5-series-3.png",
+      "brand": "Intel",
+      "identity": "Intel Core Ultra 5 Series 3",
+      "kind": "CPU_FAMILY_BADGE",
+      "sourcePage": "https://www.intel.com/content/www/us/en/products/sku/245718/intel-core-ultra-5-processor-332-12m-cache-up-to-4-40-ghz/specifications.html",
+      "url": "https://intelcorp.scene7.com/is/image/intelcorp/core-ultra-5-badge-rgb%3A1080-1080?dpr=off&fmt=png8-alpha&ts=1784114267307",
+      "match": {
+        "cpuBrand": "Intel",
+        "cpuFamily": "Core Ultra",
+        "cpuTier": "5",
+        "cpuSeries": "3"
+      },
+      "path": "assets/branding/library/intel-core-ultra-5-series-3.png",
+      "retrievedOn": "2026-12-10",
+      "contentType": "image/png",
+      "authorization": "USER_CONFIRMED_COMMERCIAL_USE_2026_12_10",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 283622,
+      "sha256": "caa97783af58874b31d7d2095236dabb689c7cdf2fa29414ab84f25d11aeec28"
+    },
+    {
+      "id": "intel-core-ultra-9-series-1-2",
+      "file": "intel-core-ultra-9-series-1-2.png",
+      "brand": "Intel",
+      "identity": "Intel Core Ultra 9, applicable to series 1 and 2",
+      "kind": "CPU_FAMILY_BADGE",
+      "sourcePage": "https://www.intel.com/content/www/us/en/products/sku/241747/intel-core-ultra-9-processor-285h-24m-cache-up-to-5-40-ghz/ordering.html",
+      "url": "https://intelcorp.scene7.com/is/image/intelcorp/core-ultra-9-badge-highrez%3A1080-1080?dpr=off&fmt=png8-alpha&ts=1784114267307",
+      "match": {
+        "cpuBrand": "Intel",
+        "cpuFamily": "Core Ultra",
+        "cpuTier": "9",
+        "cpuSeries": [
+          "1",
+          "2"
+        ]
+      },
+      "path": "assets/branding/library/intel-core-ultra-9-series-1-2.png",
+      "retrievedOn": "2026-12-10",
+      "contentType": "image/png",
+      "authorization": "USER_CONFIRMED_COMMERCIAL_USE_2026_12_10",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 303515,
+      "sha256": "3133fd1960496c6532640c15df64cde392f3524a38e830c7f37003486960255f"
+    },
+    {
+      "id": "intel-arc-graphics",
+      "file": "intel-arc-graphics.png",
+      "brand": "Intel",
+      "identity": "Intel Arc Graphics",
+      "kind": "GPU_FAMILY_BADGE",
+      "sourcePage": "https://www.intel.com/content/www/us/en/gaming/serious-gaming.html",
+      "url": "https://intelcorp.scene7.com/is/image/intelcorp/arc-graphics-badge%3A360-360?dpr=off&fmt=png8-alpha&ts=1784303376248",
+      "match": {
+        "gpuBrand": "Intel",
+        "gpuFamily": "Arc"
+      },
+      "path": "assets/branding/library/intel-arc-graphics.png",
+      "retrievedOn": "2026-12-10",
+      "contentType": "image/png",
+      "authorization": "USER_CONFIRMED_COMMERCIAL_USE_2026_12_10",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 42609,
+      "sha256": "1839db44f42dabeede160f6a675989ae11fd79202989f70c01206f68d01edf63"
+    },
+    {
+      "id": "nvidia-geforce-rtx",
+      "file": "nvidia-geforce-rtx.png",
+      "brand": "NVIDIA",
+      "identity": "NVIDIA GeForce RTX",
+      "kind": "GPU_FAMILY_BADGE",
+      "sourcePage": "https://nvidianews.nvidia.com/file/geforcertx-logo-wht296273?action=",
+      "url": "https://nvidianews.nvidia.com/_gallery/get_file/?file_id=692f50423d6332b451bbc5cd",
+      "match": {
+        "gpuBrand": "NVIDIA",
+        "gpuFamily": "GeForce RTX"
+      },
+      "path": "assets/branding/library/nvidia-geforce-rtx.png",
+      "retrievedOn": "2026-12-10",
+      "contentType": "image/png",
+      "authorization": "USER_CONFIRMED_COMMERCIAL_USE_2026_12_10",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 63680,
+      "sha256": "8f587fb15bd0c1bc93ba3eb49c0163898717c5313b207a46c0cb3f5440506aa1",
+      "contrast": "Original artwork includes white margin."
+    },
+    {
+      "id": "feature-flip-360",
+      "path": "assets/branding/library/features/flip-360.svg",
+      "brand": "Original workflow artwork",
+      "identity": "360° Flip",
+      "kind": "FEATURE_ICON",
+      "category": "Display and form",
+      "match": {
+        "feature": "flip-360"
+      },
+      "provenanceReference": "Original vector artwork for the 2026-12-10 shared PC listing asset library.",
+      "createdOn": "2026-12-10",
+      "contentType": "image/svg+xml",
+      "authorization": "ORIGINAL_WORKFLOW_ARTWORK",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 345,
+      "sha256": "3ace50eaff7f6cbf92c87a2b35e21fd9b7e1deac7ab19f8174adfae1b8b495ee"
+    },
+    {
+      "id": "feature-touchscreen",
+      "path": "assets/branding/library/features/touchscreen.svg",
+      "brand": "Original workflow artwork",
+      "identity": "Touchscreen",
+      "kind": "FEATURE_ICON",
+      "category": "Display and form",
+      "match": {
+        "feature": "touchscreen"
+      },
+      "provenanceReference": "Original vector artwork for the 2026-12-10 shared PC listing asset library.",
+      "createdOn": "2026-12-10",
+      "contentType": "image/svg+xml",
+      "authorization": "ORIGINAL_WORKFLOW_ARTWORK",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 424,
+      "sha256": "0acb2b1f96b2c79da64b1afbfea07b99f7ad2ed01c823cddeddb4942b76443d3"
+    },
+    {
+      "id": "feature-pen-input",
+      "path": "assets/branding/library/features/pen-input.svg",
+      "brand": "Original workflow artwork",
+      "identity": "Pen Input",
+      "kind": "FEATURE_ICON",
+      "category": "Display and form",
+      "match": {
+        "feature": "pen-input"
+      },
+      "provenanceReference": "Original vector artwork for the 2026-12-10 shared PC listing asset library.",
+      "createdOn": "2026-12-10",
+      "contentType": "image/svg+xml",
+      "authorization": "ORIGINAL_WORKFLOW_ARTWORK",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 359,
+      "sha256": "b43c8d875bd76566e2b514fdf3a123aafd3279693b27b13aa0d332eafe95b79d"
+    },
+    {
+      "id": "feature-oled-display",
+      "path": "assets/branding/library/features/oled-display.svg",
+      "brand": "Original workflow artwork",
+      "identity": "OLED Display",
+      "kind": "FEATURE_ICON",
+      "category": "Display and form",
+      "match": {
+        "feature": "oled-display"
+      },
+      "provenanceReference": "Original vector artwork for the 2026-12-10 shared PC listing asset library.",
+      "createdOn": "2026-12-10",
+      "contentType": "image/svg+xml",
+      "authorization": "ORIGINAL_WORKFLOW_ARTWORK",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 385,
+      "sha256": "61a31303635e0f740858b9d1a3fdc74cd551921657a4c66d30577ed257b053a6"
+    },
+    {
+      "id": "feature-high-refresh-display",
+      "path": "assets/branding/library/features/high-refresh-display.svg",
+      "brand": "Original workflow artwork",
+      "identity": "Refresh Rate",
+      "kind": "FEATURE_ICON",
+      "category": "Display and form",
+      "match": {
+        "feature": "high-refresh-display"
+      },
+      "provenanceReference": "Original vector artwork for the 2026-12-10 shared PC listing asset library.",
+      "createdOn": "2026-12-10",
+      "contentType": "image/svg+xml",
+      "authorization": "ORIGINAL_WORKFLOW_ARTWORK",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 392,
+      "sha256": "854db04eecb4f3a6b599936f4676f2a9e3b18073a688a2ceb39c1ef3d275db36"
+    },
+    {
+      "id": "feature-high-resolution-display",
+      "path": "assets/branding/library/features/high-resolution-display.svg",
+      "brand": "Original workflow artwork",
+      "identity": "Display Resolution",
+      "kind": "FEATURE_ICON",
+      "category": "Display and form",
+      "match": {
+        "feature": "high-resolution-display"
+      },
+      "provenanceReference": "Original vector artwork for the 2026-12-10 shared PC listing asset library.",
+      "createdOn": "2026-12-10",
+      "contentType": "image/svg+xml",
+      "authorization": "ORIGINAL_WORKFLOW_ARTWORK",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 368,
+      "sha256": "995ff57fa6e0b2ca33f6e508d91bae527a569f107723f24d29769f6abf1831ef"
+    },
+    {
+      "id": "feature-dual-display",
+      "path": "assets/branding/library/features/dual-display.svg",
+      "brand": "Original workflow artwork",
+      "identity": "Dual-Display Support",
+      "kind": "FEATURE_ICON",
+      "category": "Display and form",
+      "match": {
+        "feature": "dual-display"
+      },
+      "provenanceReference": "Original vector artwork for the 2026-12-10 shared PC listing asset library.",
+      "createdOn": "2026-12-10",
+      "contentType": "image/svg+xml",
+      "authorization": "ORIGINAL_WORKFLOW_ARTWORK",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 389,
+      "sha256": "74b946f986397c02756e8265b1a1556f76e2262a3366d8d04265af76cb77809a"
+    },
+    {
+      "id": "feature-lightweight",
+      "path": "assets/branding/library/features/lightweight.svg",
+      "brand": "Original workflow artwork",
+      "identity": "Weight",
+      "kind": "FEATURE_ICON",
+      "category": "Display and form",
+      "match": {
+        "feature": "lightweight"
+      },
+      "provenanceReference": "Original vector artwork for the 2026-12-10 shared PC listing asset library.",
+      "createdOn": "2026-12-10",
+      "contentType": "image/svg+xml",
+      "authorization": "ORIGINAL_WORKFLOW_ARTWORK",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 322,
+      "sha256": "7aeac872aece03616f6c9bf4f72d0bd76a9206dbd15f01bec0334eaa19ec8a2e"
+    },
+    {
+      "id": "feature-backlit-keyboard",
+      "path": "assets/branding/library/features/backlit-keyboard.svg",
+      "brand": "Original workflow artwork",
+      "identity": "Backlit Keyboard",
+      "kind": "FEATURE_ICON",
+      "category": "Input and privacy",
+      "match": {
+        "feature": "backlit-keyboard"
+      },
+      "provenanceReference": "Original vector artwork for the 2026-12-10 shared PC listing asset library.",
+      "createdOn": "2026-12-10",
+      "contentType": "image/svg+xml",
+      "authorization": "ORIGINAL_WORKFLOW_ARTWORK",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 409,
+      "sha256": "97991d333ed70e4ff69899b0324de4c4c49a7942a8980695a0ca1abe33d4a428"
+    },
+    {
+      "id": "feature-numeric-keypad",
+      "path": "assets/branding/library/features/numeric-keypad.svg",
+      "brand": "Original workflow artwork",
+      "identity": "Numeric Keypad",
+      "kind": "FEATURE_ICON",
+      "category": "Input and privacy",
+      "match": {
+        "feature": "numeric-keypad"
+      },
+      "provenanceReference": "Original vector artwork for the 2026-12-10 shared PC listing asset library.",
+      "createdOn": "2026-12-10",
+      "contentType": "image/svg+xml",
+      "authorization": "ORIGINAL_WORKFLOW_ARTWORK",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 382,
+      "sha256": "733fc51a5c2d2c8779c9dea6b3d4abeed9b32a8a07b97cf274ae64a0cbfcf0a4"
+    },
+    {
+      "id": "feature-precision-touchpad",
+      "path": "assets/branding/library/features/precision-touchpad.svg",
+      "brand": "Original workflow artwork",
+      "identity": "Precision Touchpad",
+      "kind": "FEATURE_ICON",
+      "category": "Input and privacy",
+      "match": {
+        "feature": "precision-touchpad"
+      },
+      "provenanceReference": "Original vector artwork for the 2026-12-10 shared PC listing asset library.",
+      "createdOn": "2026-12-10",
+      "contentType": "image/svg+xml",
+      "authorization": "ORIGINAL_WORKFLOW_ARTWORK",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 351,
+      "sha256": "d27fe57bbbd2aaba93767adaa76a83db3bbe7856568264787731c09cc658a2ce"
+    },
+    {
+      "id": "feature-webcam",
+      "path": "assets/branding/library/features/webcam.svg",
+      "brand": "Original workflow artwork",
+      "identity": "Webcam",
+      "kind": "FEATURE_ICON",
+      "category": "Input and privacy",
+      "match": {
+        "feature": "webcam"
+      },
+      "provenanceReference": "Original vector artwork for the 2026-12-10 shared PC listing asset library.",
+      "createdOn": "2026-12-10",
+      "contentType": "image/svg+xml",
+      "authorization": "ORIGINAL_WORKFLOW_ARTWORK",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 357,
+      "sha256": "968ca21e336fe2670a966072aef92da3f8d6c9d091cb1949484ff513c555b440"
+    },
+    {
+      "id": "feature-privacy-shutter",
+      "path": "assets/branding/library/features/privacy-shutter.svg",
+      "brand": "Original workflow artwork",
+      "identity": "Camera Privacy Shutter",
+      "kind": "FEATURE_ICON",
+      "category": "Input and privacy",
+      "match": {
+        "feature": "privacy-shutter"
+      },
+      "provenanceReference": "Original vector artwork for the 2026-12-10 shared PC listing asset library.",
+      "createdOn": "2026-12-10",
+      "contentType": "image/svg+xml",
+      "authorization": "ORIGINAL_WORKFLOW_ARTWORK",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 417,
+      "sha256": "0fb625a4ce13d520b72ca835d0a20bd2728d73086da2655a1d374811fd6cc204"
+    },
+    {
+      "id": "feature-fingerprint-reader",
+      "path": "assets/branding/library/features/fingerprint-reader.svg",
+      "brand": "Original workflow artwork",
+      "identity": "Fingerprint Reader",
+      "kind": "FEATURE_ICON",
+      "category": "Input and privacy",
+      "match": {
+        "feature": "fingerprint-reader"
+      },
+      "provenanceReference": "Original vector artwork for the 2026-12-10 shared PC listing asset library.",
+      "createdOn": "2026-12-10",
+      "contentType": "image/svg+xml",
+      "authorization": "ORIGINAL_WORKFLOW_ARTWORK",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 397,
+      "sha256": "f39a804699b86df7a971dec8b95ef4860d89d01c843bffd877e1273a452d026d"
+    },
+    {
+      "id": "feature-mic-mute",
+      "path": "assets/branding/library/features/mic-mute.svg",
+      "brand": "Original workflow artwork",
+      "identity": "Microphone Mute",
+      "kind": "FEATURE_ICON",
+      "category": "Input and privacy",
+      "match": {
+        "feature": "mic-mute"
+      },
+      "provenanceReference": "Original vector artwork for the 2026-12-10 shared PC listing asset library.",
+      "createdOn": "2026-12-10",
+      "contentType": "image/svg+xml",
+      "authorization": "ORIGINAL_WORKFLOW_ARTWORK",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 340,
+      "sha256": "21076ef8048739154a9e5a72581f6ca2eb759db01c96620f1b18b6d978f964eb"
+    },
+    {
+      "id": "feature-processor",
+      "path": "assets/branding/library/features/processor.svg",
+      "brand": "Original workflow artwork",
+      "identity": "Processor",
+      "kind": "FEATURE_ICON",
+      "category": "Performance and storage",
+      "match": {
+        "feature": "processor"
+      },
+      "provenanceReference": "Original vector artwork for the 2026-12-10 shared PC listing asset library.",
+      "createdOn": "2026-12-10",
+      "contentType": "image/svg+xml",
+      "authorization": "ORIGINAL_WORKFLOW_ARTWORK",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 445,
+      "sha256": "7ca1ff8353e3732b7e5f8db2e936769f0bba3caaf5277e971210510503527975"
+    },
+    {
+      "id": "feature-graphics",
+      "path": "assets/branding/library/features/graphics.svg",
+      "brand": "Original workflow artwork",
+      "identity": "Graphics",
+      "kind": "FEATURE_ICON",
+      "category": "Performance and storage",
+      "match": {
+        "feature": "graphics"
+      },
+      "provenanceReference": "Original vector artwork for the 2026-12-10 shared PC listing asset library.",
+      "createdOn": "2026-12-10",
+      "contentType": "image/svg+xml",
+      "authorization": "ORIGINAL_WORKFLOW_ARTWORK",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 438,
+      "sha256": "12f8c70b95d9a6e60a99ed462c4d83e47e50dde90050f5cb5e8bb981f7d733f8"
+    },
+    {
+      "id": "feature-npu",
+      "path": "assets/branding/library/features/npu.svg",
+      "brand": "Original workflow artwork",
+      "identity": "AI Accelerator",
+      "kind": "FEATURE_ICON",
+      "category": "Performance and storage",
+      "match": {
+        "feature": "npu"
+      },
+      "provenanceReference": "Original vector artwork for the 2026-12-10 shared PC listing asset library.",
+      "createdOn": "2026-12-10",
+      "contentType": "image/svg+xml",
+      "authorization": "ORIGINAL_WORKFLOW_ARTWORK",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 456,
+      "sha256": "5b2f34662a19c8984cc39005e39a8e9cdc7b71f303b945740603b7a3c04a1c17"
+    },
+    {
+      "id": "feature-memory",
+      "path": "assets/branding/library/features/memory.svg",
+      "brand": "Original workflow artwork",
+      "identity": "Memory",
+      "kind": "FEATURE_ICON",
+      "category": "Performance and storage",
+      "match": {
+        "feature": "memory"
+      },
+      "provenanceReference": "Original vector artwork for the 2026-12-10 shared PC listing asset library.",
+      "createdOn": "2026-12-10",
+      "contentType": "image/svg+xml",
+      "authorization": "ORIGINAL_WORKFLOW_ARTWORK",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 454,
+      "sha256": "1c8f897957ccbc19b233481e23a9429f44b33c98604d849740b71b2250ec63ac"
+    },
+    {
+      "id": "feature-fixed-memory",
+      "path": "assets/branding/library/features/fixed-memory.svg",
+      "brand": "Original workflow artwork",
+      "identity": "Fixed Memory",
+      "kind": "FEATURE_ICON",
+      "category": "Performance and storage",
+      "match": {
+        "feature": "fixed-memory"
+      },
+      "provenanceReference": "Original vector artwork for the 2026-12-10 shared PC listing asset library.",
+      "createdOn": "2026-12-10",
+      "contentType": "image/svg+xml",
+      "authorization": "ORIGINAL_WORKFLOW_ARTWORK",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 406,
+      "sha256": "2b301a72a8664362e7086afddf81a9d34b6ff9b3f88a269d16aab732bdf5388d"
+    },
+    {
+      "id": "feature-ssd",
+      "path": "assets/branding/library/features/ssd.svg",
+      "brand": "Original workflow artwork",
+      "identity": "SSD Storage",
+      "kind": "FEATURE_ICON",
+      "category": "Performance and storage",
+      "match": {
+        "feature": "ssd"
+      },
+      "provenanceReference": "Original vector artwork for the 2026-12-10 shared PC listing asset library.",
+      "createdOn": "2026-12-10",
+      "contentType": "image/svg+xml",
+      "authorization": "ORIGINAL_WORKFLOW_ARTWORK",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 401,
+      "sha256": "92e0014a8a6dd168dde976456ce2da476ae535cdcb2192650ee588fd11783a7e"
+    },
+    {
+      "id": "feature-storage-options",
+      "path": "assets/branding/library/features/storage-options.svg",
+      "brand": "Original workflow artwork",
+      "identity": "SSD Options",
+      "kind": "FEATURE_ICON",
+      "category": "Performance and storage",
+      "match": {
+        "feature": "storage-options"
+      },
+      "provenanceReference": "Original vector artwork for the 2026-12-10 shared PC listing asset library.",
+      "createdOn": "2026-12-10",
+      "contentType": "image/svg+xml",
+      "authorization": "ORIGINAL_WORKFLOW_ARTWORK",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 456,
+      "sha256": "55d38771a432cb3ff60f41ff7a1d400f065f5f60bcdce96ff8a2f90eb1e9d540"
+    },
+    {
+      "id": "feature-battery",
+      "path": "assets/branding/library/features/battery.svg",
+      "brand": "Original workflow artwork",
+      "identity": "Battery",
+      "kind": "FEATURE_ICON",
+      "category": "Power and connectivity",
+      "match": {
+        "feature": "battery"
+      },
+      "provenanceReference": "Original vector artwork for the 2026-12-10 shared PC listing asset library.",
+      "createdOn": "2026-12-10",
+      "contentType": "image/svg+xml",
+      "authorization": "ORIGINAL_WORKFLOW_ARTWORK",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 374,
+      "sha256": "2246d04d4c11516a14f5093f2d7ad25aa34cf3574d4a43c802647cf5b3018fc6"
+    },
+    {
+      "id": "feature-fast-charging",
+      "path": "assets/branding/library/features/fast-charging.svg",
+      "brand": "Original workflow artwork",
+      "identity": "Fast Charging",
+      "kind": "FEATURE_ICON",
+      "category": "Power and connectivity",
+      "match": {
+        "feature": "fast-charging"
+      },
+      "provenanceReference": "Original vector artwork for the 2026-12-10 shared PC listing asset library.",
+      "createdOn": "2026-12-10",
+      "contentType": "image/svg+xml",
+      "authorization": "ORIGINAL_WORKFLOW_ARTWORK",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 383,
+      "sha256": "8b686f0740e0a899ee16f91598b82be52557b8a1de5e25db7e38985f84a3dc07"
+    },
+    {
+      "id": "feature-wifi",
+      "path": "assets/branding/library/features/wifi.svg",
+      "brand": "Original workflow artwork",
+      "identity": "Wi-Fi",
+      "kind": "FEATURE_ICON",
+      "category": "Power and connectivity",
+      "match": {
+        "feature": "wifi"
+      },
+      "provenanceReference": "Original vector artwork for the 2026-12-10 shared PC listing asset library.",
+      "createdOn": "2026-12-10",
+      "contentType": "image/svg+xml",
+      "authorization": "ORIGINAL_WORKFLOW_ARTWORK",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 367,
+      "sha256": "09950d6d48b9e1502983275d1552d8f804520fe63e87e7b1d897a66ea05ed871"
+    },
+    {
+      "id": "feature-wireless-device-pairing",
+      "path": "assets/branding/library/features/wireless-device-pairing.svg",
+      "brand": "Original workflow artwork",
+      "identity": "Bluetooth",
+      "kind": "FEATURE_ICON",
+      "category": "Power and connectivity",
+      "match": {
+        "feature": "wireless-device-pairing"
+      },
+      "provenanceReference": "Original vector artwork for the 2026-12-10 shared PC listing asset library.",
+      "createdOn": "2026-12-10",
+      "contentType": "image/svg+xml",
+      "authorization": "ORIGINAL_WORKFLOW_ARTWORK",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 418,
+      "sha256": "38da1fe1be7817247d9b7753e78ee850123e1853904edbf1efbe8208e0ccf1f4"
+    },
+    {
+      "id": "feature-usb-c",
+      "path": "assets/branding/library/features/usb-c.svg",
+      "brand": "Original workflow artwork",
+      "identity": "USB-C",
+      "kind": "FEATURE_ICON",
+      "category": "Ports",
+      "match": {
+        "feature": "usb-c"
+      },
+      "provenanceReference": "Original vector artwork for the 2026-12-10 shared PC listing asset library.",
+      "createdOn": "2026-12-10",
+      "contentType": "image/svg+xml",
+      "authorization": "ORIGINAL_WORKFLOW_ARTWORK",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 335,
+      "sha256": "b1d1564203b1f6777aaf45bd559342ec9013d18eff62415f2c50563a8f6402b3"
+    },
+    {
+      "id": "feature-usb-a",
+      "path": "assets/branding/library/features/usb-a.svg",
+      "brand": "Original workflow artwork",
+      "identity": "USB-A",
+      "kind": "FEATURE_ICON",
+      "category": "Ports",
+      "match": {
+        "feature": "usb-a"
+      },
+      "provenanceReference": "Original vector artwork for the 2026-12-10 shared PC listing asset library.",
+      "createdOn": "2026-12-10",
+      "contentType": "image/svg+xml",
+      "authorization": "ORIGINAL_WORKFLOW_ARTWORK",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 333,
+      "sha256": "2d8a56a376a4c486d0d207e0891af645a065edeb979f3769d0f44a42ef61b83f"
+    },
+    {
+      "id": "feature-hdmi",
+      "path": "assets/branding/library/features/hdmi.svg",
+      "brand": "Original workflow artwork",
+      "identity": "HDMI",
+      "kind": "FEATURE_ICON",
+      "category": "Ports",
+      "match": {
+        "feature": "hdmi"
+      },
+      "provenanceReference": "Original vector artwork for the 2026-12-10 shared PC listing asset library.",
+      "createdOn": "2026-12-10",
+      "contentType": "image/svg+xml",
+      "authorization": "ORIGINAL_WORKFLOW_ARTWORK",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 305,
+      "sha256": "6fe1c622735b47308af9b93519476996fb1cbb17167af4bab836530a89b515cb"
+    },
+    {
+      "id": "feature-displayport",
+      "path": "assets/branding/library/features/displayport.svg",
+      "brand": "Original workflow artwork",
+      "identity": "DisplayPort",
+      "kind": "FEATURE_ICON",
+      "category": "Ports",
+      "match": {
+        "feature": "displayport"
+      },
+      "provenanceReference": "Original vector artwork for the 2026-12-10 shared PC listing asset library.",
+      "createdOn": "2026-12-10",
+      "contentType": "image/svg+xml",
+      "authorization": "ORIGINAL_WORKFLOW_ARTWORK",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 306,
+      "sha256": "c54e9056bdefeef613db81f61e9b9a468629f1679501bb3bfcccb805e3d53f83"
+    },
+    {
+      "id": "feature-ethernet",
+      "path": "assets/branding/library/features/ethernet.svg",
+      "brand": "Original workflow artwork",
+      "identity": "Ethernet",
+      "kind": "FEATURE_ICON",
+      "category": "Ports",
+      "match": {
+        "feature": "ethernet"
+      },
+      "provenanceReference": "Original vector artwork for the 2026-12-10 shared PC listing asset library.",
+      "createdOn": "2026-12-10",
+      "contentType": "image/svg+xml",
+      "authorization": "ORIGINAL_WORKFLOW_ARTWORK",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 324,
+      "sha256": "1a5f1ce1a62d218146afd13f8e5cc8aa36005882619ff86a6631f1371acbbf40"
+    },
+    {
+      "id": "feature-sd-card",
+      "path": "assets/branding/library/features/sd-card.svg",
+      "brand": "Original workflow artwork",
+      "identity": "Card Reader",
+      "kind": "FEATURE_ICON",
+      "category": "Ports",
+      "match": {
+        "feature": "sd-card"
+      },
+      "provenanceReference": "Original vector artwork for the 2026-12-10 shared PC listing asset library.",
+      "createdOn": "2026-12-10",
+      "contentType": "image/svg+xml",
+      "authorization": "ORIGINAL_WORKFLOW_ARTWORK",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 359,
+      "sha256": "58268e2e97d8dce1ff70aa36d1eca2f7bf319c331d795adce3645c767bd4f477"
+    },
+    {
+      "id": "feature-audio",
+      "path": "assets/branding/library/features/audio.svg",
+      "brand": "Original workflow artwork",
+      "identity": "Audio",
+      "kind": "FEATURE_ICON",
+      "category": "Ports",
+      "match": {
+        "feature": "audio"
+      },
+      "provenanceReference": "Original vector artwork for the 2026-12-10 shared PC listing asset library.",
+      "createdOn": "2026-12-10",
+      "contentType": "image/svg+xml",
+      "authorization": "ORIGINAL_WORKFLOW_ARTWORK",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 423,
+      "sha256": "1581cf4b330f815258842057724ffff7f24c31282a7416586aaf8924f03a0a53"
+    }
+  ]
+}

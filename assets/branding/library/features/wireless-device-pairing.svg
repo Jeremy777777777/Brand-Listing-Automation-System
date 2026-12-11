@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" color="#102d43">
+  <title>Bluetooth</title>
+  <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="5" y="24" width="17" height="24" rx="3"/><rect x="42" y="20" width="17" height="27" rx="3"/><path d="M25 21a10 10 0 0 1 14 0m-11 6a6 6 0 0 1 8 0m-5 6h2m-23 9h7m30-1h7"/>
+  </g>
+</svg>

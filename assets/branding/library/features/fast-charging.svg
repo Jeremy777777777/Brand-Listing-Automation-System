@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" color="#102d43">
+  <title>Fast Charging</title>
+  <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 10H14a5 5 0 0 0-5 5v32a5 5 0 0 0 5 5h12m18 0h6a5 5 0 0 0 5-5V15a5 5 0 0 0-5-5H39m-12-4h10M24 32l14-17-3 13h9L29 46l3-14h-8Z"/>
+  </g>
+</svg>

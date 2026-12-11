@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 144 127.7">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: url(#linear-gradient);
+      }
+
+      .cls-1, .cls-2, .cls-3 {
+        stroke-width: 0px;
+      }
+
+      .cls-2 {
+        fill: url(#linear-gradient-2);
+      }
+
+      .cls-3 {
+        fill: #fff;
+      }
+    </style>
+    <linearGradient id="linear-gradient" x1="-1.7" y1="2" x2="145.7" y2="125.7" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d34f1d"/>
+      <stop offset=".1" stop-color="#d4501d"/>
+      <stop offset=".2" stop-color="#db551e"/>
+      <stop offset=".2" stop-color="#e75d20"/>
+      <stop offset=".2" stop-color="#f26522"/>
+      <stop offset=".3" stop-color="#f26722"/>
+      <stop offset=".4" stop-color="#f37125"/>
+      <stop offset=".4" stop-color="#f5812b"/>
+      <stop offset=".5" stop-color="#f89732"/>
+      <stop offset=".5" stop-color="#faa737"/>
+      <stop offset=".7" stop-color="#f26522"/>
+      <stop offset=".8" stop-color="#ec6121"/>
+      <stop offset=".9" stop-color="#de561e"/>
+      <stop offset="1" stop-color="#d34f1d"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-2" x1="1.5" y1="4.8" x2="142.4" y2="123" gradientUnits="userSpaceOnUse">
+      <stop offset=".2" stop-color="#000"/>
+      <stop offset=".3" stop-color="#0a0a0a"/>
+      <stop offset=".5" stop-color="#262625"/>
+      <stop offset=".5" stop-color="#3b3b3a"/>
+      <stop offset=".6" stop-color="#2b2b2a"/>
+      <stop offset=".7" stop-color="#131313"/>
+      <stop offset=".8" stop-color="#050504"/>
+      <stop offset=".9" stop-color="#000"/>
+    </linearGradient>
+  </defs>
+  <g>
+    <rect class="cls-1" width="144" height="127.7"/>
+    <rect class="cls-2" x="3" y="3" width="137.9" height="121.7"/>
+    <g>
+      <g>
+        <g>
+          <g>
+            <path class="cls-3" d="M38.2,47.9h-5.6s-1.7-4.1-1.7-4.1h-9.3s-1.5,4.1-1.5,4.1h-5.5s8.4-20.7,8.4-20.7h6s9.2,20.7,9.2,20.7ZM26.1,32.2l-3,8h6.4s-3.3-8-3.3-8Z"/>
+            <path class="cls-3" d="M58.4,27.2h4.5v20.7h-5.2v-12.9l-5.6,6.5h-.8s-5.6-6.5-5.6-6.5v12.9h-5.2v-20.7h4.5s6.7,7.7,6.7,7.7l6.7-7.7Z"/>
+            <path class="cls-3" d="M75.9,27.2c7.6,0,11.4,4.7,11.4,10.4s-3.8,10.3-12,10.3h-8.6v-20.7h9.1ZM72,44.1h3.4c5.2,0,6.7-3.5,6.7-6.6s-1.9-6.6-6.8-6.6h-3.3s0,13.1,0,13.1Z"/>
+          </g>
+          <g>
+            <polygon class="cls-3" points="108.3 32.1 97.7 32.1 91.1 25.6 114.8 25.6 114.8 49.3 108.3 42.8 108.3 32.1"/>
+            <polygon class="cls-3" points="97.6 42.8 97.6 33.4 90.9 40.1 90.9 49.5 100.3 49.5 107 42.8 97.6 42.8"/>
+          </g>
+        </g>
+        <g>
+          <polygon class="cls-3" points="50 61.2 60.1 61.2 50 69.9 50 72.8 64.5 72.8 64.5 69.9 54.4 69.9 64.5 61.2 64.5 58.3 50 58.3 50 61.2"/>
+          <polygon class="cls-3" points="39.4 64 35.2 58.3 31.6 58.3 37.9 67 37.9 72.8 40.8 72.8 40.8 67 47.1 58.3 43.5 58.3 39.4 64"/>
+          <g>
+            <rect class="cls-3" x="68.6" y="58.3" width="14.5" height="2.9"/>
+            <polygon class="cls-3" points="68.6 64.1 68.6 72.8 83.1 72.8 83.1 69.9 71.5 69.9 71.5 67 83.1 67 83.1 64.1 68.6 64.1"/>
+          </g>
+          <path class="cls-3" d="M17.5,67h5.4s3.3,5.8,3.3,5.8h3.3s-3.3-5.8-3.3-5.8h0c1.6,0,2.9-1.3,2.9-2.9v-2.9c0-1.6-1.3-2.9-2.9-2.9h-11.6s0,2.9,0,2.9h11.4c.1,0,.2,0,.2.2v2.5c0,.1,0,.2-.2.2h-11.4s0,2.9,0,2.9v5.8h2.9s0-5.8,0-5.8Z"/>
+          <polygon class="cls-3" points="99.1 58.3 99.1 68.4 90.4 58.3 87.5 58.3 87.5 72.8 90.4 72.8 90.4 62.7 99 72.8 102 72.8 102 58.3 99.1 58.3"/>
+        </g>
+      </g>
+      <g>
+        <path class="cls-3" d="M123.9,72.8l-2.3-4.8h-7.3l-2.3,4.8h-1.8l6.9-14.5h1.6l6.9,14.5h-1.8ZM115.1,66.3h5.7l-2.9-6-2.9,6Z"/>
+        <path class="cls-3" d="M127.7,58.3h1.6v14.5h-1.6v-14.5Z"/>
+      </g>
+    </g>
+  </g>
+  <polygon class="cls-3" points="113.3 97.2 113.3 100.3 125.4 100.3 116.5 113.1 120.4 113.1 129.3 100.3 129.3 100.3 129.3 97.2 113.3 97.2"/>
+</svg>

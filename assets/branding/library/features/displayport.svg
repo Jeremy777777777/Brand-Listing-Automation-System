@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" color="#102d43">
+  <title>DisplayPort</title>
+  <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 19h48v18l-9 9H8V19Z"/><path d="M15 28h34m-26 7h26"/>
+  </g>
+</svg>

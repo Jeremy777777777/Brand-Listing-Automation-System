@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" color="#102d43">
+  <title>Pen Input</title>
+  <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 47H13a5 5 0 0 1-5-5V16a5 5 0 0 1 5-5h26M24 54h13"/><path d="m33 43 3-10L52 17l7 7-16 16-10 3ZM47 22l7 7"/>
+  </g>
+</svg>

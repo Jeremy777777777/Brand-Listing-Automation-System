@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" color="#102d43">
+  <title>Backlit Keyboard</title>
+  <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="5" y="26" width="54" height="27" rx="5"/><path d="m19 18-4-6m17 3V7m13 11 4-6M13 34h4m6 0h4m6 0h4m6 0h4m4 0h1M13 41h4m6 0h4m6 0h4m6 0h4m4 0h1m-29 5h18"/>
+  </g>
+</svg>

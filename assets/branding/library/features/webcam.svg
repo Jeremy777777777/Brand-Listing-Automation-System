@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" color="#102d43">
+  <title>Webcam</title>
+  <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="10" y="16" width="44" height="31" rx="7"/><circle cx="32" cy="31.5" r="8"/><path d="M44 23h2M24 54h16m-8-7v7"/>
+  </g>
+</svg>

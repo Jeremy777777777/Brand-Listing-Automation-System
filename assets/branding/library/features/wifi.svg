@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" color="#102d43">
+  <title>Wi-Fi</title>
+  <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 24a39 39 0 0 1 50 0m-43 9a28 28 0 0 1 36 0m-28 8a15 15 0 0 1 20 0"/><circle cx="32" cy="49" r="2" fill="currentColor"/>
+  </g>
+</svg>

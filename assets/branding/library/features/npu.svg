@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" color="#102d43">
+  <title>AI Accelerator</title>
+  <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="14" y="14" width="36" height="36" rx="5"/><path d="M24 8v6m8-6v6m8-6v6M24 50v6m8-6v6m8-6v6M8 24h6m-6 8h6m-6 8h6m36-16h6m-6 8h6m-6 8h6m-24-20 2.4 9.6L44 32l-9.6 2.4L32 44l-2.4-9.6L20 32l9.6-2.4L32 20Z"/>
+  </g>
+</svg>

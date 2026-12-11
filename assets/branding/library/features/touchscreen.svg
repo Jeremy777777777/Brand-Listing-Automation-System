@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" color="#102d43">
+  <title>Touchscreen</title>
+  <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 45H12a5 5 0 0 1-5-5V15a5 5 0 0 1 5-5h40a5 5 0 0 1 5 5v20"/><path d="M25 27a8 8 0 0 1 14-5M31 43V27a4 4 0 0 1 8 0v12l9 3a6 6 0 0 1 4 7l-2 7H37L24 46a4 4 0 0 1 5-6l2 3Z"/>
+  </g>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" color="#102d43">
+  <title>Display Resolution</title>
+  <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="6" y="10" width="52" height="40" rx="5"/><path d="M15 25v-6h6m22 0h6v6m0 10v6h-6m-22 0h-6v-6m9 21h16m-8-6v6"/>
+  </g>
+</svg>
