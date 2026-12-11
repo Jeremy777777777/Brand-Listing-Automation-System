@@ -4627,6 +4627,248 @@
       "storedBytes": 179359,
       "width": 1239,
       "height": 1211
+    },
+    {
+      "id": "B0HNSBKNG3-01",
+      "asin": "B0HNSBKNG3",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo ThinkPad X1 Carbon Gen 13 Aura Edition",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 1,
+      "targetSlots": [
+        "MAIN-ENHANCED-FRONT-CANDIDATE.png"
+      ],
+      "theme": "增强主图｜正面整机与屏幕规格",
+      "palette": "纯白、深蓝与碳黑",
+      "reuse": "白底托出正面整机，把关键规格放在屏幕内。画面中的系统包装及配件按目标机型核实。",
+      "imageUrl": "https://drive.google.com/file/d/1vhjZMrPU60GXLDKrTeBcR8d0I48Sq98O/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HNSBKNG3?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/819zzcuhCrL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "af428ae876aee7c16ac41d5cd733003ebce7cc81b1013db752eb96facf702b95",
+      "storedFilename": "B0HNSBKNG3-01.jpg",
+      "storedSha256": "af428ae876aee7c16ac41d5cd733003ebce7cc81b1013db752eb96facf702b95",
+      "storedBytes": 199823,
+      "width": 1500,
+      "height": 1406
+    },
+    {
+      "id": "B0HNSBKNG3-03",
+      "asin": "B0HNSBKNG3",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo ThinkPad X1 Carbon Gen 13 Aura Edition",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 3,
+      "targetSlots": [
+        "PT01.png",
+        "PT02.png"
+      ],
+      "theme": "处理器｜斜角整机和四项规格",
+      "palette": "暗红、碳黑与高对比白字",
+      "reuse": "斜角整机与处理器图形成两个焦点，底部四枚等距图标承接简短的性能指标。",
+      "imageUrl": "https://drive.google.com/file/d/1jMCX6UJuWL5AXRHr5QprhUMNy-5x9NHl/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HNSBKNG3?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/81l-5M+6w5L._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "56f0314630a080b451d38fe14198cf1a3e071a35fd9493e8aa87e3c536f2b1bd",
+      "storedFilename": "B0HNSBKNG3-03.jpg",
+      "storedSha256": "56f0314630a080b451d38fe14198cf1a3e071a35fd9493e8aa87e3c536f2b1bd",
+      "storedBytes": 189816,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HNSBKNG3-04",
+      "asin": "B0HNSBKNG3",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo ThinkPad X1 Carbon Gen 13 Aura Edition",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 4,
+      "targetSlots": [
+        "PT03.png"
+      ],
+      "theme": "配置总览｜仪表盘与规格矩阵",
+      "palette": "煤黑、深红细线和白色",
+      "reuse": "上方用整机和工作画面引入，下方将基础容量、屏幕和连接分层。外置与内置存储各自标明。",
+      "imageUrl": "https://drive.google.com/file/d/1CTbgezY0cPklFKKyDiQRRexzOhin9418/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HNSBKNG3?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/81cuSbvUQbL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "18ee244df1d1d8582e24f98c10bc473fadb4ac300b94e70eeaa702cdc7da1f46",
+      "storedFilename": "B0HNSBKNG3-04.jpg",
+      "storedSha256": "18ee244df1d1d8582e24f98c10bc473fadb4ac300b94e70eeaa702cdc7da1f46",
+      "storedBytes": 204112,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HNSBKNG3-05",
+      "asin": "B0HNSBKNG3",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo ThinkPad X1 Carbon Gen 13 Aura Edition",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 5,
+      "targetSlots": [
+        "PT04.png"
+      ],
+      "theme": "屏幕｜夜景前视与跨屏数字",
+      "palette": "深海蓝、碳黑和红色点缀",
+      "reuse": "用同宽的整机正面和屏幕画面突出色彩，跨屏大数字作主标题，底部对齐显示规格。",
+      "imageUrl": "https://drive.google.com/file/d/1LVatY3gmJGkdhbIZL--s1BuTi3PrP8qm/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HNSBKNG3?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/81eo+qLyEPL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "1c06f7e557612edb3b57f50a9387b7551b4662d370863f64bfd2e21fef7db310",
+      "storedFilename": "B0HNSBKNG3-05.jpg",
+      "storedSha256": "1c06f7e557612edb3b57f50a9387b7551b4662d370863f64bfd2e21fef7db310",
+      "storedBytes": 199695,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HNSBKNG3-06",
+      "asin": "B0HNSBKNG3",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo ThinkPad X1 Carbon Gen 13 Aura Edition",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 6,
+      "targetSlots": [
+        "PT06.png",
+        "PT07.png"
+      ],
+      "theme": "会议隐私｜实景与部件定位",
+      "palette": "自然木色、石墨黑和红色定位点",
+      "reuse": "用会议场景说明用途，把镜头、指纹和键盘标签指向对应位置，再用底栏组织连接特性。",
+      "imageUrl": "https://drive.google.com/file/d/10pwR7Khc4kPQpFq72F6VGCsP-SLZ-z9s/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HNSBKNG3?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/81rV861esgL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "b807cb86fccd1245c86361f944c0f2c14bf1a6c0dcbae9e023d8a0d3f09ced97",
+      "storedFilename": "B0HNSBKNG3-06.jpg",
+      "storedSha256": "b807cb86fccd1245c86361f944c0f2c14bf1a6c0dcbae9e023d8a0d3f09ced97",
+      "storedBytes": 196358,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HNSBKNG3-07",
+      "asin": "B0HNSBKNG3",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo ThinkPad X1 Carbon Gen 13 Aura Edition",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 7,
+      "targetSlots": [
+        "PT07.png"
+      ],
+      "theme": "软件体验｜夜间桌面与浮动窗口",
+      "palette": "暖琥珀、深蓝与彩色窗口",
+      "reuse": "让浮动窗口归纳具体办公任务，桌面和整机提供环境。系统功能与标识按目标配置匹配。",
+      "imageUrl": "https://drive.google.com/file/d/1rWRTiDr9iaKH-E_Rd2vgz5T6vfaVnjjI/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HNSBKNG3?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/81f0WR5fd8L._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "1dbd36200ccbabaf5307294b221ec35250bc1abb712d83455821c3b837b798bf",
+      "storedFilename": "B0HNSBKNG3-07.jpg",
+      "storedSha256": "1dbd36200ccbabaf5307294b221ec35250bc1abb712d83455821c3b837b798bf",
+      "storedBytes": 194770,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HNSBKNG3-08",
+      "asin": "B0HNSBKNG3",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo ThinkPad X1 Carbon Gen 13 Aura Edition",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 8,
+      "targetSlots": [
+        "PT06.png"
+      ],
+      "theme": "电池与充电｜暖桌面与夜景",
+      "palette": "暖木色、藏蓝和绿色提示",
+      "reuse": "以夜间工作桌为场景，左上用两条图标短句呈现已核实的电池和充电信息。",
+      "imageUrl": "https://drive.google.com/file/d/1DYTleduWt_oNH7eCVQNbbdrJZPU60P1V/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HNSBKNG3?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/81RDRNeIL3L._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "c7eb5335b6aee634286a80e395e8da52f27187dee5500d09b51c717198312079",
+      "storedFilename": "B0HNSBKNG3-08.jpg",
+      "storedSha256": "c7eb5335b6aee634286a80e395e8da52f27187dee5500d09b51c717198312079",
+      "storedBytes": 199714,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HNSBKNG3-09",
+      "asin": "B0HNSBKNG3",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo ThinkPad X1 Carbon Gen 13 Aura Edition",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 9,
+      "targetSlots": [
+        "PT08.png"
+      ],
+      "theme": "接口｜重量层级与双侧编号",
+      "palette": "碳黑、岩灰与红色编号",
+      "reuse": "上半部用轻薄姿态和数字定调，底部并排放左右实物侧面，以编号和垂线标出接口。",
+      "imageUrl": "https://drive.google.com/file/d/1is5UEzM9n5d4pZg4Ir_nDpE8nmrQJu3V/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HNSBKNG3?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/81iA6Jz2v4L._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "261947b8a50efc17411beefeafe9266a3f453c5f344ff4d68895aa06d3596190",
+      "storedFilename": "B0HNSBKNG3-09.jpg",
+      "storedSha256": "261947b8a50efc17411beefeafe9266a3f453c5f344ff4d68895aa06d3596190",
+      "storedBytes": 135717,
+      "width": 1500,
+      "height": 1500
     }
   ],
   "formFactors": [
