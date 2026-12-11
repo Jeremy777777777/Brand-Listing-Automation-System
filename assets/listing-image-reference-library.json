@@ -4081,6 +4081,278 @@
       "storedBytes": 152057,
       "width": 1195,
       "height": 1500
+    },
+    {
+      "id": "B0G1YTYDNB-01",
+      "asin": "B0G1YTYDNB",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo ThinkPad L16 Gen 2",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 1,
+      "targetSlots": [
+        "MAIN-ENHANCED-FRONT-CANDIDATE.png"
+      ],
+      "theme": "增强主图｜正面机身与深蓝屏幕",
+      "palette": "白底、石墨黑与深蓝",
+      "reuse": "以居中正面整机保留键盘和掌托，用冷蓝山景衬托屏幕，配件分置下方两侧。",
+      "imageUrl": "https://drive.google.com/file/d/1g8tEbb9e4kY7l1WYhRNRamzXSA_rUKDO/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0G1YTYDNB?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71Tb8EWEsuL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "294245a5e23cf2c7b589bd5a0a55e5e595bc0a91692742f1413bb4cbc6089a20",
+      "storedFilename": "B0G1YTYDNB-01.jpg",
+      "storedSha256": "294245a5e23cf2c7b589bd5a0a55e5e595bc0a91692742f1413bb4cbc6089a20",
+      "storedBytes": 191761,
+      "width": 1500,
+      "height": 1443
+    },
+    {
+      "id": "B0G1YTYDNB-02",
+      "asin": "B0G1YTYDNB",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo ThinkPad L16 Gen 2",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 2,
+      "targetSlots": [
+        "PT03.png"
+      ],
+      "theme": "信息总览｜正背视角与图标网格",
+      "palette": "浅灰、深黑与亮蓝",
+      "reuse": "用上方两个不同角度交代机身，下方整齐排列图标卡片，蓝色横带把两部分隔开。",
+      "imageUrl": "https://drive.google.com/file/d/1Wf5G-uM8EKuyM6u1UOrOQhq0-7T9H9t1/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0G1YTYDNB?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71IEvO4npOL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "77a6fc21bfe0480da0b1540c18bc4224e63e92f6f827512793b268b43867ff86",
+      "storedFilename": "B0G1YTYDNB-02.jpg",
+      "storedSha256": "77a6fc21bfe0480da0b1540c18bc4224e63e92f6f827512793b268b43867ff86",
+      "storedBytes": 186102,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0G1YTYDNB-03",
+      "asin": "B0G1YTYDNB",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo ThinkPad L16 Gen 2",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 3,
+      "targetSlots": [
+        "PT03.png"
+      ],
+      "theme": "芯片｜立体特写和左右信息栏",
+      "palette": "冰蓝、白色与深蓝字",
+      "reuse": "用斜向芯片和边缘蓝光作焦点，左右各留文字卡片，底部再横排一组图标。",
+      "imageUrl": "https://drive.google.com/file/d/1azu2G8Wl1C19HJhzKsZth6C77N64h1Ib/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0G1YTYDNB?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81Dnnyl887L._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "5308618ab573dca84cc441c17b7096d8a6328b6697702d818b007e16104eae94",
+      "storedFilename": "B0G1YTYDNB-03.jpg",
+      "storedSha256": "5308618ab573dca84cc441c17b7096d8a6328b6697702d818b007e16104eae94",
+      "storedBytes": 266562,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0G1YTYDNB-04",
+      "asin": "B0G1YTYDNB",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo ThinkPad L16 Gen 2",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 4,
+      "targetSlots": [
+        "PT01.png",
+        "PT04.png"
+      ],
+      "theme": "办公屏幕｜局部裁切与弧形留白",
+      "palette": "浅灰、蓝紫与日落橙",
+      "reuse": "让大幅屏幕从下方进入画面，弧形纹理衔接顶部留白，屏幕内用暖色横向画面吸引视线。",
+      "imageUrl": "https://drive.google.com/file/d/1wJDEm9f3B-FF6evG_81OyamrIg5v-yDq/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0G1YTYDNB?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71FrH+hp2iL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "48f10f66a12ba30a1c079c5a59ac0f2c3a9e39f80274db2c42106c5f7e8e2c74",
+      "storedFilename": "B0G1YTYDNB-04.jpg",
+      "storedSha256": "48f10f66a12ba30a1c079c5a59ac0f2c3a9e39f80274db2c42106c5f7e8e2c74",
+      "storedBytes": 225926,
+      "width": 1500,
+      "height": 1491
+    },
+    {
+      "id": "B0G1YTYDNB-05",
+      "asin": "B0G1YTYDNB",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo ThinkPad L16 Gen 2",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 5,
+      "targetSlots": [
+        "PT06.png"
+      ],
+      "theme": "手部操作｜斜侧整机与半透明卡片",
+      "palette": "冷灰、自然白与木色",
+      "reuse": "用自然桌面光呈现手部与键盘，右侧半透明卡片垂直排列，保留左侧屏幕的完整视觉焦点。",
+      "imageUrl": "https://drive.google.com/file/d/1p4tc13gFLy2UHXVo7VCJ2wae5gFq9cw0/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0G1YTYDNB?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/7144eaqnMZL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "1e4e14142f683ee542fcf33ba4b050b9f5ba816fa9c25df54f19c3e2394e7a78",
+      "storedFilename": "B0G1YTYDNB-05.jpg",
+      "storedSha256": "1e4e14142f683ee542fcf33ba4b050b9f5ba816fa9c25df54f19c3e2394e7a78",
+      "storedBytes": 221200,
+      "width": 1481,
+      "height": 1500
+    },
+    {
+      "id": "B0G1YTYDNB-06",
+      "asin": "B0G1YTYDNB",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo ThinkPad L16 Gen 2",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 6,
+      "targetSlots": [
+        "PT04.png"
+      ],
+      "theme": "触控｜正面整机与木桌暖光",
+      "palette": "浅木色、石墨灰与亮蓝",
+      "reuse": "以触屏手势引导视线，深色整机和冷蓝屏幕放在浅木桌面上，上方等距排图标。",
+      "imageUrl": "https://drive.google.com/file/d/1laXPbhNc4McCvf_eWrpbAI675yTdpkN7/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0G1YTYDNB?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71fZrcl-XEL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "cfb93070703d74b52cfd0f20b7b2bd754c1aed8bd41150d0d45c399b59fdebd3",
+      "storedFilename": "B0G1YTYDNB-06.jpg",
+      "storedSha256": "cfb93070703d74b52cfd0f20b7b2bd754c1aed8bd41150d0d45c399b59fdebd3",
+      "storedBytes": 156173,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0G1YTYDNB-07",
+      "asin": "B0G1YTYDNB",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo ThinkPad L16 Gen 2",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 7,
+      "targetSlots": [
+        "PT01.png",
+        "PT07.png"
+      ],
+      "theme": "双场景｜斜线分隔与明暗互补",
+      "palette": "中性灰、自然绿与紫色点缀",
+      "reuse": "沿斜线分割室内和户外画面，将文字放在两段较暗的留白里，保留人物和整机轮廓。",
+      "imageUrl": "https://drive.google.com/file/d/14Qh3zrh6wXi1pf4I6pTTK0jUBtc5j46A/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0G1YTYDNB?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71qMJIE8n5L._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "a3c0f8a7cb8e27544abff20c98a1986bfc0cda3a4c0eeb4e01c8d9990b384030",
+      "storedFilename": "B0G1YTYDNB-07.jpg",
+      "storedSha256": "a3c0f8a7cb8e27544abff20c98a1986bfc0cda3a4c0eeb4e01c8d9990b384030",
+      "storedBytes": 233586,
+      "width": 1500,
+      "height": 1443
+    },
+    {
+      "id": "B0G1YTYDNB-08",
+      "asin": "B0G1YTYDNB",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo ThinkPad L16 Gen 2",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 8,
+      "targetSlots": [
+        "PT02.png"
+      ],
+      "theme": "整机与细节｜弧形分区和双卡片",
+      "palette": "浅灰、石墨黑与蓝橙",
+      "reuse": "上方用三分之四整机搭配边缘细线，下方并列两张画面卡片，以弧形分隔两部分。",
+      "imageUrl": "https://drive.google.com/file/d/1p0e4hy65_21fyIc9VHMitFDL__c6SRX4/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0G1YTYDNB?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71KOi1sJk0L._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "2380b0dde2554c1ac8947fb07624b42b5304d1e51afd26fa10bc866aa716535c",
+      "storedFilename": "B0G1YTYDNB-08.jpg",
+      "storedSha256": "2380b0dde2554c1ac8947fb07624b42b5304d1e51afd26fa10bc866aa716535c",
+      "storedBytes": 194774,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0G1YTYDNB-09",
+      "asin": "B0G1YTYDNB",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo ThinkPad L16 Gen 2",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 9,
+      "targetSlots": [
+        "PT08.png"
+      ],
+      "theme": "接口｜双侧视与圆形编号",
+      "palette": "浅米白、石墨黑与淡灰线",
+      "reuse": "两条侧视轮廓上下对齐，细垂线连接圆形编号，底部用两列短图例收束。",
+      "imageUrl": "https://drive.google.com/file/d/1vJ20Zhr7jVXX3iis1jRDHxCLQIaf17Y2/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0G1YTYDNB?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/713C0rdISeL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "c6ba8cb05d43c3a8c1fec1c0dda183bf12a03475a4d144cb658b2c12ea755b88",
+      "storedFilename": "B0G1YTYDNB-09.jpg",
+      "storedSha256": "c6ba8cb05d43c3a8c1fec1c0dda183bf12a03475a4d144cb658b2c12ea755b88",
+      "storedBytes": 121565,
+      "width": 1500,
+      "height": 1500
     }
   ],
   "formFactors": [
