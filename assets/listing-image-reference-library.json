@@ -1780,6 +1780,519 @@
       "storedBytes": 160953,
       "width": 1467,
       "height": 1500
+    },
+    {
+      "id": "B0HKVQY4ZC-01",
+      "asin": "B0HKVQY4ZC",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo ThinkPad X1 Carbon Gen 14 Aura Edition",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 1,
+      "targetSlots": [
+        "MAIN-ENHANCED-FRONT-CANDIDATE.png"
+      ],
+      "theme": "增强主图｜正面与屏幕内信息",
+      "palette": "白底、石墨黑与冰蓝",
+      "reuse": "用正面构图同时露出整屏、键盘和掌托，屏幕内按优先级排布信息。以已核验配置和原创画面重做，软件权益单独核实。",
+      "imageUrl": "https://drive.google.com/file/d/1nDRuJJJHQAn8qiP_aZ6PBv3_RvnTshOi/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HKVQY4ZC?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/71OUQz79V1L._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "850992c1a5c3e7ecfad6e54cc2728a6b74776ceefaafc3291fefc341f9cf5f20",
+      "storedFilename": "B0HKVQY4ZC-01.jpg",
+      "storedSha256": "850992c1a5c3e7ecfad6e54cc2728a6b74776ceefaafc3291fefc341f9cf5f20",
+      "storedBytes": 194158,
+      "width": 1500,
+      "height": 1448
+    },
+    {
+      "id": "B0HKVQY4ZC-02",
+      "asin": "B0HKVQY4ZC",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo ThinkPad X1 Carbon Gen 14 Aura Edition",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 2,
+      "targetSlots": [
+        "PT03.png"
+      ],
+      "theme": "配置总览｜不等大网格",
+      "palette": "深海军蓝、靛紫与白字",
+      "reuse": "用大卡片给整机和屏幕规格留空间，用小卡片呈现内存、存储及连接等已核实卖点。按目标在售配置调整主次。",
+      "imageUrl": "https://drive.google.com/file/d/1uSQ7_Jyhpn6vNbHAXHM49Ll-apIbTGIL/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HKVQY4ZC?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/812eCQipn3L._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "fa3fb1a9eb611f7b0e8804c913eafdc2fa081e51ff541165ecbdc8a027b22d1b",
+      "storedFilename": "B0HKVQY4ZC-02.jpg",
+      "storedSha256": "fa3fb1a9eb611f7b0e8804c913eafdc2fa081e51ff541165ecbdc8a027b22d1b",
+      "storedBytes": 233805,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HKVQY4ZC-03",
+      "asin": "B0HKVQY4ZC",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo ThinkPad X1 Carbon Gen 14 Aura Edition",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 3,
+      "targetSlots": [
+        "PT03.png"
+      ],
+      "theme": "处理器｜芯片放大与参数排",
+      "palette": "黑底、电蓝光与白字",
+      "reuse": "把芯片渲染和整机分置两侧，底部横排少量关键参数。使用目标处理器的正确型号、标识与规格。",
+      "imageUrl": "https://drive.google.com/file/d/186ehhRHFcbVS_alhSicId6zxS_M4L3SQ/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HKVQY4ZC?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/81qeFRTJC0L._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "8badff8ef6597d53437e157f8a18b973b2ae3ec5c7c73a02fc92b6cd5a8d2a19",
+      "storedFilename": "B0HKVQY4ZC-03.jpg",
+      "storedSha256": "8badff8ef6597d53437e157f8a18b973b2ae3ec5c7c73a02fc92b6cd5a8d2a19",
+      "storedBytes": 284233,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HKVQY4ZC-04",
+      "asin": "B0HKVQY4ZC",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo ThinkPad X1 Carbon Gen 14 Aura Edition",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 4,
+      "targetSlots": [
+        "PT04.png"
+      ],
+      "theme": "屏幕｜规格图标与正背双视角",
+      "palette": "黑底、蓝紫光带",
+      "reuse": "上半部将已核实的屏幕参数转成短图标标签，下半部并列正背视角。参数与开合角度按具体机型重核。",
+      "imageUrl": "https://drive.google.com/file/d/1zD_IZGCcFqbCiBCtErHlbSJZ29sFt1Ir/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HKVQY4ZC?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/812k8pWt9oL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "4af5854310545a0933879b48c4030ca59ec23fa52a2183ecd1d7e494def19958",
+      "storedFilename": "B0HKVQY4ZC-04.jpg",
+      "storedSha256": "4af5854310545a0933879b48c4030ca59ec23fa52a2183ecd1d7e494def19958",
+      "storedBytes": 201426,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HKVQY4ZC-05",
+      "asin": "B0HKVQY4ZC",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo ThinkPad X1 Carbon Gen 14 Aura Edition",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 5,
+      "targetSlots": [
+        "PT01.png"
+      ],
+      "theme": "办公场景｜暖色桌面与底栏",
+      "palette": "暖棕桌面、石墨黑与白底",
+      "reuse": "用暖光桌面衬托深色机身，让整机成为焦点，再用底栏归纳核心卖点。按目标机型改写宣称及品牌标识。",
+      "imageUrl": "https://drive.google.com/file/d/19_DMyc5d-m74qsxxrztfTNcN3MGa8QWY/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HKVQY4ZC?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/81V6NlGO3AL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "b2bfd9ee0e2d521aa3c9900c7ae8a7fb683a1c4defec9bdce01a32784a432625",
+      "storedFilename": "B0HKVQY4ZC-05.jpg",
+      "storedSha256": "b2bfd9ee0e2d521aa3c9900c7ae8a7fb683a1c4defec9bdce01a32784a432625",
+      "storedBytes": 232013,
+      "width": 1500,
+      "height": 1472
+    },
+    {
+      "id": "B0HKVQY4ZC-06",
+      "asin": "B0HKVQY4ZC",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo ThinkPad X1 Carbon Gen 14 Aura Edition",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 6,
+      "targetSlots": [
+        "PT06.png",
+        "PT07.png"
+      ],
+      "theme": "摄像头与音频｜圆形放大窗",
+      "palette": "深蓝至紫色渐变",
+      "reuse": "以正面整机定位摄像头，用圆形放大窗展示边框细节。登录方式、隐私快门及音频能力按目标机型核实。",
+      "imageUrl": "https://drive.google.com/file/d/1wfCmkjoMTbbnNdKWg7wEET0keTJs4UK1/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HKVQY4ZC?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/71z6J-jHyAL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "f7726b7cffcfb547a42330c81678c9214170f90ca0b1ecb6664839b79c2adcc8",
+      "storedFilename": "B0HKVQY4ZC-06.jpg",
+      "storedSha256": "f7726b7cffcfb547a42330c81678c9214170f90ca0b1ecb6664839b79c2adcc8",
+      "storedBytes": 143380,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HKVQY4ZC-07",
+      "asin": "B0HKVQY4ZC",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo ThinkPad X1 Carbon Gen 14 Aura Edition",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 7,
+      "targetSlots": [
+        "PT06.png",
+        "PT07.png"
+      ],
+      "theme": "快捷键｜界面与实体按键特写",
+      "palette": "靛蓝、浅紫与白字",
+      "reuse": "将软件界面和实体按键局部并列，用两种尺度说明如何进入功能。软件、键位及可用功能按目标机型核实。",
+      "imageUrl": "https://drive.google.com/file/d/1Ndlrikt9zPtEXBdkVOaiUP4Hynifds3j/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HKVQY4ZC?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/81AcVIdnfQL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "fead4c2dd4cb3c854c8f56f07936252742d8ea2432e8b49e95422ed15812de4a",
+      "storedFilename": "B0HKVQY4ZC-07.jpg",
+      "storedSha256": "fead4c2dd4cb3c854c8f56f07936252742d8ea2432e8b49e95422ed15812de4a",
+      "storedBytes": 189434,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HKVQY4ZC-08",
+      "asin": "B0HKVQY4ZC",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo ThinkPad X1 Carbon Gen 14 Aura Edition",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 8,
+      "targetSlots": [
+        "PT08.png"
+      ],
+      "theme": "接口｜双侧视图与点线标注",
+      "palette": "深海军蓝、蓝紫渐变",
+      "reuse": "上下排列真实侧视轮廓，让圆点和短引线直接对应端口。标注仅采用目标机型已核实的位置、版本和数量。",
+      "imageUrl": "https://drive.google.com/file/d/1TnVexiX59nhaZ6WG7TJpQdHl6JsuhEWL/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HKVQY4ZC?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/71oCh0RcdxL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "6f84a73478a30857861e0206355ea79fec00a63d487e9055401dde3a6fb0fb59",
+      "storedFilename": "B0HKVQY4ZC-08.jpg",
+      "storedSha256": "6f84a73478a30857861e0206355ea79fec00a63d487e9055401dde3a6fb0fb59",
+      "storedBytes": 115373,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HKVQY4ZC-09",
+      "asin": "B0HKVQY4ZC",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo ThinkPad X1 Carbon Gen 14 Aura Edition",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 9,
+      "targetSlots": [
+        "PT07.png"
+      ],
+      "theme": "无线连接｜图标与斜侧整机",
+      "palette": "深蓝光带、冰蓝图标与红色点缀",
+      "reuse": "用整机作视觉中心，将 Wi-Fi 与蓝牙放在两侧独立图标中。屏幕内容保持在屏幕内，版本按目标配置重核。",
+      "imageUrl": "https://drive.google.com/file/d/1EVllIP_820on-QM88h2iawbV9494JL2R/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HKVQY4ZC?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/81HieQSDKUL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "4392d0ee677160cfe37cc6e1d05e4c2ae1a66ef578d74e3faeb239bf67f78042",
+      "storedFilename": "B0HKVQY4ZC-09.jpg",
+      "storedSha256": "4392d0ee677160cfe37cc6e1d05e4c2ae1a66ef578d74e3faeb239bf67f78042",
+      "storedBytes": 210693,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HPT48LZC-01",
+      "asin": "B0HPT48LZC",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo Yoga 7i 2-in-1 16-inch Touch Laptop (1 TB listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 1,
+      "targetSlots": [
+        "MAIN-ENHANCED-THREE-QUARTER-CANDIDATE.png"
+      ],
+      "theme": "增强主图｜帐篷模式与屏幕主视觉",
+      "palette": "白底、暖橙与青蓝",
+      "reuse": "以斜侧帐篷姿态交代屏幕和转轴，保留醒目的屏幕焦点。重做原创屏幕画面，外围配件与软件权益按在售配置核实。",
+      "imageUrl": "https://drive.google.com/file/d/1yGq4PV027f3bAmH-GOAPZ5yTl8IRCqRj/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HPT48LZC?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71ui9Hh3DJL._AC_SL1280_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "ea2957f7cb09e4ab9cdfef1a8a7b90bbb27ac652ab336fd034f7728f35323149",
+      "storedFilename": "B0HPT48LZC-01.jpg",
+      "storedSha256": "ea2957f7cb09e4ab9cdfef1a8a7b90bbb27ac652ab336fd034f7728f35323149",
+      "storedBytes": 135486,
+      "width": 1275,
+      "height": 840
+    },
+    {
+      "id": "B0HPT48LZC-02",
+      "asin": "B0HPT48LZC",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo Yoga 7i 2-in-1 16-inch Touch Laptop (1 TB listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 2,
+      "targetSlots": [
+        "PT04.png"
+      ],
+      "theme": "屏幕与触控｜水下场景和规格栏",
+      "palette": "海蓝、青绿与珊瑚橙",
+      "reuse": "用同色系环境衬托屏幕，再用独立底栏归纳尺寸、比例和亮度等参数。触控与具体屏幕规格按目标款核实。",
+      "imageUrl": "https://drive.google.com/file/d/1ZECa3tQXrkEs2QPjbcsi53sLMsYhClHA/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HPT48LZC?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61Q2j93ykcL._AC_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "882e995e37842b84f53fa1aa01984aea010c822fab833499901c1d4f906e84df",
+      "storedFilename": "B0HPT48LZC-02.jpg",
+      "storedSha256": "882e995e37842b84f53fa1aa01984aea010c822fab833499901c1d4f906e84df",
+      "storedBytes": 118969,
+      "width": 800,
+      "height": 754
+    },
+    {
+      "id": "B0HPT48LZC-03",
+      "asin": "B0HPT48LZC",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo Yoga 7i 2-in-1 16-inch Touch Laptop (1 TB listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 3,
+      "targetSlots": [
+        "PT03.png"
+      ],
+      "theme": "处理器｜分层工作流与参数栏",
+      "palette": "冰蓝、靛紫与少量暖色",
+      "reuse": "在整机周围分层排布工作流窗口，底栏集中展示芯片规格与功能。用原创窗口和已核验的处理器信息替换。",
+      "imageUrl": "https://drive.google.com/file/d/1-VYlVvoPfdvCpdxhHu1gZmGbLcL8MoSY/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HPT48LZC?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61kiMUOf9cL._AC_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "e4368bd5bdc140e3e1474ec49077a220a3f7588d7152f8f6ffced681ff12cb77",
+      "storedFilename": "B0HPT48LZC-03.jpg",
+      "storedSha256": "e4368bd5bdc140e3e1474ec49077a220a3f7588d7152f8f6ffced681ff12cb77",
+      "storedBytes": 82749,
+      "width": 800,
+      "height": 753
+    },
+    {
+      "id": "B0HPT48LZC-04",
+      "asin": "B0HPT48LZC",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo Yoga 7i 2-in-1 16-inch Touch Laptop (1 TB listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 4,
+      "targetSlots": [
+        "PT02.png"
+      ],
+      "theme": "二合一｜镜像构图与转轴",
+      "palette": "日落暖金、浅紫与金属灰",
+      "reuse": "用两个相互呼应的开合角度突出屏幕、键盘和顶盖。按实物重建转轴连接、开合范围和不同姿态。",
+      "imageUrl": "https://drive.google.com/file/d/1uhdlYy2d94DAVt0zOyyuPAGf3HtwW3s0/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HPT48LZC?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61HZBrCR-sL._AC_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "004b7dca954caed6fa95ba7b9ecafb3645b237e7b2fda9752d6f5c20a2d6db3d",
+      "storedFilename": "B0HPT48LZC-04.jpg",
+      "storedSha256": "004b7dca954caed6fa95ba7b9ecafb3645b237e7b2fda9752d6f5c20a2d6db3d",
+      "storedBytes": 79624,
+      "width": 800,
+      "height": 749
+    },
+    {
+      "id": "B0HPT48LZC-05",
+      "asin": "B0HPT48LZC",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo Yoga 7i 2-in-1 16-inch Touch Laptop (1 TB listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 5,
+      "targetSlots": [
+        "PT01.png",
+        "PT06.png"
+      ],
+      "theme": "办公功能｜整机与局部特写",
+      "palette": "浅紫、暖金与银灰",
+      "reuse": "将整机居中，配键盘、摄像头和指纹位置的局部特写，底栏保留简短标签。软件权益和功能以目标机型为准。",
+      "imageUrl": "https://drive.google.com/file/d/1gdrXQ6OcVizokc1EC9ApncUXnerp-rSs/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HPT48LZC?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61xBdcUaLML._AC_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "2a07d3538dd8e2dd489e20c2c940adaff355ed0123d1a758733126b8289f6503",
+      "storedFilename": "B0HPT48LZC-05.jpg",
+      "storedSha256": "2a07d3538dd8e2dd489e20c2c940adaff355ed0123d1a758733126b8289f6503",
+      "storedBytes": 73892,
+      "width": 800,
+      "height": 749
+    },
+    {
+      "id": "B0HPT48LZC-06",
+      "asin": "B0HPT48LZC",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo Yoga 7i 2-in-1 16-inch Touch Laptop (1 TB listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 6,
+      "targetSlots": [
+        "PT07.png"
+      ],
+      "theme": "续航与快充｜侧视剪影与环形构图",
+      "palette": "冰蓝、玻璃蓝与浅紫",
+      "reuse": "以侧视机身和环形光带突出便携与充电，底栏把电池容量、充电器和电芯规格分开。保留测试条件与适用限定。",
+      "imageUrl": "https://drive.google.com/file/d/1RXk4pOcImz5OWbPGbfegOLBJYRhY0T5K/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HPT48LZC?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61PtfLb48SL._AC_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "517c78933f29ac8c76412b01c35fa372ddce26c15c9dc5992f0676c7e56c364f",
+      "storedFilename": "B0HPT48LZC-06.jpg",
+      "storedSha256": "517c78933f29ac8c76412b01c35fa372ddce26c15c9dc5992f0676c7e56c364f",
+      "storedBytes": 75876,
+      "width": 800,
+      "height": 786
+    },
+    {
+      "id": "B0HPT48LZC-07",
+      "asin": "B0HPT48LZC",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo Yoga 7i 2-in-1 16-inch Touch Laptop (1 TB listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 7,
+      "targetSlots": [
+        "PT05.png"
+      ],
+      "theme": "内存与存储｜左侧数字与右侧整机",
+      "palette": "冰蓝、紫光与金属灰",
+      "reuse": "用左侧分层数字对照内存与存储，右侧以倾斜整机平衡版面。只写当前在售配置，容量与规格按实际配置核实。",
+      "imageUrl": "https://drive.google.com/file/d/13wvgqTEzz2wjCpENAP4bnDb1jTQOMhdC/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HPT48LZC?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61rRy7jvNWL._AC_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "f6a5c4f0ed37321ca2e857126c13495229e6d68482778945b88cc9d96edd3419",
+      "storedFilename": "B0HPT48LZC-07.jpg",
+      "storedSha256": "f6a5c4f0ed37321ca2e857126c13495229e6d68482778945b88cc9d96edd3419",
+      "storedBytes": 81046,
+      "width": 800,
+      "height": 786
+    },
+    {
+      "id": "B0HPT48LZC-08",
+      "asin": "B0HPT48LZC",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo Yoga 7i 2-in-1 16-inch Touch Laptop (1 TB listing)",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 8,
+      "targetSlots": [
+        "PT08.png"
+      ],
+      "theme": "接口｜上下侧视与引线标注",
+      "palette": "蓝紫光带、银灰与白底",
+      "reuse": "上下排列两侧实机轮廓，让引线终点直达对应端口并保持标签间距。按目标机器重新核查位置、数量与版本。",
+      "imageUrl": "https://drive.google.com/file/d/132rdxBj_9SYcZXGZ096XCMs4O2AnsQSs/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HPT48LZC?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61OoU-BzpSL._AC_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "f05ab9a89448e5622d91361796f6d5cdbf2f949269989ae09934869c671425a4",
+      "storedFilename": "B0HPT48LZC-08.jpg",
+      "storedSha256": "f05ab9a89448e5622d91361796f6d5cdbf2f949269989ae09934869c671425a4",
+      "storedBytes": 76362,
+      "width": 800,
+      "height": 748
     }
   ],
   "formFactors": [
