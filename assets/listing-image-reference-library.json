@@ -1504,6 +1504,282 @@
       "storedBytes": 305455,
       "width": 1500,
       "height": 1267
+    },
+    {
+      "id": "B0GRWYVBZV-01",
+      "asin": "B0GRWYVBZV",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo Yoga 7i 2-in-1 16-inch Touchscreen Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 1,
+      "targetSlots": [
+        "MAIN-ENHANCED-THREE-QUARTER-CANDIDATE.png",
+        "PT02.png"
+      ],
+      "theme": "帐篷模式｜触控笔斜向构图",
+      "palette": "白底、石墨灰、粉紫与蓝",
+      "reuse": "用三分之四角度同时交代屏幕和转轴，以斜向触控笔引导视线。按目标机型重建真实开合姿态与屏幕内容。",
+      "imageUrl": "https://drive.google.com/file/d/13PhgDizjtCHtAFnt9vF33iODCt7ZwkSG/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0GRWYVBZV?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/71ExnNiXrjL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "d9b564bc649d2402de5faf057ed9dbea28ba738b18c57a5d958557358ca6b028",
+      "storedFilename": "B0GRWYVBZV-01.jpg",
+      "storedSha256": "d9b564bc649d2402de5faf057ed9dbea28ba738b18c57a5d958557358ca6b028",
+      "storedBytes": 119770,
+      "width": 1500,
+      "height": 840
+    },
+    {
+      "id": "B0GRWYVBZV-02",
+      "asin": "B0GRWYVBZV",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo Yoga 7i 2-in-1 16-inch Touchscreen Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 2,
+      "targetSlots": [
+        "PT08.png"
+      ],
+      "theme": "接口｜双侧视图与编号图例",
+      "palette": "白底、深灰与细灰引线",
+      "reuse": "上下分列左右侧视图，用短引线和圆形编号对齐接口，下方集中列图例。按目标机型核对位置、名称与版本。",
+      "imageUrl": "https://drive.google.com/file/d/1B0oS1bi3gqkK9PBpNDjlmNukQp6zqQpX/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0GRWYVBZV?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/51d9DE3TzEL._AC_SL1366_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "5a025725f43dcc3c6ae065ebfd62ebe80eb4e0308f6495a988187144e9346870",
+      "storedFilename": "B0GRWYVBZV-02.jpg",
+      "storedSha256": "5a025725f43dcc3c6ae065ebfd62ebe80eb4e0308f6495a988187144e9346870",
+      "storedBytes": 35799,
+      "width": 1045,
+      "height": 786
+    },
+    {
+      "id": "B0GRWYVBZV-03",
+      "asin": "B0GRWYVBZV",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo Yoga 7i 2-in-1 16-inch Touchscreen Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 3,
+      "targetSlots": [
+        "PT01.png",
+        "PT02.png"
+      ],
+      "theme": "二合一｜四种使用模式",
+      "palette": "白底、浅灰机身与多彩屏幕",
+      "reuse": "沿对角线排列笔记本、帐篷、支架和平板模式，统一比例与光线。仅展示目标机型实际支持的姿态。",
+      "imageUrl": "https://drive.google.com/file/d/1c0_x99l_k6i7_Ddj87iz2di_i7WebKeK/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0GRWYVBZV?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/51A45cpVwQL._AC_SL1300_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "2b6f9a2490172bf31c467b000f2e7a65fd5059a8b0496857a0962afc59a70f4a",
+      "storedFilename": "B0GRWYVBZV-03.jpg",
+      "storedSha256": "2b6f9a2490172bf31c467b000f2e7a65fd5059a8b0496857a0962afc59a70f4a",
+      "storedBytes": 53106,
+      "width": 1273,
+      "height": 800
+    },
+    {
+      "id": "B0GRWYVBZV-04",
+      "asin": "B0GRWYVBZV",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo Yoga 7i 2-in-1 16-inch Touchscreen Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 4,
+      "targetSlots": [
+        "PT02.png",
+        "PT04.png"
+      ],
+      "theme": "平板模式｜低角度与触控笔",
+      "palette": "白底、深灰与粉紫蓝",
+      "reuse": "以低角度突出折叠厚度、转轴和触控面，触控笔平放在机身旁。配件与触控支持以目标配置为准。",
+      "imageUrl": "https://drive.google.com/file/d/1sSRV4Bb7nvRemk0kd_tkUMNocRZY56Lk/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0GRWYVBZV?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/61xN0tVMQ4L._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "ea40fe5169d78b60f1910a995547e598f6c81ef95751229f4e94c06341cbfa73",
+      "storedFilename": "B0GRWYVBZV-04.jpg",
+      "storedSha256": "ea40fe5169d78b60f1910a995547e598f6c81ef95751229f4e94c06341cbfa73",
+      "storedBytes": 98054,
+      "width": 1500,
+      "height": 1173
+    },
+    {
+      "id": "B0GRWYVBZV-05",
+      "asin": "B0GRWYVBZV",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo Yoga 7i 2-in-1 16-inch Touchscreen Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 5,
+      "targetSlots": [
+        "MAIN-ENHANCED-FRONT-CANDIDATE.png",
+        "PT04.png"
+      ],
+      "theme": "增强主图｜正面与创作屏幕",
+      "palette": "白底、石墨灰与粉紫蓝",
+      "reuse": "居中正面同时露出整屏、键盘和掌托，屏幕内用分栏内容组织信息。以原创屏幕内容替换来源应用画面。",
+      "imageUrl": "https://drive.google.com/file/d/1sv2KO7uSSMcnOeE9OBUFvk1e9lm2VQ3T/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0GRWYVBZV?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/711sSfCgIkL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "9d6597adac17f45396a05e6889b4214412a3166b404437ce25cb3e50ad69a63b",
+      "storedFilename": "B0GRWYVBZV-05.jpg",
+      "storedSha256": "9d6597adac17f45396a05e6889b4214412a3166b404437ce25cb3e50ad69a63b",
+      "storedBytes": 133466,
+      "width": 1500,
+      "height": 1236
+    },
+    {
+      "id": "B0GRWYVBZV-06",
+      "asin": "B0GRWYVBZV",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo Yoga 7i 2-in-1 16-inch Touchscreen Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 6,
+      "targetSlots": [
+        "PT02.png",
+        "PT04.png"
+      ],
+      "theme": "支架模式｜转轴与屏幕",
+      "palette": "白底、深灰与饱和彩色",
+      "reuse": "用斜侧构图同时展示折叠支撑面和屏幕内容，靠简洁白底突出转轴。按目标机型的可用开合角度重做。",
+      "imageUrl": "https://drive.google.com/file/d/1lLOfogyHX0gurlmaUuV90zrPEUK-qo2Q/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0GRWYVBZV?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/61M1qj5CJyL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "2496d82e87c3bf8e2a821d732c832cbe4ce8266320e5ebd9736529c6e5238d4b",
+      "storedFilename": "B0GRWYVBZV-06.jpg",
+      "storedSha256": "2496d82e87c3bf8e2a821d732c832cbe4ce8266320e5ebd9736529c6e5238d4b",
+      "storedBytes": 108698,
+      "width": 1500,
+      "height": 1196
+    },
+    {
+      "id": "B0GRWYVBZV-07",
+      "asin": "B0GRWYVBZV",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo Yoga 7i 2-in-1 16-inch Touchscreen Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 7,
+      "targetSlots": [
+        "PT03.png"
+      ],
+      "theme": "性能｜芯片与创作工作流",
+      "palette": "白灰底、紫光与多彩窗口",
+      "reuse": "以整机为中心，用芯片与分层应用窗口表达多任务。以目标处理器和原创工作流重做，软件及权益须核实。",
+      "imageUrl": "https://drive.google.com/file/d/1_iDaAh-9w5-gjZO7CkDhrUeTuccIWIU5/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0GRWYVBZV?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/71YmfzWHLeL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "4cebcd8516b863caf485e38bb88b4135d762a46dfb4844fd7eab4f8ba1b052a2",
+      "storedFilename": "B0GRWYVBZV-07.jpg",
+      "storedSha256": "4cebcd8516b863caf485e38bb88b4135d762a46dfb4844fd7eab4f8ba1b052a2",
+      "storedBytes": 105449,
+      "width": 1500,
+      "height": 948
+    },
+    {
+      "id": "B0GRWYVBZV-08",
+      "asin": "B0GRWYVBZV",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo Yoga 7i 2-in-1 16-inch Touchscreen Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 8,
+      "targetSlots": [
+        "PT06.png"
+      ],
+      "theme": "键盘｜正俯视与完整掌托",
+      "palette": "白底、深灰与浅紫屏幕",
+      "reuse": "用正俯视完整展示键盘、触控板和小键盘，屏幕只保留一条边。键位和指纹区域以目标机型实物为准。",
+      "imageUrl": "https://drive.google.com/file/d/13ZT7nT7qRcx72r0a6vyitRSytPCXRAC3/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0GRWYVBZV?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/71wGDjJDmzL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "b7f8348c671254446a04a600a7de1a1bfdd3408adb1efdace848e5029fbfeb0e",
+      "storedFilename": "B0GRWYVBZV-08.jpg",
+      "storedSha256": "b7f8348c671254446a04a600a7de1a1bfdd3408adb1efdace848e5029fbfeb0e",
+      "storedBytes": 135498,
+      "width": 1500,
+      "height": 1299
+    },
+    {
+      "id": "B0GRWYVBZV-09",
+      "asin": "B0GRWYVBZV",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo Yoga 7i 2-in-1 16-inch Touchscreen Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 9,
+      "targetSlots": [
+        "PT02.png",
+        "PT04.png"
+      ],
+      "theme": "翻转机身｜对角线与屏幕表现",
+      "palette": "白底、深灰与蓝紫水下色",
+      "reuse": "沿斜线展示屏幕、转轴和键盘，用原创高对比屏幕画面聚焦视线。保持目标机型真实比例和开合范围。",
+      "imageUrl": "https://drive.google.com/file/d/1K0lxOCd4mlxsMCjZA053HbiMgXerfcq5/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0GRWYVBZV?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/71NOwSKaj8L._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "92025e0cac5f5c54f2ddb876f1c89b019f34695c68c137159ce2d60426f9f8ca",
+      "storedFilename": "B0GRWYVBZV-09.jpg",
+      "storedSha256": "92025e0cac5f5c54f2ddb876f1c89b019f34695c68c137159ce2d60426f9f8ca",
+      "storedBytes": 160953,
+      "width": 1467,
+      "height": 1500
     }
   ],
   "formFactors": [
