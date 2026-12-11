@@ -32,6 +32,11 @@
       "formFactorFolders": {
         "desktop": "https://drive.google.com/drive/folders/1zbbmQmuioPf_U50vjf2PEQ3oMK4RdHDK",
         "laptop": "https://drive.google.com/drive/folders/1y4hzIttW4EojGsMGqHrkrSLfqoh9QIdT"
+      },
+      "sourceBrandFolders": {
+        "laptop": {
+          "dell": "https://drive.google.com/drive/folders/1fAcEf4n0kVnb0S12kZ5Jxi6Y1U6ehLzP"
+        }
       }
     }
   },
@@ -2293,6 +2298,519 @@
       "storedBytes": 76362,
       "width": 800,
       "height": 748
+    },
+    {
+      "id": "B0GGBJMM8N-01",
+      "asin": "B0GGBJMM8N",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ],
+      "sourceProduct": "Dell 16-inch Touchscreen Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 1,
+      "targetSlots": [
+        "MAIN-ENHANCED-FRONT-CANDIDATE.png"
+      ],
+      "theme": "增强主图｜正面触控与节日配色",
+      "palette": "白底、节日红与松绿",
+      "reuse": "用正面整机和触控手势引导视线，保留完整键盘、掌托与屏幕轮廓，借鉴屏幕内红绿针织纹理。",
+      "imageUrl": "https://drive.google.com/file/d/1mYLvbSJd0anq49hU6ys0v7fi1QCXDk7h/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0GGBJMM8N?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71e2Il6sggL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "8dd0077d4b542c72958abe56aa45fa3113016dc6a9e83f483b76ae2ccca654e6",
+      "storedFilename": "B0GGBJMM8N-01.jpg",
+      "storedSha256": "8dd0077d4b542c72958abe56aa45fa3113016dc6a9e83f483b76ae2ccca654e6",
+      "storedBytes": 145279,
+      "width": 1500,
+      "height": 1164
+    },
+    {
+      "id": "B0GGBJMM8N-02",
+      "asin": "B0GGBJMM8N",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ],
+      "sourceProduct": "Dell 16-inch Touchscreen Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 2,
+      "targetSlots": [
+        "PT04.png"
+      ],
+      "theme": "触控屏｜实触动作与参数栏",
+      "palette": "白底、深绿与节日红",
+      "reuse": "让手指落在屏幕视觉焦点旁，将触控动作、节日主视觉和侧栏参数分成三个清晰区域。",
+      "imageUrl": "https://drive.google.com/file/d/1wG3dTQs8TyHXrzXXCJQyav5CSupZAybG/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0GGBJMM8N?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/7181R1bbZuL._AC_SL1200_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "54c2ecd038c82da0514144ca01b674c9d8435bef45289b7b6e66a95d2fd717cf",
+      "storedFilename": "B0GGBJMM8N-02.jpg",
+      "storedSha256": "54c2ecd038c82da0514144ca01b674c9d8435bef45289b7b6e66a95d2fd717cf",
+      "storedBytes": 154745,
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "id": "B0GGBJMM8N-03",
+      "asin": "B0GGBJMM8N",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ],
+      "sourceProduct": "Dell 16-inch Touchscreen Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 3,
+      "targetSlots": [
+        "PT08.png"
+      ],
+      "theme": "接口｜双机身视角与编号图例",
+      "palette": "白底、石墨灰与红绿块",
+      "reuse": "用两个交叠的机身角度交代左右侧，细引线和编号连到角落图例，红绿几何色块衬托深色机身。",
+      "imageUrl": "https://drive.google.com/file/d/1c1vrehFt6OLRqiq745KkVmoOmcLBQAOv/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0GGBJMM8N?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61csk1hWBwL._AC_SL1200_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "7421df7eeb25881c3973e74d8a73a25c2785a467059f18a31589766c6fb2e8f1",
+      "storedFilename": "B0GGBJMM8N-03.jpg",
+      "storedSha256": "7421df7eeb25881c3973e74d8a73a25c2785a467059f18a31589766c6fb2e8f1",
+      "storedBytes": 89997,
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "id": "B0GGBJMM8N-04",
+      "asin": "B0GGBJMM8N",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ],
+      "sourceProduct": "Dell 16-inch Touchscreen Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 4,
+      "targetSlots": [
+        "PT05.png"
+      ],
+      "theme": "内存与存储｜整机与侧栏大数字",
+      "palette": "白底、深绿与红色底栏",
+      "reuse": "用斜侧整机搭配右侧两组大数字，屏幕窗口表现工作流，红色底栏承接短标题。",
+      "imageUrl": "https://drive.google.com/file/d/1meqzuJ-r6s1iFYoKag2L1rOllcZQWq_g/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0GGBJMM8N?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71niSY0RMmL._AC_SL1200_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "cd8c6b8e9a0ed56690103176155303c0ed8bcb12b035f005e804b625cf387108",
+      "storedFilename": "B0GGBJMM8N-04.jpg",
+      "storedSha256": "cd8c6b8e9a0ed56690103176155303c0ed8bcb12b035f005e804b625cf387108",
+      "storedBytes": 140072,
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "id": "B0GGBJMM8N-05",
+      "asin": "B0GGBJMM8N",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ],
+      "sourceProduct": "Dell 16-inch Touchscreen Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 5,
+      "targetSlots": [
+        "PT06.png"
+      ],
+      "theme": "背光键盘｜近俯视与小键盘",
+      "palette": "白底、石墨灰与绿红点缀",
+      "reuse": "将数字小键盘放在近俯视画面重点，以手指动作指向按键，旁边留出一列小图标。",
+      "imageUrl": "https://drive.google.com/file/d/1BLT0sHm5gZBonCzN_TbNZQHgIIEiYgB_/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0GGBJMM8N?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/715dp8VvfeL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "301ac7aaef3d1a8b77a64560153d7e6cdb964c8bb12766ee1479bf8ccf5c6c2e",
+      "storedFilename": "B0GGBJMM8N-05.jpg",
+      "storedSha256": "301ac7aaef3d1a8b77a64560153d7e6cdb964c8bb12766ee1479bf8ccf5c6c2e",
+      "storedBytes": 196772,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0GGBJMM8N-06",
+      "asin": "B0GGBJMM8N",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ],
+      "sourceProduct": "Dell 16-inch Touchscreen Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 6,
+      "targetSlots": [
+        "PT02.png",
+        "PT07.png"
+      ],
+      "theme": "快充与机身｜顶盖、侧面及标尺",
+      "palette": "白底、深绿与红色标尺",
+      "reuse": "用顶盖与侧视图上下排列，细标尺沿边缘标注，快充信息在上方独立成区。",
+      "imageUrl": "https://drive.google.com/file/d/1q25N60bl2pTcWtgNUSbhqv-YZ2oKSow5/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0GGBJMM8N?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61HLJ-PcVBL._AC_SL1200_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "f9e757190129833dc3c0d328e1311da965b8c0630af583e07b9a2faae89f1ad8",
+      "storedFilename": "B0GGBJMM8N-06.jpg",
+      "storedSha256": "f9e757190129833dc3c0d328e1311da965b8c0630af583e07b9a2faae89f1ad8",
+      "storedBytes": 102615,
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "id": "B0GGBJMM8N-07",
+      "asin": "B0GGBJMM8N",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ],
+      "sourceProduct": "Dell 16-inch Touchscreen Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 7,
+      "targetSlots": [
+        "PT03.png"
+      ],
+      "theme": "处理器｜节日主视觉与参数标签",
+      "palette": "红绿、雪白与芯片蓝",
+      "reuse": "用雪景衬托单一蓝色芯片焦点，红绿背景承接标题，底部集中排列参数标签。",
+      "imageUrl": "https://drive.google.com/file/d/1aZSxW0wZt1TX12DddAH0WtEDJGg5YdTI/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0GGBJMM8N?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71JmEmMG2hL._AC_SL1200_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "f8ef1d30566b80295f95830725a4a0e2c89b8dc0969a86153391b865553abd66",
+      "storedFilename": "B0GGBJMM8N-07.jpg",
+      "storedSha256": "f8ef1d30566b80295f95830725a4a0e2c89b8dc0969a86153391b865553abd66",
+      "storedBytes": 139827,
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "id": "B0GGBJMM8N-08",
+      "asin": "B0GGBJMM8N",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ],
+      "sourceProduct": "Dell 16-inch Touchscreen Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 8,
+      "targetSlots": [
+        "PT06.png",
+        "PT07.png"
+      ],
+      "theme": "快捷键｜办公场景和键位定位",
+      "palette": "浅灰、石墨黑与深绿",
+      "reuse": "用柔和桌面光线突出斜侧整机，将屏幕界面与键位标记放在同一画面，标题置于上方留白。",
+      "imageUrl": "https://drive.google.com/file/d/1n1onz_cZ0E7hJMVwAC6w5IK5Nyf9R8Kh/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0GGBJMM8N?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61XJX0seKOL._AC_SL1200_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "81990d80997ad39580fe1b179a430728fd77bccee12a1b37841865d4e0d55214",
+      "storedFilename": "B0GGBJMM8N-08.jpg",
+      "storedSha256": "81990d80997ad39580fe1b179a430728fd77bccee12a1b37841865d4e0d55214",
+      "storedBytes": 115627,
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "id": "B0GGBJMM8N-09",
+      "asin": "B0GGBJMM8N",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ],
+      "sourceProduct": "Dell 16-inch Touchscreen Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 9,
+      "targetSlots": [
+        "PT01.png",
+        "PT04.png"
+      ],
+      "theme": "使用场景｜暖光与顶盖轮廓",
+      "palette": "暖棕、深灰与白字",
+      "reuse": "以暖光勾勒人物和深色顶盖，底部短标题搭配留白，保持人物视线和整机轮廓为焦点。",
+      "imageUrl": "https://drive.google.com/file/d/121QJwOyCtApeWHUPsWQI5svv16L885KO/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0GGBJMM8N?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/616J7BW2vWL._AC_SL1200_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "86a26c2a13d38479bb6456c901d9e6f4d28e448ddfe230c51e03c1d5ac121c25",
+      "storedFilename": "B0GGBJMM8N-09.jpg",
+      "storedSha256": "86a26c2a13d38479bb6456c901d9e6f4d28e448ddfe230c51e03c1d5ac121c25",
+      "storedBytes": 78486,
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "id": "B0HJZ8K5M6-01",
+      "asin": "B0HJZ8K5M6",
+      "designCategory": "gaming",
+      "formFactor": "laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Alienware"
+      ],
+      "sourceProduct": "Dell Alienware 15 Gaming Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Gaming Laptop",
+      "sourceGalleryPosition": 1,
+      "targetSlots": [
+        "MAIN-ENHANCED-FRONT-CANDIDATE.png"
+      ],
+      "theme": "增强主图｜正面机身与灰阶角色",
+      "palette": "白底、石墨灰与雾灰",
+      "reuse": "让正面机身居中，用灰阶角色与远山构成屏幕焦点，保留键盘和掌托的可见面积。",
+      "imageUrl": "https://drive.google.com/file/d/1LZFJ5LpOgxA881bmm2H2lqPZ-CsaZfOM/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HJZ8K5M6",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71rMQVLtvNL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "7ea1a4d406cadd0e107bce000b9f3297effc543e0408df34418aee5ac7c95526",
+      "storedFilename": "B0HJZ8K5M6-01.jpg",
+      "storedSha256": "7ea1a4d406cadd0e107bce000b9f3297effc543e0408df34418aee5ac7c95526",
+      "storedBytes": 194493,
+      "width": 1500,
+      "height": 1267
+    },
+    {
+      "id": "B0HJZ8K5M6-02",
+      "asin": "B0HJZ8K5M6",
+      "designCategory": "gaming",
+      "formFactor": "laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Alienware"
+      ],
+      "sourceProduct": "Dell Alienware 15 Gaming Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Gaming Laptop",
+      "sourceGalleryPosition": 2,
+      "targetSlots": [
+        "PT03.png"
+      ],
+      "theme": "配置总览｜荧光边框网格",
+      "palette": "炭黑、青绿与靛蓝",
+      "reuse": "以中央整机作主卡片，周围排列不等大的图标卡片，用细荧光边框统一信息层级。",
+      "imageUrl": "https://drive.google.com/file/d/1cyFax5qhNvpojcYl8p9j_cQJHciocRIm/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HJZ8K5M6",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81pv4vyU2hL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "bb02967038b7a1632153a9638edbdcda9dc71ac595b0ee388dd9de8113c996e1",
+      "storedFilename": "B0HJZ8K5M6-02.jpg",
+      "storedSha256": "bb02967038b7a1632153a9638edbdcda9dc71ac595b0ee388dd9de8113c996e1",
+      "storedBytes": 200385,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HJZ8K5M6-03",
+      "asin": "B0HJZ8K5M6",
+      "designCategory": "gaming",
+      "formFactor": "laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Alienware"
+      ],
+      "sourceProduct": "Dell Alienware 15 Gaming Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Gaming Laptop",
+      "sourceGalleryPosition": 3,
+      "targetSlots": [
+        "PT03.png"
+      ],
+      "theme": "处理器｜斜向芯片特写",
+      "palette": "黑底、熔橙与白字",
+      "reuse": "用斜放芯片和橙色轮廓光形成视觉中心，另一侧竖排图标与短参数标签。",
+      "imageUrl": "https://drive.google.com/file/d/10v0Z__35t-7qGrnrhfMWEonAeZovfd-0/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HJZ8K5M6",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71RP7AbWrAL._AC_SL1254_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "e318a8d5b3539b65303f818312020a259cf1b816c100d7580dd295beb00980f1",
+      "storedFilename": "B0HJZ8K5M6-03.jpg",
+      "storedSha256": "e318a8d5b3539b65303f818312020a259cf1b816c100d7580dd295beb00980f1",
+      "storedBytes": 222291,
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "id": "B0HJZ8K5M6-04",
+      "asin": "B0HJZ8K5M6",
+      "designCategory": "gaming",
+      "formFactor": "laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Alienware"
+      ],
+      "sourceProduct": "Dell Alienware 15 Gaming Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Gaming Laptop",
+      "sourceGalleryPosition": 4,
+      "targetSlots": [
+        "PT03.png"
+      ],
+      "theme": "显卡｜大标题和透视光束",
+      "palette": "黑底、荧光绿与白字",
+      "reuse": "上方用大号标题，侧边竖排短图标，底部透视光束将视线拉向画面中心。",
+      "imageUrl": "https://drive.google.com/file/d/1xw5cUcypBl1FY-j-WuRCAApMMAM9wpgB/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HJZ8K5M6",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71ZtxjbUBaL._AC_SL1254_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "2c30be072c04ea16743b4c44dd90d8ffa105936612067a984cb648f196bd66a6",
+      "storedFilename": "B0HJZ8K5M6-04.jpg",
+      "storedSha256": "2c30be072c04ea16743b4c44dd90d8ffa105936612067a984cb648f196bd66a6",
+      "storedBytes": 183174,
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "id": "B0HJZ8K5M6-05",
+      "asin": "B0HJZ8K5M6",
+      "designCategory": "gaming",
+      "formFactor": "laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Alienware"
+      ],
+      "sourceProduct": "Dell Alienware 15 Gaming Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Gaming Laptop",
+      "sourceGalleryPosition": 5,
+      "targetSlots": [
+        "PT04.png"
+      ],
+      "theme": "屏幕｜速度光束和参数栏",
+      "palette": "深海军蓝、电蓝与白字",
+      "reuse": "用蓝色速度光束衬托正面屏幕，顶部用短标题和横向图标分层，保留键盘轮廓。",
+      "imageUrl": "https://drive.google.com/file/d/1sBeSKhWmfgmLeJDZGDr0yevsXwMU0euM/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HJZ8K5M6",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71GydaGk0zL._AC_SL1254_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "3094fb19c721e39420eea40798e47a75b6ca1c7f1d36ef17dd694c78a2bd7369",
+      "storedFilename": "B0HJZ8K5M6-05.jpg",
+      "storedSha256": "3094fb19c721e39420eea40798e47a75b6ca1c7f1d36ef17dd694c78a2bd7369",
+      "storedBytes": 148942,
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "id": "B0HJZ8K5M6-06",
+      "asin": "B0HJZ8K5M6",
+      "designCategory": "gaming",
+      "formFactor": "laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Alienware"
+      ],
+      "sourceProduct": "Dell Alienware 15 Gaming Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Gaming Laptop",
+      "sourceGalleryPosition": 6,
+      "targetSlots": [
+        "PT06.png"
+      ],
+      "theme": "键盘｜正俯视和掌托留白",
+      "palette": "浅冰蓝、石墨灰与白底",
+      "reuse": "用正俯视完整呈现键盘、小键盘和触控板，下方以单个图标配短标签保留留白。",
+      "imageUrl": "https://drive.google.com/file/d/1XxjkvH1t0kGbba4IdyWg7IKe8dW0M0Ci/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HJZ8K5M6",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71y3t9HxjzL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "2b86d9d76ff9cc60a828e000c7a3720dacfe5153886f8c3809ebd21ece9bf187",
+      "storedFilename": "B0HJZ8K5M6-06.jpg",
+      "storedSha256": "2b86d9d76ff9cc60a828e000c7a3720dacfe5153886f8c3809ebd21ece9bf187",
+      "storedBytes": 112622,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HJZ8K5M6-07",
+      "asin": "B0HJZ8K5M6",
+      "designCategory": "gaming",
+      "formFactor": "laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Alienware"
+      ],
+      "sourceProduct": "Dell Alienware 15 Gaming Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Gaming Laptop",
+      "sourceGalleryPosition": 7,
+      "targetSlots": [
+        "PT08.png"
+      ],
+      "theme": "接口｜等比例双侧视与引线",
+      "palette": "浅冰蓝、深灰与黑字",
+      "reuse": "将左右侧视图并排对齐，让短引线向下延伸并错落排布标签，保持轮廓简洁。",
+      "imageUrl": "https://drive.google.com/file/d/1X854qCBoM6K0TPKbwhqV5prP1lMSGusc/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HJZ8K5M6",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61jcUip6nAL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "9ebb33ae117575e35fbdff064bc9632278165c16a1133000acdf97b1ae28f0e0",
+      "storedFilename": "B0HJZ8K5M6-07.jpg",
+      "storedSha256": "9ebb33ae117575e35fbdff064bc9632278165c16a1133000acdf97b1ae28f0e0",
+      "storedBytes": 56136,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HJZ8K5M6-08",
+      "asin": "B0HJZ8K5M6",
+      "designCategory": "gaming",
+      "formFactor": "laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Alienware"
+      ],
+      "sourceProduct": "Dell Alienware 15 Gaming Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Gaming Laptop",
+      "sourceGalleryPosition": 8,
+      "targetSlots": [
+        "PT02.png"
+      ],
+      "theme": "机身尺寸｜三分之四与细标尺",
+      "palette": "浅冰蓝、石墨灰与淡紫",
+      "reuse": "用三分之四视角同时呈现屏幕和键盘，细标尺沿机身边缘排列，画面保持留白。",
+      "imageUrl": "https://drive.google.com/file/d/1WcTKvQFXhVC3v8GTIdUkwX0S3UlzPbEc/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HJZ8K5M6",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61W62XEbyJL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "35ae26d403abfe5da2903306358fad11b758e7234827e8bc429467fde4d3bac7",
+      "storedFilename": "B0HJZ8K5M6-08.jpg",
+      "storedSha256": "35ae26d403abfe5da2903306358fad11b758e7234827e8bc429467fde4d3bac7",
+      "storedBytes": 92769,
+      "width": 1500,
+      "height": 1500
     }
   ],
   "formFactors": [
