@@ -4353,6 +4353,280 @@
       "storedBytes": 121565,
       "width": 1500,
       "height": 1500
+    },
+    {
+      "id": "B0HCVSN983-01",
+      "asin": "B0HCVSN983",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip 16",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 1,
+      "targetSlots": [
+        "MAIN-ENHANCED-THREE-QUARTER-CANDIDATE.png"
+      ],
+      "theme": "增强主图｜帐篷模式与屏幕内规格",
+      "palette": "白底、橙粉流光和蓝色标识",
+      "reuse": "以真实帐篷姿态和低角度展示翻转，卖点分布在亮屏两侧。配件依目标机型核实，增强图保留白底留白。",
+      "imageUrl": "https://drive.google.com/file/d/1euHkMdexj_3TPXU2REUAe8yBEAS8m7Mu/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HCVSN983?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/7192csqe2EL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "f76fe0f8b6e77e8acf589cf86d91c742e1255d04b2f5415ee08ea83f515dab2e",
+      "storedFilename": "B0HCVSN983-01.jpg",
+      "storedSha256": "f76fe0f8b6e77e8acf589cf86d91c742e1255d04b2f5415ee08ea83f515dab2e",
+      "storedBytes": 144257,
+      "width": 1500,
+      "height": 907
+    },
+    {
+      "id": "B0HCVSN983-02",
+      "asin": "B0HCVSN983",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip 16",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 2,
+      "targetSlots": [
+        "PT03.png"
+      ],
+      "theme": "配置总览｜场景和深浅色网格",
+      "palette": "浅天蓝、藏青与白色",
+      "reuse": "上方用场景定调，下方以深浅分区整理性能、屏幕和连接，用一张图读完基础配置。",
+      "imageUrl": "https://drive.google.com/file/d/1zzo1BwFFNCmm4txQrJD0rPAD0lZOlwnV/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HCVSN983?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/81X3khtWIuL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "025870fa7c94c8a69f70ea0c24db0a339daa4dd5b383208772ce9441a3c7be81",
+      "storedFilename": "B0HCVSN983-02.jpg",
+      "storedSha256": "025870fa7c94c8a69f70ea0c24db0a339daa4dd5b383208772ce9441a3c7be81",
+      "storedBytes": 298092,
+      "width": 1500,
+      "height": 1474
+    },
+    {
+      "id": "B0HCVSN983-03",
+      "asin": "B0HCVSN983",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip 16",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 3,
+      "targetSlots": [
+        "PT04.png"
+      ],
+      "theme": "屏幕｜正面整机与底部规格栏",
+      "palette": "亮粉、青蓝、黄橙和白色",
+      "reuse": "正面整机成为画面中心，用冷暖对照演示屏幕色彩，底部统一图标与短标签标出已确认的显示特性。",
+      "imageUrl": "https://drive.google.com/file/d/1MShLTg-hRUJbeTNYq8bPFfRqR5I0JgxE/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HCVSN983?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/81bEKivQZpL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "58abec2ca9574af3e1b8771f32d6c289f65fec98039f6d2b8cde62b4d237a4a3",
+      "storedFilename": "B0HCVSN983-03.jpg",
+      "storedSha256": "58abec2ca9574af3e1b8771f32d6c289f65fec98039f6d2b8cde62b4d237a4a3",
+      "storedBytes": 303989,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HCVSN983-04",
+      "asin": "B0HCVSN983",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip 16",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 4,
+      "targetSlots": [
+        "PT01.png",
+        "PT02.png"
+      ],
+      "theme": "性能｜中央芯片与上下信息带",
+      "palette": "电蓝、藏青和冷白",
+      "reuse": "中心保留主处理器视觉，上方排列简短规格，下方分组解释 CPU、图形和 NPU 的不同作用。",
+      "imageUrl": "https://drive.google.com/file/d/12k8Q1OKuprKD_TvY8xAYPpXhNUpWAKRT/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HCVSN983?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/81hRChrttFL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "88b04bdbb1410d6f104f894eab71ebc71eaa251fe356445f29c13247a5652188",
+      "storedFilename": "B0HCVSN983-04.jpg",
+      "storedSha256": "88b04bdbb1410d6f104f894eab71ebc71eaa251fe356445f29c13247a5652188",
+      "storedBytes": 328731,
+      "width": 1500,
+      "height": 1432
+    },
+    {
+      "id": "B0HCVSN983-05",
+      "asin": "B0HCVSN983",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip 16",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 5,
+      "targetSlots": [
+        "PT02.png",
+        "PT03.png"
+      ],
+      "theme": "内存与存储｜双姿态场景加元件卡",
+      "palette": "暖木色、淡天蓝与白色",
+      "reuse": "用两种真实姿态演示工作场景，底部用对称元件卡区分内存和存储的买家用途。",
+      "imageUrl": "https://drive.google.com/file/d/1L-d3J5SccqmPbnhWx7jm6DRS-P6jcRWB/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HCVSN983?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/812xJ-8upjL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "c012451b61b1d14f2f94bfcecebe0972622074a59d24eb85b1249010d29f8372",
+      "storedFilename": "B0HCVSN983-05.jpg",
+      "storedSha256": "c012451b61b1d14f2f94bfcecebe0972622074a59d24eb85b1249010d29f8372",
+      "storedBytes": 295111,
+      "width": 1500,
+      "height": 1463
+    },
+    {
+      "id": "B0HCVSN983-06",
+      "asin": "B0HCVSN983",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip 16",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 6,
+      "targetSlots": [
+        "PT06.png",
+        "PT07.png"
+      ],
+      "theme": "视频会议｜镜头特写与音频标注",
+      "palette": "冷蓝、浅灰和室内自然光",
+      "reuse": "以视频通话画面为中心，镜头和隐私结构用局部放大解释，底部集中呈现会议音频。",
+      "imageUrl": "https://drive.google.com/file/d/12qj9PF47YngTQPTxDttgNKz-LvXwwhQY/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HCVSN983?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/71p4mDRpgfL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "de6d54974985c563a8167a755ecaa5fc4e5303aa9c8041b557c30b21bef0baa4",
+      "storedFilename": "B0HCVSN983-06.jpg",
+      "storedSha256": "de6d54974985c563a8167a755ecaa5fc4e5303aa9c8041b557c30b21bef0baa4",
+      "storedBytes": 240333,
+      "width": 1500,
+      "height": 1443
+    },
+    {
+      "id": "B0HCVSN983-07",
+      "asin": "B0HCVSN983",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip 16",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 7,
+      "targetSlots": [
+        "PT08.png"
+      ],
+      "theme": "接口｜多屏工作位与双侧接口图",
+      "palette": "浅蓝、白色与石墨黑",
+      "reuse": "顶部多屏场景解释连接用途，底部双侧机身图以引线定位接口。外接屏数量与协议依据目标机型重核。",
+      "imageUrl": "https://drive.google.com/file/d/1Z4YRJ0AcpZjQZDmLpuJiNO1jOM_tDDvR/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HCVSN983?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/81AfZojAEbL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "c726d677ae8636b0990915dbf576fde774616dac9274fd6ec527486ca1d11110",
+      "storedFilename": "B0HCVSN983-07.jpg",
+      "storedSha256": "c726d677ae8636b0990915dbf576fde774616dac9274fd6ec527486ca1d11110",
+      "storedBytes": 270236,
+      "width": 1500,
+      "height": 1464
+    },
+    {
+      "id": "B0HCVSN983-08",
+      "asin": "B0HCVSN983",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip 16",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 8,
+      "targetSlots": [
+        "PT01.png",
+        "PT06.png"
+      ],
+      "theme": "翻转形态｜主体、局部放大与四种姿态",
+      "palette": "浅蓝、银灰和石墨黑",
+      "reuse": "主视图突出转轴，侧栏配细节特写，底部用等宽四格呈现真实支持的翻转姿态。",
+      "imageUrl": "https://drive.google.com/file/d/1cnEUvZlNztoq947WiJTu8LofF_m57J97/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HCVSN983?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/81k-IylbEIL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "10b72699d93cbd05441fa8f0de3499e654bcf307e7a1ecfd69b69fef128bbf26",
+      "storedFilename": "B0HCVSN983-08.jpg",
+      "storedSha256": "10b72699d93cbd05441fa8f0de3499e654bcf307e7a1ecfd69b69fef128bbf26",
+      "storedBytes": 256514,
+      "width": 1500,
+      "height": 1485
+    },
+    {
+      "id": "B0HCVSN983-09",
+      "asin": "B0HCVSN983",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip 16",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 9,
+      "targetSlots": [
+        "PT07.png"
+      ],
+      "theme": "软件场景｜中心能力与四格应用",
+      "palette": "淡蓝、粉紫和暖珊瑚",
+      "reuse": "中央能力卡搭配底部四个具体用途，软件标识和功能按目标机型系统版本及实际权益匹配。",
+      "imageUrl": "https://drive.google.com/file/d/1MV0J4_oXcZf6kXPG0lH0nBLPZhi0OdJq/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HCVSN983?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/71Y0OrQqxTL._AC_SL1254_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "b6ed84341b2f54d0dfa19f0f48314e6a2d4adcdfc7a8965e4cbef15f9c09b0c0",
+      "storedFilename": "B0HCVSN983-09.jpg",
+      "storedSha256": "b6ed84341b2f54d0dfa19f0f48314e6a2d4adcdfc7a8965e4cbef15f9c09b0c0",
+      "storedBytes": 179359,
+      "width": 1239,
+      "height": 1211
     }
   ],
   "formFactors": [
