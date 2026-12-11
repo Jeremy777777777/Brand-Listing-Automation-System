@@ -1187,7 +1187,7 @@
       "recommendedBrands": [
         "Lenovo"
       ],
-      "sourceProduct": "Lenovo IdeaPad Slim 3i 15.3-inch Touchscreen Laptop (32 GB / 1 TB listing)",
+      "sourceProduct": "Lenovo IdeaPad Slim 3i",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
       "referenceDevice": "Business Laptop",
       "sourceGalleryPosition": 1,
@@ -1196,7 +1196,7 @@
       ],
       "theme": "增强主图｜节日配色与配件",
       "palette": "红金与深蓝机身",
-      "reuse": "用暖色屏幕画面拉开与深色机身的对比。配件陈列在下方，按目标商品随附物与当期主题重做。",
+      "reuse": "以暖色屏幕和深蓝机身形成对比，配件横向排列在整机下方，白底留出轮廓空间。",
       "imageUrl": "https://drive.google.com/file/d/1NC4xfg4fnGnvHYam8oZE2EAnyu1_kDnK/view?usp=drivesdk",
       "sourcePage": "https://www.amazon.com/dp/B0H3TYZVD8?th=1",
       "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71c8aP2+EkL._AC_SL1500_.jpg",
@@ -1217,7 +1217,7 @@
       "recommendedBrands": [
         "Lenovo"
       ],
-      "sourceProduct": "Lenovo IdeaPad Slim 3i 15.3-inch Touchscreen Laptop (32 GB / 1 TB listing)",
+      "sourceProduct": "Lenovo IdeaPad Slim 3i",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
       "referenceDevice": "Business Laptop",
       "sourceGalleryPosition": 2,
@@ -1226,7 +1226,7 @@
       ],
       "theme": "配件组合｜清单式陈列",
       "palette": "冷蓝底、荧光绿与白",
-      "reuse": "把配件分组摆在同一台面，以短标签说明名称。配件内容与任何价值主张须按目标商品核实。",
+      "reuse": "将配件分组陈列在同一台面，用间距区分各组，并用短标签对齐物件。",
       "imageUrl": "https://drive.google.com/file/d/1V9hOZ8D_VjbJ9nuNG6wVMmNdTtyoMh6v/view?usp=drivesdk",
       "sourcePage": "https://www.amazon.com/dp/B0H3TYZVD8?th=1",
       "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61mKTIFCqKL._AC_SL1500_.jpg",
@@ -1247,16 +1247,16 @@
       "recommendedBrands": [
         "Lenovo"
       ],
-      "sourceProduct": "Lenovo IdeaPad Slim 3i 15.3-inch Touchscreen Laptop (32 GB / 1 TB listing)",
+      "sourceProduct": "Lenovo IdeaPad Slim 3i",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
       "referenceDevice": "Business Laptop",
       "sourceGalleryPosition": 3,
       "targetSlots": [
         "PT02.png"
       ],
-      "theme": "机身尺寸｜三分之四角度",
+      "theme": "机身｜三分之四角度与细引线",
       "palette": "白底、梅紫与深蓝",
-      "reuse": "斜视展示整机，用独立重量卡片和轻细的尺寸引线补充比例。按目标款核实重量和英寸尺寸。",
+      "reuse": "以斜视整机为主体，轻细引线沿机身边缘排列，独立小卡放在侧边留白处。",
       "imageUrl": "https://drive.google.com/file/d/1XaTwboQQO00RSdYSE65kbQH-6ckqaJNH/view?usp=drivesdk",
       "sourcePage": "https://www.amazon.com/dp/B0H3TYZVD8?th=1",
       "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71UeJEaPlGL._AC_SL1500_.jpg",
@@ -1277,7 +1277,7 @@
       "recommendedBrands": [
         "Lenovo"
       ],
-      "sourceProduct": "Lenovo IdeaPad Slim 3i 15.3-inch Touchscreen Laptop (32 GB / 1 TB listing)",
+      "sourceProduct": "Lenovo IdeaPad Slim 3i",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
       "referenceDevice": "Business Laptop",
       "sourceGalleryPosition": 4,
@@ -1286,7 +1286,7 @@
       ],
       "theme": "处理器｜芯片特写",
       "palette": "蓝紫光与白底",
-      "reuse": "以芯片特写占上半部，下方集中标题与品牌标识，配合目标机型的实际处理器和适用原厂标识。",
+      "reuse": "用蓝紫光勾勒芯片特写，上半部留给芯片，下方集中排列短标题与图标。",
       "imageUrl": "https://drive.google.com/file/d/1XKlMIaylh2z8L23WZOGvEoIzG4xcTBvy/view?usp=drivesdk",
       "sourcePage": "https://www.amazon.com/dp/B0H3TYZVD8?th=1",
       "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71xX5oUUA1L._AC_SL1500_.jpg",
@@ -1307,16 +1307,16 @@
       "recommendedBrands": [
         "Lenovo"
       ],
-      "sourceProduct": "Lenovo IdeaPad Slim 3i 15.3-inch Touchscreen Laptop (32 GB / 1 TB listing)",
+      "sourceProduct": "Lenovo IdeaPad Slim 3i",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
       "referenceDevice": "Business Laptop",
       "sourceGalleryPosition": 5,
       "targetSlots": [
         "PT04.png"
       ],
-      "theme": "屏幕｜视觉演示与规格",
+      "theme": "屏幕｜彩色演示与底部图标",
       "palette": "紫色背景与白色信息区",
-      "reuse": "在上半部用彩色屏幕展示视觉效果，下方并排放分辨率、色域与亮度。规格与认证以目标款证据为准。",
+      "reuse": "上半部突出彩色屏幕，下方白色信息带并排放置短图标标签。",
       "imageUrl": "https://drive.google.com/file/d/1fkUoeW3PhwHBgjr5WAXzyGzFbZ4RXGPW/view?usp=drivesdk",
       "sourcePage": "https://www.amazon.com/dp/B0H3TYZVD8?th=1",
       "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71kb-wGoMVL._AC_SL1500_.jpg",
@@ -1337,7 +1337,7 @@
       "recommendedBrands": [
         "Lenovo"
       ],
-      "sourceProduct": "Lenovo IdeaPad Slim 3i 15.3-inch Touchscreen Laptop (32 GB / 1 TB listing)",
+      "sourceProduct": "Lenovo IdeaPad Slim 3i",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
       "referenceDevice": "Business Laptop",
       "sourceGalleryPosition": 6,
@@ -1345,9 +1345,9 @@
         "PT02.png",
         "PT07.png"
       ],
-      "theme": "便携性｜正背双视角",
+      "theme": "机身｜正背双视角",
       "palette": "深蓝、紫色光线与白底",
-      "reuse": "用正背双视角呈现薄机身，下方集中重量、厚度和适用认证，保留实际目标款的材质和外观。",
+      "reuse": "将正背两个视角错位排列，用紫色侧光勾勒机身边缘，下方保留白色信息带。",
       "imageUrl": "https://drive.google.com/file/d/12ejqEnehVDvr3QtL7PxZVJWyID4JrMA1/view?usp=drivesdk",
       "sourcePage": "https://www.amazon.com/dp/B0H3TYZVD8?th=1",
       "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71Rjxubf89L._AC_SL1500_.jpg",
@@ -1368,16 +1368,16 @@
       "recommendedBrands": [
         "Lenovo"
       ],
-      "sourceProduct": "Lenovo IdeaPad Slim 3i 15.3-inch Touchscreen Laptop (32 GB / 1 TB listing)",
+      "sourceProduct": "Lenovo IdeaPad Slim 3i",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
       "referenceDevice": "Business Laptop",
       "sourceGalleryPosition": 7,
       "targetSlots": [
         "PT07.png"
       ],
-      "theme": "续航与快充｜上下分区",
+      "theme": "整机与底栏｜上下分区",
       "palette": "紫色场景与白底",
-      "reuse": "上方用轻量场景围绕整机，下方把容量、充电条件和时长分开排版，保留适用限定。",
+      "reuse": "上方用轻量场景围绕整机，下方用间距和分隔线排成独立的短标签组。",
       "imageUrl": "https://drive.google.com/file/d/1E7rSJLY06VHqN7I30K2vV6c_lVnRja2F/view?usp=drivesdk",
       "sourcePage": "https://www.amazon.com/dp/B0H3TYZVD8?th=1",
       "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71qwzYOQn5L._AC_SL1500_.jpg",
@@ -1398,7 +1398,7 @@
       "recommendedBrands": [
         "Lenovo"
       ],
-      "sourceProduct": "Lenovo IdeaPad Slim 3i 15.3-inch Touchscreen Laptop (32 GB / 1 TB listing)",
+      "sourceProduct": "Lenovo IdeaPad Slim 3i",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
       "referenceDevice": "Business Laptop",
       "sourceGalleryPosition": 8,
@@ -1408,7 +1408,7 @@
       ],
       "theme": "软件工作流｜悬浮窗口",
       "palette": "紫罗兰与青蓝点缀",
-      "reuse": "用悬浮窗口解释工作流，把笔记本置于画面中心。软件、权益与 Copilot+ 标志按目标机器单独核验。",
+      "reuse": "以笔记本为中心，让大小不同的悬浮窗口保持清晰前后层次，用青蓝点缀引导视线。",
       "imageUrl": "https://drive.google.com/file/d/1ePIAcrE3WUERzuDV-E6lt8lLpT3ZOzBZ/view?usp=drivesdk",
       "sourcePage": "https://www.amazon.com/dp/B0H3TYZVD8?th=1",
       "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71cB4VM3TJL._AC_SL1500_.jpg",
@@ -1429,7 +1429,7 @@
       "recommendedBrands": [
         "Lenovo"
       ],
-      "sourceProduct": "Lenovo IdeaPad Slim 3i 15.3-inch Touchscreen Laptop (32 GB / 1 TB listing)",
+      "sourceProduct": "Lenovo IdeaPad Slim 3i",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
       "referenceDevice": "Business Laptop",
       "sourceGalleryPosition": 9,
@@ -1438,7 +1438,7 @@
       ],
       "theme": "接口｜左右侧图与引线",
       "palette": "白底、深蓝与细紫线",
-      "reuse": "上下分列真实侧视图，短垂线对准每个接口。接口版本与相对位置按目标款核实。",
+      "reuse": "上下分列左右侧视图，用短垂线连接机身边缘和文字，配细紫线区分层级。",
       "imageUrl": "https://drive.google.com/file/d/12DRe4_1eAeOSxQLOg8aB4oJ7__ItdMPm/view?usp=drivesdk",
       "sourcePage": "https://www.amazon.com/dp/B0H3TYZVD8?th=1",
       "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61jXYQNBhzL._AC_SL1500_.jpg",
@@ -1459,7 +1459,7 @@
       "recommendedBrands": [
         "Lenovo"
       ],
-      "sourceProduct": "Lenovo IdeaPad Slim 3i 15.3-inch Touchscreen Laptop (32 GB / 1 TB listing)",
+      "sourceProduct": "Lenovo IdeaPad Slim 3i",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
       "referenceDevice": "Business Laptop",
       "sourceGalleryPosition": 10,
@@ -1468,7 +1468,7 @@
       ],
       "theme": "机身双面｜交叠构图",
       "palette": "白底与深蓝色",
-      "reuse": "以相对角度的正面和背面展示薄侧边和顶盖，保留目标配色、转轴轮廓和真实标识。",
+      "reuse": "用相对角度的正面与背面交叠，露出顶盖、转轴和薄侧边，保持白底留白。",
       "imageUrl": "https://drive.google.com/file/d/1QC-FtErJcSQLiZe-Im52kKJZzxv-tFvo/view?usp=drivesdk",
       "sourcePage": "https://www.amazon.com/dp/B0H3TYZVD8?th=1",
       "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71r-0XWokeL._AC_SL1500_.jpg",
@@ -1489,7 +1489,7 @@
       "recommendedBrands": [
         "Lenovo"
       ],
-      "sourceProduct": "Lenovo IdeaPad Slim 3i 15.3-inch Touchscreen Laptop (32 GB / 1 TB listing)",
+      "sourceProduct": "Lenovo IdeaPad Slim 3i",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
       "referenceDevice": "Business Laptop",
       "sourceGalleryPosition": 11,
@@ -1498,7 +1498,7 @@
       ],
       "theme": "键盘｜正俯视",
       "palette": "白底、深蓝与浅色屏幕",
-      "reuse": "以俯视聚焦完整键盘、触控板和小键盘，屏幕仅露出一条边。按目标机型的真实键位布局重做。",
+      "reuse": "用正俯视同时露出键盘、触控板和小键盘，屏幕仅保留一条边。",
       "imageUrl": "https://drive.google.com/file/d/1rHfK4Rgx2N9l7aDQ9zyows6EGkdtmP_I/view?usp=drivesdk",
       "sourcePage": "https://www.amazon.com/dp/B0H3TYZVD8?th=1",
       "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71dbDY8+3oL._AC_SL1500_.jpg",
@@ -1519,7 +1519,7 @@
       "recommendedBrands": [
         "Lenovo"
       ],
-      "sourceProduct": "Lenovo Yoga 7i 2-in-1 16-inch Touchscreen Laptop",
+      "sourceProduct": "Lenovo Yoga 7i 2-in-1",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
       "referenceDevice": "Business Laptop",
       "sourceGalleryPosition": 1,
@@ -1529,7 +1529,7 @@
       ],
       "theme": "帐篷模式｜触控笔斜向构图",
       "palette": "白底、石墨灰、粉紫与蓝",
-      "reuse": "用三分之四角度同时交代屏幕和转轴，以斜向触控笔引导视线。按目标机型重建真实开合姿态与屏幕内容。",
+      "reuse": "以三分之四角度同时露出屏幕和转轴，斜向触控笔把视线引向粉紫蓝屏幕。",
       "imageUrl": "https://drive.google.com/file/d/13PhgDizjtCHtAFnt9vF33iODCt7ZwkSG/view?usp=drivesdk",
       "sourcePage": "https://www.amazon.com/gp/product/B0GRWYVBZV?th=1",
       "sourceImage": "https://m.media-amazon.com/images/I/71ExnNiXrjL._AC_SL1500_.jpg",
@@ -1550,7 +1550,7 @@
       "recommendedBrands": [
         "Lenovo"
       ],
-      "sourceProduct": "Lenovo Yoga 7i 2-in-1 16-inch Touchscreen Laptop",
+      "sourceProduct": "Lenovo Yoga 7i 2-in-1",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
       "referenceDevice": "Business Laptop",
       "sourceGalleryPosition": 2,
@@ -1559,7 +1559,7 @@
       ],
       "theme": "接口｜双侧视图与编号图例",
       "palette": "白底、深灰与细灰引线",
-      "reuse": "上下分列左右侧视图，用短引线和圆形编号对齐接口，下方集中列图例。按目标机型核对位置、名称与版本。",
+      "reuse": "上下排列左右侧视图，用短垂线和圆形编号连接机身与下方图例。",
       "imageUrl": "https://drive.google.com/file/d/1B0oS1bi3gqkK9PBpNDjlmNukQp6zqQpX/view?usp=drivesdk",
       "sourcePage": "https://www.amazon.com/gp/product/B0GRWYVBZV?th=1",
       "sourceImage": "https://m.media-amazon.com/images/I/51d9DE3TzEL._AC_SL1366_.jpg",
@@ -1580,7 +1580,7 @@
       "recommendedBrands": [
         "Lenovo"
       ],
-      "sourceProduct": "Lenovo Yoga 7i 2-in-1 16-inch Touchscreen Laptop",
+      "sourceProduct": "Lenovo Yoga 7i 2-in-1",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
       "referenceDevice": "Business Laptop",
       "sourceGalleryPosition": 3,
@@ -1588,9 +1588,9 @@
         "PT01.png",
         "PT02.png"
       ],
-      "theme": "二合一｜四种使用模式",
+      "theme": "二合一｜多姿态沿对角线排列",
       "palette": "白底、浅灰机身与多彩屏幕",
-      "reuse": "沿对角线排列笔记本、帐篷、支架和平板模式，统一比例与光线。仅展示目标机型实际支持的姿态。",
+      "reuse": "沿对角线摆放不同开合姿态，统一机身比例与打光，让各轮廓保持可辨。",
       "imageUrl": "https://drive.google.com/file/d/1c0_x99l_k6i7_Ddj87iz2di_i7WebKeK/view?usp=drivesdk",
       "sourcePage": "https://www.amazon.com/gp/product/B0GRWYVBZV?th=1",
       "sourceImage": "https://m.media-amazon.com/images/I/51A45cpVwQL._AC_SL1300_.jpg",
@@ -1611,7 +1611,7 @@
       "recommendedBrands": [
         "Lenovo"
       ],
-      "sourceProduct": "Lenovo Yoga 7i 2-in-1 16-inch Touchscreen Laptop",
+      "sourceProduct": "Lenovo Yoga 7i 2-in-1",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
       "referenceDevice": "Business Laptop",
       "sourceGalleryPosition": 4,
@@ -1621,7 +1621,7 @@
       ],
       "theme": "平板模式｜低角度与触控笔",
       "palette": "白底、深灰与粉紫蓝",
-      "reuse": "以低角度突出折叠厚度、转轴和触控面，触控笔平放在机身旁。配件与触控支持以目标配置为准。",
+      "reuse": "用低角度突出折叠轮廓与转轴，将触控笔平放在机身旁，保留白底留白。",
       "imageUrl": "https://drive.google.com/file/d/1sSRV4Bb7nvRemk0kd_tkUMNocRZY56Lk/view?usp=drivesdk",
       "sourcePage": "https://www.amazon.com/gp/product/B0GRWYVBZV?th=1",
       "sourceImage": "https://m.media-amazon.com/images/I/61xN0tVMQ4L._AC_SL1500_.jpg",
@@ -1642,7 +1642,7 @@
       "recommendedBrands": [
         "Lenovo"
       ],
-      "sourceProduct": "Lenovo Yoga 7i 2-in-1 16-inch Touchscreen Laptop",
+      "sourceProduct": "Lenovo Yoga 7i 2-in-1",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
       "referenceDevice": "Business Laptop",
       "sourceGalleryPosition": 5,
@@ -1652,7 +1652,7 @@
       ],
       "theme": "增强主图｜正面与创作屏幕",
       "palette": "白底、石墨灰与粉紫蓝",
-      "reuse": "居中正面同时露出整屏、键盘和掌托，屏幕内用分栏内容组织信息。以原创屏幕内容替换来源应用画面。",
+      "reuse": "居中正面同时露出整屏、键盘和掌托，屏幕内部用分栏布局组织色块。",
       "imageUrl": "https://drive.google.com/file/d/1sv2KO7uSSMcnOeE9OBUFvk1e9lm2VQ3T/view?usp=drivesdk",
       "sourcePage": "https://www.amazon.com/gp/product/B0GRWYVBZV?th=1",
       "sourceImage": "https://m.media-amazon.com/images/I/711sSfCgIkL._AC_SL1500_.jpg",
@@ -1673,7 +1673,7 @@
       "recommendedBrands": [
         "Lenovo"
       ],
-      "sourceProduct": "Lenovo Yoga 7i 2-in-1 16-inch Touchscreen Laptop",
+      "sourceProduct": "Lenovo Yoga 7i 2-in-1",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
       "referenceDevice": "Business Laptop",
       "sourceGalleryPosition": 6,
@@ -1683,7 +1683,7 @@
       ],
       "theme": "支架模式｜转轴与屏幕",
       "palette": "白底、深灰与饱和彩色",
-      "reuse": "用斜侧构图同时展示折叠支撑面和屏幕内容，靠简洁白底突出转轴。按目标机型的可用开合角度重做。",
+      "reuse": "以斜侧构图同时露出折叠支撑面和屏幕，让简洁白底衬托深灰转轴。",
       "imageUrl": "https://drive.google.com/file/d/1lLOfogyHX0gurlmaUuV90zrPEUK-qo2Q/view?usp=drivesdk",
       "sourcePage": "https://www.amazon.com/gp/product/B0GRWYVBZV?th=1",
       "sourceImage": "https://m.media-amazon.com/images/I/61M1qj5CJyL._AC_SL1500_.jpg",
@@ -1704,16 +1704,16 @@
       "recommendedBrands": [
         "Lenovo"
       ],
-      "sourceProduct": "Lenovo Yoga 7i 2-in-1 16-inch Touchscreen Laptop",
+      "sourceProduct": "Lenovo Yoga 7i 2-in-1",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
       "referenceDevice": "Business Laptop",
       "sourceGalleryPosition": 7,
       "targetSlots": [
         "PT03.png"
       ],
-      "theme": "性能｜芯片与创作工作流",
+      "theme": "芯片特写｜整机与分层窗口",
       "palette": "白灰底、紫光与多彩窗口",
-      "reuse": "以整机为中心，用芯片与分层应用窗口表达多任务。以目标处理器和原创工作流重做，软件及权益须核实。",
+      "reuse": "把整机放在中间，将芯片和分层窗口置于周围，用紫光区分前后层次。",
       "imageUrl": "https://drive.google.com/file/d/1_iDaAh-9w5-gjZO7CkDhrUeTuccIWIU5/view?usp=drivesdk",
       "sourcePage": "https://www.amazon.com/gp/product/B0GRWYVBZV?th=1",
       "sourceImage": "https://m.media-amazon.com/images/I/71YmfzWHLeL._AC_SL1500_.jpg",
@@ -1734,7 +1734,7 @@
       "recommendedBrands": [
         "Lenovo"
       ],
-      "sourceProduct": "Lenovo Yoga 7i 2-in-1 16-inch Touchscreen Laptop",
+      "sourceProduct": "Lenovo Yoga 7i 2-in-1",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
       "referenceDevice": "Business Laptop",
       "sourceGalleryPosition": 8,
@@ -1743,7 +1743,7 @@
       ],
       "theme": "键盘｜正俯视与完整掌托",
       "palette": "白底、深灰与浅紫屏幕",
-      "reuse": "用正俯视完整展示键盘、触控板和小键盘，屏幕只保留一条边。键位和指纹区域以目标机型实物为准。",
+      "reuse": "以正俯视露出完整键盘、触控板和小键盘，屏幕缩成上沿的窄色带。",
       "imageUrl": "https://drive.google.com/file/d/13ZT7nT7qRcx72r0a6vyitRSytPCXRAC3/view?usp=drivesdk",
       "sourcePage": "https://www.amazon.com/gp/product/B0GRWYVBZV?th=1",
       "sourceImage": "https://m.media-amazon.com/images/I/71wGDjJDmzL._AC_SL1500_.jpg",
@@ -1764,7 +1764,7 @@
       "recommendedBrands": [
         "Lenovo"
       ],
-      "sourceProduct": "Lenovo Yoga 7i 2-in-1 16-inch Touchscreen Laptop",
+      "sourceProduct": "Lenovo Yoga 7i 2-in-1",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
       "referenceDevice": "Business Laptop",
       "sourceGalleryPosition": 9,
@@ -1774,7 +1774,7 @@
       ],
       "theme": "翻转机身｜对角线与屏幕表现",
       "palette": "白底、深灰与蓝紫水下色",
-      "reuse": "沿斜线展示屏幕、转轴和键盘，用原创高对比屏幕画面聚焦视线。保持目标机型真实比例和开合范围。",
+      "reuse": "沿斜线排列屏幕、转轴和键盘，用蓝紫高对比画面拉出视觉焦点。",
       "imageUrl": "https://drive.google.com/file/d/1K0lxOCd4mlxsMCjZA053HbiMgXerfcq5/view?usp=drivesdk",
       "sourcePage": "https://www.amazon.com/gp/product/B0GRWYVBZV?th=1",
       "sourceImage": "https://m.media-amazon.com/images/I/71NOwSKaj8L._AC_SL1500_.jpg",
@@ -1804,7 +1804,7 @@
       ],
       "theme": "增强主图｜正面与屏幕内信息",
       "palette": "白底、石墨黑与冰蓝",
-      "reuse": "用正面构图同时露出整屏、键盘和掌托，屏幕内按优先级排布信息。以已核验配置和原创画面重做，软件权益单独核实。",
+      "reuse": "用正面构图同时露出整屏、键盘和掌托，在屏幕内用大小分明的元素组织视觉重点。",
       "imageUrl": "https://drive.google.com/file/d/1nDRuJJJHQAn8qiP_aZ6PBv3_RvnTshOi/view?usp=drivesdk",
       "sourcePage": "https://www.amazon.com/dp/B0HKVQY4ZC?th=1",
       "sourceImage": "https://m.media-amazon.com/images/I/71OUQz79V1L._AC_SL1500_.jpg",
@@ -1832,9 +1832,9 @@
       "targetSlots": [
         "PT03.png"
       ],
-      "theme": "配置总览｜不等大网格",
+      "theme": "信息总览｜不等大网格",
       "palette": "深海军蓝、靛紫与白字",
-      "reuse": "用大卡片给整机和屏幕规格留空间，用小卡片呈现内存、存储及连接等已核实卖点。按目标在售配置调整主次。",
+      "reuse": "将整机放进最大的卡片，用大小不同的图标卡片围绕它排列，保持网格对齐和留白。",
       "imageUrl": "https://drive.google.com/file/d/1uSQ7_Jyhpn6vNbHAXHM49Ll-apIbTGIL/view?usp=drivesdk",
       "sourcePage": "https://www.amazon.com/dp/B0HKVQY4ZC?th=1",
       "sourceImage": "https://m.media-amazon.com/images/I/812eCQipn3L._AC_SL1500_.jpg",
@@ -1862,9 +1862,9 @@
       "targetSlots": [
         "PT03.png"
       ],
-      "theme": "处理器｜芯片放大与参数排",
+      "theme": "芯片放大｜双主体与横排标签",
       "palette": "黑底、电蓝光与白字",
-      "reuse": "把芯片渲染和整机分置两侧，底部横排少量关键参数。使用目标处理器的正确型号、标识与规格。",
+      "reuse": "把放大芯片和整机分置两侧，以电蓝轮廓光突出芯片，底部横排短标签。",
       "imageUrl": "https://drive.google.com/file/d/186ehhRHFcbVS_alhSicId6zxS_M4L3SQ/view?usp=drivesdk",
       "sourcePage": "https://www.amazon.com/dp/B0HKVQY4ZC?th=1",
       "sourceImage": "https://m.media-amazon.com/images/I/81qeFRTJC0L._AC_SL1500_.jpg",
@@ -1892,9 +1892,9 @@
       "targetSlots": [
         "PT04.png"
       ],
-      "theme": "屏幕｜规格图标与正背双视角",
+      "theme": "屏幕｜图标行与正背双视角",
       "palette": "黑底、蓝紫光带",
-      "reuse": "上半部将已核实的屏幕参数转成短图标标签，下半部并列正背视角。参数与开合角度按具体机型重核。",
+      "reuse": "将短图标与标签排在上半部，下半部并列正背视角，以蓝紫光带衬托深色机身。",
       "imageUrl": "https://drive.google.com/file/d/1zD_IZGCcFqbCiBCtErHlbSJZ29sFt1Ir/view?usp=drivesdk",
       "sourcePage": "https://www.amazon.com/dp/B0HKVQY4ZC?th=1",
       "sourceImage": "https://m.media-amazon.com/images/I/812k8pWt9oL._AC_SL1500_.jpg",
@@ -1924,7 +1924,7 @@
       ],
       "theme": "办公场景｜暖色桌面与底栏",
       "palette": "暖棕桌面、石墨黑与白底",
-      "reuse": "用暖光桌面衬托深色机身，让整机成为焦点，再用底栏归纳核心卖点。按目标机型改写宣称及品牌标识。",
+      "reuse": "用暖光桌面衬托深色机身，让整机成为焦点，再用独立白色底栏整齐排放图标。",
       "imageUrl": "https://drive.google.com/file/d/19_DMyc5d-m74qsxxrztfTNcN3MGa8QWY/view?usp=drivesdk",
       "sourcePage": "https://www.amazon.com/dp/B0HKVQY4ZC?th=1",
       "sourceImage": "https://m.media-amazon.com/images/I/81V6NlGO3AL._AC_SL1500_.jpg",
@@ -1953,9 +1953,9 @@
         "PT06.png",
         "PT07.png"
       ],
-      "theme": "摄像头与音频｜圆形放大窗",
+      "theme": "摄像头｜正面整机与圆形放大窗",
       "palette": "深蓝至紫色渐变",
-      "reuse": "以正面整机定位摄像头，用圆形放大窗展示边框细节。登录方式、隐私快门及音频能力按目标机型核实。",
+      "reuse": "以正面整机为主体，圆形放大窗贴近屏幕上沿，下方用成对图标平衡版面。",
       "imageUrl": "https://drive.google.com/file/d/1wfCmkjoMTbbnNdKWg7wEET0keTJs4UK1/view?usp=drivesdk",
       "sourcePage": "https://www.amazon.com/dp/B0HKVQY4ZC?th=1",
       "sourceImage": "https://m.media-amazon.com/images/I/71z6J-jHyAL._AC_SL1500_.jpg",
@@ -1986,7 +1986,7 @@
       ],
       "theme": "快捷键｜界面与实体按键特写",
       "palette": "靛蓝、浅紫与白字",
-      "reuse": "将软件界面和实体按键局部并列，用两种尺度说明如何进入功能。软件、键位及可用功能按目标机型核实。",
+      "reuse": "将屏幕界面和实体按键局部并列，通过大画面与小特写建立主次。",
       "imageUrl": "https://drive.google.com/file/d/1Ndlrikt9zPtEXBdkVOaiUP4Hynifds3j/view?usp=drivesdk",
       "sourcePage": "https://www.amazon.com/dp/B0HKVQY4ZC?th=1",
       "sourceImage": "https://m.media-amazon.com/images/I/81AcVIdnfQL._AC_SL1500_.jpg",
@@ -2016,7 +2016,7 @@
       ],
       "theme": "接口｜双侧视图与点线标注",
       "palette": "深海军蓝、蓝紫渐变",
-      "reuse": "上下排列真实侧视轮廓，让圆点和短引线直接对应端口。标注仅采用目标机型已核实的位置、版本和数量。",
+      "reuse": "将左右侧视轮廓上下对齐，在图上用圆点和短引线将文字连接到机身边缘。",
       "imageUrl": "https://drive.google.com/file/d/1TnVexiX59nhaZ6WG7TJpQdHl6JsuhEWL/view?usp=drivesdk",
       "sourcePage": "https://www.amazon.com/dp/B0HKVQY4ZC?th=1",
       "sourceImage": "https://m.media-amazon.com/images/I/71oCh0RcdxL._AC_SL1500_.jpg",
@@ -2044,9 +2044,9 @@
       "targetSlots": [
         "PT07.png"
       ],
-      "theme": "无线连接｜图标与斜侧整机",
+      "theme": "连接图标｜左右呼应与斜侧整机",
       "palette": "深蓝光带、冰蓝图标与红色点缀",
-      "reuse": "用整机作视觉中心，将 Wi-Fi 与蓝牙放在两侧独立图标中。屏幕内容保持在屏幕内，版本按目标配置重核。",
+      "reuse": "以斜侧整机为中心，左右布置两个亮蓝圆形图标，用深蓝光带和红色屏幕拉开层次。",
       "imageUrl": "https://drive.google.com/file/d/1EVllIP_820on-QM88h2iawbV9494JL2R/view?usp=drivesdk",
       "sourcePage": "https://www.amazon.com/dp/B0HKVQY4ZC?th=1",
       "sourceImage": "https://m.media-amazon.com/images/I/81HieQSDKUL._AC_SL1500_.jpg",
@@ -2067,7 +2067,7 @@
       "recommendedBrands": [
         "Lenovo"
       ],
-      "sourceProduct": "Lenovo Yoga 7i 2-in-1 16-inch Touch Laptop (1 TB listing)",
+      "sourceProduct": "Lenovo Yoga 7i 2-in-1",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
       "referenceDevice": "Business Laptop",
       "sourceGalleryPosition": 1,
@@ -2076,7 +2076,7 @@
       ],
       "theme": "增强主图｜帐篷模式与屏幕主视觉",
       "palette": "白底、暖橙与青蓝",
-      "reuse": "以斜侧帐篷姿态交代屏幕和转轴，保留醒目的屏幕焦点。重做原创屏幕画面，外围配件与软件权益按在售配置核实。",
+      "reuse": "用斜侧帐篷姿态露出屏幕与转轴，以暖橙屏幕作焦点，周围配件分散在白色留白处。",
       "imageUrl": "https://drive.google.com/file/d/1yGq4PV027f3bAmH-GOAPZ5yTl8IRCqRj/view?usp=drivesdk",
       "sourcePage": "https://www.amazon.com/dp/B0HPT48LZC?th=1",
       "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71ui9Hh3DJL._AC_SL1280_.jpg",
@@ -2097,16 +2097,16 @@
       "recommendedBrands": [
         "Lenovo"
       ],
-      "sourceProduct": "Lenovo Yoga 7i 2-in-1 16-inch Touch Laptop (1 TB listing)",
+      "sourceProduct": "Lenovo Yoga 7i 2-in-1",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
       "referenceDevice": "Business Laptop",
       "sourceGalleryPosition": 2,
       "targetSlots": [
         "PT04.png"
       ],
-      "theme": "屏幕与触控｜水下场景和规格栏",
+      "theme": "屏幕与触控｜水下场景和图标底栏",
       "palette": "海蓝、青绿与珊瑚橙",
-      "reuse": "用同色系环境衬托屏幕，再用独立底栏归纳尺寸、比例和亮度等参数。触控与具体屏幕规格按目标款核实。",
+      "reuse": "用海蓝水下场景包围屏幕，以触控标记指向画面焦点，底部独立排放短图标标签。",
       "imageUrl": "https://drive.google.com/file/d/1ZECa3tQXrkEs2QPjbcsi53sLMsYhClHA/view?usp=drivesdk",
       "sourcePage": "https://www.amazon.com/dp/B0HPT48LZC?th=1",
       "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61Q2j93ykcL._AC_.jpg",
@@ -2127,16 +2127,16 @@
       "recommendedBrands": [
         "Lenovo"
       ],
-      "sourceProduct": "Lenovo Yoga 7i 2-in-1 16-inch Touch Laptop (1 TB listing)",
+      "sourceProduct": "Lenovo Yoga 7i 2-in-1",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
       "referenceDevice": "Business Laptop",
       "sourceGalleryPosition": 3,
       "targetSlots": [
         "PT03.png"
       ],
-      "theme": "处理器｜分层工作流与参数栏",
+      "theme": "整机与芯片｜分层窗口与图标底栏",
       "palette": "冰蓝、靛紫与少量暖色",
-      "reuse": "在整机周围分层排布工作流窗口，底栏集中展示芯片规格与功能。用原创窗口和已核验的处理器信息替换。",
+      "reuse": "在整机周围分层排布窗口，以芯片图形压住画面中心，底部用对齐的短图标收束。",
       "imageUrl": "https://drive.google.com/file/d/1-VYlVvoPfdvCpdxhHu1gZmGbLcL8MoSY/view?usp=drivesdk",
       "sourcePage": "https://www.amazon.com/dp/B0HPT48LZC?th=1",
       "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61kiMUOf9cL._AC_.jpg",
@@ -2157,7 +2157,7 @@
       "recommendedBrands": [
         "Lenovo"
       ],
-      "sourceProduct": "Lenovo Yoga 7i 2-in-1 16-inch Touch Laptop (1 TB listing)",
+      "sourceProduct": "Lenovo Yoga 7i 2-in-1",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
       "referenceDevice": "Business Laptop",
       "sourceGalleryPosition": 4,
@@ -2166,7 +2166,7 @@
       ],
       "theme": "二合一｜镜像构图与转轴",
       "palette": "日落暖金、浅紫与金属灰",
-      "reuse": "用两个相互呼应的开合角度突出屏幕、键盘和顶盖。按实物重建转轴连接、开合范围和不同姿态。",
+      "reuse": "用互相呼应的开合角度突出屏幕、键盘和顶盖，日落暖光衬托金属灰机身。",
       "imageUrl": "https://drive.google.com/file/d/1uhdlYy2d94DAVt0zOyyuPAGf3HtwW3s0/view?usp=drivesdk",
       "sourcePage": "https://www.amazon.com/dp/B0HPT48LZC?th=1",
       "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61HZBrCR-sL._AC_.jpg",
@@ -2187,7 +2187,7 @@
       "recommendedBrands": [
         "Lenovo"
       ],
-      "sourceProduct": "Lenovo Yoga 7i 2-in-1 16-inch Touch Laptop (1 TB listing)",
+      "sourceProduct": "Lenovo Yoga 7i 2-in-1",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
       "referenceDevice": "Business Laptop",
       "sourceGalleryPosition": 5,
@@ -2195,9 +2195,9 @@
         "PT01.png",
         "PT06.png"
       ],
-      "theme": "办公功能｜整机与局部特写",
+      "theme": "办公场景｜居中整机与局部特写",
       "palette": "浅紫、暖金与银灰",
-      "reuse": "将整机居中，配键盘、摄像头和指纹位置的局部特写，底栏保留简短标签。软件权益和功能以目标机型为准。",
+      "reuse": "将整机居中，周围排布键盘与边框局部特写，底栏用等距短标签维持秩序。",
       "imageUrl": "https://drive.google.com/file/d/1gdrXQ6OcVizokc1EC9ApncUXnerp-rSs/view?usp=drivesdk",
       "sourcePage": "https://www.amazon.com/dp/B0HPT48LZC?th=1",
       "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61xBdcUaLML._AC_.jpg",
@@ -2218,16 +2218,16 @@
       "recommendedBrands": [
         "Lenovo"
       ],
-      "sourceProduct": "Lenovo Yoga 7i 2-in-1 16-inch Touch Laptop (1 TB listing)",
+      "sourceProduct": "Lenovo Yoga 7i 2-in-1",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
       "referenceDevice": "Business Laptop",
       "sourceGalleryPosition": 6,
       "targetSlots": [
         "PT07.png"
       ],
-      "theme": "续航与快充｜侧视剪影与环形构图",
+      "theme": "机身侧影｜环形光带与分层底栏",
       "palette": "冰蓝、玻璃蓝与浅紫",
-      "reuse": "以侧视机身和环形光带突出便携与充电，底栏把电池容量、充电器和电芯规格分开。保留测试条件与适用限定。",
+      "reuse": "用环形光带围绕机身侧影，左侧大字与右侧整机形成平衡，底部保留分隔清晰的图标栏。",
       "imageUrl": "https://drive.google.com/file/d/1RXk4pOcImz5OWbPGbfegOLBJYRhY0T5K/view?usp=drivesdk",
       "sourcePage": "https://www.amazon.com/dp/B0HPT48LZC?th=1",
       "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61PtfLb48SL._AC_.jpg",
@@ -2248,16 +2248,16 @@
       "recommendedBrands": [
         "Lenovo"
       ],
-      "sourceProduct": "Lenovo Yoga 7i 2-in-1 16-inch Touch Laptop (1 TB listing)",
+      "sourceProduct": "Lenovo Yoga 7i 2-in-1",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
       "referenceDevice": "Business Laptop",
       "sourceGalleryPosition": 7,
       "targetSlots": [
         "PT05.png"
       ],
-      "theme": "内存与存储｜左侧数字与右侧整机",
+      "theme": "双数字栏｜左侧文字与右侧整机",
       "palette": "冰蓝、紫光与金属灰",
-      "reuse": "用左侧分层数字对照内存与存储，右侧以倾斜整机平衡版面。只写当前在售配置，容量与规格按实际配置核实。",
+      "reuse": "左侧分层排列两组大字，右侧用倾斜整机平衡版面，底栏用细线划分独立图标。",
       "imageUrl": "https://drive.google.com/file/d/13wvgqTEzz2wjCpENAP4bnDb1jTQOMhdC/view?usp=drivesdk",
       "sourcePage": "https://www.amazon.com/dp/B0HPT48LZC?th=1",
       "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61rRy7jvNWL._AC_.jpg",
@@ -2278,7 +2278,7 @@
       "recommendedBrands": [
         "Lenovo"
       ],
-      "sourceProduct": "Lenovo Yoga 7i 2-in-1 16-inch Touch Laptop (1 TB listing)",
+      "sourceProduct": "Lenovo Yoga 7i 2-in-1",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
       "referenceDevice": "Business Laptop",
       "sourceGalleryPosition": 8,
@@ -2287,7 +2287,7 @@
       ],
       "theme": "接口｜上下侧视与引线标注",
       "palette": "蓝紫光带、银灰与白底",
-      "reuse": "上下排列两侧实机轮廓，让引线终点直达对应端口并保持标签间距。按目标机器重新核查位置、数量与版本。",
+      "reuse": "上下排列两侧机身轮廓，在浅色背景上用细引线连接标签，底部等距排放图标。",
       "imageUrl": "https://drive.google.com/file/d/132rdxBj_9SYcZXGZ096XCMs4O2AnsQSs/view?usp=drivesdk",
       "sourcePage": "https://www.amazon.com/dp/B0HPT48LZC?th=1",
       "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61OoU-BzpSL._AC_.jpg",
