@@ -15,6 +15,16 @@ User decision of December 10, 2026. This is the default for Enhanced Front and E
 - **MAIN-STRICT:** Show the complete product on pure white, with its genuine factory marks. Added feature callouts, logos, badges and text belong in the enhanced candidates.
 - **Enhanced candidates:** Place added marks and labels inside the actual LCD on integrated-display products, or in the existing graphic safe area for screenless products. The existing slot, form-factor and Amazon publishing requirements still apply. Keep commercial brand graphics in the deterministic layout layer.
 
+## Show the laptop's verified hinge range
+
+For a convertible laptop or a laptop with a documented 180° lay-flat hinge, show a supported folded or open position in all three Main Image options. Verify the exact model's hinge range and position against manufacturer material or a verified photo of the actual unit before composing the images. Use exact-model reference views that support the visible hardware and pose.
+
+- **360° convertible:** Use a visible folded position, such as the tent pose approved for VL-1300. Frame the display, base and hinge so the fold reads immediately at thumbnail size.
+- **180° lay-flat:** Show the display and base opened flat in the same plane. An elevated or slightly oblique view should show both surfaces and their connection. Use `180° Lay-Flat` when a label is needed. Use tent and tablet modes only for models verified to support those positions, and reserve `360° Flip` for verified 360° hinges.
+- **Across the three options:** Keep one complete laptop on pure white for MAIN-STRICT. Choose the angle that best shows the hinge, with only authentic factory marks. Keep Enhanced Front front-facing with enough offset or elevation to reveal the fold. Use a distinct, more oblique view for Enhanced Three-Quarter. Check the pose in each thumbnail. Any hinge icon or label in the enhanced views goes inside the actual LCD and supplements the visible posture.
+
+Record the verified hinge range, pose and evidence in each image recipe. If the range or hardware view is unverified, source the missing evidence before rendering that pose. Depict only positions the exact model can achieve.
+
 ## Reuse and verification
 
 Run `python scripts/brand_assets.py verify --repo .` and use `python scripts/brand_assets.py select --repo . --context <verified-facts.json>`. The selector returns compatible assets, so apply the placement and preference order above when choosing among matches. Pass original feature IDs in `verifiedFeatures`. Example context:
