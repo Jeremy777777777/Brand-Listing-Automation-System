@@ -21,7 +21,7 @@ flowchart TD
     H --> X
     X -->|Yes| Y["Reuse the completed brand Excel"]
     X -->|No| I["Research the PC and fill the three assigned Excel sections<br/>Explain candidate values for unverified required fields"]
-    I --> Q["Check the completed Excel<br/>against the user’s standards"]
+    I --> Q["Check the saved Excel<br/>including Generic Keyword and five formatted Bullet Points"]
     Q -->|Pass| U["Create missing delivery folders<br/>Add the .xlsm to 01_LISTING"]
     U --> J{"2. Classify as Business or Gaming<br/>based on the model’s most common use"}
     Y --> J
@@ -81,9 +81,11 @@ Write `Item Name` (`G8`) in English. Include the exact brand, original model, CP
 
 Write `Product Description` (`AF8`) as three English paragraphs about suitable use cases, main features, and the original configuration. Use the verified strengths and actual specifications of the specific PC. The project checks against a 2,000-character cap including spaces and line breaks, and follows any stricter limit for the relevant Amazon category. [Amazon listing guidance](https://sellercentral.amazon.com/seller-forums/discussions/t/5477ea7e-c310-4c7d-be0c-d4e7ea845ee9)
 
-Write five English Bullet Points in `AG8:AK8`. Lead with the strongest verified selling point and choose the remaining topics from the specific PC’s performance, features, installed configuration, connectivity, and other researched strengths. The user fills all `Warranty Description` entries in the workbook’s Safety & Compliance section.
+Write five English Bullet Points in `AG8:AK8`. Begin each cell with the literal `•` followed by a space. Use a short heading followed by a colon and the benefit, and apply native Excel bold to the heading. Lead with the strongest verified selling point and choose the remaining topics from the specific PC’s performance, features, installed configuration, connectivity, and other researched strengths. The user fills all `Warranty Description` entries in the workbook’s Safety & Compliance section. [Amazon US bullet point guidance](https://sellercentral.amazon.com/help/hub/reference/external/GX5L8BF8GLMML6CX?language=en_us)
 
-Check each proposed value against the field definition and the active template’s allowed values before filling. The [Amazon Excel template guide](docs/amazon-excel-template-guide.md) covers both templates, and the [read-only template checker](scripts/amazon_template_rules.py) extracts field rules and verifies a JSON fill plan.
+Fill `Generic Keyword` (`AL8` in both current templates) for every Brand Listing workbook, including when Data Definitions labels it Optional. Use deduplicated English shopper search terms backed by the verified product and its suitable uses. Prioritize relevant synonyms, abbreviations, and search phrases missing from the title and bullets. Use lowercase text with single spaces. Aim to use as much of the verified marketplace budget as the relevant terms support. For Amazon US, keep the full cell at **249 UTF-8 bytes or fewer**, including spaces in the workbook check. Leave out brand names, ASINs, product identifiers, promotional words, and unsupported terms. [Amazon US search term guidance](https://sellercentral.amazon.com/help/hub/reference/external/G23501)
+
+Check each proposed value against the field definition and the active template’s allowed values before filling. The [Amazon Excel template guide](docs/amazon-excel-template-guide.md) covers both templates. Run the [template checker](scripts/amazon_template_rules.py) on the JSON fill plan and follow the [local build and review steps](LOCAL_RUN.md) to verify the saved workbook before delivery.
 
 If a required field in any assigned section, including Safety & Compliance, cannot be verified after research, enter the best-supported candidate in the product cell when the evidence supports one. Put the candidate status and supporting evidence in the cell immediately below, in the same column. If cell validation restricts text, attach the explanation as an Excel note to that lower cell while preserving its existing validation. The user reviews the candidate and clears the temporary explanation before preparing the workbook for Amazon upload.
 

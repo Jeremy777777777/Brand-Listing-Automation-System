@@ -7,8 +7,8 @@ python scripts/amazon_template_rules.py "<original template.xlsm>" --check "<inp
 python scripts/build_local_listing.py "<original template.xlsm>" "<input.json>" "<output>/<product-id>_BRAND_LISTING.xlsm"
 ```
 
-The plan has a `values` object keyed by cells on the product row. An optional `candidates` object records the evidence for values that require review. See [the Excel template guide](docs/amazon-excel-template-guide.md) and use the matching notebook or desktop template.
+The plan has a `values` object keyed by cells on the product row. Include the required `Generic Keyword` and all five Bullet Points. Start each bullet value with the literal `• ` and follow it with a short heading, a colon, and the benefit. An optional `candidates` object records evidence for values that require review. See [the Excel template guide](docs/amazon-excel-template-guide.md) and use the matching notebook or desktop template.
 
-The builder writes a new workbook and a `.qa.json` report. It preserves VBA, the other workbook parts and user-owned fields, then reads back the new cells. Review the remaining checks in the report before releasing the workbook.
+The builder writes a new workbook with native bold bullet headings and reads back the values and heading formatting. It preserves VBA, the other workbook parts and user-owned fields. The `.qa.json` report records the Generic Keyword byte count. Open the saved workbook in Excel and check keyword relevance, bullet rendering, and the remaining checks in the report before release.
 
 For images, provide matching local hardware sources and the requested scope and follow the [image workflow](README.md) and [badge rules](docs/main-image-badges.md). Keep all artifacts in the working folder until the chosen delivery destination confirms the complete upload. A person or tool with access to that destination can then archive the results.

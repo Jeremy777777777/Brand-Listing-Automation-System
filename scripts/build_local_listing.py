@@ -8,14 +8,17 @@ from xml.etree import ElementTree as ET
 from xml.parsers.expat import ExpatError
 from zipfile import BadZipFile, ZipFile
 
-from amazon_template_rules import REFERENCE_RE, TemplateWorkbook, check_plan, inspect_template, reference_parts
+from amazon_template_rules import (
+    REFERENCE_RE, TemplateWorkbook, cell_text, check_plan, inspect_template, reference_parts,
+    split_bullet_point,
+)
 
 
 def child_elements(parent, name):
     return [node for node in parent.childNodes if node.nodeType == node.ELEMENT_NODE and node.localName == name]
 
 
-def worksheet_with_values(sheet, values):
+def worksheet_with_values(sheet, values, bullet_addresses=()):
     document = minidom.parseString(sheet)
     try:
         root = document.documentElement
@@ -24,6 +27,12 @@ def worksheet_with_values(sheet, values):
         def element(name):
             tag = f"{root.prefix}:{name}" if root.prefix else name
             return document.createElementNS(namespace, tag)
+
+        def text_element(value):
+            text = element("t")
+            text.setAttribute("xml:space", "preserve")
+            text.appendChild(document.createTextNode(value))
+            return text
 
         data = child_elements(root, "sheetData")[0]
         rows = {int(row.getAttribute("r")): row for row in child_elements(data, "row")}
@@ -52,10 +61,19 @@ def worksheet_with_values(sheet, values):
             if isinstance(value, str):
                 cell.setAttribute("t", "inlineStr")
                 inline = element("is")
-                text = element("t")
-                text.setAttribute("xml:space", "preserve")
-                text.appendChild(document.createTextNode(value))
-                inline.appendChild(text)
+                if address in bullet_addresses:
+                    heading, body = split_bullet_point(value)
+                    heading_run = element("r")
+                    properties = element("rPr")
+                    properties.appendChild(element("b"))
+                    heading_run.appendChild(properties)
+                    heading_run.appendChild(text_element(heading))
+                    inline.appendChild(heading_run)
+                    body_run = element("r")
+                    body_run.appendChild(text_element(body))
+                    inline.appendChild(body_run)
+                else:
+                    inline.appendChild(text_element(value))
                 cell.insertBefore(inline, extension)
             else:
                 cell.setAttribute("t", "n")
@@ -70,10 +88,15 @@ def worksheet_with_values(sheet, values):
 def build(template, input_plan, output):
     if output.suffix.lower() != ".xlsm" or output.resolve() == template.resolve():
         raise ValueError("Choose a new .xlsm output path")
-    report = check_plan(inspect_template(template), input_plan)
+    rules = inspect_template(template)
+    report = check_plan(rules, input_plan)
     if not input_plan["values"] or report["errors"]:
         raise ValueError("\n".join(report["errors"]) or "Supply at least one assigned field")
     values = {**input_plan["values"], **report["notes_below"]}
+    bullet_addresses = {
+        address for address, field in rules["fields"].items()
+        if field["field_key"].startswith("bullet_point[")
+    }
     report_path = output.with_suffix(".qa.json")
     if output.exists() or report_path.exists():
         raise FileExistsError("Choose new output and QA paths")
@@ -82,7 +105,7 @@ def build(template, input_plan, output):
     try:
         with ZipFile(template) as original:
             sheet_path = TemplateWorkbook(original).sheet_paths["Template"]
-            updated = worksheet_with_values(original.read(sheet_path), values)
+            updated = worksheet_with_values(original.read(sheet_path), values, bullet_addresses)
             with output.open("xb") as buffer:
                 created.append(output)
                 with ZipFile(buffer, "w") as package:
@@ -97,6 +120,16 @@ def build(template, input_plan, output):
                     column = REFERENCE_RE.fullmatch(address)[1]
                     if rows[row].get(column) != str(value):
                         raise ValueError(f"Workbook readback failed for {address}")
+                row = reopened.sheet("Template").find(f"./{{*}}sheetData/{{*}}row[@r='{rules['product_row']}']")
+                saved_bullets = {cell.get("r"): cell for cell in row.findall("./{*}c") if cell.get("r") in bullet_addresses}
+                for address in sorted(bullet_addresses):
+                    heading, body = split_bullet_point(values[address])
+                    runs = saved_bullets[address].findall("./{*}is/{*}r")
+                    if (
+                        len(runs) != 2 or cell_text(runs[0], []) != heading or cell_text(runs[1], []) != body
+                        or runs[0].find("./{*}rPr/{*}b") is None or runs[1].find("./{*}rPr/{*}b") is not None
+                    ):
+                        raise ValueError(f"Bold bullet heading readback failed for {address}")
                 for name in original.namelist():
                     if name != sheet_path and original.read(name) != package.read(name):
                         raise ValueError(f"Unexpected change to workbook part {name}")

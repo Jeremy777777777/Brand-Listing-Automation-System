@@ -18,6 +18,10 @@ USER_FILLED_ATTRIBUTES = {"amzn1.volt.ca.product_id_type", "amzn1.volt.ca.produc
 # https://sellercentral.amazon.com/seller-forums/discussions/t/2f40628c-eb97-4b24-b983-cb1e331e06dc
 # https://sellercentral.amazon.com/seller-forums/discussions/t/5477ea7e-c310-4c7d-be0c-d4e7ea845ee9
 LISTING_TEXT_LIMITS = {"item_name": 75, "title_differentiation": 125, "product_description": 2000}
+# https://sellercentral.amazon.com/help/hub/reference/external/G10471
+GENERIC_KEYWORD_BYTE_LIMITS = {"ATVPDKIKX0DER": 249}
+REQUIRED_COPY_FIELDS = {"bullet_point": 5, "generic_keyword": 1}
+BULLET_PREFIX = "• "
 PRODUCT_ROW = 8
 REFERENCE_RE = re.compile(r"([A-Z]+)([0-9]+)$")
 RANGE_RE = re.compile(r"(?P<sheet>'(?:[^']|'')+'|[^!]+)!\$?(?P<col>[A-Z]+)\$?(?P<first>\d+)(?::\$?(?P=col)\$?(?P<last>\d+))?$")
@@ -47,6 +51,18 @@ def cell_text(cell, shared_strings):
     if value is not None:
         return shared_strings[int(value)] if cell.get("t") == "s" else value
     return "".join(text.text or "" for text in cell.iterfind(".//{*}t"))
+
+
+def split_bullet_point(value):
+    """Return the heading run and the body run of a formatted bullet point."""
+    if isinstance(value, str) and value.startswith(BULLET_PREFIX):
+        heading, separator, body = value[len(BULLET_PREFIX):].partition(": ")
+        if (
+            separator and heading and heading[0].isalnum() and heading == heading.strip()
+            and body and body == body.strip()
+        ):
+            return BULLET_PREFIX + heading + ":", " " + body
+    raise ValueError("start with a literal •, followed by a short heading, a colon, and the benefit")
 
 
 class TemplateWorkbook:
@@ -188,6 +204,11 @@ def inspect_template(path):
                 continue
             key = top[5].get(column, "")
             field_attribute = key.split("[", 1)[0]
+            marketplace = re.search(r"\[marketplace_id=([^\]]+)\]", key)
+            max_bytes = (
+                GENERIC_KEYWORD_BYTE_LIMITS.get(marketplace[1])
+                if field_attribute == "generic_keyword" and marketplace else None
+            )
             definition = field_definitions.get(key)
             definition_match = "exact" if definition else "missing"
             if not definition:
@@ -213,6 +234,8 @@ def inspect_template(path):
                 "field_key": key,
                 "filled_by": "user" if field_attribute in USER_FILLED_ATTRIBUTES else "assistant",
                 "max_characters": LISTING_TEXT_LIMITS.get(field_attribute),
+                "max_bytes": max_bytes,
+                "required_by_workflow": field_attribute in REQUIRED_COPY_FIELDS,
                 "definition_match": definition_match,
                 "definition": definition,
                 "validation_types": restrictions,
@@ -232,6 +255,11 @@ def check_plan(rules, plan):
     fields = rules["fields"]
     errors, review, notes = [], [], {}
     listing_text = {}
+    for attribute, expected_count in REQUIRED_COPY_FIELDS.items():
+        count = sum(field["field_key"].split("[", 1)[0] == attribute for field in fields.values())
+        if count != expected_count:
+            errors.append(f"Template must expose {expected_count} {attribute} field(s) on row 8; found {count}.")
+    generic_keyword_bytes = None
     for address, value in values.items():
         field = fields.get(address)
         if not field:
@@ -246,6 +274,27 @@ def check_plan(rules, plan):
         if type(value) not in {str, int, float} or value == "" or (isinstance(value, float) and not math.isfinite(value)):
             errors.append(f"{address}: provide an explicit nonblank text or numeric value.")
             continue
+        attribute = field["field_key"].split("[", 1)[0]
+        if attribute == "generic_keyword":
+            if not isinstance(value, str):
+                errors.append(f"{address} (Generic Keyword): enter English search terms as text.")
+            else:
+                generic_keyword_bytes = len(value.encode("utf-8"))
+                max_bytes = field["max_bytes"]
+                if max_bytes is None:
+                    errors.append(f"{address} (Generic Keyword): configure the verified byte limit for this marketplace.")
+                elif generic_keyword_bytes > max_bytes:
+                    errors.append(f"{address} (Generic Keyword): {generic_keyword_bytes} UTF-8 bytes exceeds the {max_bytes}-byte limit.")
+                words = value.split(" ")
+                if value != value.lower() or not all(word.isalnum() for word in words):
+                    errors.append(f"{address} (Generic Keyword): use lowercase terms separated by single spaces.")
+                elif len(words) != len({word.casefold() for word in words}):
+                    errors.append(f"{address} (Generic Keyword): remove duplicate terms.")
+        elif attribute == "bullet_point":
+            try:
+                split_bullet_point(value)
+            except ValueError as error:
+                errors.append(f"{address} (Bullet Point): {error}.")
         limit = field["max_characters"]
         if limit is not None:
             if not isinstance(value, str):
@@ -253,7 +302,7 @@ def check_plan(rules, plan):
             elif len(value) > limit:
                 errors.append(f"{address} ({field['label']}): {len(value)} characters exceeds the {limit}-character limit.")
             else:
-                listing_text[field["field_key"].split("[", 1)[0]] = value
+                listing_text[attribute] = value
         if field["options"] and str(value) not in field["options"]:
             errors.append(f"{address} ({field['label']}): value is outside {field['option_source']}.")
         if "list" in field["validation_types"] and field["option_source"] != "Template dropdown":
@@ -275,8 +324,11 @@ def check_plan(rules, plan):
         if field["filled_by"] == "user":
             continue
         definition = field["definition"]
-        if field["definition_match"] == "exact" and definition["requirement"] == "Required" and address not in values:
-            errors.append(f"{address} ({field['label']}): required by Data Definitions and missing from the plan.")
+        if address not in values:
+            if field["required_by_workflow"]:
+                errors.append(f"{address} ({field['label']}): required by the Brand Listing workflow and missing from the plan.")
+            elif field["definition_match"] == "exact" and definition["requirement"] == "Required":
+                errors.append(f"{address} ({field['label']}): required by Data Definitions and missing from the plan.")
     addresses_by_label = {}
     for address, field in fields.items():
         addresses_by_label.setdefault(field["label"], address)
@@ -300,7 +352,8 @@ def check_plan(rules, plan):
         review.append(f"{address} ({field['label']}): resolve the candidate before Amazon submission.")
     status = "errors_found" if errors else "review_required" if review else "checked_rules_pass"
     return {"status": status, "errors": errors, "review": review, "notes_below": notes,
-            "remaining_check": "Check conditional requirements, Excel validation, and seller-owned fields before upload."}
+            "generic_keyword_bytes": generic_keyword_bytes,
+            "remaining_check": "Review keyword relevance and all five bullets in Excel, then check conditional requirements, Excel validation, and seller-owned fields."}
 
 
 def main():

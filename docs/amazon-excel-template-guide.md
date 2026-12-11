@@ -49,7 +49,15 @@
 
 ## 原厂版的五条 Bullet Points
 
-在 `AG8:AK8` 各写一条英文 Bullet Point，按这台原厂 PC 的实际卖点排序。第一条写最有购买价值、已核实的卖点。五条可围绕性能、功能、实际装机配置、接口和其他已核实的特点展开，具体主题由研究结果决定。保修由用户在单独的 `Warranty Description` 字段补充。
+在 `AG8:AK8` 各写一条英文 Bullet Point，五格均为流程必填。每格以真正的圆点 `•` 加一个空格开头，后面写简短小标题、冒号和卖点正文。填写计划可用 `• Display: ...` 的结构。保存时给小标题加原生 Excel 字符级粗体，正文用常规字重。第一条写最有购买价值、已核实的卖点。五条可围绕性能、功能、实际装机配置、接口和其他已核实的特点展开。保修由用户在单独的 `Warranty Description` 字段补充。 [Amazon 美国站卖点指南](https://sellercentral.amazon.com/help/hub/reference/external/GX5L8BF8GLMML6CX?language=en_us)
+
+## Generic Keyword 后台搜索词
+
+每份原厂版工作簿都要填 `Generic Keyword`。两份当前模板均为 `AL8`，以第 5 行的 `generic_keyword` 字段键确认位置。Amazon 模板可将它标为 Optional，Brand Listing 交付仍将它作为必填项。
+
+- 从已核实的机型、配置、功能和适用场景中选词。优先用买家会搜、标题和卖点中尚未覆盖的相关同义词、常用缩写和用途短语。
+- 使用小写英文和单个空格，按词去重。排除品牌名、ASIN、型号等商品标识、促销词和无关或未经核实的词。
+- 美国站的当期规则为少于 250 字节。填写检查按整个单元格的 UTF-8 字节数计算，含空格，最多 **249 字节**。优先写最相关的词，再用有价值的词尽量接近上限。相关词用完即可。换站点时先核对该站搜索词规则和适用字节额度。 [Amazon 美国站搜索词指南](https://sellercentral.amazon.com/help/hub/reference/external/G23501) · [Amazon 商品可发现性指南](https://sellercentral.amazon.com/help/hub/reference/external/G10471)
 
 ## Product Description 商品描述
 
@@ -92,4 +100,6 @@ AI 先生成 `fill-plan.json`，用 `values` 列出准备写入第 8 行的英�
 }
 ```
 
-工具通过 `notes_below` 指出说明应落在哪一格，并拦下范围外的单元格、与已解析下拉不匹配的值、部分常见类型和单位错误，以及遗漏的明确必填项。`errors_found` 先修正，`review_required` 先处理候选或人工核对事项。`checked_rules_pass` 表示已通过工具能够检查的规则。写入 `.xlsm` 副本后，仍需核对条件必填项、Excel 本身的校验及用户负责的字段，再由用户清除备注并准备上传。工具只读取模板和填写计划，工作簿由填写流程单独保存。
+工具通过 `notes_below` 指出说明应落在哪一格。它拦下范围、下拉、部分类型及单位错误，还会检查 `Generic Keyword` 是否填好、是否重复或超限，以及五条卖点是否都有实际圆点和小标题。`generic_keyword_bytes` 记录完整关键词的字节数。`errors_found` 先修正，`review_required` 先处理候选或人工核对事项。
+
+使用 `scripts/build_local_listing.py` 保存 `.xlsm` 时，生成程序会复读五条卖点，确认圆点和原生粗体。交付前用 Excel 核对搜索词相关性、五列可见性及文字显示，按需展开列并换行。再复核条件必填项、Excel 本身的校验和用户负责的字段，由用户清除备注并准备上传。
