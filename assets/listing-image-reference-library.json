@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "library": "LISTING_IMAGE_REFERENCE_LIBRARY",
-  "catalogDate": "2026-12-10",
+  "catalogDate": "2026-12-11",
   "lookupOrder": [
     "designCategory",
     "formFactor",
@@ -23,7 +23,8 @@
           "dell": "https://drive.google.com/drive/folders/1jz5bvHtnlBVUsls6GMq_XBFu9-VV7GiC",
           "asus": "https://drive.google.com/drive/folders/1TfTThzTYvRwKt_ldr8XUZcZdvuU2GXSu",
           "lg": "https://drive.google.com/drive/folders/1dLL5-cDI6IVpTCG4d4BP7dkA2T1J5eDg",
-          "lenovo": "https://drive.google.com/drive/folders/167RvrwcnQJFHCi2MmyfkY3tRhOZXL6Qn"
+          "lenovo": "https://drive.google.com/drive/folders/167RvrwcnQJFHCi2MmyfkY3tRhOZXL6Qn",
+          "hp": "https://drive.google.com/drive/folders/171m0pL2r3BIY0oxplatc736iM8eqJ8PJ"
         }
       }
     },
@@ -2810,6 +2811,1275 @@
       "storedSha256": "35ae26d403abfe5da2903306358fad11b758e7234827e8bc429467fde4d3bac7",
       "storedBytes": 92769,
       "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HRLGK4WP-01",
+      "asin": "B0HRLGK4WP",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 1,
+      "targetSlots": [
+        "MAIN-ENHANCED-THREE-QUARTER-CANDIDATE.png"
+      ],
+      "theme": "增强主图｜帐篷姿态与极光",
+      "palette": "白底、银灰与蓝绿色极光",
+      "reuse": "用帐篷姿态同时露出屏幕和转轴，极光作视觉焦点，外接键盘横放在下方。",
+      "imageUrl": "https://drive.google.com/file/d/1O_92PcQQnV51kOparYHW8FZtWCbTMx4d/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HRLGK4WP?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71y5KWq0i1L._AC_SL1248_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "97a464dd6fe56cdcd0e299a766409a3d11eb6ccf876acdbef3b73e1f9b07e0b9",
+      "storedFilename": "B0HRLGK4WP-01.jpg",
+      "storedSha256": "97a464dd6fe56cdcd0e299a766409a3d11eb6ccf876acdbef3b73e1f9b07e0b9",
+      "storedBytes": 155058,
+      "width": 1248,
+      "height": 1070
+    },
+    {
+      "id": "B0HRLGK4WP-02",
+      "asin": "B0HRLGK4WP",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 2,
+      "targetSlots": [
+        "PT01.png"
+      ],
+      "theme": "场景｜森林打光与白色底栏",
+      "palette": "墨绿、青紫与淡蓝",
+      "reuse": "把正面整机放在森林暗部中央，让屏幕和机身边缘发亮。底部用独立浅色区并列图标。",
+      "imageUrl": "https://drive.google.com/file/d/1ban4ZvMdsiKk6JPsYX-RfKW59XJBsUKA/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HRLGK4WP?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71vmRH+03UL._AC_SL1254_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "e6c612e7a9b0b1d39d7d878f8dfdd411fecfe744957e85047e35a9848cf3133b",
+      "storedFilename": "B0HRLGK4WP-02.jpg",
+      "storedSha256": "e6c612e7a9b0b1d39d7d878f8dfdd411fecfe744957e85047e35a9848cf3133b",
+      "storedBytes": 225112,
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "id": "B0HRLGK4WP-03",
+      "asin": "B0HRLGK4WP",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 3,
+      "targetSlots": [
+        "PT01.png"
+      ],
+      "theme": "场景｜悬浮机身与冷暖对照",
+      "palette": "极光蓝绿、冰蓝与熔橙",
+      "reuse": "将斜侧整机置于冰蓝与暖橙两块岩石上方，用悬浮留白拉开层次，下方单独留出标题区。",
+      "imageUrl": "https://drive.google.com/file/d/18CXHlmLXVg7NZP-9IymULsMcahN74zYK/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HRLGK4WP?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71vHOCpYnpL._AC_SL1254_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "b641f73fcb1a4d08594afe37f2a226f6da642bafe12dedaadf84ba2e85b2b817",
+      "storedFilename": "B0HRLGK4WP-03.jpg",
+      "storedSha256": "b641f73fcb1a4d08594afe37f2a226f6da642bafe12dedaadf84ba2e85b2b817",
+      "storedBytes": 180739,
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "id": "B0HRLGK4WP-04",
+      "asin": "B0HRLGK4WP",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 4,
+      "targetSlots": [
+        "PT03.png"
+      ],
+      "theme": "芯片｜居中特写与极光背光",
+      "palette": "深蓝、青绿与少量暖橙",
+      "reuse": "将立体芯片置于中轴，以极光和反射描出边缘，底部用浅色块承接标题与短文。",
+      "imageUrl": "https://drive.google.com/file/d/1_mYUFK5cevjXOjDW3jkaFMduz5U5bWU5/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HRLGK4WP?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/717+KBlnaBL._AC_SL1254_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "1fe76f156b6c0f624fda378b268b9a4080523b097d6384b4a35a9436bdf5187d",
+      "storedFilename": "B0HRLGK4WP-04.jpg",
+      "storedSha256": "1fe76f156b6c0f624fda378b268b9a4080523b097d6384b4a35a9436bdf5187d",
+      "storedBytes": 153428,
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "id": "B0HRLGK4WP-05",
+      "asin": "B0HRLGK4WP",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 5,
+      "targetSlots": [
+        "PT03.png"
+      ],
+      "theme": "信息布局｜左栏与右侧整机局部",
+      "palette": "冰蓝、白色与青紫",
+      "reuse": "左侧用短图标组织文字，右侧让整机局部贴近画幅边缘，淡色背景保持两栏清晰。",
+      "imageUrl": "https://drive.google.com/file/d/1bE42h5prQ_jgXdGmGySfIiGqoPutVtoa/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HRLGK4WP?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71FZEOVzq2L._AC_SL1254_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "77b36e2ad0789536f704e8a07211953bb2409eca81a5e43fed749bef079e01bc",
+      "storedFilename": "B0HRLGK4WP-05.jpg",
+      "storedSha256": "77b36e2ad0789536f704e8a07211953bb2409eca81a5e43fed749bef079e01bc",
+      "storedBytes": 150946,
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "id": "B0HRLGK4WP-06",
+      "asin": "B0HRLGK4WP",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 6,
+      "targetSlots": [
+        "PT04.png"
+      ],
+      "theme": "屏幕画面｜左右分割与独立底栏",
+      "palette": "深蓝、青绿与日落橙",
+      "reuse": "用细竖线分割同一张极光画面，在下方留出浅色标题与短文区域。",
+      "imageUrl": "https://drive.google.com/file/d/11o2Gx-Q921z_9SCVa8Xkgpcaa0DfCeFM/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HRLGK4WP?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71h3JCHpytL._AC_SL1254_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "97c7e572a0cb3bce59899aa644c684489265685c368e51c016f17f1cc56678e4",
+      "storedFilename": "B0HRLGK4WP-06.jpg",
+      "storedSha256": "97c7e572a0cb3bce59899aa644c684489265685c368e51c016f17f1cc56678e4",
+      "storedBytes": 158840,
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "id": "B0HRLGK4WP-07",
+      "asin": "B0HRLGK4WP",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 7,
+      "targetSlots": [
+        "PT02.png"
+      ],
+      "theme": "二合一｜多姿态与柔光背景",
+      "palette": "青绿、淡紫与银灰",
+      "reuse": "在同一柔光场景里交错摆放多种机身姿态，让不同视角间留出清晰空隙。",
+      "imageUrl": "https://drive.google.com/file/d/1Nr9Bs1O2KV0MbH9d9zC-2BhvEeOZ_oz1/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HRLGK4WP?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71jogtSf-ML._AC_SL1254_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "ca3e7bf7b6e54c14873868c5b17f2a98011c49830e377e9b9e37bf01c5deaeb0",
+      "storedFilename": "B0HRLGK4WP-07.jpg",
+      "storedSha256": "ca3e7bf7b6e54c14873868c5b17f2a98011c49830e377e9b9e37bf01c5deaeb0",
+      "storedBytes": 147988,
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "id": "B0HRLGK4WP-08",
+      "asin": "B0HRLGK4WP",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 8,
+      "targetSlots": [
+        "PT07.png"
+      ],
+      "theme": "配件场景｜手持特写与环境虚化",
+      "palette": "青紫侧光、暖棕与银灰",
+      "reuse": "用局部人物和手持道具表现比例，让背景轻微虚化，底部用浅色块承接文字。",
+      "imageUrl": "https://drive.google.com/file/d/1ymE_jLxrjDaRUovG_orHJ3td9Grww69D/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HRLGK4WP?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71Q2qWuiN0L._AC_SL1254_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "7c0c30d9e24c1166a88b5ce48290ed2b1ef5bd2234b7fcd9755707cb4365e628",
+      "storedFilename": "B0HRLGK4WP-08.jpg",
+      "storedSha256": "7c0c30d9e24c1166a88b5ce48290ed2b1ef5bd2234b7fcd9755707cb4365e628",
+      "storedBytes": 129528,
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "id": "B0HR97X7HP-01",
+      "asin": "B0HR97X7HP",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 1,
+      "targetSlots": [
+        "MAIN-ENHANCED-THREE-QUARTER-CANDIDATE.png"
+      ],
+      "theme": "增强主图｜帐篷模式与高饱和屏幕",
+      "palette": "白底、银灰与红蓝",
+      "reuse": "以斜侧帐篷模式露出机身轮廓，让暖红画面和冷蓝远景在屏幕内形成对照。",
+      "imageUrl": "https://drive.google.com/file/d/12T2QqNkfmQdQ_Gp9owrbcU0VpaCvmmU5/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HR97X7HP?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81fIfQ2ZDJL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "f2064afae4fdaa64f56d54300cf60fc6d5fa91d8d04bdf10062b66b3a5cbe133",
+      "storedFilename": "B0HR97X7HP-01.jpg",
+      "storedSha256": "f2064afae4fdaa64f56d54300cf60fc6d5fa91d8d04bdf10062b66b3a5cbe133",
+      "storedBytes": 194796,
+      "width": 1500,
+      "height": 1082
+    },
+    {
+      "id": "B0HR97X7HP-02",
+      "asin": "B0HR97X7HP",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 2,
+      "targetSlots": [
+        "PT01.png",
+        "PT02.png"
+      ],
+      "theme": "双机身视角｜冰山场景与图标底栏",
+      "palette": "冰蓝、白色与银灰",
+      "reuse": "将正背两个视角错位交叠，标题与小图标集中在左上，底部白带分列短标签。",
+      "imageUrl": "https://drive.google.com/file/d/1UWSDUW_xx43i7eWeQc9qdjCafV3M3Cvw/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HR97X7HP?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/815+J6kO9zL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "9f59838f77cd1839540d483058c2017762f09a370021f77ae1fa17701560a6be",
+      "storedFilename": "B0HR97X7HP-02.jpg",
+      "storedSha256": "9f59838f77cd1839540d483058c2017762f09a370021f77ae1fa17701560a6be",
+      "storedBytes": 257848,
+      "width": 1500,
+      "height": 1434
+    },
+    {
+      "id": "B0HR97X7HP-03",
+      "asin": "B0HR97X7HP",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 3,
+      "targetSlots": [
+        "PT03.png"
+      ],
+      "theme": "芯片居中｜电蓝展台与两侧机身",
+      "palette": "黑底、电蓝与紫色点缀",
+      "reuse": "以发光方块作中央焦点，两侧摆放小比例整机，底部横排短标签。",
+      "imageUrl": "https://drive.google.com/file/d/19jkC-5RusSKxGJ1-T_ZXZKxmu370NE7O/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HR97X7HP?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81uVks+WarL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "e2991d60ecfcaa637acb738395c63c4c205459ed6f7acb25ed312916b2e14dda",
+      "storedFilename": "B0HR97X7HP-03.jpg",
+      "storedSha256": "e2991d60ecfcaa637acb738395c63c4c205459ed6f7acb25ed312916b2e14dda",
+      "storedBytes": 228221,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HR97X7HP-04",
+      "asin": "B0HR97X7HP",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 4,
+      "targetSlots": [
+        "PT03.png"
+      ],
+      "theme": "斜侧整机｜深色桌面与双图标栏",
+      "palette": "海军蓝、石墨灰与蓝色",
+      "reuse": "将斜侧整机放在右上方，用浅色屏幕拉开和深色桌面的反差，下方组织两排小图标。",
+      "imageUrl": "https://drive.google.com/file/d/14g8DOXo_A5nEMkUkHRYXnxPacC8cdjxD/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HR97X7HP?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81lvMTNb3XL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "b7d26236d333b9231fd54473755c611c559235aa8826d0dfafc00e25ce0bfbfa",
+      "storedFilename": "B0HR97X7HP-04.jpg",
+      "storedSha256": "b7d26236d333b9231fd54473755c611c559235aa8826d0dfafc00e25ce0bfbfa",
+      "storedBytes": 200521,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HR97X7HP-05",
+      "asin": "B0HR97X7HP",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 5,
+      "targetSlots": [
+        "PT04.png"
+      ],
+      "theme": "屏幕特写｜高饱和色块与上方图标",
+      "palette": "白底、洋红、亮黄与蓝色",
+      "reuse": "下半部用饱和彩色画面突出屏幕，上半部等距排放图标和短标签。",
+      "imageUrl": "https://drive.google.com/file/d/1_5rhudUxIQ4IBdEKHh6rBqZ3d_Wbihcw/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HR97X7HP?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81H0NX9p5ZL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "483a736f38c234ed55053b6c16024ece0bdd6500b69846af73966cd730f6d062",
+      "storedFilename": "B0HR97X7HP-05.jpg",
+      "storedSha256": "483a736f38c234ed55053b6c16024ece0bdd6500b69846af73966cd730f6d062",
+      "storedBytes": 320885,
+      "width": 1439,
+      "height": 1500
+    },
+    {
+      "id": "B0HR97X7HP-06",
+      "asin": "B0HR97X7HP",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 6,
+      "targetSlots": [
+        "PT06.png",
+        "PT07.png"
+      ],
+      "theme": "视频场景｜圆形特写与环绕标注",
+      "palette": "白底、海蓝与暖木色",
+      "reuse": "把正面整机放在中间，围绕边框排列圆形图标，用一处放大窗引出局部细节。",
+      "imageUrl": "https://drive.google.com/file/d/19V9SqgYv5ROhP4PAsUvoFUbt1cIf9-HI/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HR97X7HP?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81vCzNMxX6L._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "046c850ac5c3617daa4c999038a197cce79ad8269164032c9ddb4dc2cd708c0e",
+      "storedFilename": "B0HR97X7HP-06.jpg",
+      "storedSha256": "046c850ac5c3617daa4c999038a197cce79ad8269164032c9ddb4dc2cd708c0e",
+      "storedBytes": 265681,
+      "width": 1500,
+      "height": 1451
+    },
+    {
+      "id": "B0HR97X7HP-07",
+      "asin": "B0HR97X7HP",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 7,
+      "targetSlots": [
+        "PT02.png",
+        "PT08.png"
+      ],
+      "theme": "机身轮廓｜圆形场景与双侧视",
+      "palette": "白底、银灰与暖色室内光",
+      "reuse": "整机置中，周围用圆形小图交代场景，底部上下排放带细引线的侧视轮廓。",
+      "imageUrl": "https://drive.google.com/file/d/1gYMYJlMX2hH5A4UiIwzXU0ArpsIQsQfF/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HR97X7HP?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81cwqJ0tMdL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "da50636ac9ef846f6094f2a24523a7b749b5c08da9dbcc774067acb2d158f39f",
+      "storedFilename": "B0HR97X7HP-07.jpg",
+      "storedSha256": "da50636ac9ef846f6094f2a24523a7b749b5c08da9dbcc774067acb2d158f39f",
+      "storedBytes": 202833,
+      "width": 1498,
+      "height": 1500
+    },
+    {
+      "id": "B0HR97X7HP-08",
+      "asin": "B0HR97X7HP",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 8,
+      "targetSlots": [
+        "PT07.png"
+      ],
+      "theme": "图标卡片｜低饱和渐变与整齐分栏",
+      "palette": "白底、浅彩渐变与深蓝字",
+      "reuse": "在浅彩背景上方组织标题与焦点卡片，下方等距排列四张小场景卡。",
+      "imageUrl": "https://drive.google.com/file/d/1mhRRafb0u7lnZzoZTzD6rqxfdfP8u1D5/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HR97X7HP?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81kYc+qTMyL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "5257b2d0a696ab5d17418fd57c7e534551a198e1931857dc311d85c62e3e9f3d",
+      "storedFilename": "B0HR97X7HP-08.jpg",
+      "storedSha256": "5257b2d0a696ab5d17418fd57c7e534551a198e1931857dc311d85c62e3e9f3d",
+      "storedBytes": 222004,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HSY2M8QM-01",
+      "asin": "B0HSY2M8QM",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 1,
+      "targetSlots": [
+        "MAIN-ENHANCED-THREE-QUARTER-CANDIDATE.png"
+      ],
+      "theme": "增强主图｜帐篷模式与暖色环形画面",
+      "palette": "白底、银灰、火橙与冰蓝",
+      "reuse": "用斜侧帐篷姿态突出暖色环形屏幕，手势引导视线，配件放在下方留白处。",
+      "imageUrl": "https://drive.google.com/file/d/1s5kDhiTxFyHngCyLzY8Qh_8VKdQoRsPZ/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HSY2M8QM?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/816iKNSZOdL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "155ef2bb3f1979cb708a8ce0c5d6ef715a62a5b0f715efb25694792ed1860bc0",
+      "storedFilename": "B0HSY2M8QM-01.jpg",
+      "storedSha256": "155ef2bb3f1979cb708a8ce0c5d6ef715a62a5b0f715efb25694792ed1860bc0",
+      "storedBytes": 184606,
+      "width": 1500,
+      "height": 1200
+    },
+    {
+      "id": "B0HSY2M8QM-02",
+      "asin": "B0HSY2M8QM",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 2,
+      "targetSlots": [
+        "PT07.png"
+      ],
+      "theme": "配件陈列｜编号与多角度细节",
+      "palette": "石墨黑、银灰与亮蓝",
+      "reuse": "在深色底上按大小陈列不同角度的配件，编号、细引线和蓝色短标签统一层级。",
+      "imageUrl": "https://drive.google.com/file/d/1o5zoCz-puF2UYVmrCrUcEGiyyJK7CFJB/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HSY2M8QM?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81chvf9HpJL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "06a0a2e862c305312e578b792ccc2e9301864f88f1c8151febfaf2ecd91b54e4",
+      "storedFilename": "B0HSY2M8QM-02.jpg",
+      "storedSha256": "06a0a2e862c305312e578b792ccc2e9301864f88f1c8151febfaf2ecd91b54e4",
+      "storedBytes": 173535,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HSY2M8QM-03",
+      "asin": "B0HSY2M8QM",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 3,
+      "targetSlots": [
+        "PT03.png"
+      ],
+      "theme": "信息总览｜深色不等大卡片",
+      "palette": "深海军蓝、青紫与亮橙",
+      "reuse": "用大小不一的深色卡片容纳画面和图标，细亮边线保持网格对齐，大图作视觉锚点。",
+      "imageUrl": "https://drive.google.com/file/d/1SpQsVdJ0F4XlCHqzCuvaLxY9moR5etcM/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HSY2M8QM?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81IhlxCbVhL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "791bf74435e37eb1e9235ca6676aadbd89af6a08e7eb7cdfcbbf69fd8c437a70",
+      "storedFilename": "B0HSY2M8QM-03.jpg",
+      "storedSha256": "791bf74435e37eb1e9235ca6676aadbd89af6a08e7eb7cdfcbbf69fd8c437a70",
+      "storedBytes": 245687,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HSY2M8QM-04",
+      "asin": "B0HSY2M8QM",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 4,
+      "targetSlots": [
+        "PT04.png"
+      ],
+      "theme": "屏幕正面｜冷暖焦点与胶囊标签",
+      "palette": "黑底、火橙与亮蓝",
+      "reuse": "在暗底上放大屏幕正面，用冷暖对照强化画面焦点，底部用一条亮色胶囊组织图标。",
+      "imageUrl": "https://drive.google.com/file/d/1nEnhFC_FVmQ-CGUfUPIKfDUaQpAONmq3/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HSY2M8QM?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81VYbR2g7YL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "c0c81f4ce538767ba075fcba346bd5db188a719030ddfaf7cba5e1e0304e8fed",
+      "storedFilename": "B0HSY2M8QM-04.jpg",
+      "storedSha256": "c0c81f4ce538767ba075fcba346bd5db188a719030ddfaf7cba5e1e0304e8fed",
+      "storedBytes": 237432,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HSY2M8QM-05",
+      "asin": "B0HSY2M8QM",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 5,
+      "targetSlots": [
+        "PT02.png"
+      ],
+      "theme": "翻转姿态｜环形展台与视角排列",
+      "palette": "银白、深蓝与亮黄",
+      "reuse": "将不同开合姿态沿环形台面错位排列，用相近打光和屏幕配色形成系列感。",
+      "imageUrl": "https://drive.google.com/file/d/1wgxOMoDf55xyGkAkSPhmRhkanOnkUepI/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HSY2M8QM?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81tP4pOAmcL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "1cd868b84cd3812217a549d65bb258f64bf33a5a3d02ccb77df484cb4bd86c28",
+      "storedFilename": "B0HSY2M8QM-05.jpg",
+      "storedSha256": "1cd868b84cd3812217a549d65bb258f64bf33a5a3d02ccb77df484cb4bd86c28",
+      "storedBytes": 223561,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HSY2M8QM-06",
+      "asin": "B0HSY2M8QM",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 6,
+      "targetSlots": [
+        "PT01.png",
+        "PT06.png"
+      ],
+      "theme": "双场景｜斜线分割明暗",
+      "palette": "自然日光、石墨灰与冷白",
+      "reuse": "沿斜线分割明亮桌面和低照度场景，在两格内分别保持机身与操作动作清楚。",
+      "imageUrl": "https://drive.google.com/file/d/11s4lnz-VRVWnTpCPprGICHAee3ZJEyH1/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HSY2M8QM?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/813RrDBrQ5L._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "4ce4d54d6f04706897fac1fa11e1c54e0f87cf55f36c07bef51eb27303ed68b2",
+      "storedFilename": "B0HSY2M8QM-06.jpg",
+      "storedSha256": "4ce4d54d6f04706897fac1fa11e1c54e0f87cf55f36c07bef51eb27303ed68b2",
+      "storedBytes": 214526,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HSY2M8QM-07",
+      "asin": "B0HSY2M8QM",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 7,
+      "targetSlots": [
+        "PT01.png",
+        "PT07.png"
+      ],
+      "theme": "视频场景｜正面整机与底部图标",
+      "palette": "深蓝、冷白与冰蓝",
+      "reuse": "以正面整机和人物窗口作焦点，背景用蓝色光线向外延伸，底部用统一图标栏收束。",
+      "imageUrl": "https://drive.google.com/file/d/1_1mGdRDuXMs_rGNE1solcqZpjR760FMM/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HSY2M8QM?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81CqpVUekvL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "a325e071ca87fed56a6035e03d964ccf17263f330a40e1052155babb1b9db45c",
+      "storedFilename": "B0HSY2M8QM-07.jpg",
+      "storedSha256": "a325e071ca87fed56a6035e03d964ccf17263f330a40e1052155babb1b9db45c",
+      "storedBytes": 213887,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HSY2M8QM-08",
+      "asin": "B0HSY2M8QM",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 8,
+      "targetSlots": [
+        "PT01.png"
+      ],
+      "theme": "便携场景｜手部动作与暖色布景",
+      "palette": "棕褐、银灰与深蓝",
+      "reuse": "用手部和包形成对角线，把银色顶盖置在画面中心，暖光突出材质，标题放在上方留白处。",
+      "imageUrl": "https://drive.google.com/file/d/1xRTxVz_oRKkizznY3JMyHoeidDb6On0F/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HSY2M8QM?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81huqWFbn-L._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "477d998a568b0df52e4bdb7edd914a8ba3dfe76271c05d3a0f95fd6630c74967",
+      "storedFilename": "B0HSY2M8QM-08.jpg",
+      "storedSha256": "477d998a568b0df52e4bdb7edd914a8ba3dfe76271c05d3a0f95fd6630c74967",
+      "storedBytes": 224340,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HSY2M8QM-09",
+      "asin": "B0HSY2M8QM",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 9,
+      "targetSlots": [
+        "PT08.png"
+      ],
+      "theme": "接口｜对角线侧视与直角引线",
+      "palette": "深蓝、银灰与白字",
+      "reuse": "让两侧机身从对角的画幅边缘进入，直角引线指向独立文本区，用深色留白隔开。",
+      "imageUrl": "https://drive.google.com/file/d/1WYtGCSpCldYgDO0R0jbKRpz2Ot5929Dm/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HSY2M8QM?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71vm1VbnJbL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "9b406ff1beedd64ce1a456900960187183b20ad228d0fc351e1075469e6778e8",
+      "storedFilename": "B0HSY2M8QM-09.jpg",
+      "storedSha256": "9b406ff1beedd64ce1a456900960187183b20ad228d0fc351e1075469e6778e8",
+      "storedBytes": 133125,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HKGL1C3V-01",
+      "asin": "B0HKGL1C3V",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 1,
+      "targetSlots": [
+        "MAIN-ENHANCED-FRONT-CANDIDATE.png"
+      ],
+      "theme": "增强主图｜居中正面与蓝绿屏幕",
+      "palette": "白底、石墨灰与天蓝草绿",
+      "reuse": "将正面机身居中，让蓝绿屏幕与深色键盘形成主次，小配件集中在左下角。",
+      "imageUrl": "https://drive.google.com/file/d/12wDafhzXni9fXgnobVM6JK685nnmGGFw/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HKGL1C3V?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71Esg63LBYL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "5a2ff68e59704522d3e8c42b5429ee6635238331f0c3d6dcdc4aab373a8463ca",
+      "storedFilename": "B0HKGL1C3V-01.jpg",
+      "storedSha256": "5a2ff68e59704522d3e8c42b5429ee6635238331f0c3d6dcdc4aab373a8463ca",
+      "storedBytes": 170956,
+      "width": 1500,
+      "height": 1214
+    },
+    {
+      "id": "B0HKGL1C3V-02",
+      "asin": "B0HKGL1C3V",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 2,
+      "targetSlots": [
+        "PT03.png"
+      ],
+      "theme": "单侧整机｜白底文字与蓝色色块",
+      "palette": "白底、钴蓝与暗红",
+      "reuse": "左侧排列标题和小图标，右侧裁入整机，用蓝色几何块和红色屏幕形成对照。",
+      "imageUrl": "https://drive.google.com/file/d/1_Xo5dxkQiv1bTolUm2iieqxxAoEL-lt0/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HKGL1C3V?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61U+abdtTmL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "8f9eb2d78ffe986b661fab28e65e215ead0a381fb839d82bab5c59968715e34d",
+      "storedFilename": "B0HKGL1C3V-02.jpg",
+      "storedSha256": "8f9eb2d78ffe986b661fab28e65e215ead0a381fb839d82bab5c59968715e34d",
+      "storedBytes": 128621,
+      "width": 1499,
+      "height": 1500
+    },
+    {
+      "id": "B0HKGL1C3V-03",
+      "asin": "B0HKGL1C3V",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 3,
+      "targetSlots": [
+        "PT04.png"
+      ],
+      "theme": "屏幕特写｜花瓣色块与顶部留白",
+      "palette": "白底、珊瑚红、玫紫与蓝",
+      "reuse": "以紧凑的正面裁切突出花瓣色块和深色边框，顶部留出一块干净的文字区。",
+      "imageUrl": "https://drive.google.com/file/d/1XUbZvVixQx_wef8FChHMaBMGFQtIFwwb/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HKGL1C3V?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71izdChXhML._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "b8737f0afcf7b998f1caaa6c677e51ebaef42122f432dba3e4af9cfd8a918c30",
+      "storedFilename": "B0HKGL1C3V-03.jpg",
+      "storedSha256": "b8737f0afcf7b998f1caaa6c677e51ebaef42122f432dba3e4af9cfd8a918c30",
+      "storedBytes": 150311,
+      "width": 1500,
+      "height": 1448
+    },
+    {
+      "id": "B0HKGL1C3V-04",
+      "asin": "B0HKGL1C3V",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 4,
+      "targetSlots": [
+        "PT03.png",
+        "PT05.png"
+      ],
+      "theme": "文字分层｜横线分隔与居中整机",
+      "palette": "白底、黑灰与亮蓝",
+      "reuse": "在上半部用细横线分开多行大字，下半部放置居中整机，让屏幕成为唯一显眼色块。",
+      "imageUrl": "https://drive.google.com/file/d/1W1YqJ0bwsuPKf5S8RBPcFPSRBRBIXArs/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HKGL1C3V?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71v7dKh32fL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "14908c7fd32c51794944fa7e1975c2b4c8b0c61be59bf0c0dc8d8828ee9b4e5e",
+      "storedFilename": "B0HKGL1C3V-04.jpg",
+      "storedSha256": "14908c7fd32c51794944fa7e1975c2b4c8b0c61be59bf0c0dc8d8828ee9b4e5e",
+      "storedBytes": 134283,
+      "width": 1410,
+      "height": 1497
+    },
+    {
+      "id": "B0HKGL1C3V-05",
+      "asin": "B0HKGL1C3V",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 5,
+      "targetSlots": [
+        "PT08.png"
+      ],
+      "theme": "接口｜竖直侧视与左右标注",
+      "palette": "白底、深灰与少量蓝点",
+      "reuse": "将两个侧视轮廓竖向并排，文字分列两侧，用蓝点和直角引线稳定对齐。",
+      "imageUrl": "https://drive.google.com/file/d/18naW_YanGTPSdrO-KAE-yJqh-t5IMzag/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HKGL1C3V?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61xnSqXCOUL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "c7ff87aa25317c38b76892a855707131a8f2990f399b8e5387b038d5472e7234",
+      "storedFilename": "B0HKGL1C3V-05.jpg",
+      "storedSha256": "c7ff87aa25317c38b76892a855707131a8f2990f399b8e5387b038d5472e7234",
+      "storedBytes": 84164,
+      "width": 1418,
+      "height": 1500
+    },
+    {
+      "id": "B0HKGL1C3V-06",
+      "asin": "B0HKGL1C3V",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 6,
+      "targetSlots": [
+        "PT06.png"
+      ],
+      "theme": "按键特写｜圆形放大窗与几何块",
+      "palette": "白底、钴蓝与石墨灰",
+      "reuse": "把斜侧整机放在蓝色几何块前，圆形按键放大窗叠在掌托附近，留出上下文字空间。",
+      "imageUrl": "https://drive.google.com/file/d/1jmqGStfccmj0CphJ6b2mQUxJ4bTpVChc/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HKGL1C3V?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61RIdSwhU8L._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "54fef1e39dfc09d7388a49afef6e06837697a34648c3306ddbc6120dfcdb8434",
+      "storedFilename": "B0HKGL1C3V-06.jpg",
+      "storedSha256": "54fef1e39dfc09d7388a49afef6e06837697a34648c3306ddbc6120dfcdb8434",
+      "storedBytes": 104497,
+      "width": 1480,
+      "height": 1500
+    },
+    {
+      "id": "B0HKGL1C3V-07",
+      "asin": "B0HKGL1C3V",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 7,
+      "targetSlots": [
+        "PT07.png"
+      ],
+      "theme": "背面机身｜半圆刻度与白底",
+      "palette": "白底、石墨灰与蓝色细线",
+      "reuse": "以三分之四背面作中心，用简洁半圆刻度勾出外轮廓，下方留出标题区。",
+      "imageUrl": "https://drive.google.com/file/d/1wUx0yyWR6jACiDbESLbZJhQhfRRC4OuH/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HKGL1C3V?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/617pQSilAvL._AC_SL1444_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "b4eb16388a022217611c8dca2a7dc87a1800cafbdfe7c6999b549d55d4e880b3",
+      "storedFilename": "B0HKGL1C3V-07.jpg",
+      "storedSha256": "b4eb16388a022217611c8dca2a7dc87a1800cafbdfe7c6999b549d55d4e880b3",
+      "storedBytes": 75335,
+      "width": 1444,
+      "height": 1359
+    },
+    {
+      "id": "B0HKGL1C3V-08",
+      "asin": "B0HKGL1C3V",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 8,
+      "targetSlots": [
+        "PT01.png"
+      ],
+      "theme": "机身场景｜暖光虚化与悬浮取景",
+      "palette": "暖棕、浅米与石墨灰",
+      "reuse": "以虚化暖色室内衬托深色机身，让斜侧轮廓和下方柔影形成悬浮层次。",
+      "imageUrl": "https://drive.google.com/file/d/12FJzF_GtAOTBdpLduZzFxCty9klA3qCM/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HKGL1C3V?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61nzzygcJqL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "30dd61ce39256f27cd4611ccb5d95744a6695392b14027e89fd7a7ba741f7cac",
+      "storedFilename": "B0HKGL1C3V-08.jpg",
+      "storedSha256": "30dd61ce39256f27cd4611ccb5d95744a6695392b14027e89fd7a7ba741f7cac",
+      "storedBytes": 107430,
+      "width": 1500,
+      "height": 1407
+    },
+    {
+      "id": "B0HKJ1SNLS-01",
+      "asin": "B0HKJ1SNLS",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 1,
+      "targetSlots": [
+        "MAIN-ENHANCED-FRONT-CANDIDATE.png"
+      ],
+      "theme": "增强主图｜铜棕机身与流纹屏幕",
+      "palette": "白底、铜棕、蜜橙与黑",
+      "reuse": "居中展示屏幕和键盘，用铜橙流纹呼应机身色调，角落留给小图形。",
+      "imageUrl": "https://drive.google.com/file/d/1HWWZLgjHJEv59sa9QI_FDntswjEq1QAK/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HKJ1SNLS?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71Y+IrAeZsL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "e192077bb9c05ab4ce40c1dd55cedc9056c323bec7ae0ab8d27465a8e35bc332",
+      "storedFilename": "B0HKJ1SNLS-01.jpg",
+      "storedSha256": "e192077bb9c05ab4ce40c1dd55cedc9056c323bec7ae0ab8d27465a8e35bc332",
+      "storedBytes": 179500,
+      "width": 1500,
+      "height": 1271
+    },
+    {
+      "id": "B0HKJ1SNLS-02",
+      "asin": "B0HKJ1SNLS",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 2,
+      "targetSlots": [
+        "PT03.png"
+      ],
+      "theme": "正面整机｜暖色环光与卡片",
+      "palette": "奶油白、蜜橙与深棕",
+      "reuse": "上方并列浅色圆角卡片，中间用暖色环光围绕正面整机，底部保留短文字区。",
+      "imageUrl": "https://drive.google.com/file/d/13IiVb9tKHsIm9ygyhCipFJVBWYwkh-3l/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HKJ1SNLS?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71M9x9XZbgL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "98ee655e04b828343496e85c1a802cee667920e86dcb9704cef9f08ae54fe9d8",
+      "storedFilename": "B0HKJ1SNLS-02.jpg",
+      "storedSha256": "98ee655e04b828343496e85c1a802cee667920e86dcb9704cef9f08ae54fe9d8",
+      "storedBytes": 182010,
+      "width": 1195,
+      "height": 1500
+    },
+    {
+      "id": "B0HKJ1SNLS-03",
+      "asin": "B0HKJ1SNLS",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 3,
+      "targetSlots": [
+        "PT04.png"
+      ],
+      "theme": "触控场景｜暖光与彩色屏幕",
+      "palette": "暖米、蜜橙与电蓝",
+      "reuse": "用手指触点把视线引向高饱和屏幕，桌面暖光和底部细图标栏让画面保持统一。",
+      "imageUrl": "https://drive.google.com/file/d/1QjW7zzbjc5Ht9TK4rlSFWsAc_zlxOJVV/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HKJ1SNLS?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/710kjL9bwqL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "5dfde8bc931ef7b7254b4709c93f16339b126ea48982553896d8907dbc82e06b",
+      "storedFilename": "B0HKJ1SNLS-03.jpg",
+      "storedSha256": "5dfde8bc931ef7b7254b4709c93f16339b126ea48982553896d8907dbc82e06b",
+      "storedBytes": 180448,
+      "width": 1195,
+      "height": 1500
+    },
+    {
+      "id": "B0HKJ1SNLS-04",
+      "asin": "B0HKJ1SNLS",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 4,
+      "targetSlots": [
+        "PT02.png"
+      ],
+      "theme": "翻转姿态｜四格与中心圆标",
+      "palette": "奶油白、浅金与暖棕",
+      "reuse": "用四格摆下不同姿态，在交界处放小圆标，底部以等距图标收束。",
+      "imageUrl": "https://drive.google.com/file/d/1PHG1CHKlzKjGq1VFPVP3B0xUM526P2PL/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HKJ1SNLS?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71cHIg4X+TL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "80bac5129f46f36e13fa098c19493b0c26f91c11489a9ff5dfb37b66e8c1d5d5",
+      "storedFilename": "B0HKJ1SNLS-04.jpg",
+      "storedSha256": "80bac5129f46f36e13fa098c19493b0c26f91c11489a9ff5dfb37b66e8c1d5d5",
+      "storedBytes": 198985,
+      "width": 1195,
+      "height": 1500
+    },
+    {
+      "id": "B0HKJ1SNLS-05",
+      "asin": "B0HKJ1SNLS",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 5,
+      "targetSlots": [
+        "PT03.png",
+        "PT05.png",
+        "PT06.png"
+      ],
+      "theme": "整机与键盘｜三栏卡片和局部特写",
+      "palette": "暖白、金橙与深棕",
+      "reuse": "上方并列三张短卡，中间放正面整机，下方加入狭长键盘特写，背景用淡金曲线贯穿。",
+      "imageUrl": "https://drive.google.com/file/d/1lfn2-R9O9ksoNRItNQYpwhfNNPjZhh3Y/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HKJ1SNLS?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71jgZfsVX6L._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "3387f5e4c6b873ca7ee345a8fe2992cc804b9529a4294630e336bcb8801ab3f2",
+      "storedFilename": "B0HKJ1SNLS-05.jpg",
+      "storedSha256": "3387f5e4c6b873ca7ee345a8fe2992cc804b9529a4294630e336bcb8801ab3f2",
+      "storedBytes": 186605,
+      "width": 1195,
+      "height": 1464
+    },
+    {
+      "id": "B0HKJ1SNLS-06",
+      "asin": "B0HKJ1SNLS",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 6,
+      "targetSlots": [
+        "PT01.png",
+        "PT07.png"
+      ],
+      "theme": "视频场景｜人物主画面与侧栏",
+      "palette": "浅米、暖棕与柔光白",
+      "reuse": "以桌面整机和屏幕人物作主体，右侧竖排短图标，下方用横向小画面补足层次。",
+      "imageUrl": "https://drive.google.com/file/d/1IeUQXhtpj3EoA1zygIRKzRAW-QOvgt5O/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HKJ1SNLS?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71736smif9L._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "7f747d471164031b4f365e7f84b300f01274c4fdb627245a79d53562dedaf993",
+      "storedFilename": "B0HKJ1SNLS-06.jpg",
+      "storedSha256": "7f747d471164031b4f365e7f84b300f01274c4fdb627245a79d53562dedaf993",
+      "storedBytes": 191414,
+      "width": 1195,
+      "height": 1500
+    },
+    {
+      "id": "B0HKJ1SNLS-07",
+      "asin": "B0HKJ1SNLS",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 7,
+      "targetSlots": [
+        "PT08.png"
+      ],
+      "theme": "接口｜双侧视与暖色线条",
+      "palette": "奶油白、铜棕与浅金",
+      "reuse": "在浅底上上下排列侧视图，用短引线分配标签，保留侧视轮廓周围的空白。",
+      "imageUrl": "https://drive.google.com/file/d/1zGkYfhtAu0SZS2c900R6K47i1guKPypJ/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HKJ1SNLS?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71ii5XDBkuL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "d12ab8abc4135cff719c5775f17198c1ec256d0ce539797203f8e5f46aeabe73",
+      "storedFilename": "B0HKJ1SNLS-07.jpg",
+      "storedSha256": "d12ab8abc4135cff719c5775f17198c1ec256d0ce539797203f8e5f46aeabe73",
+      "storedBytes": 153944,
+      "width": 1195,
+      "height": 1500
+    },
+    {
+      "id": "B0HKJ1SNLS-08",
+      "asin": "B0HKJ1SNLS",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 8,
+      "targetSlots": [
+        "PT07.png"
+      ],
+      "theme": "随行场景｜暖色逆光与图标底栏",
+      "palette": "蜜橙、奶油白与深棕",
+      "reuse": "让整机和背包形成对角线，左侧圆形文字区与右侧暖光场景平衡，底部独立排图标。",
+      "imageUrl": "https://drive.google.com/file/d/126EOvvbssuoJbtskkwsafL7ykxchh4UN/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HKJ1SNLS?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71IAI0BS3vL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "bf1f0cfec9e5caacbb7f38471e1060a409432a84427860e546c95b4df0c93044",
+      "storedFilename": "B0HKJ1SNLS-08.jpg",
+      "storedSha256": "bf1f0cfec9e5caacbb7f38471e1060a409432a84427860e546c95b4df0c93044",
+      "storedBytes": 163733,
+      "width": 1195,
+      "height": 1500
+    },
+    {
+      "id": "B0HKJ1SNLS-09",
+      "asin": "B0HKJ1SNLS",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP OmniBook X Flip",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Laptop",
+      "sourceGalleryPosition": 9,
+      "targetSlots": [
+        "PT01.png"
+      ],
+      "theme": "便携场景｜收纳动作与左侧文字",
+      "palette": "暖木色、奶油白与深棕",
+      "reuse": "用右侧手部和收纳动作为画面中心，左边留出标题和小卡，暖色侧光突出机身轮廓。",
+      "imageUrl": "https://drive.google.com/file/d/1Alb42gapI6WnQ7ovvvOP2oz1WRrpVG4k/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HKJ1SNLS?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71l0nOAxKJL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "ab1e80d991b4e4624692b5632aa00f2c59b577938e7263a2b87b288ca791401e",
+      "storedFilename": "B0HKJ1SNLS-09.jpg",
+      "storedSha256": "ab1e80d991b4e4624692b5632aa00f2c59b577938e7263a2b87b288ca791401e",
+      "storedBytes": 152057,
+      "width": 1195,
       "height": 1500
     }
   ],
