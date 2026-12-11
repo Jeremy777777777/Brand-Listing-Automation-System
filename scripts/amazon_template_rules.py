@@ -231,6 +231,13 @@ def check_plan(rules, plan):
     values, candidates = plan["values"], plan.get("candidates", {})
     fields = rules["fields"]
     errors, review, notes = [], [], {}
+    clear = plan.get("clear", [])
+    if not isinstance(clear, list) or any(not isinstance(address, str) for address in clear):
+        raise ValueError('"clear" must be a list of assigned row-8 cell addresses.')
+    for address in clear:
+        field = rules["fields"].get(address)
+        if not field or field["filled_by"] == "user" or address in values:
+            errors.append(f"{address}: only an assigned field outside values can be cleared.")
     listing_text = {}
     for address, value in values.items():
         field = fields.get(address)

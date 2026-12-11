@@ -20,7 +20,11 @@ flowchart TD
     G --> X{"Image update with a completed brand Excel<br/>and unchanged listing information?"}
     H --> X
     X -->|Yes| Y["Reuse the completed brand Excel"]
-    X -->|No| I["Research the PC and fill the three assigned Excel sections<br/>Explain candidate values for unverified required fields"]
+    X -->|No| B0{"Existing researched Excel for the target?"}
+    B0 -->|Yes| B1["Review the prior Excel and underlying evidence<br/>Keep applicable values and investigate gaps or conflicts"]
+    B1 --> B2["Write a revised brand .xlsm in the current template"]
+    B2 --> Q
+    B0 -->|No| I["Research the PC and fill the three assigned Excel sections<br/>Explain candidate values for unverified required fields"]
     I --> Q["Check the completed Excel<br/>against the user’s standards"]
     Q -->|Pass| U["Create missing delivery folders<br/>Add the .xlsm to 01_LISTING"]
     U --> J{"2. Classify as Business or Gaming<br/>based on the model’s most common use"}
@@ -88,6 +92,10 @@ Check each proposed value against the field definition and the active template�
 If a required field in any assigned section, including Safety & Compliance, cannot be verified after research, enter the best-supported candidate in the product cell when the evidence supports one. Put the candidate status and supporting evidence in the cell immediately below, in the same column. If cell validation restricts text, attach the explanation as an Excel note to that lower cell while preserving its existing validation. The user reviews the candidate and clears the temporary explanation before preparing the workbook for Amazon upload.
 
 Once a reviewed Excel is available, classify the PC as Business or Gaming based on the research into the specific model’s most common use. Use that classification together with the PC category to select the image style, then generate the images using the researched product details.
+
+## Review and revise an existing Listing
+
+Use [the existing-Listing revision route](docs/review-existing-listing.md) when a Virtual ID already has a researched workbook and the request includes a revised Excel. The source can be an existing Amazon template workbook or an evidence-bearing Listing Draft `.xlsx`. Use the previous research to speed up the field review, reconcile it with the exact current product, and save a new versioned brand `.xlsm`. The reviewed hardware facts feed image planning and production. The image-only route still applies when the completed brand Excel and listing facts are unchanged.
 
 ## Product image sources
 
