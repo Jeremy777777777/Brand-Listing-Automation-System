@@ -5,6 +5,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from listing_gallery_plan import build_plan, lookup_references
+from enhanced_main_graphics import ENHANCED_SLOTS, plan_graphics
 
 
 def reference(id, slot, notes, brand='HP'):
@@ -68,6 +69,60 @@ class GalleryPlanTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'alternate reference slots'):
             build_plan({'entries': []}, custom,
                        policy('seller', ['shared', 'sold'], {'PT05.png': 'customization-options'}))
+
+    def test_enhanced_slots_share_points_and_select_correct_os_graphic(self):
+        def asset(id, match, purpose=None):
+            return {'id': id, 'match': match, 'purpose': purpose, 'kind': 'OS_IDENTITY',
+                    'status': 'AVAILABLE_ORIGINAL', 'identity': id, 'path': f'{id}.png', 'sha256': '0' * 64}
+
+        registry = {'assets': [asset('windows', {'osFamily': 'Windows 11'}),
+                               asset('pro-lockup', {'osEdition': 'Windows 11 Pro'}, 'LOCKUP'),
+                               asset('pro-box', {'osEdition': 'Windows 11 Pro'}, 'GRAPHIC_PACKAGE')]}
+        front, angle = ENHANCED_SLOTS
+        product = brief('seller', front, role='enhanced-front', graphicLayout='front layout')
+        product['slots'][angle] = brief('seller', angle, role='enhanced-angle',
+                                        graphicLayout='angle layout')['slots'][angle]
+        product['selectedSlots'].append(angle)
+        product['facts']['sku']['graphicContext'] = {'osFamily': 'Windows 11', 'osEdition': 'Windows 11 Pro'}
+        point = {'id': 'os', 'label': 'Operating system', 'factIds': ['sku'], 'assetKinds': ['OS_IDENTITY'],
+                 'shortText': 'Windows 11 Pro', 'textCoveredBy': ['pro-lockup', 'pro-box'],
+                 'purposeBySlot': {front: 'LOCKUP', angle: 'GRAPHIC_PACKAGE'}}
+        product['enhancedSellingPoints'] = [point]
+        plan = build_plan({'entries': []}, product, policy('seller', ['shared']), registry)
+        rows = [slot['graphicsPlan']['sellingPoints'][0] for slot in plan['slots']]
+        self.assertEqual([row['id'] for row in rows], ['os', 'os'])
+        self.assertEqual([row['graphic']['id'] for row in rows], ['pro-lockup', 'pro-box'])
+        self.assertEqual([row['shortText'] for row in rows], [None, None])
+
+        fact = product['facts']['sku']
+        fact['graphicContext']['osEdition'] = 'Windows 11 Home'
+        point['shortText'] = 'Windows 11 Home'
+        home = plan_graphics(registry, [point], [{'id': 'sku', **fact}], front, 'mini', 'on the side')
+        self.assertEqual(home['placement'], 'SAFE_AREA')
+        self.assertEqual(home['sellingPoints'][0]['graphic']['id'], 'windows')
+        self.assertEqual(home['sellingPoints'][0]['shortText'], 'Windows 11 Home')
+
+    def test_feature_icon_requires_evidence_and_keeps_exact_short_text(self):
+        icon = {'id': 'feature-oled', 'identity': 'OLED', 'path': 'oled.svg', 'sha256': '0' * 64,
+                'kind': 'FEATURE_ICON', 'status': 'AVAILABLE_ORIGINAL', 'match': {'feature': 'oled-display'}}
+        spec = {'id': 'panel', 'status': 'verified', 'graphicContext': {'verifiedFeatures': ['oled-display']}}
+        point = {'id': 'display', 'label': 'Screen', 'factIds': ['panel'], 'assetKinds': ['FEATURE_ICON'],
+                 'feature': 'oled-display', 'shortText': '16″ OLED · 1920 × 1200'}
+        current = plan_graphics({'assets': [icon]}, [point], [spec], ENHANCED_SLOTS[0],
+                                '2-in-1-laptop', 'in the screen')['sellingPoints'][0]
+        self.assertEqual(current['graphic']['id'], 'feature-oled')
+        self.assertEqual(current['shortText'], point['shortText'])
+        pending = plan_graphics({'assets': [icon]}, [point], [{**spec, 'status': 'pending'}], ENHANCED_SLOTS[0],
+                                '2-in-1-laptop', 'in the screen')['sellingPoints'][0]
+        self.assertIsNone(pending['graphic'])
+        self.assertIsNone(pending['shortText'])
+        self.assertIsNotNone(pending['reason'])
+
+    def test_strict_and_ports_have_no_enhanced_graphics(self):
+        for slot, role in (('MAIN-STRICT.jpg', 'strict'), ('PT08.png', 'ports')):
+            product = brief('factory', slot, role=role)
+            plan = build_plan({'entries': []}, product, policy('factory', ['shared']))
+            self.assertNotIn('graphicsPlan', plan['slots'][0])
 
 
 if __name__ == '__main__':

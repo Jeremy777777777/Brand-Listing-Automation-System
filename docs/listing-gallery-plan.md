@@ -21,4 +21,12 @@ python scripts/listing_gallery_plan.py --brief <work/gallery-brief.json> --outpu
 
 打开候选图复核 `referenceUse`，核对构图、视角和内容是否与当前目标一致。图库中的产品、配件、文字和徽标只用于识别来源和提炼视觉参考。当前型号的机身、规格和声明来自本次核实的事实和产品素材。若图库条目与本项目规则冲突，限定可以借鉴的部分或重新确定候选。
 
+## 两张加强主图逐项计划图形
+
+Enhanced Front 和 Enhanced Three-Quarter 共用一组按画面优先级排列的 `enhancedSellingPoints`。每项写 `id`、`label`、`factIds`、品牌库允许的 `assetKinds` 和 `shortText`。需要原有功能图标时写 `feature` 对应库内功能名。每张加强图另写 `graphicLayout` 交代自己的摆放方式。两张图各自声明相同卖点的证据。Strict 和 PT08 使用原有的制作与验收规则。
+
+在已核实的 `facts` 上用 `graphicContext` 标明适用值，例如 `cpuModel`、`gpuModel`、`osFamily`、`osEdition` 或 `verifiedFeatures`。计划器使用现有品牌库的兼容检查和当前项目的配置范围，优先使用匹配的官方徽标或 Logo、其次使用匹配的原创功能图标，规格数字和名称由短文字补足。`purposeBySlot` 可以为两个角度指定现有资产的用途，例如 Windows 11 Pro 的 `LOCKUP` 和 `GRAPHIC_PACKAGE`。徽标本身已完整写明规格或版别时，可用 `textCoveredBy` 列出这些资产 ID。无匹配资产时，可用 `fallbackText` 提供更完整但简短的已核实文案。待核实的卖点暂停图形和文字。
+
+`graphicsPlan` 逐项输出资产编号、名称、路径、校验值和上图短文字，并记录本角度排版及放置区域。带屏机型使用真实屏幕，屏外机型沿用其规则指定的安全区域。制作时使用登记的原始图形图层，核对本机版本及缩略图可读性。
+
 `PLANNED` 表示已形成制作方案。`REVIEW_REQUIRED` 表示有列出的缺项，例如本机角度或刊登素材条件；标记只作用于涉及的图位。计划是生成前的工作记录。成图仍需通过本项目的实际视觉、事实和交付检查。把消费者可见图片、产品 brief 和产品计划按本项目的交付规则保存，GitHub 只维护共用工具、项目策略和工作流说明。

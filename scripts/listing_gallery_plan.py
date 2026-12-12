@@ -4,6 +4,8 @@ import argparse
 import json
 from pathlib import Path
 
+from brand_assets import REGISTRY, read as read_brand_registry
+from enhanced_main_graphics import ENHANCED_SLOTS, plan_graphics
 from listing_image_reference import (
     CATEGORIES, COMPUTER_TYPES, DEFAULT_CATALOG, SLOTS, find_references, load_catalog,
 )
@@ -72,7 +74,7 @@ def resolve_facts(ids, product, scopes):
             raise ValueError(f'{fact_id}: fact text and source are required')
         if fact['status'] not in ('verified', 'pending'):
             raise ValueError(f'{fact_id}: expected verified or pending status')
-        facts.append({'id': fact_id, **fact})
+        facts.append({'id': fact_id, **{key: value for key, value in fact.items() if key != 'graphicContext'}})
     return facts
 
 
@@ -88,7 +90,7 @@ def resolve_sources(ids, product):
     return sources
 
 
-def build_slot(catalog, product, policy, slot, brief):
+def build_slot(catalog, product, policy, slot, brief, registry):
     fixed_role = COMMON_ROLES.get(slot) or policy['fixedRoles'].get(slot)
     role = brief.get('role', fixed_role)
     if not role or (fixed_role and role != fixed_role):
@@ -122,13 +124,20 @@ def build_slot(catalog, product, policy, slot, brief):
     checks = [*COMMON_CHECKS.get(role, []), *brief['checks']]
     if slot.startswith('MAIN-') and product.get('hinge') in HINGE_TERMS:
         checks.append('缩略图能看清已核实的翻折或平放姿态，机身结构与同型号证据一致。')
-    return {'slot': slot, 'role': role, 'title': brief['title'], 'goal': brief['goal'],
-            'references': lookup_references(catalog, product, slot, brief),
-            'facts': facts, 'productSources': sources, 'method': brief['method'], 'checks': checks,
-            'status': 'REVIEW_REQUIRED' if blockers else 'PLANNED', 'blockers': blockers}
+    result = {'slot': slot, 'role': role, 'title': brief['title'], 'goal': brief['goal'],
+              'references': lookup_references(catalog, product, slot, brief),
+              'facts': facts, 'productSources': sources, 'method': brief['method'], 'checks': checks,
+              'status': 'REVIEW_REQUIRED' if blockers else 'PLANNED', 'blockers': blockers}
+    if slot in ENHANCED_SLOTS:
+        graphic_facts = [{**fact, 'graphicContext': product['facts'][fact['id']].get('graphicContext', {})}
+                         for fact in facts]
+        result['graphicsPlan'] = plan_graphics(registry, product.get('enhancedSellingPoints'), graphic_facts,
+                                               slot, product['computerType'], brief.get('graphicLayout'))
+        checks.append('逐项核对图形、适用事实和精确短文字。保持图形原比例、图位边界及缩略图可读性。')
+    return result
 
 
-def build_plan(catalog, product, project_policy):
+def build_plan(catalog, product, project_policy, registry=None):
     if product['category'] not in CATEGORIES or product['computerType'] not in COMPUTER_TYPES:
         raise ValueError('Use a supported audience and exact computer type from the shared catalog')
     if not product['virtualId'].strip() or not product['brand'].strip() or not product['model'].strip():
@@ -146,7 +155,10 @@ def build_plan(catalog, product, project_policy):
     if product.get('hinge') not in (None, 'standard', *HINGE_TERMS):
         raise ValueError('Hinge must be standard, 180 or 360')
 
-    slots = [build_slot(catalog, product, route, slot, briefs[slot]) for slot in SLOTS if slot in briefs]
+    if set(requested).intersection(ENHANCED_SLOTS) and registry is None:
+        raise ValueError('Enhanced main images require the shared brand asset registry')
+    slots = [build_slot(catalog, product, route, slot, briefs[slot], registry)
+             for slot in SLOTS if slot in briefs]
     return {'schemaVersion': 1, 'project': project_policy['project'], 'virtualId': product['virtualId'],
             'brand': product['brand'], 'model': product['model'], 'category': product['category'],
             'computerType': product['computerType'], 'configurationScope': configuration_scope,
@@ -159,13 +171,16 @@ def main():
     parser.add_argument('--brief', required=True, type=Path, help='Researched product and requested slot briefs')
     parser.add_argument('--catalog', type=Path, default=DEFAULT_CATALOG)
     parser.add_argument('--policy', type=Path, default=DEFAULT_POLICY)
+    parser.add_argument('--registry', type=Path, default=Path(__file__).resolve().parents[1] / REGISTRY)
     parser.add_argument('--output', type=Path, help='New JSON plan path, defaults to stdout')
     args = parser.parse_args()
     try:
         _, catalog = load_catalog(args.catalog)
         brief = json.loads(args.brief.read_text(encoding='utf-8'))
         policy = json.loads(args.policy.read_text(encoding='utf-8'))
-        plan = build_plan(catalog, brief, policy)
+        has_enhanced = set(brief['slots']).intersection(ENHANCED_SLOTS)
+        registry = read_brand_registry(args.registry) if has_enhanced else None
+        plan = build_plan(catalog, brief, policy, registry)
         plan['catalogDate'] = catalog.get('catalogDate')
         output = json.dumps(plan, ensure_ascii=False, indent=2) + '\n'
         if args.output is None:
