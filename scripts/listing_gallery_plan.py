@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from brand_assets import REGISTRY, read as read_brand_registry
+from brand_variation_gallery import validate_slot_content, validate_variation_scope
 from enhanced_main_graphics import ENHANCED_SLOTS, plan_graphics
 from listing_image_reference import (
     CATEGORIES, COMPUTER_TYPES, DEFAULT_CATALOG, SLOTS, find_references, load_catalog,
@@ -112,6 +113,9 @@ def build_slot(catalog, product, policy, slot, brief, registry):
         raise ValueError(f'{slot}: identify the product evidence or explicitly flag a pending fact')
     if role in ('strict', 'base-configuration', 'ports') and any(fact['scope'] == 'option' for fact in facts):
         raise ValueError(f'{slot}: seller options do not belong to this image role')
+    feature_only = policy.get('galleryContent') == 'shared-features'
+    if feature_only:
+        copy = validate_slot_content(product, slot, brief, facts)
 
     blockers = list(brief.get('blockers', []))
     blockers.extend(f'待核实事实：{fact["text"]}' for fact in facts if fact['status'] == 'pending')
@@ -128,6 +132,9 @@ def build_slot(catalog, product, policy, slot, brief, registry):
               'references': lookup_references(catalog, product, slot, brief),
               'facts': facts, 'productSources': sources, 'method': brief['method'], 'checks': checks,
               'status': 'REVIEW_REQUIRED' if blockers else 'PLANNED', 'blockers': blockers}
+    if feature_only:
+        result['onImageText'] = copy
+        checks.append('图上内容仅展示本变体组共有功能。核对文案、画面和新加图形。')
     if slot in ENHANCED_SLOTS:
         graphic_facts = [{**fact, 'graphicContext': product['facts'][fact['id']].get('graphicContext', {})}
                          for fact in facts]
@@ -157,13 +164,22 @@ def build_plan(catalog, product, project_policy, registry=None):
 
     if set(requested).intersection(ENHANCED_SLOTS) and registry is None:
         raise ValueError('Enhanced main images require the shared brand asset registry')
-    slots = [build_slot(catalog, product, route, slot, briefs[slot], registry)
+    gallery_content = project_policy.get('galleryContent')
+    if gallery_content == 'shared-features':
+        variation = validate_variation_scope(product)
+    slot_policy = {**route, 'galleryContent': gallery_content}
+    slots = [build_slot(catalog, product, slot_policy, slot, briefs[slot], registry)
              for slot in SLOTS if slot in briefs]
-    return {'schemaVersion': 1, 'project': project_policy['project'], 'virtualId': product['virtualId'],
-            'brand': product['brand'], 'model': product['model'], 'category': product['category'],
-            'computerType': product['computerType'], 'configurationScope': configuration_scope,
-            'configuration': resolve_facts(product['configurationFactIds'], product, route['allowedFactScopes']),
-            'deliveryFolder': project_policy['deliveryFolder'], 'slots': slots}
+    result = {'schemaVersion': 1, 'project': project_policy['project'], 'virtualId': product['virtualId'],
+              'brand': product['brand'], 'model': product['model'], 'category': product['category'],
+              'computerType': product['computerType'], 'configurationScope': configuration_scope,
+              'deliveryFolder': project_policy['deliveryFolder'], 'slots': slots}
+    if gallery_content == 'shared-features':
+        result['listingOperatingSystem'] = project_policy['soldOperatingSystem']
+        result['variationScope'] = variation
+    else:
+        result['configuration'] = resolve_facts(product['configurationFactIds'], product, route['allowedFactScopes'])
+    return result
 
 
 def main():

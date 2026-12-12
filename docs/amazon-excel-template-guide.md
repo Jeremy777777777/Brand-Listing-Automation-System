@@ -41,6 +41,10 @@
 
 **填一个字段时，先查定义，再查允许值，最后匹配证据。** `Required` 必须检查完整性。`Conditionally Required` 先判断当前配置是否触发条件，例如产品是否有适用的电池。`Optional` 只填有依据、适用于本机的内容。同名列用字段键区分，例如多条 `Bullet Point` 各有自己的序号。示例、旧预填值和下拉选项只能说明格式或允许范围，产品事实来自本次研究。下拉列表允许的宽泛选项仍须符合该字段更具体的定义和实际配置。
 
+## Brand 的交付系统
+
+每份 Brand Listing 的 `Operating System` 字段统一填写 `Windows 11 Pro`。如果填写 `Operating System Family`，使用 `Windows`。维持每个变体真实的原厂硬件记录，并按实际交付的系统填写售卖版别。旧原厂资料里的 Home 属于来源记录。顾客看到的配置及系统版本在 Listing 和变体字段中体现，共用图片只说明各变体共有的已核实功能。
+
 ## 商品标题与 Item Highlight
 
 - **商品标题 `Item Name`（`G8`）** 写英文，必须包含准确品牌、原厂型号、CPU 型号、实际 RAM 容量和实际 SSD 容量。按这台 PC 最重要的已核实卖点调整顺序，再根据剩余字符加入触屏、独立显卡等其他卖点。
@@ -65,7 +69,7 @@
 
 1. **适用场景**。说明这台 PC 适合做什么，并结合它的实际配置或功能解释原因。
 2. **主要功能**。根据该机型的已核实卖点，解释买家实际能获得的功能，例如显示、连接或便携性。
-3. **配置**。完整说明影响购买的原厂规格，例如实装 CPU、GPU、RAM、存储、系统，以及机型适用的屏幕或接口信息。
+3. **配置**。说明该变体实际交付的原厂硬件和 Windows 11 Pro 系统，包括适用的 CPU、GPU、RAM、存储、屏幕和接口信息。
 
 项目默认按 **2,000 字符**检查商品描述，空格和换行都计入。两份模板的 `AF8` 定义未单列长度上限，这个数值来自 Amazon 的通用填写指引。实际类目若给出更低的上限，以较低者为准。优先压缩重复措辞，把已核实的关键规格写完整。 [Amazon 刊登填写指引](https://sellercentral.amazon.com/seller-forums/discussions/t/5477ea7e-c310-4c7d-be0c-d4e7ea845ee9) · [Amazon 商品详情页规则](https://sellercentral.amazon.com/help/hub/reference/external/G200390640?itemid=60951&locale=en-us)
 

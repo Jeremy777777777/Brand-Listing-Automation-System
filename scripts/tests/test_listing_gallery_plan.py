@@ -124,6 +124,39 @@ class GalleryPlanTest(unittest.TestCase):
             plan = build_plan({'entries': []}, product, policy('factory', ['shared']))
             self.assertNotIn('graphicsPlan', plan['slots'][0])
 
+    def test_brand_variation_gallery_uses_function_copy_and_keeps_os_at_listing_level(self):
+        slot = 'PT08.png'
+        product = brief('factory', slot, role='ports', onImageText=['USB-C Charging', 'HDMI'])
+        product['variationScope'] = {'description': 'Same chassis', 'evidence': 'Verified port map', 'status': 'pending'}
+        product['facts']['sku']['galleryUse'] = 'shared-feature'
+        rules = {**policy('factory', ['shared']), 'galleryContent': 'shared-features',
+                 'soldOperatingSystem': 'Windows 11 Pro'}
+        result = build_plan({'entries': []}, product, rules)
+        self.assertEqual(result['listingOperatingSystem'], 'Windows 11 Pro')
+        self.assertNotIn('configuration', result)
+        self.assertEqual(result['slots'][0]['onImageText'], ['USB-C Charging', 'HDMI'])
+        for label in ('Windows 11 Pro', '512 GB', '1920 × 1200', 'Radeon 880M'):
+            with self.subTest(label=label):
+                product['slots'][slot]['onImageText'] = [label]
+                with self.assertRaisesRegex(ValueError, 'configuration copy'):
+                    build_plan({'entries': []}, product, rules)
+
+    def test_brand_variation_gallery_rejects_configuration_assets_and_unclassified_claims(self):
+        slot = ENHANCED_SLOTS[0]
+        product = brief('factory', slot, role='enhanced-front', graphicLayout='within LCD', onImageText=[])
+        product['variationScope'] = {'description': 'Example gallery', 'evidence': 'Shared features', 'status': 'verified'}
+        rules = {**policy('factory', ['shared']), 'galleryContent': 'shared-features',
+                 'soldOperatingSystem': 'Windows 11 Pro'}
+        registry = {'assets': []}
+        product['enhancedSellingPoints'] = [
+            {'id': 'os', 'factIds': ['sku'], 'assetKinds': ['OS_IDENTITY'], 'shortText': 'Windows 11 Pro'}
+        ]
+        with self.assertRaisesRegex(ValueError, 'shared features or internal exact-model evidence'):
+            build_plan({'entries': []}, product, rules, registry)
+        product['facts']['sku']['galleryUse'] = 'shared-feature'
+        with self.assertRaisesRegex(ValueError, 'common Brand function'):
+            build_plan({'entries': []}, product, rules, registry)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -6,14 +6,16 @@
 python scripts/listing_gallery_plan.py --brief <work/gallery-brief.json> --output <work/gallery-plan.json>
 ```
 
-默认读取本项目的 `assets/listing-gallery-policy.json` 和已同步的图集目录。指定 `--output` 时必须用新路径，不会覆盖既有计划。两项目共享查询及计划代码。选用各自的项目规则文件，保留原有系列的计划、审阅、发布和归档流程。
+默认读取本项目的 `assets/listing-gallery-policy.json` 和已同步的图集目录。指定 `--output` 时必须用新路径，不会覆盖既有计划。两项目沿用同一套参考图检索和品牌素材库。Brand 的计划器按本项目规则生成可供变体共用的功能图集。销售 OS 统一为 Windows 11 Pro，作为 Listing 信息记录。
 
 ## 准备 brief
 
+`variationScope` 记录计划复用的一组变体，提供 `description`、`evidence` 和 `status`。用 `verified` 表示组内成员及相同机身、颜色、接口和画面功能已经核实。用 `pending` 保存待核的复用范围和依据，同图用于新变体前按具体成员复核。
+
 - `virtualId`、`brand`、`model` 取目标产品的已核实身份。`category` 和 `computerType` 采用共享图集分类。`configurationScope` 由项目策略决定。若有已核实的 360° 翻折或 180° 平放，再写 `hinge`，分别使用字符串 `"360"` 或 `"180"`，并用 `hingeFactId` 指向支持该姿态的事实。
-- 在 `facts` 中为每条事实提供稳定 ID 和 `text`、`source`、`status`、`scope`。状态为 `verified` 或 `pending`。`shared` 用于两方案都适用的硬件事实，`sold` 和 `option` 用于卖家配置，`factory` 用于原厂配置。`configurationFactIds` 用于计划开头的目标配置摘要。证据有冲突时保留待核实项或记录如何解决，不把其他版本的配置带进来。
+- 在 `facts` 中为每条事实提供稳定 ID 和 `text`、`source`、`status`、`scope`。状态为 `verified` 或 `pending`。`shared` 用于两方案都适用的硬件事实，`sold` 和 `option` 用于卖家配置，`factory` 用于原厂配置。给图位使用的事实标记 `galleryUse`。`shared-feature` 表示可上图的共同功能，`product-evidence` 表示机身或孔位核对的内部依据。CPU、GPU、内存、存储和系统留在各变体的 Listing 记录。
 - 在 `productSources` 中为目标机型素材提供稳定 ID、`description`、`locator` 和 `status`。状态为 `usable`、`review-only` 或 `missing`。用 `review-only` 表示可以核对机身但刊登使用条件尚待核查，用 `missing` 列出具体缺少的角度或细节。图集参考编号不能代替这部分的本机证据。
-- `slots` 的键是标准图位文件名。默认覆盖全部 11 张。局部修订用 `selectedSlots` 声明实际请求范围，只写这些图位的 brief。每张填 `title`、`goal`、`method`、`checks`、`factIds`、`productSourceIds`、`referenceUse` 和 `referenceFallback`。需要时加 `referenceTerms`（可在图库的主题或复用备注中匹配的原文关键词）和 `blockers`。项目未固定用途的附图需给 `role`，用符合当前系列或原厂卖点的名称。这些灵活图位可用 `referenceSlots` 在 PT01–PT07 中查与主题相符的图库槽位，例如 Brand 的 PT05 若展示隐私，可以指定通常有会议参考的 PT07。
+- `slots` 的键是标准图位文件名。默认覆盖全部 11 张。局部修订用 `selectedSlots` 声明实际请求范围，只写这些图位的 brief。每张填 `title`、`goal`、`method`、`checks`、`factIds`、`productSourceIds`、`referenceUse` 和 `referenceFallback`。另用 `onImageText` 列出这一图位实际采用的英文标题或标签，纯图片用空数组，Strict 使用空数组。PT08 保留接口类型和各变体共享的连接功能。需要时加 `referenceTerms`（可在图库的主题或复用备注中匹配的原文关键词）和 `blockers`。项目未固定用途的附图需给 `role`，用符合当前系列或原厂卖点的名称。这些灵活图位可用 `referenceSlots` 在 PT01–PT07 中查与主题相符的图库槽位，例如 Brand 的 PT05 若展示隐私，可以指定通常有会议参考的 PT07。
 
 ## 怎么选图和读结果
 
@@ -23,9 +25,9 @@ python scripts/listing_gallery_plan.py --brief <work/gallery-brief.json> --outpu
 
 ## 两张加强主图逐项计划图形
 
-Enhanced Front 和 Enhanced Three-Quarter 共用一组按画面优先级排列的 `enhancedSellingPoints`。每项写 `id`、`label`、`factIds`、品牌库允许的 `assetKinds` 和 `shortText`。需要原有功能图标时写 `feature` 对应库内功能名。每张加强图另写 `graphicLayout` 交代自己的摆放方式。两张图各自声明相同卖点的证据。Strict 和 PT08 使用原有的制作与验收规则。
+Enhanced Front 和 Enhanced Three-Quarter 共用按优先级排列的 `enhancedSellingPoints`。每项写 `id`、`label`、经核实的共同功能 `factIds`、`assetKinds: ["FEATURE_ICON"]`、对应的 `feature` 和英文 `shortText`。每张另写 `graphicLayout` 交代摆放。
 
-在已核实的 `facts` 上用 `graphicContext` 标明适用值，例如 `cpuModel`、`gpuModel`、`osFamily`、`osEdition` 或 `verifiedFeatures`。计划器使用现有品牌库的兼容检查和当前项目的配置范围，优先使用匹配的官方徽标或 Logo、其次使用匹配的原创功能图标，规格数字和名称由短文字补足。`purposeBySlot` 可以为两个角度指定现有资产的用途，例如 Windows 11 Pro 的 `LOCKUP` 和 `GRAPHIC_PACKAGE`。徽标本身已完整写明规格或版别时，可用 `textCoveredBy` 列出这些资产 ID。无匹配资产时，可用 `fallbackText` 提供更完整但简短的已核实文案。待核实的卖点暂停图形和文字。
+在已核实的 `facts` 上用 `graphicContext.verifiedFeatures` 标明功能。工具按共享素材库选匹配图标，必要时以简短功能文字补足含义。无图标时用已核实的功能短文字。图集中的图形、文字、屏幕画面和配置资产都要在实际成图时核对，客户只看到组内共同功能。
 
 `graphicsPlan` 逐项输出资产编号、名称、路径、校验值和上图短文字，并记录本角度排版及放置区域。带屏机型使用真实屏幕，屏外机型沿用其规则指定的安全区域。制作时使用登记的原始图形图层，核对本机版本及缩略图可读性。
 

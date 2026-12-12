@@ -1,6 +1,8 @@
 {
   "project": "Brand",
   "deliveryFolder": "02_IMAGES/brand",
+  "soldOperatingSystem": "Windows 11 Pro",
+  "galleryContent": "shared-features",
   "configurations": {
     "factory": {
       "allowedFactScopes": ["shared", "factory"],

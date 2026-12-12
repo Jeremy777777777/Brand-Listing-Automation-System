@@ -20,7 +20,8 @@ USER_FILLED_ATTRIBUTES = {"amzn1.volt.ca.product_id_type", "amzn1.volt.ca.produc
 LISTING_TEXT_LIMITS = {"item_name": 75, "title_differentiation": 125, "product_description": 2000}
 # https://sellercentral.amazon.com/help/hub/reference/external/G10471
 GENERIC_KEYWORD_BYTE_LIMITS = {"ATVPDKIKX0DER": 249}
-REQUIRED_COPY_FIELDS = {"bullet_point": 5, "generic_keyword": 1}
+REQUIRED_LISTING_FIELDS = {"bullet_point": 5, "generic_keyword": 1, "operating_system": 1}
+BRAND_POLICY = Path(__file__).resolve().parents[1] / "assets/listing-gallery-policy.json"
 BULLET_PREFIX = "• "
 PRODUCT_ROW = 8
 REFERENCE_RE = re.compile(r"([A-Z]+)([0-9]+)$")
@@ -235,7 +236,7 @@ def inspect_template(path):
                 "filled_by": "user" if field_attribute in USER_FILLED_ATTRIBUTES else "assistant",
                 "max_characters": LISTING_TEXT_LIMITS.get(field_attribute),
                 "max_bytes": max_bytes,
-                "required_by_workflow": field_attribute in REQUIRED_COPY_FIELDS,
+                "required_by_workflow": field_attribute in REQUIRED_LISTING_FIELDS,
                 "definition_match": definition_match,
                 "definition": definition,
                 "validation_types": restrictions,
@@ -253,9 +254,10 @@ def check_plan(rules, plan):
         raise ValueError('Use a JSON object with "values" and optional "candidates" objects keyed by row 8 cell.')
     values, candidates = plan["values"], plan.get("candidates", {})
     fields = rules["fields"]
+    sold_os = json.loads(BRAND_POLICY.read_text(encoding="utf-8"))["soldOperatingSystem"]
     errors, review, notes = [], [], {}
     listing_text = {}
-    for attribute, expected_count in REQUIRED_COPY_FIELDS.items():
+    for attribute, expected_count in REQUIRED_LISTING_FIELDS.items():
         count = sum(field["field_key"].split("[", 1)[0] == attribute for field in fields.values())
         if count != expected_count:
             errors.append(f"Template must expose {expected_count} {attribute} field(s) on row 8; found {count}.")
@@ -295,6 +297,10 @@ def check_plan(rules, plan):
                 split_bullet_point(value)
             except ValueError as error:
                 errors.append(f"{address} (Bullet Point): {error}.")
+        elif attribute == "operating_system" and value != sold_os:
+            errors.append(f"{address} (Operating System): Brand listings require {sold_os} as the delivered edition.")
+        elif attribute == "operating_system_family" and value != "Windows":
+            errors.append(f"{address} (Operating System Family): use Windows for the delivered edition.")
         limit = field["max_characters"]
         if limit is not None:
             if not isinstance(value, str):
