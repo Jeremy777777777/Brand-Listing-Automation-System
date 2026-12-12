@@ -1,0 +1,181 @@
+"""Build a preproduction image plan from researched product evidence and the shared catalog."""
+
+import argparse
+import json
+from pathlib import Path
+
+from listing_image_reference import (
+    CATEGORIES, COMPUTER_TYPES, DEFAULT_CATALOG, SLOTS, find_references, load_catalog,
+)
+
+
+DEFAULT_POLICY = DEFAULT_CATALOG.with_name('listing-gallery-policy.json')
+COMMON_ROLES = dict(zip((*SLOTS[:3], 'PT08.png'),
+                        ('strict', 'enhanced-front', 'enhanced-angle', 'ports')))
+COMMON_CHECKS = {
+    'strict': ['纯白背景、完整产品、保持原厂标记，画面无新增营销叠加。'],
+    'enhanced-front': ['机身形状和比例准确，带屏产品的新增元素限制在实际屏幕内。'],
+    'enhanced-angle': ['使用独立准确视角，带屏产品的新增元素限制在实际屏幕内。'],
+    'ports': ['引线逐一对准真实端口，核对方向、数量、类型及各口功能。'],
+}
+BRAND_RANK = {'recommended': 0, 'same-source': 1, 'cross-brand': 2, 'unclassified': 3}
+HINGE_TERMS = {'360': ('帐篷', '翻折', 'tent'), '180': ('平放', '平展', 'lay-flat', 'flat-open')}
+
+
+def lookup_references(catalog, product, slot, brief):
+    reference_slots = brief.get('referenceSlots', [slot])
+    if not reference_slots or not set(reference_slots) <= set(SLOTS):
+        raise ValueError(f'{slot}: invalid reference catalog slots')
+    rows = {}
+    for reference_slot in reference_slots:
+        for row in find_references(catalog, product['category'], reference_slot, brand=product['brand'],
+                                   computer_type=product['computerType']):
+            rows.setdefault(row['id'], row)
+    terms = tuple(dict.fromkeys(term.strip().casefold() for term in brief.get('referenceTerms', [])))
+    if '' in terms:
+        raise ValueError(f'{slot}: empty reference matching term')
+    hinge_terms = HINGE_TERMS.get(product.get('hinge')) if slot.startswith('MAIN-') else None
+    ranked = []
+    for row in rows.values():
+        notes = ' '.join(str(row.get(field, '')) for field in ('theme', 'reuse')).casefold()
+        if hinge_terms and not any(term in notes for term in hinge_terms):
+            continue
+        matches = [term for term in terms if term in notes]
+        if terms and not matches:
+            continue
+        ranked.append((row, matches))
+    ranked.sort(key=lambda candidate: (-len(candidate[1]),
+                                       BRAND_RANK[candidate[0]['brandMatch']]))
+
+    references = [
+        {'id': row['id'], 'sourceBrand': row['sourceBrand'], 'imageUrl': row['imageUrl'],
+         'sourcePage': row['sourcePage'], 'catalogReuse': row['reuse'], 'catalogSlots': row['targetSlots'],
+         'brandMatch': row['brandMatch'], 'matchedTerms': matches}
+        for row, matches in ranked[:3]
+    ]
+    selected = None
+    if references:
+        selected = {**references[0], 'useFor': brief['referenceUse']}
+    return {'catalogSlotsSearched': reference_slots, 'catalogMatches': len(rows),
+            'eligibleMatches': len(ranked), 'selected': selected,
+            'alternatives': references[1:],
+            'fallback': None if selected else brief['referenceFallback']}
+
+
+def resolve_facts(ids, product, scopes):
+    facts = []
+    for fact_id in dict.fromkeys(ids):
+        fact = product['facts'][fact_id]
+        if fact['scope'] not in scopes:
+            raise ValueError(f'{fact_id}: {fact["scope"]} fact does not belong to this configuration')
+        if not fact['text'].strip() or not fact['source'].strip():
+            raise ValueError(f'{fact_id}: fact text and source are required')
+        if fact['status'] not in ('verified', 'pending'):
+            raise ValueError(f'{fact_id}: expected verified or pending status')
+        facts.append({'id': fact_id, **fact})
+    return facts
+
+
+def resolve_sources(ids, product):
+    sources = []
+    for source_id in dict.fromkeys(ids):
+        source = product['productSources'][source_id]
+        if source['status'] not in ('usable', 'review-only', 'missing'):
+            raise ValueError(f'{source_id}: expected usable, review-only or missing status')
+        if not source['description'].strip() or (source['status'] != 'missing' and not source.get('locator')):
+            raise ValueError(f'{source_id}: a description and available source locator are required')
+        sources.append({'id': source_id, **source})
+    return sources
+
+
+def build_slot(catalog, product, policy, slot, brief):
+    fixed_role = COMMON_ROLES.get(slot) or policy['fixedRoles'].get(slot)
+    role = brief.get('role', fixed_role)
+    if not role or (fixed_role and role != fixed_role):
+        raise ValueError(f'{slot}: expected role {fixed_role or "description"}')
+    if 'referenceSlots' in brief and (fixed_role or not set(brief['referenceSlots']) <= set(SLOTS[3:-1])):
+        raise ValueError(f'{slot}: alternate reference slots are for flexible supporting pages only')
+    for field in ('title', 'goal', 'method', 'referenceUse', 'referenceFallback'):
+        if not brief[field].strip():
+            raise ValueError(f'{slot}: {field} is required')
+    if not brief['checks'] or any(not condition.strip() for condition in brief['checks']):
+        raise ValueError(f'{slot}: slot-specific acceptance checks are required')
+
+    fact_ids = list(brief['factIds'])
+    if slot.startswith('MAIN-') and product.get('hinge') in HINGE_TERMS:
+        fact_ids.append(product['hingeFactId'])
+    facts = resolve_facts(fact_ids, product, policy['allowedFactScopes'])
+    sources = resolve_sources(brief['productSourceIds'], product)
+    if not facts:
+        raise ValueError(f'{slot}: identify the product evidence or explicitly flag a pending fact')
+    if role in ('strict', 'base-configuration', 'ports') and any(fact['scope'] == 'option' for fact in facts):
+        raise ValueError(f'{slot}: seller options do not belong to this image role')
+
+    blockers = list(brief.get('blockers', []))
+    blockers.extend(f'待核实事实：{fact["text"]}' for fact in facts if fact['status'] == 'pending')
+    blockers.extend(f'产品素材待补：{source["description"]}' for source in sources if source['status'] == 'missing')
+    blockers.extend(f'产品素材待核对刊登使用条件：{source["description"]}'
+                    for source in sources if source['status'] == 'review-only')
+    if role in COMMON_ROLES.values() and not sources:
+        blockers.append('缺少对应机身视图或端口原图。')
+
+    checks = [*COMMON_CHECKS.get(role, []), *brief['checks']]
+    if slot.startswith('MAIN-') and product.get('hinge') in HINGE_TERMS:
+        checks.append('缩略图能看清已核实的翻折或平放姿态，机身结构与同型号证据一致。')
+    return {'slot': slot, 'role': role, 'title': brief['title'], 'goal': brief['goal'],
+            'references': lookup_references(catalog, product, slot, brief),
+            'facts': facts, 'productSources': sources, 'method': brief['method'], 'checks': checks,
+            'status': 'REVIEW_REQUIRED' if blockers else 'PLANNED', 'blockers': blockers}
+
+
+def build_plan(catalog, product, project_policy):
+    if product['category'] not in CATEGORIES or product['computerType'] not in COMPUTER_TYPES:
+        raise ValueError('Use a supported audience and exact computer type from the shared catalog')
+    if not product['virtualId'].strip() or not product['brand'].strip() or not product['model'].strip():
+        raise ValueError('Virtual ID, brand and exact model are required')
+    configuration_scope = product['configurationScope']
+    route = project_policy['configurations'].get(configuration_scope)
+    if route is None:
+        raise ValueError(f'Configuration scope {configuration_scope} is invalid for {project_policy["project"]}')
+    briefs = product['slots']
+    requested = product.get('selectedSlots', list(SLOTS))
+    if not requested or len(set(requested)) != len(requested) or not set(requested) <= set(SLOTS):
+        raise ValueError('Select unique canonical image slots')
+    if set(briefs) != set(requested):
+        raise ValueError('Provide one slot brief for each requested image')
+    if product.get('hinge') not in (None, 'standard', *HINGE_TERMS):
+        raise ValueError('Hinge must be standard, 180 or 360')
+
+    slots = [build_slot(catalog, product, route, slot, briefs[slot]) for slot in SLOTS if slot in briefs]
+    return {'schemaVersion': 1, 'project': project_policy['project'], 'virtualId': product['virtualId'],
+            'brand': product['brand'], 'model': product['model'], 'category': product['category'],
+            'computerType': product['computerType'], 'configurationScope': configuration_scope,
+            'configuration': resolve_facts(product['configurationFactIds'], product, route['allowedFactScopes']),
+            'deliveryFolder': project_policy['deliveryFolder'], 'slots': slots}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--brief', required=True, type=Path, help='Researched product and requested slot briefs')
+    parser.add_argument('--catalog', type=Path, default=DEFAULT_CATALOG)
+    parser.add_argument('--policy', type=Path, default=DEFAULT_POLICY)
+    parser.add_argument('--output', type=Path, help='New JSON plan path, defaults to stdout')
+    args = parser.parse_args()
+    try:
+        _, catalog = load_catalog(args.catalog)
+        brief = json.loads(args.brief.read_text(encoding='utf-8'))
+        policy = json.loads(args.policy.read_text(encoding='utf-8'))
+        plan = build_plan(catalog, brief, policy)
+        plan['catalogDate'] = catalog.get('catalogDate')
+        output = json.dumps(plan, ensure_ascii=False, indent=2) + '\n'
+        if args.output is None:
+            print(output, end='')
+        else:
+            with args.output.open('x', encoding='utf-8', newline='\n') as handle:
+                handle.write(output)
+    except (KeyError, OSError, TypeError, ValueError) as error:
+        parser.exit(1, f'{error}\n')
+
+
+if __name__ == '__main__':
+    main()

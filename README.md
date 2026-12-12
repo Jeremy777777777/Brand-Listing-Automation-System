@@ -27,7 +27,7 @@ flowchart TD
     Y --> J
     J -->|Business| K["Business audience"]
     J -->|Gaming| L["Gaming audience"]
-    K --> Z["Find image references by Business or Gaming, desktop or laptop, and image slot<br/>then gather images for the exact original model"]
+    K --> Z["Pick reference candidates by audience, computer type, and image topic<br/>and build the per-image plan with exact-model evidence"]
     L --> Z
     Z --> M["Generate 3 Main Images and PT01–PT08<br/>PT08 shows the ports · Revisions cover changed images"]
     M --> P["Check the new or revised images<br/>against the user’s standards"]
@@ -102,6 +102,8 @@ The listing assistant sources the original product imagery during research. If a
 The decisions in this project control product scope, slot assignment, research, reviews, and delivery. The rules below carry over the applicable image-production standards and visual references from `create-custom-pc-listing`.
 
 Before styling a gallery, use the [shared image reference library](docs/listing-image-reference-library.md). Search by Business or Gaming, desktop or laptop, and the requested image slot. For each target product, prioritize recommended brands and consider cross-brand design references. Rebuild the selected design with the target model's real images and confirmed factory specifications. Use the same guide to synchronize each library addition across Drive and both GitHub repositories.
+
+Before creating images, prepare the [per-image gallery plan](docs/listing-gallery-plan.md) from verified factory facts and exact-model evidence. The shared planner ranks visual references for every requested slot and records the chosen reference, adaptation, production method, and checks. PT01–PT07 follow the strongest researched factory selling points. PT08 always shows the verified ports.
 
 ### Main and Side Images
 

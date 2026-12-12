@@ -1,0 +1,10 @@
+{
+  "project": "Brand",
+  "deliveryFolder": "02_IMAGES/brand",
+  "configurations": {
+    "factory": {
+      "allowedFactScopes": ["shared", "factory"],
+      "fixedRoles": {}
+    }
+  }
+}
