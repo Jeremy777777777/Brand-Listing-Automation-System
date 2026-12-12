@@ -92,7 +92,7 @@ def build(template, input_plan, output):
     report = check_plan(rules, input_plan)
     if not input_plan["values"] or report["errors"]:
         raise ValueError("\n".join(report["errors"]) or "Supply at least one assigned field")
-    values = {**input_plan["values"], **report["notes_below"]}
+    values = {**input_plan["values"], **report["defaults_applied"], **report["notes_below"]}
     bullet_addresses = {
         address for address, field in rules["fields"].items()
         if field["field_key"].startswith("bullet_point[")

@@ -43,7 +43,7 @@
 
 ## Brand 的交付系统
 
-每份 Brand Listing 的 `Operating System` 字段统一填写 `Windows 11 Pro`。如果填写 `Operating System Family`，使用 `Windows`。维持每个变体真实的原厂硬件记录，并按实际交付的系统填写售卖版别。旧原厂资料里的 Home 属于来源记录。顾客看到的配置及系统版本在 Listing 和变体字段中体现，共用图片只说明各变体共有的已核实功能。
+每份 Brand Listing 的 `Operating System` 字段固定为 `Windows 11 Pro`。填写计划省略该字段或留空时，生成器会自动写入 Pro，以实际保存后的单元格为准，即使模板原来预填 Home 也会更新。检查结果的 `defaults_applied` 记录自动填写的字段。如果填写 `Operating System Family`，使用 `Windows`。维持每个变体真实的原厂硬件记录，并按实际交付的系统填写售卖版别。旧原厂资料里的 Home 属于来源记录。顾客看到的配置及系统版本在 Listing 和变体字段中体现，共用图片只说明各变体共有的已核实功能。
 
 ## 商品标题与 Item Highlight
 

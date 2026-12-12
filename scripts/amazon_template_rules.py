@@ -255,6 +255,13 @@ def check_plan(rules, plan):
     values, candidates = plan["values"], plan.get("candidates", {})
     fields = rules["fields"]
     sold_os = json.loads(BRAND_POLICY.read_text(encoding="utf-8"))["soldOperatingSystem"]
+    defaults = {}
+    for address, field in fields.items():
+        if field["filled_by"] == "assistant" and field["field_key"].split("[", 1)[0] == "operating_system":
+            value = values.get(address)
+            if value is None or (isinstance(value, str) and not value.strip()):
+                defaults[address] = sold_os
+    values = {**values, **defaults}
     errors, review, notes = [], [], {}
     listing_text = {}
     for attribute, expected_count in REQUIRED_LISTING_FIELDS.items():
@@ -358,6 +365,7 @@ def check_plan(rules, plan):
         review.append(f"{address} ({field['label']}): resolve the candidate before Amazon submission.")
     status = "errors_found" if errors else "review_required" if review else "checked_rules_pass"
     return {"status": status, "errors": errors, "review": review, "notes_below": notes,
+            "defaults_applied": defaults,
             "generic_keyword_bytes": generic_keyword_bytes,
             "remaining_check": "Review keyword relevance and all five bullets in Excel, then check conditional requirements, Excel validation, and seller-owned fields."}
 
