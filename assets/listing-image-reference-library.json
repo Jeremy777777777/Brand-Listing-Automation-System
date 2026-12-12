@@ -5,6 +5,7 @@
   "lookupOrder": [
     "designCategory",
     "formFactor",
+    "computerType",
     "targetSlot",
     "brandPreference"
   ],
@@ -26,6 +27,29 @@
           "lenovo": "https://drive.google.com/drive/folders/167RvrwcnQJFHCi2MmyfkY3tRhOZXL6Qn",
           "hp": "https://drive.google.com/drive/folders/171m0pL2r3BIY0oxplatc736iM8eqJ8PJ"
         }
+      },
+      "computerTypeFolders": {
+        "classic-laptop": "https://drive.google.com/drive/folders/121lk7Hng5WKHVrNdgpoa1kmV3TxYtx3h",
+        "2-in-1-laptop": "https://drive.google.com/drive/folders/1QAxWonpHWJfPAah5rjONV05yYJTynMfa",
+        "all-in-one-desktop": "https://drive.google.com/drive/folders/1Jub8rPm2tR5WkdihobCT7dI3oYVzw1rn",
+        "tower-desktop": "https://drive.google.com/drive/folders/1G6cE3fAUeTTwgDqK48bNQ3li7PfBAA8p",
+        "mini": "https://drive.google.com/drive/folders/1PdvshkBS3dKbkpvvTB2hOW4sjzkLQnBb"
+      },
+      "sourceBrandFoldersByComputerType": {
+        "classic-laptop": {
+          "dell": "https://drive.google.com/drive/folders/1jz5bvHtnlBVUsls6GMq_XBFu9-VV7GiC",
+          "asus": "https://drive.google.com/drive/folders/1TfTThzTYvRwKt_ldr8XUZcZdvuU2GXSu",
+          "lg": "https://drive.google.com/drive/folders/1dLL5-cDI6IVpTCG4d4BP7dkA2T1J5eDg",
+          "lenovo": "https://drive.google.com/drive/folders/167RvrwcnQJFHCi2MmyfkY3tRhOZXL6Qn",
+          "hp": "https://drive.google.com/drive/folders/171m0pL2r3BIY0oxplatc736iM8eqJ8PJ"
+        },
+        "2-in-1-laptop": {
+          "hp": "https://drive.google.com/drive/folders/1vFaDLrs4U73nKFKj7-KEV-tq9ERg42gO",
+          "lenovo": "https://drive.google.com/drive/folders/13cjcGeCbhbEet3OXoV3Ts7dNcJ5Xm73y"
+        },
+        "all-in-one-desktop": {
+          "dell": "https://drive.google.com/drive/folders/1p9ZlwY6nQzETPzw1CVhCSeyr0A6RXY9Z"
+        }
       }
     },
     "gaming": {
@@ -38,6 +62,18 @@
         "laptop": {
           "dell": "https://drive.google.com/drive/folders/1fAcEf4n0kVnb0S12kZ5Jxi6Y1U6ehLzP"
         }
+      },
+      "computerTypeFolders": {
+        "classic-laptop": "https://drive.google.com/drive/folders/1xKEqKBxqcBz8Fv5vKpnNUCcD7Bx1aL9z",
+        "2-in-1-laptop": "https://drive.google.com/drive/folders/1TLzogd31kJT1_oJ3XivtUbyi9-VCDn8p",
+        "all-in-one-desktop": "https://drive.google.com/drive/folders/1l-5CIDeeJDqwLWX1__DPi1z2vw3vlM87",
+        "tower-desktop": "https://drive.google.com/drive/folders/1k8zkaP4AJEwIoak25A1BGvO65wkLDg0A",
+        "mini": "https://drive.google.com/drive/folders/1anl1YMD4DggUR4b6K-IEOcN5q64Df9yq"
+      },
+      "sourceBrandFoldersByComputerType": {
+        "classic-laptop": {
+          "dell": "https://drive.google.com/drive/folders/1fAcEf4n0kVnb0S12kZ5Jxi6Y1U6ehLzP"
+        }
       }
     }
   },
@@ -45,7 +81,7 @@
     {
       "id": "B0HC5H52VJ-01",
       "designCategory": "business",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "asin": "B0HC5H52VJ",
       "sourceGalleryPosition": 1,
       "targetSlots": [
@@ -69,12 +105,13 @@
       "sourceBrand": "Dell",
       "recommendedBrands": [
         "Dell"
-      ]
+      ],
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HC5H52VJ-02",
       "designCategory": "business",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "asin": "B0HC5H52VJ",
       "sourceGalleryPosition": 2,
       "targetSlots": [
@@ -98,12 +135,13 @@
       "sourceBrand": "Dell",
       "recommendedBrands": [
         "Dell"
-      ]
+      ],
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HC5H52VJ-03",
       "designCategory": "business",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "asin": "B0HC5H52VJ",
       "sourceGalleryPosition": 3,
       "targetSlots": [
@@ -127,12 +165,13 @@
       "sourceBrand": "Dell",
       "recommendedBrands": [
         "Dell"
-      ]
+      ],
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HC5H52VJ-04",
       "designCategory": "business",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "asin": "B0HC5H52VJ",
       "sourceGalleryPosition": 4,
       "targetSlots": [
@@ -158,12 +197,13 @@
       "sourceBrand": "Dell",
       "recommendedBrands": [
         "Dell"
-      ]
+      ],
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HC5H52VJ-05",
       "designCategory": "business",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "asin": "B0HC5H52VJ",
       "sourceGalleryPosition": 5,
       "targetSlots": [
@@ -187,12 +227,13 @@
       "sourceBrand": "Dell",
       "recommendedBrands": [
         "Dell"
-      ]
+      ],
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HC5H52VJ-06",
       "designCategory": "business",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "asin": "B0HC5H52VJ",
       "sourceGalleryPosition": 6,
       "targetSlots": [
@@ -217,12 +258,13 @@
       "sourceBrand": "Dell",
       "recommendedBrands": [
         "Dell"
-      ]
+      ],
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HC5H52VJ-07",
       "designCategory": "business",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "asin": "B0HC5H52VJ",
       "sourceGalleryPosition": 7,
       "targetSlots": [
@@ -246,12 +288,13 @@
       "sourceBrand": "Dell",
       "recommendedBrands": [
         "Dell"
-      ]
+      ],
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HC5H52VJ-08",
       "designCategory": "business",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "asin": "B0HC5H52VJ",
       "sourceGalleryPosition": 8,
       "targetSlots": [
@@ -275,12 +318,13 @@
       "sourceBrand": "Dell",
       "recommendedBrands": [
         "Dell"
-      ]
+      ],
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HQGTL229-01",
       "designCategory": "business",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "asin": "B0HQGTL229",
       "sourceGalleryPosition": 1,
       "targetSlots": [
@@ -304,12 +348,13 @@
       "sourceBrand": "Dell",
       "recommendedBrands": [
         "Dell"
-      ]
+      ],
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HQGTL229-02",
       "designCategory": "business",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "asin": "B0HQGTL229",
       "sourceGalleryPosition": 2,
       "targetSlots": [
@@ -334,12 +379,13 @@
       "sourceBrand": "Dell",
       "recommendedBrands": [
         "Dell"
-      ]
+      ],
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HQGTL229-03",
       "designCategory": "business",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "asin": "B0HQGTL229",
       "sourceGalleryPosition": 3,
       "targetSlots": [
@@ -363,12 +409,13 @@
       "sourceBrand": "Dell",
       "recommendedBrands": [
         "Dell"
-      ]
+      ],
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HQGTL229-04",
       "designCategory": "business",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "asin": "B0HQGTL229",
       "sourceGalleryPosition": 4,
       "targetSlots": [
@@ -394,12 +441,13 @@
       "sourceBrand": "Dell",
       "recommendedBrands": [
         "Dell"
-      ]
+      ],
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HQGTL229-05",
       "designCategory": "business",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "asin": "B0HQGTL229",
       "sourceGalleryPosition": 5,
       "targetSlots": [
@@ -423,12 +471,13 @@
       "sourceBrand": "Dell",
       "recommendedBrands": [
         "Dell"
-      ]
+      ],
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HQGTL229-06",
       "designCategory": "business",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "asin": "B0HQGTL229",
       "sourceGalleryPosition": 6,
       "targetSlots": [
@@ -452,12 +501,13 @@
       "sourceBrand": "Dell",
       "recommendedBrands": [
         "Dell"
-      ]
+      ],
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HQGTL229-07",
       "designCategory": "business",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "asin": "B0HQGTL229",
       "sourceGalleryPosition": 7,
       "targetSlots": [
@@ -481,12 +531,13 @@
       "sourceBrand": "Dell",
       "recommendedBrands": [
         "Dell"
-      ]
+      ],
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HQGTL229-08",
       "designCategory": "business",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "asin": "B0HQGTL229",
       "sourceGalleryPosition": 8,
       "targetSlots": [
@@ -510,12 +561,13 @@
       "sourceBrand": "Dell",
       "recommendedBrands": [
         "Dell"
-      ]
+      ],
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HQGTL229-09",
       "designCategory": "business",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "asin": "B0HQGTL229",
       "sourceGalleryPosition": 9,
       "targetSlots": [
@@ -539,7 +591,8 @@
       "sourceBrand": "Dell",
       "recommendedBrands": [
         "Dell"
-      ]
+      ],
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0H7JNV2VB-01",
@@ -552,7 +605,7 @@
       ],
       "sourceProduct": "ASUS Zenbook S14 Laptop (Scandinavian White, Traix Mousepad listing)",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 1,
       "targetSlots": [
         "MAIN-ENHANCED-FRONT-CANDIDATE.png"
@@ -569,7 +622,8 @@
       "storedSha256": "670532a90ba09cfadadab1dea98a466ce69cbd3973c8a8ba5fc1bbb946b82214",
       "storedBytes": 264157,
       "width": 1500,
-      "height": 935
+      "height": 935,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0H7JNV2VB-02",
@@ -582,7 +636,7 @@
       ],
       "sourceProduct": "ASUS Zenbook S14 Laptop (Scandinavian White, Traix Mousepad listing)",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 2,
       "targetSlots": [
         "PT06.png"
@@ -599,7 +653,8 @@
       "storedSha256": "c92549cd70f01060d6cec02df4f7e715c1a03d76e07534f4dc469685e03a94ae",
       "storedBytes": 598059,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0H7JNV2VB-03",
@@ -612,7 +667,7 @@
       ],
       "sourceProduct": "ASUS Zenbook S14 Laptop (Scandinavian White, Traix Mousepad listing)",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 3,
       "targetSlots": [
         "PT04.png",
@@ -630,7 +685,8 @@
       "storedSha256": "df22175176d1b12ee9dcde8531e0c2d28697b8454657a79a164fca6026ce6338",
       "storedBytes": 664325,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0H7JNV2VB-04",
@@ -643,7 +699,7 @@
       ],
       "sourceProduct": "ASUS Zenbook S14 Laptop (Scandinavian White, Traix Mousepad listing)",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 4,
       "targetSlots": [
         "PT08.png"
@@ -660,7 +716,8 @@
       "storedSha256": "36f77c925c30d72d64f8ad7489651250568d9c65629184d562ffca695dc2e330",
       "storedBytes": 226764,
       "width": 1500,
-      "height": 1495
+      "height": 1495,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0H7JNV2VB-05",
@@ -673,7 +730,7 @@
       ],
       "sourceProduct": "ASUS Zenbook S14 Laptop (Scandinavian White, Traix Mousepad listing)",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 5,
       "targetSlots": [
         "PT07.png"
@@ -690,7 +747,8 @@
       "storedSha256": "b2d0b00b0d7f1e436834a3c3a9d156ae4254ca51fd5c83e39be98b8207b314df",
       "storedBytes": 429584,
       "width": 1500,
-      "height": 1499
+      "height": 1499,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0H7JNV2VB-06",
@@ -703,7 +761,7 @@
       ],
       "sourceProduct": "ASUS Zenbook S14 Laptop (Scandinavian White, Traix Mousepad listing)",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 6,
       "targetSlots": [
         "MAIN-ENHANCED-THREE-QUARTER-CANDIDATE.png",
@@ -721,7 +779,8 @@
       "storedSha256": "813a8cb1f1583e141a359d9e0aca3a894e3e0c6e6b535e577157c50f8209ef12",
       "storedBytes": 315015,
       "width": 1500,
-      "height": 1016
+      "height": 1016,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0H7JNV2VB-07",
@@ -734,7 +793,7 @@
       ],
       "sourceProduct": "ASUS Zenbook S14 Laptop (Scandinavian White, Traix Mousepad listing)",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 7,
       "targetSlots": [
         "MAIN-ENHANCED-THREE-QUARTER-CANDIDATE.png",
@@ -752,7 +811,8 @@
       "storedSha256": "bede314c7a2566d0a084cde12d44e551cfbb7fc928484186ac931f0975814896",
       "storedBytes": 309044,
       "width": 1500,
-      "height": 1016
+      "height": 1016,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0H7JNV2VB-08",
@@ -765,7 +825,7 @@
       ],
       "sourceProduct": "ASUS Zenbook S14 Laptop (Scandinavian White, Traix Mousepad listing)",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 8,
       "targetSlots": [
         "PT08.png"
@@ -782,7 +842,8 @@
       "storedSha256": "00e04943190101d46e461c4e04c09466f4e84082461859bb89edc96fadfca694",
       "storedBytes": 86990,
       "width": 1500,
-      "height": 488
+      "height": 488,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0H7JNV2VB-09",
@@ -795,7 +856,7 @@
       ],
       "sourceProduct": "ASUS Zenbook S14 Laptop (Scandinavian White, Traix Mousepad listing)",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 9,
       "targetSlots": [
         "PT02.png",
@@ -813,7 +874,8 @@
       "storedSha256": "b66841598807e77e79bd45439e29e6d32e4f6f73b9ed0b2a9538962abb998d0c",
       "storedBytes": 249939,
       "width": 1500,
-      "height": 916
+      "height": 916,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HRFB14FG-01",
@@ -826,7 +888,7 @@
       ],
       "sourceProduct": "LG gram Book 16 Touchscreen Business Laptop (Black, 16 GB / 1 TB listing)",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 1,
       "targetSlots": [
         "MAIN-ENHANCED-FRONT-CANDIDATE.png"
@@ -843,7 +905,8 @@
       "storedSha256": "9d785ee64ff1ce9e17774444817e8e874963630d2efecd1e2822a2fd7b82909d",
       "storedBytes": 689123,
       "width": 1500,
-      "height": 1353
+      "height": 1353,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HRFB14FG-02",
@@ -856,7 +919,7 @@
       ],
       "sourceProduct": "LG gram Book 16 Touchscreen Business Laptop (Black, 16 GB / 1 TB listing)",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 2,
       "targetSlots": [
         "PT03.png"
@@ -874,7 +937,8 @@
       "storedBytes": 129203,
       "width": 727,
       "height": 857,
-      "sourceImageNote": "Gallery position 2 displays Ryzen AI 7 450 while this selected listing title identifies Ryzen AI 7 445. Treat this as a layout example. Technical information requires independent verification."
+      "sourceImageNote": "Gallery position 2 displays Ryzen AI 7 450 while this selected listing title identifies Ryzen AI 7 445. Treat this as a layout example. Technical information requires independent verification.",
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HRFB14FG-03",
@@ -887,7 +951,7 @@
       ],
       "sourceProduct": "LG gram Book 16 Touchscreen Business Laptop (Black, 16 GB / 1 TB listing)",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 3,
       "targetSlots": [
         "PT03.png",
@@ -905,7 +969,8 @@
       "storedSha256": "2cc094726184394b34043ce06344ab8c07570da77e749184e4fc69834b1f7053",
       "storedBytes": 314809,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HRFB14FG-04",
@@ -918,7 +983,7 @@
       ],
       "sourceProduct": "LG gram Book 16 Touchscreen Business Laptop (Black, 16 GB / 1 TB listing)",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 4,
       "targetSlots": [
         "PT03.png"
@@ -935,7 +1000,8 @@
       "storedSha256": "a4d3a7e70ea6ed31023d7306240022da392b4be0bde3f6601a1beb9af500e131",
       "storedBytes": 426642,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HRFB14FG-05",
@@ -948,7 +1014,7 @@
       ],
       "sourceProduct": "LG gram Book 16 Touchscreen Business Laptop (Black, 16 GB / 1 TB listing)",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 5,
       "targetSlots": [
         "PT07.png"
@@ -965,7 +1031,8 @@
       "storedSha256": "9dbc629cab2fc8759dbfd7a39a9106a7e3bd3d525e0ca178a6a6dbdd97cd6067",
       "storedBytes": 171879,
       "width": 900,
-      "height": 900
+      "height": 900,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HRFB14FG-06",
@@ -978,7 +1045,7 @@
       ],
       "sourceProduct": "LG gram Book 16 Touchscreen Business Laptop (Black, 16 GB / 1 TB listing)",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 6,
       "targetSlots": [
         "PT08.png"
@@ -995,7 +1062,8 @@
       "storedSha256": "ba4efdedeb12260aca18e10d6036054926765a7ac2bd42a48cdfe1f17c5c4dd1",
       "storedBytes": 80989,
       "width": 900,
-      "height": 796
+      "height": 796,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HRFB14FG-07",
@@ -1008,7 +1076,7 @@
       ],
       "sourceProduct": "LG gram Book 16 Touchscreen Business Laptop (Black, 16 GB / 1 TB listing)",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 7,
       "targetSlots": [
         "PT04.png",
@@ -1026,7 +1094,8 @@
       "storedSha256": "afa6ab74c20efd3b1266514a85e5f3f04ee5d8269ab853a0d29c073e56a1b55d",
       "storedBytes": 443415,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HRFB14FG-08",
@@ -1039,7 +1108,7 @@
       ],
       "sourceProduct": "LG gram Book 16 Touchscreen Business Laptop (Black, 16 GB / 1 TB listing)",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 8,
       "targetSlots": [
         "PT03.png"
@@ -1056,7 +1125,8 @@
       "storedSha256": "0c001735369f4b736b1a25c696d407f6931059365125624c28ebae829b99ce77",
       "storedBytes": 310381,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HRFB14FG-09",
@@ -1069,7 +1139,7 @@
       ],
       "sourceProduct": "LG gram Book 16 Touchscreen Business Laptop (Black, 16 GB / 1 TB listing)",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 9,
       "targetSlots": [
         "PT04.png"
@@ -1086,7 +1156,8 @@
       "storedSha256": "781b3bdc5f119d250d9ec6beb444776065321b9575ba577d41828b30c9ce9955",
       "storedBytes": 325094,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HRFB14FG-10",
@@ -1099,7 +1170,7 @@
       ],
       "sourceProduct": "LG gram Book 16 Touchscreen Business Laptop (Black, 16 GB / 1 TB listing)",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 10,
       "targetSlots": [
         "PT04.png"
@@ -1116,7 +1187,8 @@
       "storedSha256": "51006cabd85d77a55adf141601f384b436effd8fd95a2fa9f7a54f84daf2afe0",
       "storedBytes": 361443,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HRFB14FG-11",
@@ -1129,7 +1201,7 @@
       ],
       "sourceProduct": "LG gram Book 16 Touchscreen Business Laptop (Black, 16 GB / 1 TB listing)",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 11,
       "targetSlots": [
         "PT01.png",
@@ -1147,7 +1219,8 @@
       "storedSha256": "c52082cb1c92d62da2d4c9ded8eecd19549013478cdb7e72df01a57e082fe514",
       "storedBytes": 505374,
       "width": 1500,
-      "height": 1389
+      "height": 1389,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HRFB14FG-12",
@@ -1160,7 +1233,7 @@
       ],
       "sourceProduct": "LG gram Book 16 Touchscreen Business Laptop (Black, 16 GB / 1 TB listing)",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 12,
       "targetSlots": [
         "PT01.png"
@@ -1177,7 +1250,8 @@
       "storedSha256": "3a37d4c4f2dc04434391221a6ac14c72ef108cd845addfc5472df53ccf021352",
       "storedBytes": 405531,
       "width": 1500,
-      "height": 1455
+      "height": 1455,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0H3TYZVD8-01",
@@ -1190,7 +1264,7 @@
       ],
       "sourceProduct": "Lenovo IdeaPad Slim 3i",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 1,
       "targetSlots": [
         "MAIN-ENHANCED-FRONT-CANDIDATE.png"
@@ -1207,7 +1281,8 @@
       "storedSha256": "208bf1e61e1913721ec658171f3188b393577e93c128404b423f29d71acb1a56",
       "storedBytes": 532749,
       "width": 1500,
-      "height": 1431
+      "height": 1431,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0H3TYZVD8-02",
@@ -1220,7 +1295,7 @@
       ],
       "sourceProduct": "Lenovo IdeaPad Slim 3i",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 2,
       "targetSlots": [
         "PT07.png"
@@ -1237,7 +1312,8 @@
       "storedSha256": "bf86285a4252e18343a33ee1ae779570ed74e121ac351433bf92c0ca1515ff8c",
       "storedBytes": 334374,
       "width": 1500,
-      "height": 844
+      "height": 844,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0H3TYZVD8-03",
@@ -1250,7 +1326,7 @@
       ],
       "sourceProduct": "Lenovo IdeaPad Slim 3i",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 3,
       "targetSlots": [
         "PT02.png"
@@ -1267,7 +1343,8 @@
       "storedSha256": "9ef8d08c2a434be5bd2db0ef45e1a7f9966be4004f0db3f467b3214167b9a5f6",
       "storedBytes": 351837,
       "width": 1500,
-      "height": 1246
+      "height": 1246,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0H3TYZVD8-04",
@@ -1280,7 +1357,7 @@
       ],
       "sourceProduct": "Lenovo IdeaPad Slim 3i",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 4,
       "targetSlots": [
         "PT03.png"
@@ -1297,7 +1374,8 @@
       "storedSha256": "3e277e6e605ed037de87373cbff23bdace7947ffef885e3606c59a57dd24af31",
       "storedBytes": 525642,
       "width": 1500,
-      "height": 1374
+      "height": 1374,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0H3TYZVD8-05",
@@ -1310,7 +1388,7 @@
       ],
       "sourceProduct": "Lenovo IdeaPad Slim 3i",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 5,
       "targetSlots": [
         "PT04.png"
@@ -1327,7 +1405,8 @@
       "storedSha256": "00e3e59ab8787c4027848fc7f7ae64f5903c491fc299c732cd8b2249a9289df9",
       "storedBytes": 428367,
       "width": 1500,
-      "height": 1394
+      "height": 1394,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0H3TYZVD8-06",
@@ -1340,7 +1419,7 @@
       ],
       "sourceProduct": "Lenovo IdeaPad Slim 3i",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 6,
       "targetSlots": [
         "PT02.png",
@@ -1358,7 +1437,8 @@
       "storedSha256": "f929fc2f16f0da0757dee854f23fa0f513de098f4509365e56f4faad0c03f39b",
       "storedBytes": 498565,
       "width": 1500,
-      "height": 1374
+      "height": 1374,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0H3TYZVD8-07",
@@ -1371,7 +1451,7 @@
       ],
       "sourceProduct": "Lenovo IdeaPad Slim 3i",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 7,
       "targetSlots": [
         "PT07.png"
@@ -1388,7 +1468,8 @@
       "storedSha256": "0f27bfc5496854b59c2099b0bd075b676d1a5cae4c87eec1379229c209282fa8",
       "storedBytes": 495514,
       "width": 1500,
-      "height": 1428
+      "height": 1428,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0H3TYZVD8-08",
@@ -1401,7 +1482,7 @@
       ],
       "sourceProduct": "Lenovo IdeaPad Slim 3i",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 8,
       "targetSlots": [
         "PT01.png",
@@ -1419,7 +1500,8 @@
       "storedSha256": "aee693726de1c11a352d8d678cc238e57ea96f220f6dedc574414ef4e3892442",
       "storedBytes": 415488,
       "width": 1500,
-      "height": 1309
+      "height": 1309,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0H3TYZVD8-09",
@@ -1432,7 +1514,7 @@
       ],
       "sourceProduct": "Lenovo IdeaPad Slim 3i",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 9,
       "targetSlots": [
         "PT08.png"
@@ -1449,7 +1531,8 @@
       "storedSha256": "607b278e71ebe30279df04992d5f3a0ce7ade41a4a9a953dd64558bdf0dfcb4a",
       "storedBytes": 242373,
       "width": 1500,
-      "height": 1335
+      "height": 1335,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0H3TYZVD8-10",
@@ -1462,7 +1545,7 @@
       ],
       "sourceProduct": "Lenovo IdeaPad Slim 3i",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 10,
       "targetSlots": [
         "PT02.png"
@@ -1479,7 +1562,8 @@
       "storedSha256": "6ad4a92e7aae061d431c14b4417725317d49c4710141db5ff1780332ab1ebd86",
       "storedBytes": 341480,
       "width": 1500,
-      "height": 1377
+      "height": 1377,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0H3TYZVD8-11",
@@ -1492,7 +1576,7 @@
       ],
       "sourceProduct": "Lenovo IdeaPad Slim 3i",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 11,
       "targetSlots": [
         "PT06.png"
@@ -1509,7 +1593,8 @@
       "storedSha256": "1d7afb0a5eb78843ba0df9230b04b3feb6a768b2f64ffa0276d1d481be451206",
       "storedBytes": 305455,
       "width": 1500,
-      "height": 1267
+      "height": 1267,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0GRWYVBZV-01",
@@ -1522,7 +1607,7 @@
       ],
       "sourceProduct": "Lenovo Yoga 7i 2-in-1",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 1,
       "targetSlots": [
         "MAIN-ENHANCED-THREE-QUARTER-CANDIDATE.png",
@@ -1540,7 +1625,8 @@
       "storedSha256": "d9b564bc649d2402de5faf057ed9dbea28ba738b18c57a5d958557358ca6b028",
       "storedBytes": 119770,
       "width": 1500,
-      "height": 840
+      "height": 840,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0GRWYVBZV-02",
@@ -1553,7 +1639,7 @@
       ],
       "sourceProduct": "Lenovo Yoga 7i 2-in-1",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 2,
       "targetSlots": [
         "PT08.png"
@@ -1570,7 +1656,8 @@
       "storedSha256": "5a025725f43dcc3c6ae065ebfd62ebe80eb4e0308f6495a988187144e9346870",
       "storedBytes": 35799,
       "width": 1045,
-      "height": 786
+      "height": 786,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0GRWYVBZV-03",
@@ -1583,7 +1670,7 @@
       ],
       "sourceProduct": "Lenovo Yoga 7i 2-in-1",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 3,
       "targetSlots": [
         "PT01.png",
@@ -1601,7 +1688,8 @@
       "storedSha256": "2b6f9a2490172bf31c467b000f2e7a65fd5059a8b0496857a0962afc59a70f4a",
       "storedBytes": 53106,
       "width": 1273,
-      "height": 800
+      "height": 800,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0GRWYVBZV-04",
@@ -1614,7 +1702,7 @@
       ],
       "sourceProduct": "Lenovo Yoga 7i 2-in-1",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 4,
       "targetSlots": [
         "PT02.png",
@@ -1632,7 +1720,8 @@
       "storedSha256": "ea40fe5169d78b60f1910a995547e598f6c81ef95751229f4e94c06341cbfa73",
       "storedBytes": 98054,
       "width": 1500,
-      "height": 1173
+      "height": 1173,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0GRWYVBZV-05",
@@ -1645,7 +1734,7 @@
       ],
       "sourceProduct": "Lenovo Yoga 7i 2-in-1",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 5,
       "targetSlots": [
         "MAIN-ENHANCED-FRONT-CANDIDATE.png",
@@ -1663,7 +1752,8 @@
       "storedSha256": "9d6597adac17f45396a05e6889b4214412a3166b404437ce25cb3e50ad69a63b",
       "storedBytes": 133466,
       "width": 1500,
-      "height": 1236
+      "height": 1236,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0GRWYVBZV-06",
@@ -1676,7 +1766,7 @@
       ],
       "sourceProduct": "Lenovo Yoga 7i 2-in-1",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 6,
       "targetSlots": [
         "PT02.png",
@@ -1694,7 +1784,8 @@
       "storedSha256": "2496d82e87c3bf8e2a821d732c832cbe4ce8266320e5ebd9736529c6e5238d4b",
       "storedBytes": 108698,
       "width": 1500,
-      "height": 1196
+      "height": 1196,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0GRWYVBZV-07",
@@ -1707,7 +1798,7 @@
       ],
       "sourceProduct": "Lenovo Yoga 7i 2-in-1",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 7,
       "targetSlots": [
         "PT03.png"
@@ -1724,7 +1815,8 @@
       "storedSha256": "4cebcd8516b863caf485e38bb88b4135d762a46dfb4844fd7eab4f8ba1b052a2",
       "storedBytes": 105449,
       "width": 1500,
-      "height": 948
+      "height": 948,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0GRWYVBZV-08",
@@ -1737,7 +1829,7 @@
       ],
       "sourceProduct": "Lenovo Yoga 7i 2-in-1",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 8,
       "targetSlots": [
         "PT06.png"
@@ -1754,7 +1846,8 @@
       "storedSha256": "b7f8348c671254446a04a600a7de1a1bfdd3408adb1efdace848e5029fbfeb0e",
       "storedBytes": 135498,
       "width": 1500,
-      "height": 1299
+      "height": 1299,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0GRWYVBZV-09",
@@ -1767,7 +1860,7 @@
       ],
       "sourceProduct": "Lenovo Yoga 7i 2-in-1",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 9,
       "targetSlots": [
         "PT02.png",
@@ -1785,7 +1878,8 @@
       "storedSha256": "92025e0cac5f5c54f2ddb876f1c89b019f34695c68c137159ce2d60426f9f8ca",
       "storedBytes": 160953,
       "width": 1467,
-      "height": 1500
+      "height": 1500,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HKVQY4ZC-01",
@@ -1798,7 +1892,7 @@
       ],
       "sourceProduct": "Lenovo ThinkPad X1 Carbon Gen 14 Aura Edition",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 1,
       "targetSlots": [
         "MAIN-ENHANCED-FRONT-CANDIDATE.png"
@@ -1815,7 +1909,8 @@
       "storedSha256": "850992c1a5c3e7ecfad6e54cc2728a6b74776ceefaafc3291fefc341f9cf5f20",
       "storedBytes": 194158,
       "width": 1500,
-      "height": 1448
+      "height": 1448,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HKVQY4ZC-02",
@@ -1828,7 +1923,7 @@
       ],
       "sourceProduct": "Lenovo ThinkPad X1 Carbon Gen 14 Aura Edition",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 2,
       "targetSlots": [
         "PT03.png"
@@ -1845,7 +1940,8 @@
       "storedSha256": "fa3fb1a9eb611f7b0e8804c913eafdc2fa081e51ff541165ecbdc8a027b22d1b",
       "storedBytes": 233805,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HKVQY4ZC-03",
@@ -1858,7 +1954,7 @@
       ],
       "sourceProduct": "Lenovo ThinkPad X1 Carbon Gen 14 Aura Edition",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 3,
       "targetSlots": [
         "PT03.png"
@@ -1875,7 +1971,8 @@
       "storedSha256": "8badff8ef6597d53437e157f8a18b973b2ae3ec5c7c73a02fc92b6cd5a8d2a19",
       "storedBytes": 284233,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HKVQY4ZC-04",
@@ -1888,7 +1985,7 @@
       ],
       "sourceProduct": "Lenovo ThinkPad X1 Carbon Gen 14 Aura Edition",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 4,
       "targetSlots": [
         "PT04.png"
@@ -1905,7 +2002,8 @@
       "storedSha256": "4af5854310545a0933879b48c4030ca59ec23fa52a2183ecd1d7e494def19958",
       "storedBytes": 201426,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HKVQY4ZC-05",
@@ -1918,7 +2016,7 @@
       ],
       "sourceProduct": "Lenovo ThinkPad X1 Carbon Gen 14 Aura Edition",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 5,
       "targetSlots": [
         "PT01.png"
@@ -1935,7 +2033,8 @@
       "storedSha256": "b2bfd9ee0e2d521aa3c9900c7ae8a7fb683a1c4defec9bdce01a32784a432625",
       "storedBytes": 232013,
       "width": 1500,
-      "height": 1472
+      "height": 1472,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HKVQY4ZC-06",
@@ -1948,7 +2047,7 @@
       ],
       "sourceProduct": "Lenovo ThinkPad X1 Carbon Gen 14 Aura Edition",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 6,
       "targetSlots": [
         "PT06.png",
@@ -1966,7 +2065,8 @@
       "storedSha256": "f7726b7cffcfb547a42330c81678c9214170f90ca0b1ecb6664839b79c2adcc8",
       "storedBytes": 143380,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HKVQY4ZC-07",
@@ -1979,7 +2079,7 @@
       ],
       "sourceProduct": "Lenovo ThinkPad X1 Carbon Gen 14 Aura Edition",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 7,
       "targetSlots": [
         "PT06.png",
@@ -1997,7 +2097,8 @@
       "storedSha256": "fead4c2dd4cb3c854c8f56f07936252742d8ea2432e8b49e95422ed15812de4a",
       "storedBytes": 189434,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HKVQY4ZC-08",
@@ -2010,7 +2111,7 @@
       ],
       "sourceProduct": "Lenovo ThinkPad X1 Carbon Gen 14 Aura Edition",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 8,
       "targetSlots": [
         "PT08.png"
@@ -2027,7 +2128,8 @@
       "storedSha256": "6f84a73478a30857861e0206355ea79fec00a63d487e9055401dde3a6fb0fb59",
       "storedBytes": 115373,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HKVQY4ZC-09",
@@ -2040,7 +2142,7 @@
       ],
       "sourceProduct": "Lenovo ThinkPad X1 Carbon Gen 14 Aura Edition",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 9,
       "targetSlots": [
         "PT07.png"
@@ -2057,7 +2159,8 @@
       "storedSha256": "4392d0ee677160cfe37cc6e1d05e4c2ae1a66ef578d74e3faeb239bf67f78042",
       "storedBytes": 210693,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HPT48LZC-01",
@@ -2070,7 +2173,7 @@
       ],
       "sourceProduct": "Lenovo Yoga 7i 2-in-1",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 1,
       "targetSlots": [
         "MAIN-ENHANCED-THREE-QUARTER-CANDIDATE.png"
@@ -2087,7 +2190,8 @@
       "storedSha256": "ea2957f7cb09e4ab9cdfef1a8a7b90bbb27ac652ab336fd034f7728f35323149",
       "storedBytes": 135486,
       "width": 1275,
-      "height": 840
+      "height": 840,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HPT48LZC-02",
@@ -2100,7 +2204,7 @@
       ],
       "sourceProduct": "Lenovo Yoga 7i 2-in-1",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 2,
       "targetSlots": [
         "PT04.png"
@@ -2117,7 +2221,8 @@
       "storedSha256": "882e995e37842b84f53fa1aa01984aea010c822fab833499901c1d4f906e84df",
       "storedBytes": 118969,
       "width": 800,
-      "height": 754
+      "height": 754,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HPT48LZC-03",
@@ -2130,7 +2235,7 @@
       ],
       "sourceProduct": "Lenovo Yoga 7i 2-in-1",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 3,
       "targetSlots": [
         "PT03.png"
@@ -2147,7 +2252,8 @@
       "storedSha256": "e4368bd5bdc140e3e1474ec49077a220a3f7588d7152f8f6ffced681ff12cb77",
       "storedBytes": 82749,
       "width": 800,
-      "height": 753
+      "height": 753,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HPT48LZC-04",
@@ -2160,7 +2266,7 @@
       ],
       "sourceProduct": "Lenovo Yoga 7i 2-in-1",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 4,
       "targetSlots": [
         "PT02.png"
@@ -2177,7 +2283,8 @@
       "storedSha256": "004b7dca954caed6fa95ba7b9ecafb3645b237e7b2fda9752d6f5c20a2d6db3d",
       "storedBytes": 79624,
       "width": 800,
-      "height": 749
+      "height": 749,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HPT48LZC-05",
@@ -2190,7 +2297,7 @@
       ],
       "sourceProduct": "Lenovo Yoga 7i 2-in-1",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 5,
       "targetSlots": [
         "PT01.png",
@@ -2208,7 +2315,8 @@
       "storedSha256": "2a07d3538dd8e2dd489e20c2c940adaff355ed0123d1a758733126b8289f6503",
       "storedBytes": 73892,
       "width": 800,
-      "height": 749
+      "height": 749,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HPT48LZC-06",
@@ -2221,7 +2329,7 @@
       ],
       "sourceProduct": "Lenovo Yoga 7i 2-in-1",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 6,
       "targetSlots": [
         "PT07.png"
@@ -2238,7 +2346,8 @@
       "storedSha256": "517c78933f29ac8c76412b01c35fa372ddce26c15c9dc5992f0676c7e56c364f",
       "storedBytes": 75876,
       "width": 800,
-      "height": 786
+      "height": 786,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HPT48LZC-07",
@@ -2251,7 +2360,7 @@
       ],
       "sourceProduct": "Lenovo Yoga 7i 2-in-1",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 7,
       "targetSlots": [
         "PT05.png"
@@ -2268,7 +2377,8 @@
       "storedSha256": "f6a5c4f0ed37321ca2e857126c13495229e6d68482778945b88cc9d96edd3419",
       "storedBytes": 81046,
       "width": 800,
-      "height": 786
+      "height": 786,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HPT48LZC-08",
@@ -2281,7 +2391,7 @@
       ],
       "sourceProduct": "Lenovo Yoga 7i 2-in-1",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 8,
       "targetSlots": [
         "PT08.png"
@@ -2298,7 +2408,8 @@
       "storedSha256": "f05ab9a89448e5622d91361796f6d5cdbf2f949269989ae09934869c671425a4",
       "storedBytes": 76362,
       "width": 800,
-      "height": 748
+      "height": 748,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0GGBJMM8N-01",
@@ -2311,7 +2422,7 @@
       ],
       "sourceProduct": "Dell 16-inch Touchscreen Laptop",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 1,
       "targetSlots": [
         "MAIN-ENHANCED-FRONT-CANDIDATE.png"
@@ -2328,7 +2439,8 @@
       "storedSha256": "8dd0077d4b542c72958abe56aa45fa3113016dc6a9e83f483b76ae2ccca654e6",
       "storedBytes": 145279,
       "width": 1500,
-      "height": 1164
+      "height": 1164,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0GGBJMM8N-02",
@@ -2341,7 +2453,7 @@
       ],
       "sourceProduct": "Dell 16-inch Touchscreen Laptop",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 2,
       "targetSlots": [
         "PT04.png"
@@ -2358,7 +2470,8 @@
       "storedSha256": "54c2ecd038c82da0514144ca01b674c9d8435bef45289b7b6e66a95d2fd717cf",
       "storedBytes": 154745,
       "width": 1200,
-      "height": 1200
+      "height": 1200,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0GGBJMM8N-03",
@@ -2371,7 +2484,7 @@
       ],
       "sourceProduct": "Dell 16-inch Touchscreen Laptop",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 3,
       "targetSlots": [
         "PT08.png"
@@ -2388,7 +2501,8 @@
       "storedSha256": "7421df7eeb25881c3973e74d8a73a25c2785a467059f18a31589766c6fb2e8f1",
       "storedBytes": 89997,
       "width": 1200,
-      "height": 1200
+      "height": 1200,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0GGBJMM8N-04",
@@ -2401,7 +2515,7 @@
       ],
       "sourceProduct": "Dell 16-inch Touchscreen Laptop",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 4,
       "targetSlots": [
         "PT05.png"
@@ -2418,7 +2532,8 @@
       "storedSha256": "cd8c6b8e9a0ed56690103176155303c0ed8bcb12b035f005e804b625cf387108",
       "storedBytes": 140072,
       "width": 1200,
-      "height": 1200
+      "height": 1200,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0GGBJMM8N-05",
@@ -2431,7 +2546,7 @@
       ],
       "sourceProduct": "Dell 16-inch Touchscreen Laptop",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 5,
       "targetSlots": [
         "PT06.png"
@@ -2448,7 +2563,8 @@
       "storedSha256": "301ac7aaef3d1a8b77a64560153d7e6cdb964c8bb12766ee1479bf8ccf5c6c2e",
       "storedBytes": 196772,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0GGBJMM8N-06",
@@ -2461,7 +2577,7 @@
       ],
       "sourceProduct": "Dell 16-inch Touchscreen Laptop",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 6,
       "targetSlots": [
         "PT02.png",
@@ -2479,7 +2595,8 @@
       "storedSha256": "f9e757190129833dc3c0d328e1311da965b8c0630af583e07b9a2faae89f1ad8",
       "storedBytes": 102615,
       "width": 1200,
-      "height": 1200
+      "height": 1200,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0GGBJMM8N-07",
@@ -2492,7 +2609,7 @@
       ],
       "sourceProduct": "Dell 16-inch Touchscreen Laptop",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 7,
       "targetSlots": [
         "PT03.png"
@@ -2509,7 +2626,8 @@
       "storedSha256": "f8ef1d30566b80295f95830725a4a0e2c89b8dc0969a86153391b865553abd66",
       "storedBytes": 139827,
       "width": 1200,
-      "height": 1200
+      "height": 1200,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0GGBJMM8N-08",
@@ -2522,7 +2640,7 @@
       ],
       "sourceProduct": "Dell 16-inch Touchscreen Laptop",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 8,
       "targetSlots": [
         "PT06.png",
@@ -2540,7 +2658,8 @@
       "storedSha256": "81990d80997ad39580fe1b179a430728fd77bccee12a1b37841865d4e0d55214",
       "storedBytes": 115627,
       "width": 1200,
-      "height": 1200
+      "height": 1200,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0GGBJMM8N-09",
@@ -2553,7 +2672,7 @@
       ],
       "sourceProduct": "Dell 16-inch Touchscreen Laptop",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 9,
       "targetSlots": [
         "PT01.png",
@@ -2571,7 +2690,8 @@
       "storedSha256": "86a26c2a13d38479bb6456c901d9e6f4d28e448ddfe230c51e03c1d5ac121c25",
       "storedBytes": 78486,
       "width": 1200,
-      "height": 1200
+      "height": 1200,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HJZ8K5M6-01",
@@ -2584,7 +2704,7 @@
       ],
       "sourceProduct": "Dell Alienware 15 Gaming Laptop",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Gaming Laptop",
+      "referenceDevice": "Gaming Classic Laptop",
       "sourceGalleryPosition": 1,
       "targetSlots": [
         "MAIN-ENHANCED-FRONT-CANDIDATE.png"
@@ -2601,7 +2721,8 @@
       "storedSha256": "7ea1a4d406cadd0e107bce000b9f3297effc543e0408df34418aee5ac7c95526",
       "storedBytes": 194493,
       "width": 1500,
-      "height": 1267
+      "height": 1267,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HJZ8K5M6-02",
@@ -2614,7 +2735,7 @@
       ],
       "sourceProduct": "Dell Alienware 15 Gaming Laptop",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Gaming Laptop",
+      "referenceDevice": "Gaming Classic Laptop",
       "sourceGalleryPosition": 2,
       "targetSlots": [
         "PT03.png"
@@ -2631,7 +2752,8 @@
       "storedSha256": "bb02967038b7a1632153a9638edbdcda9dc71ac595b0ee388dd9de8113c996e1",
       "storedBytes": 200385,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HJZ8K5M6-03",
@@ -2644,7 +2766,7 @@
       ],
       "sourceProduct": "Dell Alienware 15 Gaming Laptop",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Gaming Laptop",
+      "referenceDevice": "Gaming Classic Laptop",
       "sourceGalleryPosition": 3,
       "targetSlots": [
         "PT03.png"
@@ -2661,7 +2783,8 @@
       "storedSha256": "e318a8d5b3539b65303f818312020a259cf1b816c100d7580dd295beb00980f1",
       "storedBytes": 222291,
       "width": 1254,
-      "height": 1254
+      "height": 1254,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HJZ8K5M6-04",
@@ -2674,7 +2797,7 @@
       ],
       "sourceProduct": "Dell Alienware 15 Gaming Laptop",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Gaming Laptop",
+      "referenceDevice": "Gaming Classic Laptop",
       "sourceGalleryPosition": 4,
       "targetSlots": [
         "PT03.png"
@@ -2691,7 +2814,8 @@
       "storedSha256": "2c30be072c04ea16743b4c44dd90d8ffa105936612067a984cb648f196bd66a6",
       "storedBytes": 183174,
       "width": 1254,
-      "height": 1254
+      "height": 1254,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HJZ8K5M6-05",
@@ -2704,7 +2828,7 @@
       ],
       "sourceProduct": "Dell Alienware 15 Gaming Laptop",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Gaming Laptop",
+      "referenceDevice": "Gaming Classic Laptop",
       "sourceGalleryPosition": 5,
       "targetSlots": [
         "PT04.png"
@@ -2721,7 +2845,8 @@
       "storedSha256": "3094fb19c721e39420eea40798e47a75b6ca1c7f1d36ef17dd694c78a2bd7369",
       "storedBytes": 148942,
       "width": 1254,
-      "height": 1254
+      "height": 1254,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HJZ8K5M6-06",
@@ -2734,7 +2859,7 @@
       ],
       "sourceProduct": "Dell Alienware 15 Gaming Laptop",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Gaming Laptop",
+      "referenceDevice": "Gaming Classic Laptop",
       "sourceGalleryPosition": 6,
       "targetSlots": [
         "PT06.png"
@@ -2751,7 +2876,8 @@
       "storedSha256": "2b86d9d76ff9cc60a828e000c7a3720dacfe5153886f8c3809ebd21ece9bf187",
       "storedBytes": 112622,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HJZ8K5M6-07",
@@ -2764,7 +2890,7 @@
       ],
       "sourceProduct": "Dell Alienware 15 Gaming Laptop",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Gaming Laptop",
+      "referenceDevice": "Gaming Classic Laptop",
       "sourceGalleryPosition": 7,
       "targetSlots": [
         "PT08.png"
@@ -2781,7 +2907,8 @@
       "storedSha256": "9ebb33ae117575e35fbdff064bc9632278165c16a1133000acdf97b1ae28f0e0",
       "storedBytes": 56136,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HJZ8K5M6-08",
@@ -2794,7 +2921,7 @@
       ],
       "sourceProduct": "Dell Alienware 15 Gaming Laptop",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Gaming Laptop",
+      "referenceDevice": "Gaming Classic Laptop",
       "sourceGalleryPosition": 8,
       "targetSlots": [
         "PT02.png"
@@ -2811,7 +2938,8 @@
       "storedSha256": "35ae26d403abfe5da2903306358fad11b758e7234827e8bc429467fde4d3bac7",
       "storedBytes": 92769,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HRLGK4WP-01",
@@ -2824,7 +2952,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 1,
       "targetSlots": [
         "MAIN-ENHANCED-THREE-QUARTER-CANDIDATE.png"
@@ -2841,7 +2969,8 @@
       "storedSha256": "97a464dd6fe56cdcd0e299a766409a3d11eb6ccf876acdbef3b73e1f9b07e0b9",
       "storedBytes": 155058,
       "width": 1248,
-      "height": 1070
+      "height": 1070,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HRLGK4WP-02",
@@ -2854,7 +2983,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 2,
       "targetSlots": [
         "PT01.png"
@@ -2871,7 +3000,8 @@
       "storedSha256": "e6c612e7a9b0b1d39d7d878f8dfdd411fecfe744957e85047e35a9848cf3133b",
       "storedBytes": 225112,
       "width": 1254,
-      "height": 1254
+      "height": 1254,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HRLGK4WP-03",
@@ -2884,7 +3014,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 3,
       "targetSlots": [
         "PT01.png"
@@ -2901,7 +3031,8 @@
       "storedSha256": "b641f73fcb1a4d08594afe37f2a226f6da642bafe12dedaadf84ba2e85b2b817",
       "storedBytes": 180739,
       "width": 1254,
-      "height": 1254
+      "height": 1254,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HRLGK4WP-04",
@@ -2914,7 +3045,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 4,
       "targetSlots": [
         "PT03.png"
@@ -2931,7 +3062,8 @@
       "storedSha256": "1fe76f156b6c0f624fda378b268b9a4080523b097d6384b4a35a9436bdf5187d",
       "storedBytes": 153428,
       "width": 1254,
-      "height": 1254
+      "height": 1254,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HRLGK4WP-05",
@@ -2944,7 +3076,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 5,
       "targetSlots": [
         "PT03.png"
@@ -2961,7 +3093,8 @@
       "storedSha256": "77b36e2ad0789536f704e8a07211953bb2409eca81a5e43fed749bef079e01bc",
       "storedBytes": 150946,
       "width": 1254,
-      "height": 1254
+      "height": 1254,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HRLGK4WP-06",
@@ -2974,7 +3107,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 6,
       "targetSlots": [
         "PT04.png"
@@ -2991,7 +3124,8 @@
       "storedSha256": "97c7e572a0cb3bce59899aa644c684489265685c368e51c016f17f1cc56678e4",
       "storedBytes": 158840,
       "width": 1254,
-      "height": 1254
+      "height": 1254,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HRLGK4WP-07",
@@ -3004,7 +3138,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 7,
       "targetSlots": [
         "PT02.png"
@@ -3021,7 +3155,8 @@
       "storedSha256": "ca3e7bf7b6e54c14873868c5b17f2a98011c49830e377e9b9e37bf01c5deaeb0",
       "storedBytes": 147988,
       "width": 1254,
-      "height": 1254
+      "height": 1254,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HRLGK4WP-08",
@@ -3034,7 +3169,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 8,
       "targetSlots": [
         "PT07.png"
@@ -3051,7 +3186,8 @@
       "storedSha256": "7c0c30d9e24c1166a88b5ce48290ed2b1ef5bd2234b7fcd9755707cb4365e628",
       "storedBytes": 129528,
       "width": 1254,
-      "height": 1254
+      "height": 1254,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HR97X7HP-01",
@@ -3064,7 +3200,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 1,
       "targetSlots": [
         "MAIN-ENHANCED-THREE-QUARTER-CANDIDATE.png"
@@ -3081,7 +3217,8 @@
       "storedSha256": "f2064afae4fdaa64f56d54300cf60fc6d5fa91d8d04bdf10062b66b3a5cbe133",
       "storedBytes": 194796,
       "width": 1500,
-      "height": 1082
+      "height": 1082,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HR97X7HP-02",
@@ -3094,7 +3231,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 2,
       "targetSlots": [
         "PT01.png",
@@ -3112,7 +3249,8 @@
       "storedSha256": "9f59838f77cd1839540d483058c2017762f09a370021f77ae1fa17701560a6be",
       "storedBytes": 257848,
       "width": 1500,
-      "height": 1434
+      "height": 1434,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HR97X7HP-03",
@@ -3125,7 +3263,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 3,
       "targetSlots": [
         "PT03.png"
@@ -3142,7 +3280,8 @@
       "storedSha256": "e2991d60ecfcaa637acb738395c63c4c205459ed6f7acb25ed312916b2e14dda",
       "storedBytes": 228221,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HR97X7HP-04",
@@ -3155,7 +3294,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 4,
       "targetSlots": [
         "PT03.png"
@@ -3172,7 +3311,8 @@
       "storedSha256": "b7d26236d333b9231fd54473755c611c559235aa8826d0dfafc00e25ce0bfbfa",
       "storedBytes": 200521,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HR97X7HP-05",
@@ -3185,7 +3325,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 5,
       "targetSlots": [
         "PT04.png"
@@ -3202,7 +3342,8 @@
       "storedSha256": "483a736f38c234ed55053b6c16024ece0bdd6500b69846af73966cd730f6d062",
       "storedBytes": 320885,
       "width": 1439,
-      "height": 1500
+      "height": 1500,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HR97X7HP-06",
@@ -3215,7 +3356,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 6,
       "targetSlots": [
         "PT06.png",
@@ -3233,7 +3374,8 @@
       "storedSha256": "046c850ac5c3617daa4c999038a197cce79ad8269164032c9ddb4dc2cd708c0e",
       "storedBytes": 265681,
       "width": 1500,
-      "height": 1451
+      "height": 1451,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HR97X7HP-07",
@@ -3246,7 +3388,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 7,
       "targetSlots": [
         "PT02.png",
@@ -3264,7 +3406,8 @@
       "storedSha256": "da50636ac9ef846f6094f2a24523a7b749b5c08da9dbcc774067acb2d158f39f",
       "storedBytes": 202833,
       "width": 1498,
-      "height": 1500
+      "height": 1500,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HR97X7HP-08",
@@ -3277,7 +3420,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 8,
       "targetSlots": [
         "PT07.png"
@@ -3294,7 +3437,8 @@
       "storedSha256": "5257b2d0a696ab5d17418fd57c7e534551a198e1931857dc311d85c62e3e9f3d",
       "storedBytes": 222004,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HSY2M8QM-01",
@@ -3307,7 +3451,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 1,
       "targetSlots": [
         "MAIN-ENHANCED-THREE-QUARTER-CANDIDATE.png"
@@ -3324,7 +3468,8 @@
       "storedSha256": "155ef2bb3f1979cb708a8ce0c5d6ef715a62a5b0f715efb25694792ed1860bc0",
       "storedBytes": 184606,
       "width": 1500,
-      "height": 1200
+      "height": 1200,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HSY2M8QM-02",
@@ -3337,7 +3482,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 2,
       "targetSlots": [
         "PT07.png"
@@ -3354,7 +3499,8 @@
       "storedSha256": "06a0a2e862c305312e578b792ccc2e9301864f88f1c8151febfaf2ecd91b54e4",
       "storedBytes": 173535,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HSY2M8QM-03",
@@ -3367,7 +3513,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 3,
       "targetSlots": [
         "PT03.png"
@@ -3384,7 +3530,8 @@
       "storedSha256": "791bf74435e37eb1e9235ca6676aadbd89af6a08e7eb7cdfcbbf69fd8c437a70",
       "storedBytes": 245687,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HSY2M8QM-04",
@@ -3397,7 +3544,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 4,
       "targetSlots": [
         "PT04.png"
@@ -3414,7 +3561,8 @@
       "storedSha256": "c0c81f4ce538767ba075fcba346bd5db188a719030ddfaf7cba5e1e0304e8fed",
       "storedBytes": 237432,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HSY2M8QM-05",
@@ -3427,7 +3575,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 5,
       "targetSlots": [
         "PT02.png"
@@ -3444,7 +3592,8 @@
       "storedSha256": "1cd868b84cd3812217a549d65bb258f64bf33a5a3d02ccb77df484cb4bd86c28",
       "storedBytes": 223561,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HSY2M8QM-06",
@@ -3457,7 +3606,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 6,
       "targetSlots": [
         "PT01.png",
@@ -3475,7 +3624,8 @@
       "storedSha256": "4ce4d54d6f04706897fac1fa11e1c54e0f87cf55f36c07bef51eb27303ed68b2",
       "storedBytes": 214526,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HSY2M8QM-07",
@@ -3488,7 +3638,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 7,
       "targetSlots": [
         "PT01.png",
@@ -3506,7 +3656,8 @@
       "storedSha256": "a325e071ca87fed56a6035e03d964ccf17263f330a40e1052155babb1b9db45c",
       "storedBytes": 213887,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HSY2M8QM-08",
@@ -3519,7 +3670,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 8,
       "targetSlots": [
         "PT01.png"
@@ -3536,7 +3687,8 @@
       "storedSha256": "477d998a568b0df52e4bdb7edd914a8ba3dfe76271c05d3a0f95fd6630c74967",
       "storedBytes": 224340,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HSY2M8QM-09",
@@ -3549,7 +3701,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 9,
       "targetSlots": [
         "PT08.png"
@@ -3566,7 +3718,8 @@
       "storedSha256": "9b406ff1beedd64ce1a456900960187183b20ad228d0fc351e1075469e6778e8",
       "storedBytes": 133125,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HKGL1C3V-01",
@@ -3579,7 +3732,7 @@
       ],
       "sourceProduct": "HP OmniBook",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 1,
       "targetSlots": [
         "MAIN-ENHANCED-FRONT-CANDIDATE.png"
@@ -3596,7 +3749,8 @@
       "storedSha256": "5a2ff68e59704522d3e8c42b5429ee6635238331f0c3d6dcdc4aab373a8463ca",
       "storedBytes": 170956,
       "width": 1500,
-      "height": 1214
+      "height": 1214,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HKGL1C3V-02",
@@ -3609,7 +3763,7 @@
       ],
       "sourceProduct": "HP OmniBook",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 2,
       "targetSlots": [
         "PT03.png"
@@ -3626,7 +3780,8 @@
       "storedSha256": "8f9eb2d78ffe986b661fab28e65e215ead0a381fb839d82bab5c59968715e34d",
       "storedBytes": 128621,
       "width": 1499,
-      "height": 1500
+      "height": 1500,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HKGL1C3V-03",
@@ -3639,7 +3794,7 @@
       ],
       "sourceProduct": "HP OmniBook",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 3,
       "targetSlots": [
         "PT04.png"
@@ -3656,7 +3811,8 @@
       "storedSha256": "b8737f0afcf7b998f1caaa6c677e51ebaef42122f432dba3e4af9cfd8a918c30",
       "storedBytes": 150311,
       "width": 1500,
-      "height": 1448
+      "height": 1448,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HKGL1C3V-04",
@@ -3669,7 +3825,7 @@
       ],
       "sourceProduct": "HP OmniBook",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 4,
       "targetSlots": [
         "PT03.png",
@@ -3687,7 +3843,8 @@
       "storedSha256": "14908c7fd32c51794944fa7e1975c2b4c8b0c61be59bf0c0dc8d8828ee9b4e5e",
       "storedBytes": 134283,
       "width": 1410,
-      "height": 1497
+      "height": 1497,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HKGL1C3V-05",
@@ -3700,7 +3857,7 @@
       ],
       "sourceProduct": "HP OmniBook",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 5,
       "targetSlots": [
         "PT08.png"
@@ -3717,7 +3874,8 @@
       "storedSha256": "c7ff87aa25317c38b76892a855707131a8f2990f399b8e5387b038d5472e7234",
       "storedBytes": 84164,
       "width": 1418,
-      "height": 1500
+      "height": 1500,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HKGL1C3V-06",
@@ -3730,7 +3888,7 @@
       ],
       "sourceProduct": "HP OmniBook",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 6,
       "targetSlots": [
         "PT06.png"
@@ -3747,7 +3905,8 @@
       "storedSha256": "54fef1e39dfc09d7388a49afef6e06837697a34648c3306ddbc6120dfcdb8434",
       "storedBytes": 104497,
       "width": 1480,
-      "height": 1500
+      "height": 1500,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HKGL1C3V-07",
@@ -3760,7 +3919,7 @@
       ],
       "sourceProduct": "HP OmniBook",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 7,
       "targetSlots": [
         "PT07.png"
@@ -3777,7 +3936,8 @@
       "storedSha256": "b4eb16388a022217611c8dca2a7dc87a1800cafbdfe7c6999b549d55d4e880b3",
       "storedBytes": 75335,
       "width": 1444,
-      "height": 1359
+      "height": 1359,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HKGL1C3V-08",
@@ -3790,7 +3950,7 @@
       ],
       "sourceProduct": "HP OmniBook",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 8,
       "targetSlots": [
         "PT01.png"
@@ -3807,7 +3967,8 @@
       "storedSha256": "30dd61ce39256f27cd4611ccb5d95744a6695392b14027e89fd7a7ba741f7cac",
       "storedBytes": 107430,
       "width": 1500,
-      "height": 1407
+      "height": 1407,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HKJ1SNLS-01",
@@ -3820,7 +3981,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 1,
       "targetSlots": [
         "MAIN-ENHANCED-FRONT-CANDIDATE.png"
@@ -3837,7 +3998,8 @@
       "storedSha256": "e192077bb9c05ab4ce40c1dd55cedc9056c323bec7ae0ab8d27465a8e35bc332",
       "storedBytes": 179500,
       "width": 1500,
-      "height": 1271
+      "height": 1271,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HKJ1SNLS-02",
@@ -3850,7 +4012,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 2,
       "targetSlots": [
         "PT03.png"
@@ -3867,7 +4029,8 @@
       "storedSha256": "98ee655e04b828343496e85c1a802cee667920e86dcb9704cef9f08ae54fe9d8",
       "storedBytes": 182010,
       "width": 1195,
-      "height": 1500
+      "height": 1500,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HKJ1SNLS-03",
@@ -3880,7 +4043,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 3,
       "targetSlots": [
         "PT04.png"
@@ -3897,7 +4060,8 @@
       "storedSha256": "5dfde8bc931ef7b7254b4709c93f16339b126ea48982553896d8907dbc82e06b",
       "storedBytes": 180448,
       "width": 1195,
-      "height": 1500
+      "height": 1500,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HKJ1SNLS-04",
@@ -3910,7 +4074,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 4,
       "targetSlots": [
         "PT02.png"
@@ -3927,7 +4091,8 @@
       "storedSha256": "80bac5129f46f36e13fa098c19493b0c26f91c11489a9ff5dfb37b66e8c1d5d5",
       "storedBytes": 198985,
       "width": 1195,
-      "height": 1500
+      "height": 1500,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HKJ1SNLS-05",
@@ -3940,7 +4105,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 5,
       "targetSlots": [
         "PT03.png",
@@ -3959,7 +4124,8 @@
       "storedSha256": "3387f5e4c6b873ca7ee345a8fe2992cc804b9529a4294630e336bcb8801ab3f2",
       "storedBytes": 186605,
       "width": 1195,
-      "height": 1464
+      "height": 1464,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HKJ1SNLS-06",
@@ -3972,7 +4138,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 6,
       "targetSlots": [
         "PT01.png",
@@ -3990,7 +4156,8 @@
       "storedSha256": "7f747d471164031b4f365e7f84b300f01274c4fdb627245a79d53562dedaf993",
       "storedBytes": 191414,
       "width": 1195,
-      "height": 1500
+      "height": 1500,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HKJ1SNLS-07",
@@ -4003,7 +4170,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 7,
       "targetSlots": [
         "PT08.png"
@@ -4020,7 +4187,8 @@
       "storedSha256": "d12ab8abc4135cff719c5775f17198c1ec256d0ce539797203f8e5f46aeabe73",
       "storedBytes": 153944,
       "width": 1195,
-      "height": 1500
+      "height": 1500,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HKJ1SNLS-08",
@@ -4033,7 +4201,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 8,
       "targetSlots": [
         "PT07.png"
@@ -4050,7 +4218,8 @@
       "storedSha256": "bf1f0cfec9e5caacbb7f38471e1060a409432a84427860e546c95b4df0c93044",
       "storedBytes": 163733,
       "width": 1195,
-      "height": 1500
+      "height": 1500,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HKJ1SNLS-09",
@@ -4063,7 +4232,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 9,
       "targetSlots": [
         "PT01.png"
@@ -4080,7 +4249,8 @@
       "storedSha256": "ab1e80d991b4e4624692b5632aa00f2c59b577938e7263a2b87b288ca791401e",
       "storedBytes": 152057,
       "width": 1195,
-      "height": 1500
+      "height": 1500,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0G1YTYDNB-01",
@@ -4093,7 +4263,7 @@
       ],
       "sourceProduct": "Lenovo ThinkPad L16 Gen 2",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 1,
       "targetSlots": [
         "MAIN-ENHANCED-FRONT-CANDIDATE.png"
@@ -4110,7 +4280,8 @@
       "storedSha256": "294245a5e23cf2c7b589bd5a0a55e5e595bc0a91692742f1413bb4cbc6089a20",
       "storedBytes": 191761,
       "width": 1500,
-      "height": 1443
+      "height": 1443,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0G1YTYDNB-02",
@@ -4123,7 +4294,7 @@
       ],
       "sourceProduct": "Lenovo ThinkPad L16 Gen 2",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 2,
       "targetSlots": [
         "PT03.png"
@@ -4140,7 +4311,8 @@
       "storedSha256": "77a6fc21bfe0480da0b1540c18bc4224e63e92f6f827512793b268b43867ff86",
       "storedBytes": 186102,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0G1YTYDNB-03",
@@ -4153,7 +4325,7 @@
       ],
       "sourceProduct": "Lenovo ThinkPad L16 Gen 2",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 3,
       "targetSlots": [
         "PT03.png"
@@ -4170,7 +4342,8 @@
       "storedSha256": "5308618ab573dca84cc441c17b7096d8a6328b6697702d818b007e16104eae94",
       "storedBytes": 266562,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0G1YTYDNB-04",
@@ -4183,7 +4356,7 @@
       ],
       "sourceProduct": "Lenovo ThinkPad L16 Gen 2",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 4,
       "targetSlots": [
         "PT01.png",
@@ -4201,7 +4374,8 @@
       "storedSha256": "48f10f66a12ba30a1c079c5a59ac0f2c3a9e39f80274db2c42106c5f7e8e2c74",
       "storedBytes": 225926,
       "width": 1500,
-      "height": 1491
+      "height": 1491,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0G1YTYDNB-05",
@@ -4214,7 +4388,7 @@
       ],
       "sourceProduct": "Lenovo ThinkPad L16 Gen 2",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 5,
       "targetSlots": [
         "PT06.png"
@@ -4231,7 +4405,8 @@
       "storedSha256": "1e4e14142f683ee542fcf33ba4b050b9f5ba816fa9c25df54f19c3e2394e7a78",
       "storedBytes": 221200,
       "width": 1481,
-      "height": 1500
+      "height": 1500,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0G1YTYDNB-06",
@@ -4244,7 +4419,7 @@
       ],
       "sourceProduct": "Lenovo ThinkPad L16 Gen 2",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 6,
       "targetSlots": [
         "PT04.png"
@@ -4261,7 +4436,8 @@
       "storedSha256": "cfb93070703d74b52cfd0f20b7b2bd754c1aed8bd41150d0d45c399b59fdebd3",
       "storedBytes": 156173,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0G1YTYDNB-07",
@@ -4274,7 +4450,7 @@
       ],
       "sourceProduct": "Lenovo ThinkPad L16 Gen 2",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 7,
       "targetSlots": [
         "PT01.png",
@@ -4292,7 +4468,8 @@
       "storedSha256": "a3c0f8a7cb8e27544abff20c98a1986bfc0cda3a4c0eeb4e01c8d9990b384030",
       "storedBytes": 233586,
       "width": 1500,
-      "height": 1443
+      "height": 1443,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0G1YTYDNB-08",
@@ -4305,7 +4482,7 @@
       ],
       "sourceProduct": "Lenovo ThinkPad L16 Gen 2",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 8,
       "targetSlots": [
         "PT02.png"
@@ -4322,7 +4499,8 @@
       "storedSha256": "2380b0dde2554c1ac8947fb07624b42b5304d1e51afd26fa10bc866aa716535c",
       "storedBytes": 194774,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0G1YTYDNB-09",
@@ -4335,7 +4513,7 @@
       ],
       "sourceProduct": "Lenovo ThinkPad L16 Gen 2",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 9,
       "targetSlots": [
         "PT08.png"
@@ -4352,7 +4530,8 @@
       "storedSha256": "c6ba8cb05d43c3a8c1fec1c0dda183bf12a03475a4d144cb658b2c12ea755b88",
       "storedBytes": 121565,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HCVSN983-01",
@@ -4365,7 +4544,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip 16",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 1,
       "targetSlots": [
         "MAIN-ENHANCED-THREE-QUARTER-CANDIDATE.png"
@@ -4382,7 +4561,8 @@
       "storedSha256": "f76fe0f8b6e77e8acf589cf86d91c742e1255d04b2f5415ee08ea83f515dab2e",
       "storedBytes": 144257,
       "width": 1500,
-      "height": 907
+      "height": 907,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HCVSN983-02",
@@ -4395,7 +4575,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip 16",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 2,
       "targetSlots": [
         "PT03.png"
@@ -4412,7 +4592,8 @@
       "storedSha256": "025870fa7c94c8a69f70ea0c24db0a339daa4dd5b383208772ce9441a3c7be81",
       "storedBytes": 298092,
       "width": 1500,
-      "height": 1474
+      "height": 1474,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HCVSN983-03",
@@ -4425,7 +4606,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip 16",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 3,
       "targetSlots": [
         "PT04.png"
@@ -4442,7 +4623,8 @@
       "storedSha256": "58abec2ca9574af3e1b8771f32d6c289f65fec98039f6d2b8cde62b4d237a4a3",
       "storedBytes": 303989,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HCVSN983-04",
@@ -4455,7 +4637,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip 16",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 4,
       "targetSlots": [
         "PT01.png",
@@ -4473,7 +4655,8 @@
       "storedSha256": "88b04bdbb1410d6f104f894eab71ebc71eaa251fe356445f29c13247a5652188",
       "storedBytes": 328731,
       "width": 1500,
-      "height": 1432
+      "height": 1432,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HCVSN983-05",
@@ -4486,7 +4669,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip 16",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 5,
       "targetSlots": [
         "PT02.png",
@@ -4504,7 +4687,8 @@
       "storedSha256": "c012451b61b1d14f2f94bfcecebe0972622074a59d24eb85b1249010d29f8372",
       "storedBytes": 295111,
       "width": 1500,
-      "height": 1463
+      "height": 1463,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HCVSN983-06",
@@ -4517,7 +4701,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip 16",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 6,
       "targetSlots": [
         "PT06.png",
@@ -4535,7 +4719,8 @@
       "storedSha256": "de6d54974985c563a8167a755ecaa5fc4e5303aa9c8041b557c30b21bef0baa4",
       "storedBytes": 240333,
       "width": 1500,
-      "height": 1443
+      "height": 1443,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HCVSN983-07",
@@ -4548,7 +4733,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip 16",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 7,
       "targetSlots": [
         "PT08.png"
@@ -4565,7 +4750,8 @@
       "storedSha256": "c726d677ae8636b0990915dbf576fde774616dac9274fd6ec527486ca1d11110",
       "storedBytes": 270236,
       "width": 1500,
-      "height": 1464
+      "height": 1464,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HCVSN983-08",
@@ -4578,7 +4764,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip 16",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 8,
       "targetSlots": [
         "PT01.png",
@@ -4596,7 +4782,8 @@
       "storedSha256": "10b72699d93cbd05441fa8f0de3499e654bcf307e7a1ecfd69b69fef128bbf26",
       "storedBytes": 256514,
       "width": 1500,
-      "height": 1485
+      "height": 1485,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HCVSN983-09",
@@ -4609,7 +4796,7 @@
       ],
       "sourceProduct": "HP OmniBook X Flip 16",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business 2-in-1 Laptop",
       "sourceGalleryPosition": 9,
       "targetSlots": [
         "PT07.png"
@@ -4626,7 +4813,8 @@
       "storedSha256": "b6ed84341b2f54d0dfa19f0f48314e6a2d4adcdfc7a8965e4cbef15f9c09b0c0",
       "storedBytes": 179359,
       "width": 1239,
-      "height": 1211
+      "height": 1211,
+      "computerType": "2-in-1-laptop"
     },
     {
       "id": "B0HNSBKNG3-01",
@@ -4639,7 +4827,7 @@
       ],
       "sourceProduct": "Lenovo ThinkPad X1 Carbon Gen 13 Aura Edition",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 1,
       "targetSlots": [
         "MAIN-ENHANCED-FRONT-CANDIDATE.png"
@@ -4656,7 +4844,8 @@
       "storedSha256": "af428ae876aee7c16ac41d5cd733003ebce7cc81b1013db752eb96facf702b95",
       "storedBytes": 199823,
       "width": 1500,
-      "height": 1406
+      "height": 1406,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HNSBKNG3-03",
@@ -4669,7 +4858,7 @@
       ],
       "sourceProduct": "Lenovo ThinkPad X1 Carbon Gen 13 Aura Edition",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 3,
       "targetSlots": [
         "PT01.png",
@@ -4687,7 +4876,8 @@
       "storedSha256": "56f0314630a080b451d38fe14198cf1a3e071a35fd9493e8aa87e3c536f2b1bd",
       "storedBytes": 189816,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HNSBKNG3-04",
@@ -4700,7 +4890,7 @@
       ],
       "sourceProduct": "Lenovo ThinkPad X1 Carbon Gen 13 Aura Edition",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 4,
       "targetSlots": [
         "PT03.png"
@@ -4717,7 +4907,8 @@
       "storedSha256": "18ee244df1d1d8582e24f98c10bc473fadb4ac300b94e70eeaa702cdc7da1f46",
       "storedBytes": 204112,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HNSBKNG3-05",
@@ -4730,7 +4921,7 @@
       ],
       "sourceProduct": "Lenovo ThinkPad X1 Carbon Gen 13 Aura Edition",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 5,
       "targetSlots": [
         "PT04.png"
@@ -4747,7 +4938,8 @@
       "storedSha256": "1c06f7e557612edb3b57f50a9387b7551b4662d370863f64bfd2e21fef7db310",
       "storedBytes": 199695,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HNSBKNG3-06",
@@ -4760,7 +4952,7 @@
       ],
       "sourceProduct": "Lenovo ThinkPad X1 Carbon Gen 13 Aura Edition",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 6,
       "targetSlots": [
         "PT06.png",
@@ -4778,7 +4970,8 @@
       "storedSha256": "b807cb86fccd1245c86361f944c0f2c14bf1a6c0dcbae9e023d8a0d3f09ced97",
       "storedBytes": 196358,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HNSBKNG3-07",
@@ -4791,7 +4984,7 @@
       ],
       "sourceProduct": "Lenovo ThinkPad X1 Carbon Gen 13 Aura Edition",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 7,
       "targetSlots": [
         "PT07.png"
@@ -4808,7 +5001,8 @@
       "storedSha256": "1dbd36200ccbabaf5307294b221ec35250bc1abb712d83455821c3b837b798bf",
       "storedBytes": 194770,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HNSBKNG3-08",
@@ -4821,7 +5015,7 @@
       ],
       "sourceProduct": "Lenovo ThinkPad X1 Carbon Gen 13 Aura Edition",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 8,
       "targetSlots": [
         "PT06.png"
@@ -4838,7 +5032,8 @@
       "storedSha256": "c7eb5335b6aee634286a80e395e8da52f27187dee5500d09b51c717198312079",
       "storedBytes": 199714,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "classic-laptop"
     },
     {
       "id": "B0HNSBKNG3-09",
@@ -4851,7 +5046,7 @@
       ],
       "sourceProduct": "Lenovo ThinkPad X1 Carbon Gen 13 Aura Edition",
       "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
-      "referenceDevice": "Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
       "sourceGalleryPosition": 9,
       "targetSlots": [
         "PT08.png"
@@ -4868,11 +5063,272 @@
       "storedSha256": "261947b8a50efc17411beefeafe9266a3f453c5f344ff4d68895aa06d3596190",
       "storedBytes": 135717,
       "width": 1500,
-      "height": 1500
+      "height": 1500,
+      "computerType": "classic-laptop"
+    },
+    {
+      "id": "B0HCC1N8CY-01",
+      "designCategory": "business",
+      "referenceDevice": "Business All-in-One Desktop",
+      "asin": "B0HCC1N8CY",
+      "sourceGalleryPosition": 1,
+      "targetSlots": [
+        "MAIN-ENHANCED-FRONT-CANDIDATE.png"
+      ],
+      "theme": "增强主图｜正面与高饱和屏幕",
+      "palette": "橙红、紫蓝、浅灰",
+      "reuse": "白底上居中摆放正面一体机，键鼠沿下缘排开。把高饱和花形和图标留在屏幕内，保留机身边框与底座。",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "imageUrl": "https://drive.google.com/file/d/1JMEWLXhLAFIrWzYBQVZWAEyWNgr0W-Tr/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HCC1N8CY?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71phQNl3IVL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "6228416fc2ed9db8c368597da30dfc3e6a5aac65cfa929d3ccb9b1a70fc2b2d7",
+      "storedFilename": "B0HCC1N8CY-01.jpg",
+      "storedSha256": "6228416fc2ed9db8c368597da30dfc3e6a5aac65cfa929d3ccb9b1a70fc2b2d7",
+      "storedBytes": 168359,
+      "width": 1297,
+      "height": 1041,
+      "formFactor": "desktop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [],
+      "computerType": "all-in-one-desktop"
+    },
+    {
+      "id": "B0HCC1N8CY-02",
+      "designCategory": "business",
+      "referenceDevice": "Business All-in-One Desktop",
+      "asin": "B0HCC1N8CY",
+      "sourceGalleryPosition": 2,
+      "targetSlots": [
+        "MAIN-ENHANCED-THREE-QUARTER-CANDIDATE.png",
+        "PT01.png"
+      ],
+      "theme": "斜侧整机｜暖窗光与卡片行",
+      "palette": "浅紫、橙红、冷蓝",
+      "reuse": "以微斜的整机落在下半部，侧窗光和桌面倒影形成纵深。顶部用一横排圆角卡片平衡暖色屏幕。",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "imageUrl": "https://drive.google.com/file/d/1BBgi_eJILxz0_k4kvuBeVoqbZtqG3B4i/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HCC1N8CY?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81ffnK3ekaL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "0ca5e17b781669388c909d04441628d258d36e3279bd52e970a3b37a7c9912a2",
+      "storedFilename": "B0HCC1N8CY-02.jpg",
+      "storedSha256": "0ca5e17b781669388c909d04441628d258d36e3279bd52e970a3b37a7c9912a2",
+      "storedBytes": 261966,
+      "width": 1500,
+      "height": 1500,
+      "formFactor": "desktop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [],
+      "computerType": "all-in-one-desktop"
+    },
+    {
+      "id": "B0HCC1N8CY-03",
+      "designCategory": "business",
+      "referenceDevice": "Business All-in-One Desktop",
+      "asin": "B0HCC1N8CY",
+      "sourceGalleryPosition": 3,
+      "targetSlots": [
+        "PT04.png"
+      ],
+      "theme": "显示正面｜顶部图标和横向主视觉",
+      "palette": "淡紫、橙黄、蓝紫",
+      "reuse": "正面屏幕占据版面中央，下沿给键鼠留出余量。用窗口投影衬托主体，顶部的圆形图标等距排列。",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "imageUrl": "https://drive.google.com/file/d/1vzCmhQu8K1iTftI070EQlxrXwJm6Om0m/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HCC1N8CY?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71IIVD-hNRL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "d5506141ffd5a5b70c2c448a62dcb1312c3667cf75ccc1822e61d021d6218b20",
+      "storedFilename": "B0HCC1N8CY-03.jpg",
+      "storedSha256": "d5506141ffd5a5b70c2c448a62dcb1312c3667cf75ccc1822e61d021d6218b20",
+      "storedBytes": 221616,
+      "width": 1500,
+      "height": 1500,
+      "formFactor": "desktop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [],
+      "computerType": "all-in-one-desktop"
+    },
+    {
+      "id": "B0HCC1N8CY-04",
+      "designCategory": "business",
+      "referenceDevice": "Business All-in-One Desktop",
+      "asin": "B0HCC1N8CY",
+      "sourceGalleryPosition": 4,
+      "targetSlots": [
+        "PT03.png"
+      ],
+      "theme": "信息布局｜四卡网格与下方整机",
+      "palette": "冰紫、湖蓝、暖橙",
+      "reuse": "标题下面放两行等宽信息卡，整机和场景集中在下半部。侧窗柔光与重复的屏幕色块统一上下区域。",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "imageUrl": "https://drive.google.com/file/d/1-BywQxau4G9vdtBH0xxzPtBhnAm_EUra/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HCC1N8CY?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71njIeau6RL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "55163e0856b7145ad3aa9b0070a2cc64fb0b39f824d49e32efa9820b92b2b6ae",
+      "storedFilename": "B0HCC1N8CY-04.jpg",
+      "storedSha256": "55163e0856b7145ad3aa9b0070a2cc64fb0b39f824d49e32efa9820b92b2b6ae",
+      "storedBytes": 251284,
+      "width": 1500,
+      "height": 1500,
+      "formFactor": "desktop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [],
+      "computerType": "all-in-one-desktop"
+    },
+    {
+      "id": "B0HCC1N8CY-05",
+      "designCategory": "business",
+      "referenceDevice": "Business All-in-One Desktop",
+      "asin": "B0HCC1N8CY",
+      "sourceGalleryPosition": 5,
+      "targetSlots": [
+        "PT03.png"
+      ],
+      "theme": "产品特写｜浅蓝底与独立文案区",
+      "palette": "灰蓝、深蓝、白色",
+      "reuse": "在浅蓝上半区用俯斜视角展示整机与键鼠，下半区单独留出白色版面。干净分区强调主体与说明的先后。",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "imageUrl": "https://drive.google.com/file/d/1R_7xet6zPy-Ax8_D-57FVb7L9srJv-Gd/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HCC1N8CY?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51poym7jCSL._AC_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "547f7c9b1574ce65b7979ec6b5437995a502adeb4aae56ee00bdf40ea845dc59",
+      "storedFilename": "B0HCC1N8CY-05.jpg",
+      "storedSha256": "547f7c9b1574ce65b7979ec6b5437995a502adeb4aae56ee00bdf40ea845dc59",
+      "storedBytes": 53635,
+      "width": 900,
+      "height": 900,
+      "formFactor": "desktop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [],
+      "computerType": "all-in-one-desktop"
+    },
+    {
+      "id": "B0HCC1N8CY-06",
+      "designCategory": "business",
+      "referenceDevice": "Business All-in-One Desktop",
+      "asin": "B0HCC1N8CY",
+      "sourceGalleryPosition": 6,
+      "targetSlots": [
+        "PT06.png"
+      ],
+      "theme": "场景特写｜左侧竖卡与右侧整机",
+      "palette": "柔紫、蓝粉、暖橙",
+      "reuse": "左侧竖排半透明圆角卡，右侧用大幅整机和平铺窗口做主视觉。背景渐变和桌面反光贯穿画面。",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "imageUrl": "https://drive.google.com/file/d/1m1rF37V20Ls0LiLt55RNgb4I_ujtKoVT/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HCC1N8CY?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71asTZbvE8L._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "57bf544ff2791947696e624d3bf5775c5ac2491726470252827caee537c74e1f",
+      "storedFilename": "B0HCC1N8CY-06.jpg",
+      "storedSha256": "57bf544ff2791947696e624d3bf5775c5ac2491726470252827caee537c74e1f",
+      "storedBytes": 239709,
+      "width": 1500,
+      "height": 1500,
+      "formFactor": "desktop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [],
+      "computerType": "all-in-one-desktop"
+    },
+    {
+      "id": "B0HCC1N8CY-07",
+      "designCategory": "business",
+      "referenceDevice": "Business All-in-One Desktop",
+      "asin": "B0HCC1N8CY",
+      "sourceGalleryPosition": 7,
+      "targetSlots": [
+        "PT02.png"
+      ],
+      "theme": "办公场景｜窗边柔光与居中整机",
+      "palette": "奶白、淡粉、冷紫",
+      "reuse": "让一体机和屏幕居中，花束与杯子靠边布置。左侧窗光拉出柔和阴影，上部留给标题和短卡片。",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "imageUrl": "https://drive.google.com/file/d/1OYBYSm2c9iwQK-nuVxtfYoVknNlHhW_J/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HCC1N8CY?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71XDeH0etoL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "52d6655e9739de32bac084cd441604f3d8b49d1ad048733f640053f4ad5ad872",
+      "storedFilename": "B0HCC1N8CY-07.jpg",
+      "storedSha256": "52d6655e9739de32bac084cd441604f3d8b49d1ad048733f640053f4ad5ad872",
+      "storedBytes": 224270,
+      "width": 1500,
+      "height": 1500,
+      "formFactor": "desktop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [],
+      "computerType": "all-in-one-desktop"
+    },
+    {
+      "id": "B0HCC1N8CY-08",
+      "designCategory": "business",
+      "referenceDevice": "Business All-in-One Desktop",
+      "asin": "B0HCC1N8CY",
+      "sourceGalleryPosition": 8,
+      "targetSlots": [
+        "PT08.png"
+      ],
+      "theme": "背面布局｜大圆放大窗与底栏",
+      "palette": "淡紫、靛蓝、洋红",
+      "reuse": "左侧完整背面提供定位，右侧沿引线放置圆形局部放大窗。底部用等距图标建立连续阅读顺序。",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "imageUrl": "https://drive.google.com/file/d/1sbJj4hYl-pLWjkv_-hKb_yWht7e1duFF/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HCC1N8CY?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71G8uCP6JGL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "a21072f40b5d4314d16744b0a47650d592ce623041b70dca6d3d696851a0ecfa",
+      "storedFilename": "B0HCC1N8CY-08.jpg",
+      "storedSha256": "a21072f40b5d4314d16744b0a47650d592ce623041b70dca6d3d696851a0ecfa",
+      "storedBytes": 163663,
+      "width": 1500,
+      "height": 1500,
+      "formFactor": "desktop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [],
+      "computerType": "all-in-one-desktop"
+    },
+    {
+      "id": "B0HCC1N8CY-09",
+      "designCategory": "business",
+      "referenceDevice": "Business All-in-One Desktop",
+      "asin": "B0HCC1N8CY",
+      "sourceGalleryPosition": 9,
+      "targetSlots": [
+        "PT07.png"
+      ],
+      "theme": "外观布局｜正面居中与两侧辅视角",
+      "palette": "淡紫、浅灰、橙紫",
+      "reuse": "用正面屏幕建立主焦点，侧面和背面分别靠两边，前后错位呈现机身厚度。暖窗光和浅色桌面统一三视角。",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "imageUrl": "https://drive.google.com/file/d/1WSw9AQLVShzdCX6Cwixt1p23PR9Wx5DU/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HCC1N8CY?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71bGXemS61L._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "1ff2132ab88b30ba7530de0dab958ba05b46ffa995359c626aed3afae7ec5db2",
+      "storedFilename": "B0HCC1N8CY-09.jpg",
+      "storedSha256": "1ff2132ab88b30ba7530de0dab958ba05b46ffa995359c626aed3afae7ec5db2",
+      "storedBytes": 215291,
+      "width": 1500,
+      "height": 1500,
+      "formFactor": "desktop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [],
+      "computerType": "all-in-one-desktop"
     }
   ],
   "formFactors": [
     "desktop",
     "laptop"
+  ],
+  "computerTypes": [
+    "classic-laptop",
+    "2-in-1-laptop",
+    "all-in-one-desktop",
+    "tower-desktop",
+    "mini"
   ]
 }
