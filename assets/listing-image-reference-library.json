@@ -7306,6 +7306,258 @@
       "storedBytes": 100254,
       "width": 1500,
       "height": 1500
+    },
+    {
+      "id": "B0HPJW2786-01",
+      "asin": "B0HPJW2786",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ],
+      "sourceProduct": "Dell 15 DC15250 Touchscreen Laptop",
+      "referenceDevice": "Business Classic Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 1,
+      "targetSlots": [
+        "MAIN-ENHANCED-FRONT-CANDIDATE.png"
+      ],
+      "theme": "增强主图｜正面整机与插画焦点",
+      "palette": "白底、珊瑚粉与碳黑",
+      "reuse": "正面机身稳住底部，屏幕中安排醒目的原创角色与短标签。确保角色和信息保留在目标规范允许的区域。",
+      "imageUrl": "https://drive.google.com/file/d/1tOwkW93X5JZkO_mYBPG_wK2c88V6Yj1U/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HPJW2786?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/71uE4ZwnrRL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "dfc3dd11700f7e9eb2ef2181d63470dcc3b5af9bc06629f30d78602323d244d1",
+      "storedFilename": "B0HPJW2786-01.jpg",
+      "storedSha256": "dfc3dd11700f7e9eb2ef2181d63470dcc3b5af9bc06629f30d78602323d244d1",
+      "storedBytes": 151257,
+      "width": 1500,
+      "height": 1093
+    },
+    {
+      "id": "B0HPJW2786-02",
+      "asin": "B0HPJW2786",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ],
+      "sourceProduct": "Dell 15 DC15250 Touchscreen Laptop",
+      "referenceDevice": "Business Classic Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 2,
+      "targetSlots": [
+        "PT03.png"
+      ],
+      "theme": "配置总览｜模块网格与细节视图",
+      "palette": "冰蓝、藏蓝与白",
+      "reuse": "用不同大小的矩形卡片形成层级，主功能占较大卡面。把屏幕、键盘特写和连接放在各自模块。",
+      "imageUrl": "https://drive.google.com/file/d/1Yx3uTimEpPC3xAaAAg1BpYwpThxfQ7Qv/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HPJW2786?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/71aYZAW6foL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "62e99418218705aa0af7a3b52b05f54e441b11521cd35b0b765a8842c2432e53",
+      "storedFilename": "B0HPJW2786-02.jpg",
+      "storedSha256": "62e99418218705aa0af7a3b52b05f54e441b11521cd35b0b765a8842c2432e53",
+      "storedBytes": 208587,
+      "width": 1200,
+      "height": 1481
+    },
+    {
+      "id": "B0HPJW2786-03",
+      "asin": "B0HPJW2786",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ],
+      "sourceProduct": "Dell 15 DC15250 Touchscreen Laptop",
+      "referenceDevice": "Business Classic Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 3,
+      "targetSlots": [
+        "PT01.png",
+        "PT02.png"
+      ],
+      "theme": "处理器｜立体元件与信息卡",
+      "palette": "冰蓝、钢灰与深蓝",
+      "reuse": "用斜放的元件作为视觉中心，底部安排简洁规格卡，结合目标产品的实际用途解释性能。",
+      "imageUrl": "https://drive.google.com/file/d/1lAL1ZHZbyrr6ztPsj7I9SHrspuVgn3o0/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HPJW2786?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/71IHhj3Yz+L._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "2ba35658aa9788ae433d4842710f37f88b058da51074d5f13136b5089d7fcf23",
+      "storedFilename": "B0HPJW2786-03.jpg",
+      "storedSha256": "2ba35658aa9788ae433d4842710f37f88b058da51074d5f13136b5089d7fcf23",
+      "storedBytes": 208455,
+      "width": 1200,
+      "height": 1482
+    },
+    {
+      "id": "B0HPJW2786-04",
+      "asin": "B0HPJW2786",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ],
+      "sourceProduct": "Dell 15 DC15250 Touchscreen Laptop",
+      "referenceDevice": "Business Classic Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 4,
+      "targetSlots": [
+        "PT04.png"
+      ],
+      "theme": "触屏｜动作画面与底部图标",
+      "palette": "冰蓝、雪白与藏蓝",
+      "reuse": "用动态画面吸引视线，手势提示贴近屏幕边缘。底部等距短图标解释已确认的显示和触控特性。",
+      "imageUrl": "https://drive.google.com/file/d/1QRnSZj3tQ5uvMRizricg-L9c2TZpDyJd/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HPJW2786?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/71nrK-rlETL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "81ad82541fa05e81e630a42ab97ecddce632fd5338daed1cc0bf50fcb6140c37",
+      "storedFilename": "B0HPJW2786-04.jpg",
+      "storedSha256": "81ad82541fa05e81e630a42ab97ecddce632fd5338daed1cc0bf50fcb6140c37",
+      "storedBytes": 170945,
+      "width": 1200,
+      "height": 1500
+    },
+    {
+      "id": "B0HPJW2786-05",
+      "asin": "B0HPJW2786",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ],
+      "sourceProduct": "Dell 15 DC15250 Touchscreen Laptop",
+      "referenceDevice": "Business Classic Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 5,
+      "targetSlots": [
+        "PT02.png",
+        "PT07.png"
+      ],
+      "theme": "多任务｜人物与多层应用窗口",
+      "palette": "浅天蓝、白色与暖肤色",
+      "reuse": "用人物和功能窗口呈现同时处理多项任务，按前后层次控制重叠，保留整机或主信息的阅读空间。",
+      "imageUrl": "https://drive.google.com/file/d/18ZqKHLB9RFKFLr0bOiV48phnw-fxCeER/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HPJW2786?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/71EvVWdyrlL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "e12cecf099b82bd924f27e8d9378079dfbd9c152288f37c8feb1346b6893f134",
+      "storedFilename": "B0HPJW2786-05.jpg",
+      "storedSha256": "e12cecf099b82bd924f27e8d9378079dfbd9c152288f37c8feb1346b6893f134",
+      "storedBytes": 245666,
+      "width": 1200,
+      "height": 1500
+    },
+    {
+      "id": "B0HPJW2786-06",
+      "asin": "B0HPJW2786",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ],
+      "sourceProduct": "Dell 15 DC15250 Touchscreen Laptop",
+      "referenceDevice": "Business Classic Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 6,
+      "targetSlots": [
+        "PT06.png",
+        "PT07.png"
+      ],
+      "theme": "视频会议｜斜侧整机与功能短栏",
+      "palette": "浅天蓝、藏蓝与石墨黑",
+      "reuse": "将斜侧整机放在右侧，会议画面提供使用情境。左栏用短词入口，镜头位置用细线引导。",
+      "imageUrl": "https://drive.google.com/file/d/1rtybLu8PvJq1B-uhxjym4ngC1S4pAU3q/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HPJW2786?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/71g9Ljyg0rL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "cc78b4a1c9c90b881c350a26bf8701423774c09d3f93f7fc4e70b24fc3ff291f",
+      "storedFilename": "B0HPJW2786-06.jpg",
+      "storedSha256": "cc78b4a1c9c90b881c350a26bf8701423774c09d3f93f7fc4e70b24fc3ff291f",
+      "storedBytes": 179504,
+      "width": 1200,
+      "height": 1490
+    },
+    {
+      "id": "B0HPJW2786-07",
+      "asin": "B0HPJW2786",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ],
+      "sourceProduct": "Dell 15 DC15250 Touchscreen Laptop",
+      "referenceDevice": "Business Classic Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 7,
+      "targetSlots": [
+        "PT08.png"
+      ],
+      "theme": "接口｜上下侧视与编号引线",
+      "palette": "浅蓝、碳黑与白",
+      "reuse": "上下对齐机身的两侧，以编号和引线定位实际开口。体积或便携性细节放在独立底栏。",
+      "imageUrl": "https://drive.google.com/file/d/14mFJbCPIKFJFT6HhvEeR-anPOVp6XAiW/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HPJW2786?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/71OPaKp1ssL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "9667f20bc628325cd1c3c96b2ceb3e1dbae887c41cb20faa7c7b8edf103b33ae",
+      "storedFilename": "B0HPJW2786-07.jpg",
+      "storedSha256": "9667f20bc628325cd1c3c96b2ceb3e1dbae887c41cb20faa7c7b8edf103b33ae",
+      "storedBytes": 128791,
+      "width": 1200,
+      "height": 1500
+    },
+    {
+      "id": "B0HPJW2786-08",
+      "asin": "B0HPJW2786",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ],
+      "sourceProduct": "Dell 15 DC15250 Touchscreen Laptop",
+      "referenceDevice": "Business Classic Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 8,
+      "targetSlots": [
+        "PT06.png",
+        "PT07.png"
+      ],
+      "theme": "办公场景｜上下拼接与充电示意",
+      "palette": "雾蓝、白与淡绿",
+      "reuse": "上部并排两个工作情境，下部用独立区块展示便携或充电。每个区块突出一个已核实的用途。",
+      "imageUrl": "https://drive.google.com/file/d/17rT5IHHjV8QhNjpyuwGvzr-c48eFTCHP/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HPJW2786?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/71Oxhu9S+UL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "9679003c73fd0f7a360e4ced0757c293051bccac0df7feb3eba98e83bb06a7bf",
+      "storedFilename": "B0HPJW2786-08.jpg",
+      "storedSha256": "9679003c73fd0f7a360e4ced0757c293051bccac0df7feb3eba98e83bb06a7bf",
+      "storedBytes": 198243,
+      "width": 1200,
+      "height": 1500
     }
   ],
   "formFactors": [
