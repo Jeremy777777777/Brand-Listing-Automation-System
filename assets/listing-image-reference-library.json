@@ -7056,6 +7056,256 @@
       "width": 1500,
       "height": 1500,
       "computerType": "2-in-1-laptop"
+    },
+    {
+      "id": "B0HN57PS82-01",
+      "asin": "B0HN57PS82",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "2-in-1-laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo Yoga 7 2-in-1 16",
+      "referenceDevice": "Business 2-in-1 Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 1,
+      "targetSlots": [
+        "MAIN-ENHANCED-THREE-QUARTER-CANDIDATE.png"
+      ],
+      "theme": "增强主图｜白底帐篷形态",
+      "palette": "白底、浅银与蓝紫",
+      "reuse": "以斜角帐篷姿态展示侧面和转轴，亮色屏幕作视觉焦点。功能标注放在屏幕内，保留机身外部留白。",
+      "imageUrl": "https://drive.google.com/file/d/1nC7SVq3orHOQjxIxI4PX0MUJ78J3KXoh/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HN57PS82?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/71YPiy2CpFL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "8be1f07d2c559c234b8ef1d2b71837362335ffb3cbe5a053bb07ac18f89d9e35",
+      "storedFilename": "B0HN57PS82-01.jpg",
+      "storedSha256": "8be1f07d2c559c234b8ef1d2b71837362335ffb3cbe5a053bb07ac18f89d9e35",
+      "storedBytes": 171198,
+      "width": 1500,
+      "height": 839
+    },
+    {
+      "id": "B0HN57PS82-02",
+      "asin": "B0HN57PS82",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "2-in-1-laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo Yoga 7 2-in-1 16",
+      "referenceDevice": "Business 2-in-1 Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 2,
+      "targetSlots": [
+        "PT03.png"
+      ],
+      "theme": "配置总览｜圆角图标矩阵",
+      "palette": "深青蓝、白与少量品牌色",
+      "reuse": "用大小有别的圆角卡片排出阅读顺序，统一图标和文字对齐。功能与连接信息各占独立区域。",
+      "imageUrl": "https://drive.google.com/file/d/1yVz_f0wKX0Se1bSRb5F-MynIsdNPywEQ/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HN57PS82?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/71og73zOPVL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "f3dd1fa2b0b6384f13b316c34ea5795cac7dce0af3ff31876cf7d4bed51c52e4",
+      "storedFilename": "B0HN57PS82-02.jpg",
+      "storedSha256": "f3dd1fa2b0b6384f13b316c34ea5795cac7dce0af3ff31876cf7d4bed51c52e4",
+      "storedBytes": 204879,
+      "width": 1484,
+      "height": 1500
+    },
+    {
+      "id": "B0HN57PS82-03",
+      "asin": "B0HN57PS82",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "2-in-1-laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo Yoga 7 2-in-1 16",
+      "referenceDevice": "Business 2-in-1 Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 3,
+      "targetSlots": [
+        "PT01.png",
+        "PT02.png"
+      ],
+      "theme": "处理器｜暗底与暖光主焦点",
+      "palette": "深蓝、碳黑和琥珀色",
+      "reuse": "把元件与暖色边光放在中心，顶部用图标整理卖点，底部以等宽短栏说明与日常任务的关系。",
+      "imageUrl": "https://drive.google.com/file/d/1XIThDo4v3Ke4rNtJuEgDKC64DM6z96bG/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HN57PS82?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/81vZEJ0GpJL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "ce48ec0d17b371435b8927233c5d1bea8f53fda9b11cbfa20b209283cfa7475b",
+      "storedFilename": "B0HN57PS82-03.jpg",
+      "storedSha256": "ce48ec0d17b371435b8927233c5d1bea8f53fda9b11cbfa20b209283cfa7475b",
+      "storedBytes": 196787,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HN57PS82-04",
+      "asin": "B0HN57PS82",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "2-in-1-laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo Yoga 7 2-in-1 16",
+      "referenceDevice": "Business 2-in-1 Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 4,
+      "targetSlots": [
+        "PT04.png"
+      ],
+      "theme": "屏幕｜居中前视与浅色留白",
+      "palette": "雾蓝、白和银灰",
+      "reuse": "用前视整机和金属流纹构成画面，顶部排列等宽功能图标。保持外框、屏幕和背景的层次清楚。",
+      "imageUrl": "https://drive.google.com/file/d/1AAfWcpJ-cxuIsE9W_uUqHHkBOjm_QLqj/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HN57PS82?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/71G4pZfDusL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "f0774598d772550681f3821c7df16a346363de45e11daa28ce5416e19ae78c38",
+      "storedFilename": "B0HN57PS82-04.jpg",
+      "storedSha256": "f0774598d772550681f3821c7df16a346363de45e11daa28ce5416e19ae78c38",
+      "storedBytes": 160340,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HN57PS82-05",
+      "asin": "B0HN57PS82",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "2-in-1-laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo Yoga 7 2-in-1 16",
+      "referenceDevice": "Business 2-in-1 Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 5,
+      "targetSlots": [
+        "PT01.png",
+        "PT06.png"
+      ],
+      "theme": "翻转形态｜四格姿态示意",
+      "palette": "浅灰、白和蓝紫",
+      "reuse": "用等宽四格展示各姿态，统一屏幕画面便于比较。每格保留短标题和简洁用途，按目标转轴支持核实。",
+      "imageUrl": "https://drive.google.com/file/d/1y3xJupbYQT_jsbLSNzRDFy1CA7YOWQKY/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HN57PS82?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/71wiZmRUiFL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "958eec88c2d92ef7dd3a16b9345a9dec55b3e7a7612c550f710e89249b000786",
+      "storedFilename": "B0HN57PS82-05.jpg",
+      "storedSha256": "958eec88c2d92ef7dd3a16b9345a9dec55b3e7a7612c550f710e89249b000786",
+      "storedBytes": 124902,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HN57PS82-06",
+      "asin": "B0HN57PS82",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "2-in-1-laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo Yoga 7 2-in-1 16",
+      "referenceDevice": "Business 2-in-1 Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 6,
+      "targetSlots": [
+        "PT06.png"
+      ],
+      "theme": "键盘｜俯视整机与图标栏",
+      "palette": "冷灰、浅蓝和紫红点缀",
+      "reuse": "用垂直俯视突出键盘和触控板，顶部保留简短图标栏。局部光影突出结构，键位沿用目标实机。",
+      "imageUrl": "https://drive.google.com/file/d/1xIheFr9sBm7osvLK0GY6w-zw711hF9Ev/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HN57PS82?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/71DDpD+-abL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "083f00e111b68939f6a97a867ce80fb46b77fca14b584485b2a03b3ad88b0c66",
+      "storedFilename": "B0HN57PS82-06.jpg",
+      "storedSha256": "083f00e111b68939f6a97a867ce80fb46b77fca14b584485b2a03b3ad88b0c66",
+      "storedBytes": 154169,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HN57PS82-07",
+      "asin": "B0HN57PS82",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "2-in-1-laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo Yoga 7 2-in-1 16",
+      "referenceDevice": "Business 2-in-1 Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 7,
+      "targetSlots": [
+        "PT07.png"
+      ],
+      "theme": "音频｜轻底整机与环形声场",
+      "palette": "雾蓝、青绿和屏幕暖色",
+      "reuse": "将笔记本居中，利用淡色环形图形暗示声场。原始软件或音效标识按目标机型支持情况选择。",
+      "imageUrl": "https://drive.google.com/file/d/1mMVheck1ZtoL2WNgz54xTrr6DaDW_qQ5/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HN57PS82?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/71dTVJTmw7L._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "35b7b699c9f69f99dc31e2e2e4ad9dfb697c62a7fce3f34918877b0b52f8f250",
+      "storedFilename": "B0HN57PS82-07.jpg",
+      "storedSha256": "35b7b699c9f69f99dc31e2e2e4ad9dfb697c62a7fce3f34918877b0b52f8f250",
+      "storedBytes": 144229,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HN57PS82-08",
+      "asin": "B0HN57PS82",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "2-in-1-laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo Yoga 7 2-in-1 16",
+      "referenceDevice": "Business 2-in-1 Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 8,
+      "targetSlots": [
+        "PT08.png"
+      ],
+      "theme": "接口｜双角度实物与细引线",
+      "palette": "浅蓝、白银和蓝紫",
+      "reuse": "用不同机身角度分别露出接口，细线垂直对齐短标签。让背景柔和简洁，开口位置按实物核实。",
+      "imageUrl": "https://drive.google.com/file/d/1VBF_mdHKBV1ZxZFWGsc64rMSU16V1pvd/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HN57PS82?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/71oPto1XJKL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "667d0e8ad523d36c8f5f81eb3a72ff148871477a9dfdf083070cf665fb5d1980",
+      "storedFilename": "B0HN57PS82-08.jpg",
+      "storedSha256": "667d0e8ad523d36c8f5f81eb3a72ff148871477a9dfdf083070cf665fb5d1980",
+      "storedBytes": 100254,
+      "width": 1500,
+      "height": 1500
     }
   ],
   "formFactors": [
