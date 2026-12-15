@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "library": "LISTING_IMAGE_REFERENCE_LIBRARY",
-  "catalogDate": "2026-12-11",
+  "catalogDate": "2026-12-15",
   "lookupOrder": [
     "designCategory",
     "formFactor",
@@ -7777,6 +7777,290 @@
       "storedBytes": 134569,
       "width": 1500,
       "height": 1500
+    },
+    {
+      "id": "B0HHN5MH9K-01",
+      "asin": "B0HHN5MH9K",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "ASUS",
+      "recommendedBrands": [
+        "ASUS"
+      ],
+      "sourceProduct": "ASUS Zenbook S14 OLED Laptop",
+      "referenceDevice": "Business Classic Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 1,
+      "targetSlots": [
+        "MAIN-ENHANCED-FRONT-CANDIDATE.png"
+      ],
+      "theme": "增强主图｜正面整机与配件",
+      "palette": "纯白、银灰与浅蓝",
+      "reuse": "白底居中呈现打开的整机，屏幕承担视觉重点。配件放在前景一角，按实际随附内容取舍。",
+      "imageUrl": "https://drive.google.com/file/d/1BbEL3pHbIVnFc1psLqu58XDFzNpOsKDz/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HHN5MH9K",
+      "sourceImage": "https://m.media-amazon.com/images/I/71dxhEKRKSL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "df551df4aaf15d6dad62c6be0dfcdebf3d7e1c9efb9d478ba95673001bf85f81",
+      "storedFilename": "B0HHN5MH9K-01.jpg",
+      "storedSha256": "df551df4aaf15d6dad62c6be0dfcdebf3d7e1c9efb9d478ba95673001bf85f81",
+      "storedBytes": 150967,
+      "width": 1500,
+      "height": 1429
+    },
+    {
+      "id": "B0HHN5MH9K-02",
+      "asin": "B0HHN5MH9K",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "ASUS",
+      "recommendedBrands": [
+        "ASUS"
+      ],
+      "sourceProduct": "ASUS Zenbook S14 OLED Laptop",
+      "referenceDevice": "Business Classic Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 2,
+      "targetSlots": [
+        "PT03.png"
+      ],
+      "theme": "配置总览｜横幅与六格图标",
+      "palette": "银灰、白与石墨色",
+      "reuse": "上部以工作台场景交代用途，下部用两行等宽图标卡片归纳卖点，统一文字层级。",
+      "imageUrl": "https://drive.google.com/file/d/1GYcz-iwuGHO9w9E4twjL0YXeSmLcUvWi/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HHN5MH9K",
+      "sourceImage": "https://m.media-amazon.com/images/I/71-s2Ym8TFL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "d8e1235c8fe712a492808081755bc4728104b49b58d9ffbeb2af833281d4515a",
+      "storedFilename": "B0HHN5MH9K-02.jpg",
+      "storedSha256": "d8e1235c8fe712a492808081755bc4728104b49b58d9ffbeb2af833281d4515a",
+      "storedBytes": 124110,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HHN5MH9K-03",
+      "asin": "B0HHN5MH9K",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "ASUS",
+      "recommendedBrands": [
+        "ASUS"
+      ],
+      "sourceProduct": "ASUS Zenbook S14 OLED Laptop",
+      "referenceDevice": "Business Classic Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 3,
+      "targetSlots": [
+        "PT04.png"
+      ],
+      "theme": "影音体验｜暖调桌面情境",
+      "palette": "暖米、浅木与屏幕彩色",
+      "reuse": "以侧面人物和打开的整机组成对角线，顶部集中放标题与标识，保留屏幕的色彩重点。",
+      "imageUrl": "https://drive.google.com/file/d/19XZLpaW0BJhyrttXtoyix0RnglKIUZqm/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HHN5MH9K",
+      "sourceImage": "https://m.media-amazon.com/images/I/71egumDHgSL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "4ca1adaa8331014cdeab264c39f457ed40dfc07e700b91cdb6fef9bb873ab424",
+      "storedFilename": "B0HHN5MH9K-03.jpg",
+      "storedSha256": "4ca1adaa8331014cdeab264c39f457ed40dfc07e700b91cdb6fef9bb873ab424",
+      "storedBytes": 198746,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HHN5MH9K-04",
+      "asin": "B0HHN5MH9K",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "ASUS",
+      "recommendedBrands": [
+        "ASUS"
+      ],
+      "sourceProduct": "ASUS Zenbook S14 OLED Laptop",
+      "referenceDevice": "Business Classic Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 4,
+      "targetSlots": [
+        "PT02.png",
+        "PT07.png"
+      ],
+      "theme": "键盘与触控板｜半幅俯拍",
+      "palette": "浅银、冷灰与白",
+      "reuse": "左侧裁入键盘和触控板特写，右侧在留白中加两条细引线，分别指向对应部件。",
+      "imageUrl": "https://drive.google.com/file/d/1NjzwOE_L-HU7bywe9KhyC3yM2QQvsU57/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HHN5MH9K",
+      "sourceImage": "https://m.media-amazon.com/images/I/71tVbCYu63L._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "eae6083b87f1b1758cada8868069a087c1bafcc4641540c326b4e68fa76c19da",
+      "storedFilename": "B0HHN5MH9K-04.jpg",
+      "storedSha256": "eae6083b87f1b1758cada8868069a087c1bafcc4641540c326b4e68fa76c19da",
+      "storedBytes": 163472,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HHN5MH9K-05",
+      "asin": "B0HHN5MH9K",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "ASUS",
+      "recommendedBrands": [
+        "ASUS"
+      ],
+      "sourceProduct": "ASUS Zenbook S14 OLED Laptop",
+      "referenceDevice": "Business Classic Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 5,
+      "targetSlots": [
+        "PT01.png",
+        "PT02.png"
+      ],
+      "theme": "开合细节｜低角度侧视",
+      "palette": "暖灰、米白与浅银",
+      "reuse": "从侧面突出机身轮廓，用手指开启屏幕交代动作。让标题和机身分处上下留白。",
+      "imageUrl": "https://drive.google.com/file/d/1MasmJWhY9HEv9-PMurIrTl2iQDbUAcD7/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HHN5MH9K",
+      "sourceImage": "https://m.media-amazon.com/images/I/61TWA1OWRdL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "1eb2fb8b753ee35828463bd93f137ad8fe2e7215d26620f1918928d57fd33fb6",
+      "storedFilename": "B0HHN5MH9K-05.jpg",
+      "storedSha256": "1eb2fb8b753ee35828463bd93f137ad8fe2e7215d26620f1918928d57fd33fb6",
+      "storedBytes": 102763,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HHN5MH9K-06",
+      "asin": "B0HHN5MH9K",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "ASUS",
+      "recommendedBrands": [
+        "ASUS"
+      ],
+      "sourceProduct": "ASUS Zenbook S14 OLED Laptop",
+      "referenceDevice": "Business Classic Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 6,
+      "targetSlots": [
+        "PT08.png"
+      ],
+      "theme": "接口｜双侧斜线标注",
+      "palette": "暖灰、白与深灰",
+      "reuse": "将两侧实物轮廓斜放成对，让细引线逐个对应接口，保留清晰的端口轮廓。",
+      "imageUrl": "https://drive.google.com/file/d/16_SkBkWmLvWiNthvor4Cw_rcfWAaWVoS/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HHN5MH9K",
+      "sourceImage": "https://m.media-amazon.com/images/I/613lWdFIgCL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "086fe54d3a2505029c271d0fa3b55bafefd0cc3e7a06016906b7be3baf35cd28",
+      "storedFilename": "B0HHN5MH9K-06.jpg",
+      "storedSha256": "086fe54d3a2505029c271d0fa3b55bafefd0cc3e7a06016906b7be3baf35cd28",
+      "storedBytes": 60677,
+      "width": 1500,
+      "height": 1403
+    },
+    {
+      "id": "B0HHN5MH9K-07",
+      "asin": "B0HHN5MH9K",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "ASUS",
+      "recommendedBrands": [
+        "ASUS"
+      ],
+      "sourceProduct": "ASUS Zenbook S14 OLED Laptop",
+      "referenceDevice": "Business Classic Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 7,
+      "targetSlots": [
+        "PT06.png",
+        "PT07.png"
+      ],
+      "theme": "便携场景｜走廊人物持机",
+      "palette": "奶白、暖棕与琥珀",
+      "reuse": "用自然站姿展示闭合机身与手部比例，拱门和局部暖光引导视线。",
+      "imageUrl": "https://drive.google.com/file/d/1IEHlbNnYThLVRBwWS66mOBX_3pCKYs0n/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HHN5MH9K",
+      "sourceImage": "https://m.media-amazon.com/images/I/61TMmnezAZL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "998bc12025148966605b56ee86bf515c1a5c5c16460fdaf0c8de2710b284a19f",
+      "storedFilename": "B0HHN5MH9K-07.jpg",
+      "storedSha256": "998bc12025148966605b56ee86bf515c1a5c5c16460fdaf0c8de2710b284a19f",
+      "storedBytes": 94042,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HHN5MH9K-08",
+      "asin": "B0HHN5MH9K",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "ASUS",
+      "recommendedBrands": [
+        "ASUS"
+      ],
+      "sourceProduct": "ASUS Zenbook S14 OLED Laptop",
+      "referenceDevice": "Business Classic Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 8,
+      "targetSlots": [
+        "PT06.png",
+        "PT07.png"
+      ],
+      "theme": "日常场景｜座椅与使用姿态",
+      "palette": "沙灰、陶棕与银白",
+      "reuse": "通过正坐操作和留白铺陈办公场景，利用椅背斜线和浅色衣物突出整机。",
+      "imageUrl": "https://drive.google.com/file/d/15EGQebplc2YKlplxHmPJbkHIjGc-qVN2/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HHN5MH9K",
+      "sourceImage": "https://m.media-amazon.com/images/I/71H7kPlJyqL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "bcf1fe89566cdda924c0e687a944cfa69618960e48505a9d9863697fb4d466b8",
+      "storedFilename": "B0HHN5MH9K-08.jpg",
+      "storedSha256": "bcf1fe89566cdda924c0e687a944cfa69618960e48505a9d9863697fb4d466b8",
+      "storedBytes": 149296,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HHN5MH9K-09",
+      "asin": "B0HHN5MH9K",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "ASUS",
+      "recommendedBrands": [
+        "ASUS"
+      ],
+      "sourceProduct": "ASUS Zenbook S14 OLED Laptop",
+      "referenceDevice": "Business Classic Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 9,
+      "targetSlots": [
+        "PT01.png",
+        "PT02.png"
+      ],
+      "theme": "产品角度｜背盖与侧边",
+      "palette": "白与浅银",
+      "reuse": "在纯白背景用半开三分之四角度同时展示背盖、转轴和一侧机身轮廓。",
+      "imageUrl": "https://drive.google.com/file/d/1R0iokzVSDBw24y1duo2ASVRZZJ4YegSW/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0HHN5MH9K",
+      "sourceImage": "https://m.media-amazon.com/images/I/61JC6rMXcZL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "b2f367a299a71c7b3596d45014eb9abd54bea6d1ba427fda9d38ca3855a19021",
+      "storedFilename": "B0HHN5MH9K-09.jpg",
+      "storedSha256": "b2f367a299a71c7b3596d45014eb9abd54bea6d1ba427fda9d38ca3855a19021",
+      "storedBytes": 56381,
+      "width": 1500,
+      "height": 916
     }
   ],
   "formFactors": [
