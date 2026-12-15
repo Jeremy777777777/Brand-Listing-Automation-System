@@ -7558,6 +7558,225 @@
       "storedBytes": 198243,
       "width": 1200,
       "height": 1500
+    },
+    {
+      "id": "B0DXV27KVF-01",
+      "asin": "B0DXV27KVF",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP 17.3-inch Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 1,
+      "targetSlots": [
+        "MAIN-ENHANCED-FRONT-CANDIDATE.png"
+      ],
+      "theme": "增强主图｜白底正面与暖色流纹",
+      "palette": "白、银灰与琥珀橙",
+      "reuse": "用正面整机和暖色流纹明确视觉焦点，屏幕边缘布置小标签。整机和留白保持完整，配件按目标商品核实。",
+      "imageUrl": "https://drive.google.com/file/d/14I7lHXMfnV-TigDqJBDAGv5-k79EfJeg/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0DXV27KVF?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/71paHf07jbL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "237f6d4d1134c439ca551e5fb098108d102d97f41445b2ce736453757dfdc578",
+      "storedFilename": "B0DXV27KVF-01.jpg",
+      "storedSha256": "237f6d4d1134c439ca551e5fb098108d102d97f41445b2ce736453757dfdc578",
+      "storedBytes": 133533,
+      "width": 1444,
+      "height": 1180
+    },
+    {
+      "id": "B0DXV27KVF-02",
+      "asin": "B0DXV27KVF",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP 17.3-inch Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 2,
+      "targetSlots": [
+        "PT06.png"
+      ],
+      "theme": "配件陈列｜盒装组合与斜向摆放",
+      "palette": "珊瑚橙、炭黑与白",
+      "reuse": "用橙色渐变铺底，深色包装和浅色配件形成对比。短列表与实物对应，内容按目标装箱清单核实。",
+      "imageUrl": "https://drive.google.com/file/d/1V88El57sckF4QNOsRTwu39MNmddqf_BA/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0DXV27KVF?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/71ldsZBxA2L._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "dff7379094e0c9c31884ff6b0d2c05cad6251882c99beaa07ca9b257b941367c",
+      "storedFilename": "B0DXV27KVF-02.jpg",
+      "storedSha256": "dff7379094e0c9c31884ff6b0d2c05cad6251882c99beaa07ca9b257b941367c",
+      "storedBytes": 152098,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0DXV27KVF-03",
+      "asin": "B0DXV27KVF",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP 17.3-inch Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 3,
+      "targetSlots": [
+        "PT01.png",
+        "PT02.png"
+      ],
+      "theme": "处理器｜芯片特写与弧线分区",
+      "palette": "白、亮橙与炭黑",
+      "reuse": "右侧以大幅芯片特写集中注意力，左侧用紧凑标签组织性能信息。细橙弧线区分两个视觉区域。",
+      "imageUrl": "https://drive.google.com/file/d/1ApBc_TRkr3ePY_vskO_2RYmY2eVZd1Pd/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0DXV27KVF?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/71VeSQuOauL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "24594b482f61158ea5540173a6bada94344972bca61cdd061047b3b9241ad2b4",
+      "storedFilename": "B0DXV27KVF-03.jpg",
+      "storedSha256": "24594b482f61158ea5540173a6bada94344972bca61cdd061047b3b9241ad2b4",
+      "storedBytes": 172351,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0DXV27KVF-04",
+      "asin": "B0DXV27KVF",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP 17.3-inch Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 4,
+      "targetSlots": [
+        "PT04.png"
+      ],
+      "theme": "屏幕｜正面整机与几何色块",
+      "palette": "白、橙与浅青",
+      "reuse": "使用居中的正面整机和原创几何画面，顶部排列简洁图标。用淡色大字形成背景层并保持屏幕边框清楚。",
+      "imageUrl": "https://drive.google.com/file/d/1QQwfZuICw4VeSMskovI13iCHiwMICW9Y/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0DXV27KVF?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/612oEZHXBIL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "a937e4be42a5f7541aa3e599a3169f6534bdb49faa1351453781549776fb63cd",
+      "storedFilename": "B0DXV27KVF-04.jpg",
+      "storedSha256": "a937e4be42a5f7541aa3e599a3169f6534bdb49faa1351453781549776fb63cd",
+      "storedBytes": 115774,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0DXV27KVF-05",
+      "asin": "B0DXV27KVF",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP 17.3-inch Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 5,
+      "targetSlots": [
+        "PT02.png",
+        "PT03.png"
+      ],
+      "theme": "内存与存储｜斜角整机与元件旁注",
+      "palette": "白、橙与银灰",
+      "reuse": "用斜角整机带动阅读方向，元件示意与说明各自对齐。用橙色几何块把白底信息栏和主体区分开。",
+      "imageUrl": "https://drive.google.com/file/d/1cFiBjptWoMQ9OmSXDma8exL0R5v0o_fx/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0DXV27KVF?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/71Y-HOOV8lL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "f3562c0f5ef4ef68f4e0ea0ec26cd0622edb908a64da6d0ecd15506469dd4de6",
+      "storedFilename": "B0DXV27KVF-05.jpg",
+      "storedSha256": "f3562c0f5ef4ef68f4e0ea0ec26cd0622edb908a64da6d0ecd15506469dd4de6",
+      "storedBytes": 213631,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0DXV27KVF-06",
+      "asin": "B0DXV27KVF",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP 17.3-inch Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 6,
+      "targetSlots": [
+        "PT06.png"
+      ],
+      "theme": "键盘与多媒体｜俯视与局部高亮",
+      "palette": "白、橙与浅蓝",
+      "reuse": "俯视展示键盘和触控板，以半透明色块突出特定按键区域。顶部排列镜头和音频说明，让各功能易于定位。",
+      "imageUrl": "https://drive.google.com/file/d/1b1XGWkabP_lLkxc9bKwXOKBEafLhO3Qt/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0DXV27KVF?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/71OXTz-YfrL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "e1cc6344f88bb7f8fa7ff9f97bc5fda03079638472fd4fd03690f6c4369db771",
+      "storedFilename": "B0DXV27KVF-06.jpg",
+      "storedSha256": "e1cc6344f88bb7f8fa7ff9f97bc5fda03079638472fd4fd03690f6c4369db771",
+      "storedBytes": 197297,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0DXV27KVF-07",
+      "asin": "B0DXV27KVF",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "HP",
+      "recommendedBrands": [
+        "HP"
+      ],
+      "sourceProduct": "HP 17.3-inch Business Laptop",
+      "referenceDevice": "Business Classic Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 7,
+      "targetSlots": [
+        "PT07.png"
+      ],
+      "theme": "便携场景｜人物持机与电池信息",
+      "palette": "白、亮橙与深蓝",
+      "reuse": "人物持机动作放在右侧，左侧保留电池和连接信息。橙色弧线串联两个区域，细节按实际机型核实。",
+      "imageUrl": "https://drive.google.com/file/d/1qiHOja4e5oSTEFw7I0q6612zZaCQhFpd/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/product/B0DXV27KVF?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/I/711vpXdtvCL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "f9f06ea1ecb33070d262d3c7f6b96fdcc5fb7d0092cb7552757879ed9095e63c",
+      "storedFilename": "B0DXV27KVF-07.jpg",
+      "storedSha256": "f9f06ea1ecb33070d262d3c7f6b96fdcc5fb7d0092cb7552757879ed9095e63c",
+      "storedBytes": 134569,
+      "width": 1500,
+      "height": 1500
     }
   ],
   "formFactors": [
