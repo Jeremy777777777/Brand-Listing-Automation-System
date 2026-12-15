@@ -8876,6 +8876,68 @@
       "storedBytes": 63626,
       "width": 900,
       "height": 900
+    },
+    {
+      "id": "B0HLD131R8-01",
+      "asin": "B0HLD131R8",
+      "designCategory": "gaming",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Alienware"
+      ],
+      "sourceProduct": "Dell Alienware 15 AI Gaming Laptop",
+      "referenceDevice": "Gaming Classic Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 1,
+      "targetSlots": [
+        "MAIN-ENHANCED-FRONT-CANDIDATE.png"
+      ],
+      "theme": "增强主图｜白底正面与屏幕角色",
+      "palette": "纯白、石墨黑、紫蓝与红色点缀",
+      "reuse": "让黑色机身正面居中并完整保留键盘；用紫蓝屏幕画面和少量高对比标签聚焦视线。",
+      "imageUrl": "https://drive.google.com/file/d/1-irnMcY2r98CbCDlmJAmsXNHJeWast5G/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HLD131R8",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81gEj-bdmUL._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "eb8e6620f5c3648b2ae725340057587bdc9b818a187930a8931ca8dc4b5f14f0",
+      "storedFilename": "B0HLD131R8-01.avif",
+      "storedSha256": "eb8e6620f5c3648b2ae725340057587bdc9b818a187930a8931ca8dc4b5f14f0",
+      "storedBytes": 186471,
+      "width": 1500,
+      "height": 1242
+    },
+    {
+      "id": "B0HLD131R8-02",
+      "asin": "B0HLD131R8",
+      "designCategory": "gaming",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Alienware"
+      ],
+      "sourceProduct": "Dell Alienware 15 AI Gaming Laptop",
+      "referenceDevice": "Gaming Classic Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 2,
+      "targetSlots": [
+        "PT03.png"
+      ],
+      "theme": "配置总览｜中央整机与发光卡片",
+      "palette": "炭黑、青绿渐变与紫蓝",
+      "reuse": "以整机作中央主卡片，周围排布有层级的规格和接口卡片；用细发光边框和统一图标分隔信息。",
+      "imageUrl": "https://drive.google.com/file/d/1j0jM8ELYuKH4NTMTrIMm-jgtOapl3gxQ/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HLD131R8",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81JFdlpQmeL._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "883298beae55b7a941c4a7e4684575e376f7f3d93c1da39db02ae7e3d75fc339",
+      "storedFilename": "B0HLD131R8-02.avif",
+      "storedSha256": "883298beae55b7a941c4a7e4684575e376f7f3d93c1da39db02ae7e3d75fc339",
+      "storedBytes": 136443,
+      "width": 1500,
+      "height": 1500
     }
   ],
   "formFactors": [
