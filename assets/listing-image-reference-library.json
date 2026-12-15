@@ -8594,6 +8594,288 @@
       "storedBytes": 76805,
       "width": 1350,
       "height": 1484
+    },
+    {
+      "id": "B0HHSBLNKB-01",
+      "asin": "B0HHSBLNKB",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "2-in-1-laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo Yoga 7i 16-inch 2-in-1",
+      "referenceDevice": "Business 2-in-1 Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 1,
+      "targetSlots": [
+        "MAIN-ENHANCED-THREE-QUARTER-CANDIDATE.png"
+      ],
+      "theme": "增强主图｜白底帐篷姿态",
+      "palette": "纯白、银灰与屏内彩色",
+      "reuse": "以斜侧帐篷姿态突出转轴和触屏，配件沿画面一侧摆放，并按实际清单核实。",
+      "imageUrl": "https://drive.google.com/file/d/1MnIRCrdIJLIG1LwKQQLvrUwhDHMLfMgI/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/aw/d/B0HHSBLNKB",
+      "sourceImage": "https://m.media-amazon.com/images/I/61rSwDCn4eL._AC_SL1416_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "334dbf6fe73ea99b52c50a7bcacc10e634a0317e4c9cbd97b05847cc091eacd0",
+      "storedFilename": "B0HHSBLNKB-01.jpg",
+      "storedSha256": "334dbf6fe73ea99b52c50a7bcacc10e634a0317e4c9cbd97b05847cc091eacd0",
+      "storedBytes": 110252,
+      "width": 1406,
+      "height": 942
+    },
+    {
+      "id": "B0HHSBLNKB-02",
+      "asin": "B0HHSBLNKB",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "2-in-1-laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo Yoga 7i 16-inch 2-in-1",
+      "referenceDevice": "Business 2-in-1 Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 2,
+      "targetSlots": [
+        "PT01.png",
+        "PT02.png"
+      ],
+      "theme": "处理器｜芯片特写与整机",
+      "palette": "红橙、紫与电光蓝",
+      "reuse": "用芯片特写和整机建立双焦点，把性能信息整齐放在上方，保留底部来源位置。",
+      "imageUrl": "https://drive.google.com/file/d/1Czu4g7tI10WwVI9x4xva1LVM8o3cgRRx/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/aw/d/B0HHSBLNKB",
+      "sourceImage": "https://m.media-amazon.com/images/I/71z-rMXsotL._AC_SL1254_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "6cb6b365eee59ce416bd0428e3b4a64630823f7cb7a371a6e50f33b1d51f02f7",
+      "storedFilename": "B0HHSBLNKB-02.jpg",
+      "storedSha256": "6cb6b365eee59ce416bd0428e3b4a64630823f7cb7a371a6e50f33b1d51f02f7",
+      "storedBytes": 202644,
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "id": "B0HHSBLNKB-03",
+      "asin": "B0HHSBLNKB",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "2-in-1-laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo Yoga 7i 16-inch 2-in-1",
+      "referenceDevice": "Business 2-in-1 Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 3,
+      "targetSlots": [
+        "PT04.png"
+      ],
+      "theme": "触屏｜正面视图与顶部栏",
+      "palette": "红橙、紫与银灰",
+      "reuse": "居中摆放正面整机，在屏外用等距图标排列显示特性。让屏幕画面延续背景配色。",
+      "imageUrl": "https://drive.google.com/file/d/1l_9I1ioDYuuj8IrpkAaMfqhFqE_mCAW2/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/aw/d/B0HHSBLNKB",
+      "sourceImage": "https://m.media-amazon.com/images/I/619jnPY4OgL._AC_SL1254_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "d854d9b71f01d57d6b199314fc943fe4e7dcc3b07b6941c5b6b3cb1d17a47894",
+      "storedFilename": "B0HHSBLNKB-03.jpg",
+      "storedSha256": "d854d9b71f01d57d6b199314fc943fe4e7dcc3b07b6941c5b6b3cb1d17a47894",
+      "storedBytes": 126604,
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "id": "B0HHSBLNKB-04",
+      "asin": "B0HHSBLNKB",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "2-in-1-laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo Yoga 7i 16-inch 2-in-1",
+      "referenceDevice": "Business 2-in-1 Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 4,
+      "targetSlots": [
+        "PT02.png",
+        "PT07.png"
+      ],
+      "theme": "翻转形态｜四格姿态展示",
+      "palette": "红橙、紫与深灰",
+      "reuse": "用四个统一比例的真实姿态交代转轴用法，各自配短标签和留白。",
+      "imageUrl": "https://drive.google.com/file/d/1AJl3YPeWvjy7vxVP_egDzvJZKTaIdWoZ/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/aw/d/B0HHSBLNKB",
+      "sourceImage": "https://m.media-amazon.com/images/I/71Q02kIKmiL._AC_SL1254_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "b3295f428371f428f8eb767aeb9e9f9f5fb47313c52c24308f9ab8f7b0074bcd",
+      "storedFilename": "B0HHSBLNKB-04.jpg",
+      "storedSha256": "b3295f428371f428f8eb767aeb9e9f9f5fb47313c52c24308f9ab8f7b0074bcd",
+      "storedBytes": 173737,
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "id": "B0HHSBLNKB-05",
+      "asin": "B0HHSBLNKB",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "2-in-1-laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo Yoga 7i 16-inch 2-in-1",
+      "referenceDevice": "Business 2-in-1 Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 5,
+      "targetSlots": [
+        "PT03.png"
+      ],
+      "theme": "内存与存储｜顶部双栏",
+      "palette": "橙红、紫与银灰",
+      "reuse": "内存与存储分别放在上方两栏，下部用斜前整机形成视觉中心。",
+      "imageUrl": "https://drive.google.com/file/d/1zWKQi0_wcik6BcmcznjsyEH7fhWGc-Y-/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/aw/d/B0HHSBLNKB",
+      "sourceImage": "https://m.media-amazon.com/images/I/61qSv-IBAQL._AC_SL1254_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "103b3bd3a3c26e88d1793c18119f81096b99fb3f35dc93c0e4fa15f7f7556732",
+      "storedFilename": "B0HHSBLNKB-05.jpg",
+      "storedSha256": "103b3bd3a3c26e88d1793c18119f81096b99fb3f35dc93c0e4fa15f7f7556732",
+      "storedBytes": 121929,
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "id": "B0HHSBLNKB-06",
+      "asin": "B0HHSBLNKB",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "2-in-1-laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo Yoga 7i 16-inch 2-in-1",
+      "referenceDevice": "Business 2-in-1 Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 6,
+      "targetSlots": [
+        "PT07.png"
+      ],
+      "theme": "软件体验｜两排图标与正面整机",
+      "palette": "红、橙与亮紫",
+      "reuse": "标题下以两排图标配短说明，整机居中放在下方。软件功能按目标机型核实。",
+      "imageUrl": "https://drive.google.com/file/d/1Gt6dP8uljMdRPafeN9LtR7WLb2OS-6Kx/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/aw/d/B0HHSBLNKB",
+      "sourceImage": "https://m.media-amazon.com/images/I/71sF7zuTKxL._AC_SL1254_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "6480ee43cb00faa4607d8cf74dbac92f309c95022105f22d4a171a0ddb48b91d",
+      "storedFilename": "B0HHSBLNKB-06.jpg",
+      "storedSha256": "6480ee43cb00faa4607d8cf74dbac92f309c95022105f22d4a171a0ddb48b91d",
+      "storedBytes": 168707,
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "id": "B0HHSBLNKB-07",
+      "asin": "B0HHSBLNKB",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "2-in-1-laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo Yoga 7i 16-inch 2-in-1",
+      "referenceDevice": "Business 2-in-1 Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 7,
+      "targetSlots": [
+        "PT06.png"
+      ],
+      "theme": "充电与电池｜环形光轨",
+      "palette": "红橙、粉紫与炭黑",
+      "reuse": "用环形光轨衬托帐篷姿态，左侧分组呈现充电与续航，并留出条件说明位置。",
+      "imageUrl": "https://drive.google.com/file/d/1TVyaJj8_6124kO69GLKg03zMLU3LbrBU/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/aw/d/B0HHSBLNKB",
+      "sourceImage": "https://m.media-amazon.com/images/I/71eWUWesm+L._AC_SL1254_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "362b19c910163bc2105ea0d56483923785c0c1922ba2f1c3612a2b376f29c247",
+      "storedFilename": "B0HHSBLNKB-07.jpg",
+      "storedSha256": "362b19c910163bc2105ea0d56483923785c0c1922ba2f1c3612a2b376f29c247",
+      "storedBytes": 163793,
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "id": "B0HHSBLNKB-08",
+      "asin": "B0HHSBLNKB",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "2-in-1-laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo Yoga 7i 16-inch 2-in-1",
+      "referenceDevice": "Business 2-in-1 Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 8,
+      "targetSlots": [
+        "PT08.png"
+      ],
+      "theme": "接口｜错位侧视与垂直引线",
+      "palette": "深红、紫与银灰",
+      "reuse": "将机身两侧错位放置，以细引线连接接口和标签，保持端口轮廓清楚。",
+      "imageUrl": "https://drive.google.com/file/d/1uY_tUZ0vy4driXDLZnoatRepbGpXCm3l/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/aw/d/B0HHSBLNKB",
+      "sourceImage": "https://m.media-amazon.com/images/I/61dabG5DduL._AC_SL1254_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "edc9d1280935fa6ce70ac628c2a7d4cd109133086a519d12ecf39b9458d901cb",
+      "storedFilename": "B0HHSBLNKB-08.jpg",
+      "storedSha256": "edc9d1280935fa6ce70ac628c2a7d4cd109133086a519d12ecf39b9458d901cb",
+      "storedBytes": 90376,
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "id": "B0HHSBLNKB-09",
+      "asin": "B0HHSBLNKB",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "2-in-1-laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo Yoga 7i 16-inch 2-in-1",
+      "referenceDevice": "Business 2-in-1 Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 9,
+      "targetSlots": [
+        "PT01.png",
+        "PT02.png"
+      ],
+      "theme": "整机角度｜斜俯视白底",
+      "palette": "白、银灰与蓝绿",
+      "reuse": "用斜俯视展示机身、键盘和屏幕的比例，白底突出轮廓。",
+      "imageUrl": "https://drive.google.com/file/d/1SxZg-e2G6w95jp-f9EoHt7JcZy3Ib2_x/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/gp/aw/d/B0HHSBLNKB",
+      "sourceImage": "https://m.media-amazon.com/images/I/51EWW7CBmPL._AC_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "ce75e43aef19488fafa1c1110a3cb069d6adf7223a0516986f6353161da11fce",
+      "storedFilename": "B0HHSBLNKB-09.jpg",
+      "storedSha256": "ce75e43aef19488fafa1c1110a3cb069d6adf7223a0516986f6353161da11fce",
+      "storedBytes": 63626,
+      "width": 900,
+      "height": 900
     }
   ],
   "formFactors": [
