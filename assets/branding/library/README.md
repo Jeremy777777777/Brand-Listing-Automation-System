@@ -31,6 +31,16 @@ Original brand assets keep their original colors and proportions. Pair an offici
 | Intel Arc Graphics | [Open asset](intel-arc-graphics.png) | gpuBrand = Intel, gpuFamily = Arc |
 | NVIDIA GeForce RTX | [Open asset](nvidia-geforce-rtx.png) | gpuBrand = NVIDIA, gpuFamily = GeForce RTX |
 
+## Manufacturer feature badges
+
+Use only on models or configurations with the corresponding verified feature. The Copilot+ PC logo identifies the device platform.
+
+| Badge | File | Verified feature |
+| --- | --- | --- |
+| ASUS Lumina OLED badge | [Open asset](asus-lumina-oled.png) | `asus-lumina-oled` |
+| Pantone Validated display badge | [Open asset](pantone-validated.png) | `pantone-validated` |
+| Copilot+ PC device platform logo | [Open asset](copilot-plus-pc.png) | `copilot-plus-pc` |
+
 ## Original feature icons
 
 Use a short buyer-facing label when the icon needs context. Confirm any accompanying number, capacity, edition or port capability independently.

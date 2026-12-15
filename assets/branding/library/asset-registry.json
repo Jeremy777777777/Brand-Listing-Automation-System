@@ -1074,6 +1074,66 @@
       "status": "AVAILABLE_ORIGINAL",
       "byteLength": 423,
       "sha256": "1581cf4b330f815258842057724ffff7f24c31282a7416586aaf8924f03a0a53"
+    },
+    {
+      "id": "asus-lumina-oled",
+      "file": "asus-lumina-oled.png",
+      "brand": "ASUS",
+      "identity": "ASUS Lumina OLED badge",
+      "kind": "FEATURE_ICON",
+      "category": "Display and form",
+      "match": {
+        "feature": "asus-lumina-oled"
+      },
+      "sourcePage": "https://www.asus.com/us/laptops/for-home/zenbook/asus-zenbook-s-14-ux5406/",
+      "url": "https://dlcdnwebimgs.asus.com/files/media/202509/386c0216-2d72-4b65-ab20-d75532687a7d/v1/common/base/images/icon/2x/icon_asusoled_lumina.png",
+      "path": "assets/branding/library/asus-lumina-oled.png",
+      "retrievedOn": "2026-12-15",
+      "contentType": "image/png",
+      "authorization": "USER_CONFIRMED_BRAND_ASSETS_2026_10_29",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 51801,
+      "sha256": "ac87e51cf4c384c4ecd1840512536305e9761b2228196d2e51c3c3d381460371"
+    },
+    {
+      "id": "pantone-validated",
+      "file": "pantone-validated.png",
+      "brand": "Pantone",
+      "identity": "Pantone Validated display badge",
+      "kind": "FEATURE_ICON",
+      "category": "Display and form",
+      "match": {
+        "feature": "pantone-validated"
+      },
+      "sourcePage": "https://www.asus.com/us/laptops/for-home/zenbook/asus-zenbook-s-14-ux5406/",
+      "url": "https://dlcdnwebimgs.asus.com/files/media/202509/386c0216-2d72-4b65-ab20-d75532687a7d/v1/common/base/images/icon/2x/icon_validateddisplay_2025.png",
+      "path": "assets/branding/library/pantone-validated.png",
+      "retrievedOn": "2026-12-15",
+      "contentType": "image/png",
+      "authorization": "USER_CONFIRMED_BRAND_ASSETS_2026_10_29",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 2577,
+      "sha256": "27f74ccd7a811fa0b6bbfefa2d8623d890be09f1c84187451f25ae64896a6244"
+    },
+    {
+      "id": "copilot-plus-pc",
+      "file": "copilot-plus-pc.png",
+      "brand": "Microsoft",
+      "identity": "Copilot+ PC device platform logo",
+      "kind": "FEATURE_ICON",
+      "category": "Platform capabilities",
+      "match": {
+        "feature": "copilot-plus-pc"
+      },
+      "sourcePage": "https://www.asus.com/us/laptops/for-home/zenbook/asus-zenbook-s-14-ux5406/",
+      "url": "https://dlcdnwebimgs.asus.com/files/media/202509/386c0216-2d72-4b65-ab20-d75532687a7d/v1/features/images/icon/common/kv_badge_copilotpc.png",
+      "path": "assets/branding/library/copilot-plus-pc.png",
+      "retrievedOn": "2026-12-15",
+      "contentType": "image/png",
+      "authorization": "USER_CONFIRMED_BRAND_ASSETS_2026_10_29",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 39040,
+      "sha256": "7adf5b5a877184d64ed6d87e3e25318d31fe838e50834f5ff393706804cc0214"
     }
   ]
 }
