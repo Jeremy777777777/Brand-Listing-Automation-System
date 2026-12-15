@@ -8938,6 +8938,255 @@
       "storedBytes": 136443,
       "width": 1500,
       "height": 1500
+    },
+    {
+      "id": "B0HCZPWFRK-01",
+      "asin": "B0HCZPWFRK",
+      "designCategory": "business",
+      "formFactor": "desktop",
+      "computerType": "all-in-one-desktop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ],
+      "sourceProduct": "Dell 27 All-in-One Desktop Computer",
+      "referenceDevice": "Business All-in-One Desktop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 1,
+      "targetSlots": [
+        "MAIN-ENHANCED-FRONT-CANDIDATE.png"
+      ],
+      "theme": "增强主图｜白底正面与键鼠",
+      "palette": "白、银灰与低饱和粉紫",
+      "reuse": "用正面视角交代整机和键鼠关系，让屏幕成为视觉焦点，四周保留白底。",
+      "imageUrl": "https://drive.google.com/file/d/1uNgMucuz7fQhP8bgO1MzWrdXSztr2Rp6/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HCZPWFRK",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71WJo+0OPqL._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "2cf17fc4f365b9f12757f9a3ff2779a0bf889ce0895d08948395bfda41896bd7",
+      "storedFilename": "B0HCZPWFRK-01.avif",
+      "storedSha256": "2cf17fc4f365b9f12757f9a3ff2779a0bf889ce0895d08948395bfda41896bd7",
+      "storedBytes": 107489,
+      "width": 1500,
+      "height": 1184
+    },
+    {
+      "id": "B0HCZPWFRK-02",
+      "asin": "B0HCZPWFRK",
+      "designCategory": "business",
+      "formFactor": "desktop",
+      "computerType": "all-in-one-desktop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ],
+      "sourceProduct": "Dell 27 All-in-One Desktop Computer",
+      "referenceDevice": "Business All-in-One Desktop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 2,
+      "targetSlots": [
+        "PT03.png"
+      ],
+      "theme": "配置概览｜窗边办公与纵向卡片",
+      "palette": "暖白、木色与低饱和蓝",
+      "reuse": "用侧后方的办公视角拉出空间感，把图标卡片竖排在窗侧留白，保持桌面视觉清爽。",
+      "imageUrl": "https://drive.google.com/file/d/15eP4gMwl5bAz8MIXlw2YD-VAiHSpnf8p/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HCZPWFRK",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81dlabsWCVL._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "8eda86b51b77911348fb19cf76d4389dee3de38cb85b4f1249293cdc1e7d936f",
+      "storedFilename": "B0HCZPWFRK-02.avif",
+      "storedSha256": "8eda86b51b77911348fb19cf76d4389dee3de38cb85b4f1249293cdc1e7d936f",
+      "storedBytes": 182260,
+      "width": 1125,
+      "height": 1500
+    },
+    {
+      "id": "B0HCZPWFRK-03",
+      "asin": "B0HCZPWFRK",
+      "designCategory": "business",
+      "formFactor": "desktop",
+      "computerType": "all-in-one-desktop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ],
+      "sourceProduct": "Dell 27 All-in-One Desktop Computer",
+      "referenceDevice": "Business All-in-One Desktop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 3,
+      "targetSlots": [
+        "PT04.png"
+      ],
+      "theme": "触控屏｜人物交互与彩色焦点",
+      "palette": "深棕、白字与高饱和紫蓝",
+      "reuse": "用手指与屏幕的接触点说明交互，把视觉焦点留给显示内容，短标题和小图标放在上方。",
+      "imageUrl": "https://drive.google.com/file/d/1JSVIvdOrpJNH8SeOHisdUBmBB3-vZB2O/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HCZPWFRK",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/813DfrlomrL._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "48f1d60c8b645eb8b27d5480465b6c6d45f1fa9793a91df99b7ce63e7764f9b8",
+      "storedFilename": "B0HCZPWFRK-03.avif",
+      "storedSha256": "48f1d60c8b645eb8b27d5480465b6c6d45f1fa9793a91df99b7ce63e7764f9b8",
+      "storedBytes": 229785,
+      "width": 1125,
+      "height": 1500
+    },
+    {
+      "id": "B0HCZPWFRK-04",
+      "asin": "B0HCZPWFRK",
+      "designCategory": "business",
+      "formFactor": "desktop",
+      "computerType": "all-in-one-desktop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ],
+      "sourceProduct": "Dell 27 All-in-One Desktop Computer",
+      "referenceDevice": "Business All-in-One Desktop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 4,
+      "targetSlots": [
+        "PT05.png"
+      ],
+      "theme": "视频会议｜实际工位与横排图标",
+      "palette": "冷灰、木色与深蓝",
+      "reuse": "用斜侧办公场景展示视频会议，让屏幕和键鼠同时入画，顶部用横排图标分层。",
+      "imageUrl": "https://drive.google.com/file/d/1uZuqxwduN54ImpRuPXWqt6Ht-_3Ls-WN/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HCZPWFRK",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71KLsyhOLPL._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "14ebd298423299b3b707969f107a7e78e0b8568062e6183e79239a06ea13c8e2",
+      "storedFilename": "B0HCZPWFRK-04.avif",
+      "storedSha256": "14ebd298423299b3b707969f107a7e78e0b8568062e6183e79239a06ea13c8e2",
+      "storedBytes": 149910,
+      "width": 1125,
+      "height": 1500
+    },
+    {
+      "id": "B0HCZPWFRK-05",
+      "asin": "B0HCZPWFRK",
+      "designCategory": "business",
+      "formFactor": "desktop",
+      "computerType": "all-in-one-desktop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ],
+      "sourceProduct": "Dell 27 All-in-One Desktop Computer",
+      "referenceDevice": "Business All-in-One Desktop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 5,
+      "targetSlots": [
+        "PT08.png"
+      ],
+      "theme": "接口｜背面正视与编号图例",
+      "palette": "白、银灰与黑色",
+      "reuse": "用正后视图集中标出接口，使用一致的编号与下方分组图例，避免引线挤占机身。",
+      "imageUrl": "https://drive.google.com/file/d/1cO0w9Md9FFUO9ACuzZW03DhhtE6oUE14/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HCZPWFRK",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/618obhm4wVL._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "55c788aa7b9bafc57d2d51b515251becdb08113352559d68fb8bf3f1d1308f24",
+      "storedFilename": "B0HCZPWFRK-05.avif",
+      "storedSha256": "55c788aa7b9bafc57d2d51b515251becdb08113352559d68fb8bf3f1d1308f24",
+      "storedBytes": 69292,
+      "width": 1093,
+      "height": 1500
+    },
+    {
+      "id": "B0HCZPWFRK-06",
+      "asin": "B0HCZPWFRK",
+      "designCategory": "business",
+      "formFactor": "desktop",
+      "computerType": "all-in-one-desktop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ],
+      "sourceProduct": "Dell 27 All-in-One Desktop Computer",
+      "referenceDevice": "Business All-in-One Desktop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 6,
+      "targetSlots": [
+        "PT02.png"
+      ],
+      "theme": "空间布局｜桌面侧视与尺寸标线",
+      "palette": "暖米色、银白与深蓝",
+      "reuse": "在办公桌场景里保留支架与桌面关系，沿机身边缘排布细标线，方便理解占地。",
+      "imageUrl": "https://drive.google.com/file/d/1VKG3OuVwj2_Pqwzuw9yZqEyTc3at-e5s/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HCZPWFRK",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71NG5aktWwL._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "98199c3a82876dd997270ea37bb4230a2b3ea1de3e9792a794cad104d27e839e",
+      "storedFilename": "B0HCZPWFRK-06.avif",
+      "storedSha256": "98199c3a82876dd997270ea37bb4230a2b3ea1de3e9792a794cad104d27e839e",
+      "storedBytes": 169575,
+      "width": 1125,
+      "height": 1500
+    },
+    {
+      "id": "B0HCZPWFRK-07",
+      "asin": "B0HCZPWFRK",
+      "designCategory": "business",
+      "formFactor": "desktop",
+      "computerType": "all-in-one-desktop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ],
+      "sourceProduct": "Dell 27 All-in-One Desktop Computer",
+      "referenceDevice": "Business All-in-One Desktop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 7,
+      "targetSlots": [
+        "PT04.png"
+      ],
+      "theme": "显示舒适度｜夜间办公与图标分层",
+      "palette": "暖琥珀、深棕与白字",
+      "reuse": "让台灯与屏幕形成明暗对比，把短标题和图标置于上方暗部，突出长时间工作的场景。",
+      "imageUrl": "https://drive.google.com/file/d/1z07k17TOXH1v2wVQEFx_qGWx84QIrs_F/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HCZPWFRK",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/719BexFyxbL._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "133ba1a5e3878587ee46e949056b47c8ecf2a5fbd8f7a76aea157a4aae9d7f38",
+      "storedFilename": "B0HCZPWFRK-07.avif",
+      "storedSha256": "133ba1a5e3878587ee46e949056b47c8ecf2a5fbd8f7a76aea157a4aae9d7f38",
+      "storedBytes": 163269,
+      "width": 1125,
+      "height": 1500
+    },
+    {
+      "id": "B0HCZPWFRK-08",
+      "asin": "B0HCZPWFRK",
+      "designCategory": "business",
+      "formFactor": "desktop",
+      "computerType": "all-in-one-desktop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ],
+      "sourceProduct": "Dell 27 All-in-One Desktop Computer",
+      "referenceDevice": "Business All-in-One Desktop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 8,
+      "targetSlots": [
+        "PT06.png",
+        "PT07.png"
+      ],
+      "theme": "隐私功能｜顶部边框与拨片特写",
+      "palette": "冷蓝、黑色与暖中性色",
+      "reuse": "用手指动作突出摄像头拨片，将标题和功能图标分别放在动作上方与屏幕侧方。",
+      "imageUrl": "https://drive.google.com/file/d/1iDp9TVX4QflUq3K2NTpGea9nLa2qNhb7/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HCZPWFRK",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71F34dYJWkL._AC_SL1500_.jpg",
+      "sourceFormat": "AVIF",
+      "sourceSha256": "481c8e9f10dd77548b0c1ecdbbc6d8b23418dd12e407324558970bad3f89a563",
+      "storedFilename": "B0HCZPWFRK-08.avif",
+      "storedSha256": "481c8e9f10dd77548b0c1ecdbbc6d8b23418dd12e407324558970bad3f89a563",
+      "storedBytes": 118856,
+      "width": 1125,
+      "height": 1500
     }
   ],
   "formFactors": [
