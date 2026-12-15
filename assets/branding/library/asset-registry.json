@@ -417,6 +417,30 @@
       "sha256": "3133fd1960496c6532640c15df64cde392f3524a38e830c7f37003486960255f"
     },
     {
+      "id": "intel-core-ultra-9-series-3",
+      "file": "intel-core-ultra-9-series-3.png",
+      "brand": "Intel",
+      "identity": "Intel Core Ultra 9 Series 3",
+      "kind": "CPU_FAMILY_BADGE",
+      "sourcePage": "https://www.intel.com/content/www/us/en/products/sku/245529/intel-core-ultra-9-processor-386h-18m-cache-up-to-4-90-ghz/specifications.html",
+      "url": "https://intelcorp.scene7.com/is/image/intelcorp/core-ultra-9-badge-rgb%3A1080-1080?ts=1784114267307&fmt=png8-alpha&dpr=off",
+      "match": {
+        "cpuBrand": "Intel",
+        "cpuFamily": "Core Ultra",
+        "cpuTier": "9",
+        "cpuSeries": [
+          "3"
+        ]
+      },
+      "path": "assets/branding/library/intel-core-ultra-9-series-3.png",
+      "retrievedOn": "2026-12-15",
+      "contentType": "image/png",
+      "authorization": "USER_CONFIRMED_BRAND_ASSETS_2026_10_29",
+      "status": "AVAILABLE_ORIGINAL",
+      "byteLength": 283791,
+      "sha256": "31a31c8b711c55cf7ae129602e96869acaf127e8f79ff6850fe45d8724532f98"
+    },
+    {
       "id": "intel-arc-graphics",
       "file": "intel-arc-graphics.png",
       "brand": "Intel",

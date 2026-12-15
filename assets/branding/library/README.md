@@ -27,6 +27,7 @@ Original brand assets keep their original colors and proportions. Pair an offici
 | AMD Ryzen AI 9 and Radeon Graphics | [Open asset](amd-ryzen-ai-9-radeon-hp.png) | cpuBrand = AMD, cpuModel = Ryzen AI 9 465, gpuBrand = AMD, gpuModel = Radeon 880M |
 | Intel Core Ultra 5 Series 3 | [Open asset](intel-core-ultra-5-series-3.png) | cpuBrand = Intel, cpuFamily = Core Ultra, cpuTier = 5, cpuSeries = 3 |
 | Intel Core Ultra 9, applicable to series 1 and 2 | [Open asset](intel-core-ultra-9-series-1-2.png) | cpuBrand = Intel, cpuFamily = Core Ultra, cpuTier = 9, cpuSeries = ['1', '2'] |
+| Intel Core Ultra 9 Series 3 | [Open asset](intel-core-ultra-9-series-3.png) | cpuBrand = Intel, cpuFamily = Core Ultra, cpuTier = 9, cpuSeries = 3 |
 | Intel Arc Graphics | [Open asset](intel-arc-graphics.png) | gpuBrand = Intel, gpuFamily = Arc |
 | NVIDIA GeForce RTX | [Open asset](nvidia-geforce-rtx.png) | gpuBrand = NVIDIA, gpuFamily = GeForce RTX |
 
