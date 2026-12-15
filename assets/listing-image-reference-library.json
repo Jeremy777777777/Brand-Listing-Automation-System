@@ -9187,6 +9187,352 @@
       "storedBytes": 118856,
       "width": 1125,
       "height": 1500
+    },
+    {
+      "id": "B0HQZNW728-01",
+      "asin": "B0HQZNW728",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "ASUS",
+      "recommendedBrands": [
+        "ASUS"
+      ],
+      "sourceProduct": "ASUS Zenbook 14 (Foggy Silver)",
+      "referenceDevice": "Business Classic Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 1,
+      "targetSlots": [
+        "MAIN-ENHANCED-FRONT-CANDIDATE.png"
+      ],
+      "theme": "增强主图｜正面机身与屏幕信息分区",
+      "palette": "白底、银灰、暗红与黑色",
+      "reuse": "让正面屏幕与键盘成为主视觉，把品牌标题和简短功能标识放进屏幕，保持外侧白底。",
+      "imageUrl": "https://drive.google.com/file/d/1hrjcIDTRVSe9eciXfVHoHi1ZRjQkfKXI/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HQZNW728",
+      "sourceImage": "https://m.media-amazon.com/images/I/81zHMOJcPGL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "bdba4b1346548d8163a6675af5790a80d74eff05043bde06229b611c35456296",
+      "storedFilename": "B0HQZNW728-01.jpg",
+      "storedSha256": "bdba4b1346548d8163a6675af5790a80d74eff05043bde06229b611c35456296",
+      "storedBytes": 146558,
+      "width": 1500,
+      "height": 1241
+    },
+    {
+      "id": "B0HQZNW728-02",
+      "asin": "B0HQZNW728",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "ASUS",
+      "recommendedBrands": [
+        "ASUS"
+      ],
+      "sourceProduct": "ASUS Zenbook 14 (Foggy Silver)",
+      "referenceDevice": "Business Classic Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 2,
+      "targetSlots": [
+        "PT07.png",
+        "PT08.png"
+      ],
+      "theme": "部件示意｜俯拍分区与编号图例",
+      "palette": "深蓝、炭灰与青蓝标识",
+      "reuse": "把主件、细节放大和小部件分区摆放，用编号对应图例，让引线从轮廓到标签保持简短。",
+      "imageUrl": "https://drive.google.com/file/d/1Wew3KJmFFAXYmrwy0EDNYCSViN8Aa5Ec/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HQZNW728",
+      "sourceImage": "https://m.media-amazon.com/images/I/811T6tV9t1L._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "357f712a782bcc3c8e4f923c555535009dcf6fcff192a6b2187ed3cb0f97c0f2",
+      "storedFilename": "B0HQZNW728-02.jpg",
+      "storedSha256": "357f712a782bcc3c8e4f923c555535009dcf6fcff192a6b2187ed3cb0f97c0f2",
+      "storedBytes": 193703,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HQZNW728-03",
+      "asin": "B0HQZNW728",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "ASUS",
+      "recommendedBrands": [
+        "ASUS"
+      ],
+      "sourceProduct": "ASUS Zenbook 14 (Foggy Silver)",
+      "referenceDevice": "Business Classic Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 3,
+      "targetSlots": [
+        "PT03.png"
+      ],
+      "theme": "配置总览｜机身主视觉与模块网格",
+      "palette": "黑紫、银灰与电光蓝",
+      "reuse": "上半区放机身角度和核心视觉，下半区用同尺寸网格分组，每格保留一个主要信息点。",
+      "imageUrl": "https://drive.google.com/file/d/1qAuW9w9uzDFN6nlUMEm2VT0v_ck05H1Q/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HQZNW728",
+      "sourceImage": "https://m.media-amazon.com/images/I/91NkzG1M9jL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "4e83e0a17f260c252c1fd187984b64dfec6c473d9a2dd4e7efa7d45a18146684",
+      "storedFilename": "B0HQZNW728-03.jpg",
+      "storedSha256": "4e83e0a17f260c252c1fd187984b64dfec6c473d9a2dd4e7efa7d45a18146684",
+      "storedBytes": 289549,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HQZNW728-04",
+      "asin": "B0HQZNW728",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "ASUS",
+      "recommendedBrands": [
+        "ASUS"
+      ],
+      "sourceProduct": "ASUS Zenbook 14 (Foggy Silver)",
+      "referenceDevice": "Business Classic Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 4,
+      "targetSlots": [
+        "PT03.png",
+        "PT07.png"
+      ],
+      "theme": "性能细节｜芯片特写与横排图标",
+      "palette": "深靛蓝、亮紫与白字",
+      "reuse": "用一张近景承托标题，在标题与主视觉之间横排同权重图标，数字和正文保留清晰层级。",
+      "imageUrl": "https://drive.google.com/file/d/125XwBNcngY7bmcbMMlotQ1zWG0GgoI6W/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HQZNW728",
+      "sourceImage": "https://m.media-amazon.com/images/I/81XYta4kROL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "5c591c3a76f01d6d48fe079cde448444279e792869482373b808d4b7c0d9e1ed",
+      "storedFilename": "B0HQZNW728-04.jpg",
+      "storedSha256": "5c591c3a76f01d6d48fe079cde448444279e792869482373b808d4b7c0d9e1ed",
+      "storedBytes": 262389,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HQZNW728-05",
+      "asin": "B0HQZNW728",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "ASUS",
+      "recommendedBrands": [
+        "ASUS"
+      ],
+      "sourceProduct": "ASUS Zenbook 14 (Foggy Silver)",
+      "referenceDevice": "Business Classic Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 5,
+      "targetSlots": [
+        "PT04.png"
+      ],
+      "theme": "显示体验｜真实屏幕与对角标线",
+      "palette": "炭黑、金黄与夜景蓝",
+      "reuse": "用实际屏幕画面作为焦点，令细标线沿对角方向展开，将屏幕卖点集中排在画面下方。",
+      "imageUrl": "https://drive.google.com/file/d/1GSaZEtoteoCnHnZA24RtOhOkIiiL0P07/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HQZNW728",
+      "sourceImage": "https://m.media-amazon.com/images/I/91wuzdyg9hL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "5d45d88237ad33abbd41ede6e2bf056692fa81553cee06ce8314ad408111c235",
+      "storedFilename": "B0HQZNW728-05.jpg",
+      "storedSha256": "5d45d88237ad33abbd41ede6e2bf056692fa81553cee06ce8314ad408111c235",
+      "storedBytes": 300508,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HQZNW728-06",
+      "asin": "B0HQZNW728",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "ASUS",
+      "recommendedBrands": [
+        "ASUS"
+      ],
+      "sourceProduct": "ASUS Zenbook 14 (Foggy Silver)",
+      "referenceDevice": "Business Classic Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 6,
+      "targetSlots": [
+        "PT02.png",
+        "PT07.png"
+      ],
+      "theme": "视频会议｜斜角机身与纵向功能栏",
+      "palette": "深蓝、暖铜与白色图标",
+      "reuse": "从斜角同时交代屏幕和键盘，把通话画面留在显示区域，借侧边留白垂直排列功能图标。",
+      "imageUrl": "https://drive.google.com/file/d/18-ymDZE8Bx4SpYvqpPLM6gjliIPUdYjg/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HQZNW728",
+      "sourceImage": "https://m.media-amazon.com/images/I/81by5D4g3kL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "9592ade3b1816a6ca6b4a341adb24c80b005e9ed3b38825e910d560a3c955bb2",
+      "storedFilename": "B0HQZNW728-06.jpg",
+      "storedSha256": "9592ade3b1816a6ca6b4a341adb24c80b005e9ed3b38825e910d560a3c955bb2",
+      "storedBytes": 208246,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HQZNW728-07",
+      "asin": "B0HQZNW728",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "ASUS",
+      "recommendedBrands": [
+        "ASUS"
+      ],
+      "sourceProduct": "ASUS Zenbook 14 (Foggy Silver)",
+      "referenceDevice": "Business Classic Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 7,
+      "targetSlots": [
+        "PT02.png",
+        "PT07.png"
+      ],
+      "theme": "移动办公｜窗边使用场景与底部信息带",
+      "palette": "暖米色、银白与黑黄对比",
+      "reuse": "使用自然窗光和真实坐姿表现移动场景，给浅色背盖清楚的轮廓，用底部信息带集中放短标签。",
+      "imageUrl": "https://drive.google.com/file/d/1UmnJl_geVr9I3h19fK6Rtb4cG8gw8T7n/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HQZNW728",
+      "sourceImage": "https://m.media-amazon.com/images/I/81bP6u1dLRL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "f94e3a1ed1bf6a574f238a7d3bc03d8f0d0cf4a67ad0e68fa8c805a6c3465a43",
+      "storedFilename": "B0HQZNW728-07.jpg",
+      "storedSha256": "f94e3a1ed1bf6a574f238a7d3bc03d8f0d0cf4a67ad0e68fa8c805a6c3465a43",
+      "storedBytes": 160264,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HQZNW728-08",
+      "asin": "B0HQZNW728",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "ASUS",
+      "recommendedBrands": [
+        "ASUS"
+      ],
+      "sourceProduct": "ASUS Zenbook 14 (Foggy Silver)",
+      "referenceDevice": "Business Classic Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 8,
+      "targetSlots": [
+        "PT01.png",
+        "PT07.png"
+      ],
+      "theme": "机身细节｜三分之四与局部放大",
+      "palette": "银灰、暗紫与暖橙",
+      "reuse": "用三分之四角度建立整体体积，在侧边加一个局部特写，用细引线标示结构，保留轮廓周围的空间。",
+      "imageUrl": "https://drive.google.com/file/d/1KoNgd82oBJ3WSVi-GY__bjKgQpfy1l4Q/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HQZNW728",
+      "sourceImage": "https://m.media-amazon.com/images/I/8139qotoMIL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "5b6a9c9961bb08901077053cb64c8b8a5e81b995a9105e31f79fb16be64a6065",
+      "storedFilename": "B0HQZNW728-08.jpg",
+      "storedSha256": "5b6a9c9961bb08901077053cb64c8b8a5e81b995a9105e31f79fb16be64a6065",
+      "storedBytes": 258581,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HQZNW728-09",
+      "asin": "B0HQZNW728",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "ASUS",
+      "recommendedBrands": [
+        "ASUS"
+      ],
+      "sourceProduct": "ASUS Zenbook 14 (Foggy Silver)",
+      "referenceDevice": "Business Classic Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 9,
+      "targetSlots": [
+        "PT08.png"
+      ],
+      "theme": "机身接口｜双侧剖面与错落标签",
+      "palette": "炭黑、银灰与紫蓝光带",
+      "reuse": "将两个真实侧面分层对齐，短引线逐项指向接口，并用标签错位避免相邻文字重叠。",
+      "imageUrl": "https://drive.google.com/file/d/1ojYlLfh6PeDpi7tKI_U1ENJLlomhn0y6/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HQZNW728",
+      "sourceImage": "https://m.media-amazon.com/images/I/71D2iFSomaL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "5ff8a88489f8559ddbf4e43e520f1cd302fe0d8edd570069667d7443720723e4",
+      "storedFilename": "B0HQZNW728-09.jpg",
+      "storedSha256": "5ff8a88489f8559ddbf4e43e520f1cd302fe0d8edd570069667d7443720723e4",
+      "storedBytes": 124537,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HJTC2XPP-01",
+      "asin": "B0HJTC2XPP",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "2-in-1-laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo Yoga 7i 2-in-1 14-inch (Luna Grey)",
+      "referenceDevice": "Business 2-in-1 Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 1,
+      "targetSlots": [
+        "MAIN-ENHANCED-THREE-QUARTER-CANDIDATE.png"
+      ],
+      "theme": "增强主图｜帐篷形态与屏幕功能区",
+      "palette": "白底、枪灰与亮青蓝",
+      "reuse": "用三分之四角度让两片机身和转轴清晰分开，把标题与功能图标收进屏幕，保留外侧白底。",
+      "imageUrl": "https://drive.google.com/file/d/1IKOzgwaQlMKwzkHuarjZULIWYNpWDYqJ/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HJTC2XPP",
+      "sourceImage": "https://m.media-amazon.com/images/I/81v+LGIQUjL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "0a520d52a8da4514207dd3f32c82eabbe5f71258ac4f1bfcbf4388abba4e8dd2",
+      "storedFilename": "B0HJTC2XPP-01.jpg",
+      "storedSha256": "0a520d52a8da4514207dd3f32c82eabbe5f71258ac4f1bfcbf4388abba4e8dd2",
+      "storedBytes": 141399,
+      "width": 1500,
+      "height": 778
+    },
+    {
+      "id": "B0HJTC2XPP-03",
+      "asin": "B0HJTC2XPP",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "2-in-1-laptop",
+      "sourceBrand": "Lenovo",
+      "recommendedBrands": [
+        "Lenovo"
+      ],
+      "sourceProduct": "Lenovo Yoga 7i 2-in-1 14-inch (Luna Grey)",
+      "referenceDevice": "Business 2-in-1 Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 3,
+      "targetSlots": [
+        "PT03.png"
+      ],
+      "theme": "配置总览｜帐篷姿态与深色分组卡片",
+      "palette": "炭灰、冷蓝与暖橙屏幕焦点",
+      "reuse": "让顶部横幅同时交代产品身份和折叠姿态，用大小两级卡片区分重点与次要功能，统一边线与图标尺度。",
+      "imageUrl": "https://drive.google.com/file/d/1eIVqT-eVqTlzmpLPbe8SU89sfxJmpiey/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HJTC2XPP",
+      "sourceImage": "https://m.media-amazon.com/images/I/811pm3M8OgL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "e16980a61e62f4e349ed1a1d7594a54ed61bc7cee0b3cb331e486e8be373508a",
+      "storedFilename": "B0HJTC2XPP-03.jpg",
+      "storedSha256": "e16980a61e62f4e349ed1a1d7594a54ed61bc7cee0b3cb331e486e8be373508a",
+      "storedBytes": 248750,
+      "width": 1500,
+      "height": 1500
     }
   ],
   "formFactors": [
