@@ -49,6 +49,9 @@
         },
         "all-in-one-desktop": {
           "dell": "https://drive.google.com/drive/folders/1p9ZlwY6nQzETPzw1CVhCSeyr0A6RXY9Z"
+        },
+        "tower-desktop": {
+          "dell": "https://drive.google.com/drive/folders/1pTE54IXDNG05mvLZDNUHQClBfax_8Ro6"
         }
       }
     },
@@ -9531,6 +9534,226 @@
       "storedFilename": "B0HJTC2XPP-03.jpg",
       "storedSha256": "e16980a61e62f4e349ed1a1d7594a54ed61bc7cee0b3cb331e486e8be373508a",
       "storedBytes": 248750,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0F22N4F92-01",
+      "asin": "B0F22N4F92",
+      "designCategory": "business",
+      "formFactor": "desktop",
+      "computerType": "tower-desktop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ],
+      "sourceProduct": "Dell Tower Plus EBT2250",
+      "referenceDevice": "Business Tower Desktop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 1,
+      "targetSlots": [
+        "MAIN-ENHANCED-THREE-QUARTER-CANDIDATE.png"
+      ],
+      "theme": "主图构图｜右侧三分之四角度",
+      "palette": "白底、石墨灰、黑色",
+      "reuse": "用正面和右侧同时交代机箱轮廓，保留主体四周的白色留边，以浅接触阴影稳住机身。",
+      "imageUrl": "https://drive.google.com/file/d/1ADrEaz0kjHjntWkNiuZDyyx_9VOXWsPg/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0F22N4F92",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/712-uCv-GzL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "5263a9d555edb5cb34b58ce49117cc12f887fabd2208439c8493549f5bb3da80",
+      "storedFilename": "B0F22N4F92-01.jpg",
+      "storedSha256": "5263a9d555edb5cb34b58ce49117cc12f887fabd2208439c8493549f5bb3da80",
+      "storedBytes": 112514,
+      "width": 1046,
+      "height": 1500
+    },
+    {
+      "id": "B0F22N4F92-02",
+      "asin": "B0F22N4F92",
+      "designCategory": "business",
+      "formFactor": "desktop",
+      "computerType": "tower-desktop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ],
+      "sourceProduct": "Dell Tower Plus EBT2250",
+      "referenceDevice": "Business Tower Desktop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 2,
+      "targetSlots": [
+        "MAIN-ENHANCED-THREE-QUARTER-CANDIDATE.png"
+      ],
+      "theme": "主图构图｜左侧三分之四角度",
+      "palette": "白底、炭灰、黑色",
+      "reuse": "从反方向展示机箱，给前板与侧板不同的明度，让正面轮廓和侧面网孔一眼可辨。",
+      "imageUrl": "https://drive.google.com/file/d/1FzEbwADtPBTVCvrYuC0Mx2huGDJNb3P3/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0F22N4F92",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71C5ZiKc6HL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "d7813a2afb61de6d9160e4dbe38d941013031f1186ddb52d9d7bd2ca6e175b75",
+      "storedFilename": "B0F22N4F92-02.jpg",
+      "storedSha256": "d7813a2afb61de6d9160e4dbe38d941013031f1186ddb52d9d7bd2ca6e175b75",
+      "storedBytes": 122291,
+      "width": 1043,
+      "height": 1500
+    },
+    {
+      "id": "B0F22N4F92-03",
+      "asin": "B0F22N4F92",
+      "designCategory": "business",
+      "formFactor": "desktop",
+      "computerType": "tower-desktop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ],
+      "sourceProduct": "Dell Tower Plus EBT2250",
+      "referenceDevice": "Business Tower Desktop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 3,
+      "targetSlots": [
+        "PT01.png",
+        "PT02.png"
+      ],
+      "theme": "明亮办公｜窗光与上下分区",
+      "palette": "冷白、石墨灰、紫色",
+      "reuse": "上部用窗光和明亮桌面衬托深色机箱，人物靠右，屏幕居中。下部用浅底集中放标题和说明。",
+      "imageUrl": "https://drive.google.com/file/d/1xy-T8ACUhIlDH3djtEm2QSxCbXN1DoNV/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0F22N4F92",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/7128xplUwgL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "42e993110e9b8470387bdc5c8446bfe5b6a8610c2f27ffcaa9e1da9cba0b6a0f",
+      "storedFilename": "B0F22N4F92-03.jpg",
+      "storedSha256": "42e993110e9b8470387bdc5c8446bfe5b6a8610c2f27ffcaa9e1da9cba0b6a0f",
+      "storedBytes": 159942,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0F22N4F92-04",
+      "asin": "B0F22N4F92",
+      "designCategory": "business",
+      "formFactor": "desktop",
+      "computerType": "tower-desktop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ],
+      "sourceProduct": "Dell Tower Plus EBT2250",
+      "referenceDevice": "Business Tower Desktop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 4,
+      "targetSlots": [
+        "PT04.png"
+      ],
+      "theme": "创作场景｜暖色桌面与紫色屏幕",
+      "palette": "暖棕、炭黑、紫粉色",
+      "reuse": "把屏幕设为亮度焦点，用暖色环境光勾出机箱和人物轮廓，下方保留整块浅底信息区。",
+      "imageUrl": "https://drive.google.com/file/d/14L8czsM0IDdemX6QK8JL-dDCtl0lUpTC/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0F22N4F92",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71mnkkO6CML._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "eef3bb0b5ab0544ae0aedc6c09ccfd46ce9fa4130739e3174226c7bc218e6366",
+      "storedFilename": "B0F22N4F92-04.jpg",
+      "storedSha256": "eef3bb0b5ab0544ae0aedc6c09ccfd46ce9fa4130739e3174226c7bc218e6366",
+      "storedBytes": 185961,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0F22N4F92-05",
+      "asin": "B0F22N4F92",
+      "designCategory": "business",
+      "formFactor": "desktop",
+      "computerType": "tower-desktop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ],
+      "sourceProduct": "Dell Tower Plus EBT2250",
+      "referenceDevice": "Business Tower Desktop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 5,
+      "targetSlots": [
+        "PT02.png",
+        "PT06.png"
+      ],
+      "theme": "桌面场景｜机箱与屏幕左右平衡",
+      "palette": "暖灰、炭黑、米白与紫色",
+      "reuse": "左侧机箱与居中的屏幕形成横向平衡，利用窗边暖光和浅色背景把主体从深色桌面中分离出来。",
+      "imageUrl": "https://drive.google.com/file/d/1x6fX4ePABuJcL4rXfN4hbHOevWQpFLUD/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0F22N4F92",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71V-CdyBPtL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "3ba0a3644acc3839a2990e07fa1e996d305cdb0f8270fea11c28d002127d6d16",
+      "storedFilename": "B0F22N4F92-05.jpg",
+      "storedSha256": "3ba0a3644acc3839a2990e07fa1e996d305cdb0f8270fea11c28d002127d6d16",
+      "storedBytes": 160411,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0F22N4F92-06",
+      "asin": "B0F22N4F92",
+      "designCategory": "business",
+      "formFactor": "desktop",
+      "computerType": "tower-desktop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ],
+      "sourceProduct": "Dell Tower Plus EBT2250",
+      "referenceDevice": "Business Tower Desktop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 6,
+      "targetSlots": [
+        "PT02.png",
+        "PT07.png"
+      ],
+      "theme": "桌面场景｜简洁陈设与侧光",
+      "palette": "米白、深灰、紫色与少量绿",
+      "reuse": "用窗边侧光勾出右侧机箱轮廓，屏幕、耳机与绿植分散摆放，下方用留白和居中标题收束。",
+      "imageUrl": "https://drive.google.com/file/d/1cELew-Tta452p_T84Nk25DJGfZusV4tZ/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0F22N4F92",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71qP5KOEAVL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "6a00a22e15a6ce9b6b4a65da23ff1215b89a86339c671d464bf1f00c6abe9b6a",
+      "storedFilename": "B0F22N4F92-06.jpg",
+      "storedSha256": "6a00a22e15a6ce9b6b4a65da23ff1215b89a86339c671d464bf1f00c6abe9b6a",
+      "storedBytes": 154087,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0F22N4F92-07",
+      "asin": "B0F22N4F92",
+      "designCategory": "business",
+      "formFactor": "desktop",
+      "computerType": "tower-desktop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Dell"
+      ],
+      "sourceProduct": "Dell Tower Plus EBT2250",
+      "referenceDevice": "Business Tower Desktop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 7,
+      "targetSlots": [
+        "PT08.png"
+      ],
+      "theme": "接口版式｜前后面板并排对照",
+      "palette": "炭灰、银灰、白色",
+      "reuse": "将机箱前后面板等高并排，顶部统一放标题，用短引线就近定位，底部用同尺寸图标保持整齐。",
+      "imageUrl": "https://drive.google.com/file/d/1e9adABmbMqmoLeI8D0KhiAEWJo6gjlz5/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0F22N4F92",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71tlXkYQX-L._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "db4fdb21f4f909342e8ec93d207606fa072b91a7c736da28e72563e02ce07d48",
+      "storedFilename": "B0F22N4F92-07.jpg",
+      "storedSha256": "db4fdb21f4f909342e8ec93d207606fa072b91a7c736da28e72563e02ce07d48",
+      "storedBytes": 189307,
       "width": 1500,
       "height": 1500
     }
