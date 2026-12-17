@@ -32,6 +32,19 @@ Original brand assets keep their original colors and proportions. Pair an offici
 | Intel Arc Graphics | [Open asset](intel-arc-graphics.png) | gpuBrand = Intel, gpuFamily = Arc |
 | NVIDIA GeForce RTX | [Open asset](nvidia-geforce-rtx.png) | gpuBrand = NVIDIA, gpuFamily = GeForce RTX |
 
+## Office package and logo references
+
+Transparent PNG crops preserve the original seller artwork and its proportions. Use these references to study placement and artwork. Match production software assets to the verified product entitlement and applicable edition.
+
+| Source gallery | Artwork | File |
+| --- | --- | --- |
+| `B0HKVQY4ZC-01` | Office Lifetime 2021 software box | [Open asset](microsoft-office-2021-box-reference.png) |
+| `B0HKVQY4ZC-01` | Office Lifetime 2021 red-orange symbol | [Open asset](microsoft-office-2021-symbol-reference.png) |
+| `B0DXV27KVF-01` | Office Lifetime orange and white kit card | [Open asset](microsoft-office-lifetime-card-reference.png) |
+| `B0DXV27KVF-01` | Office Lifetime orange header lockup | [Open asset](microsoft-office-lifetime-lockup-reference.png) |
+| `B0DXV27KVF-01` | Office Lifetime white symbol | [Open asset](microsoft-office-lifetime-symbol-reference.png) |
+| `B0DXV27KVF-01` | Office Lifetime app icon group | [Open asset](microsoft-office-lifetime-app-icons-reference.png) |
+
 ## Manufacturer feature badges
 
 Use only on models or configurations with the corresponding verified feature. The Copilot+ PC logo identifies the device platform.
