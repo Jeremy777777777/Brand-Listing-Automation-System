@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 from brand_assets import REGISTRY, read as read_brand_registry
-from brand_variation_gallery import validate_slot_content, validate_variation_scope
+from brand_variation_gallery import plan_seller_software, validate_slot_content, validate_variation_scope
 from enhanced_main_graphics import ENHANCED_SLOTS, plan_graphics
 from listing_image_reference import (
     CATEGORIES, COMPUTER_TYPES, DEFAULT_CATALOG, SLOTS, find_references, load_catalog,
@@ -114,8 +114,10 @@ def build_slot(catalog, product, policy, slot, brief, registry):
     if role in ('strict', 'base-configuration', 'ports') and any(fact['scope'] == 'option' for fact in facts):
         raise ValueError(f'{slot}: seller options do not belong to this image role')
     feature_only = policy.get('galleryContent') == 'shared-features'
+    seller_offer = policy.get('sellerSoftware') if feature_only and slot in ENHANCED_SLOTS else None
     if feature_only:
-        copy = validate_slot_content(product, slot, brief, facts)
+        seller_labels = [badge['label'] for badge in seller_offer['badges']] if seller_offer else []
+        copy = validate_slot_content(product, slot, brief, facts, seller_labels)
 
     blockers = list(brief.get('blockers', []))
     blockers.extend(f'待核实事实：{fact["text"]}' for fact in facts if fact['status'] == 'pending')
@@ -134,12 +136,20 @@ def build_slot(catalog, product, policy, slot, brief, registry):
               'status': 'REVIEW_REQUIRED' if blockers else 'PLANNED', 'blockers': blockers}
     if feature_only:
         result['onImageText'] = copy
-        checks.append('图上内容仅展示本变体组共有功能。核对文案、画面和新加图形。')
+        checks.append('核对变体共有功能、实际文案和计划中的图形。')
     if slot in ENHANCED_SLOTS:
         graphic_facts = [{**fact, 'graphicContext': product['facts'][fact['id']].get('graphicContext', {})}
                          for fact in facts]
-        result['graphicsPlan'] = plan_graphics(registry, product.get('enhancedSellingPoints'), graphic_facts,
-                                               slot, product['computerType'], brief.get('graphicLayout'))
+        graphics = plan_graphics(registry, product.get('enhancedSellingPoints'), graphic_facts,
+                                 slot, product['computerType'], brief.get('graphicLayout'))
+        if seller_offer:
+            software_facts, software_points = plan_seller_software(registry, seller_offer)
+            facts.extend(software_facts)
+            graphics['sellingPoints'].extend(software_points)
+            listed_labels = {text.strip() for text in copy}
+            result['onImageText'] = copy + [label for label in seller_labels if label not in listed_labels]
+            checks.append('核对 Windows 11 Pro 和 Microsoft Office 两个卖家标识都清晰可读。')
+        result['graphicsPlan'] = graphics
         checks.append('逐项核对图形、适用事实和精确短文字。保持图形原比例、图位边界及缩略图可读性。')
     return result
 
@@ -167,7 +177,7 @@ def build_plan(catalog, product, project_policy, registry=None):
     gallery_content = project_policy.get('galleryContent')
     if gallery_content == 'shared-features':
         variation = validate_variation_scope(product)
-    slot_policy = {**route, 'galleryContent': gallery_content}
+    slot_policy = {**route, 'galleryContent': gallery_content, 'sellerSoftware': project_policy.get('sellerSoftware')}
     slots = [build_slot(catalog, product, slot_policy, slot, briefs[slot], registry)
              for slot in SLOTS if slot in briefs]
     result = {'schemaVersion': 1, 'project': project_policy['project'], 'virtualId': product['virtualId'],

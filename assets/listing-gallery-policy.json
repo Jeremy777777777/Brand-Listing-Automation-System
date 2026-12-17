@@ -2,6 +2,23 @@
   "project": "Brand",
   "deliveryFolder": "02_IMAGES/brand",
   "soldOperatingSystem": "Windows 11 Pro",
+  "sellerSoftware": {
+    "source": "Brand seller software offer, user decision 2026-12-17",
+    "badges": [
+      {
+        "id": "seller-windows-11-pro",
+        "label": "Windows 11 Pro",
+        "assetId": "windows-11-pro-approved-lockup",
+        "graphicContext": {"osEdition": "Windows 11 Pro"}
+      },
+      {
+        "id": "seller-microsoft-office",
+        "label": "Microsoft Office",
+        "assetId": "microsoft-office-suite-logo",
+        "graphicContext": {"verifiedSoftwareEntitlements": ["Microsoft Office"]}
+      }
+    ]
+  },
   "galleryContent": "shared-features",
   "configurations": {
     "factory": {

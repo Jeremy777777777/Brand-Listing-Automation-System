@@ -1,3 +1,4 @@
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -124,7 +125,58 @@ class GalleryPlanTest(unittest.TestCase):
             plan = build_plan({'entries': []}, product, policy('factory', ['shared']))
             self.assertNotIn('graphicsPlan', plan['slots'][0])
 
-    def test_brand_variation_gallery_uses_function_copy_and_keeps_os_at_listing_level(self):
+    def test_brand_policy_adds_seller_software_to_both_enhanced_views(self):
+        root = Path(__file__).resolve().parents[2]
+        policy_path = root / 'assets' / 'listing-gallery-policy.json'
+        registry_path = root / 'assets' / 'branding' / 'library' / 'asset-registry.json'
+        rules = json.loads(policy_path.read_text(encoding='utf-8'))
+        registry = json.loads(registry_path.read_text(encoding='utf-8'))
+        front, angle = ENHANCED_SLOTS
+        strict = 'MAIN-STRICT.jpg'
+        product = brief('factory', front, role='enhanced-front', graphicLayout='near the lower bezel',
+                        onImageText=['Backlit Keyboard', 'Windows 11 Pro'])
+        product['slots'][angle] = brief('factory', angle, role='enhanced-angle',
+                                        graphicLayout='along the right edge', onImageText=[])['slots'][angle]
+        product['slots'][strict] = brief('factory', strict, role='strict',
+                                         onImageText=[])['slots'][strict]
+        product['selectedSlots'] = [front, angle, strict]
+        product['variationScope'] = {'description': 'Same chassis', 'evidence': 'Verified shared controls',
+                                     'status': 'verified'}
+        product['facts']['sku'].update(galleryUse='shared-feature',
+                                       graphicContext={'verifiedFeatures': ['backlit-keyboard']})
+        product['facts']['original-os'] = {
+            'text': 'Windows 11 Home', 'source': 'OEM specifications',
+            'status': 'verified', 'scope': 'factory', 'galleryUse': 'product-evidence',
+            'graphicContext': {'osEdition': 'Windows 11 Home'},
+        }
+        for slot in ENHANCED_SLOTS:
+            product['slots'][slot]['factIds'].append('original-os')
+        product['enhancedSellingPoints'] = [{
+            'id': 'backlit', 'label': 'Backlit keyboard', 'factIds': ['sku'],
+            'assetKinds': ['FEATURE_ICON'], 'feature': 'backlit-keyboard',
+            'shortText': 'Backlit Keyboard',
+        }]
+        plan = build_plan({'entries': []}, product, rules, registry)
+        slots = {slot['slot']: slot for slot in plan['slots']}
+        self.assertEqual(plan['listingOperatingSystem'], 'Windows 11 Pro')
+        self.assertNotIn('graphicsPlan', slots[strict])
+        self.assertEqual(slots[strict]['onImageText'], [])
+        for slot in ENHANCED_SLOTS:
+            with self.subTest(slot=slot):
+                row = slots[slot]
+                points = row['graphicsPlan']['sellingPoints']
+                self.assertIn('backlit', [point['id'] for point in points])
+                self.assertEqual([point['graphic']['id'] for point in points[-2:]],
+                                 ['windows-11-pro-approved-lockup', 'microsoft-office-suite-logo'])
+                self.assertEqual([point['shortText'] for point in points[-2:]], [None, None])
+                software_facts = [fact for fact in row['facts'] if fact['galleryUse'] == 'seller-software']
+                self.assertEqual([(fact['scope'], fact['text']) for fact in software_facts],
+                                 [('sold', 'Windows 11 Pro'), ('sold', 'Microsoft Office')])
+                self.assertEqual(row['onImageText'].count('Windows 11 Pro'), 1)
+                self.assertEqual(row['onImageText'].count('Microsoft Office'), 1)
+        self.assertEqual(product['slots'][front]['onImageText'], ['Backlit Keyboard', 'Windows 11 Pro'])
+
+    def test_brand_ports_image_keeps_configuration_copy_out_of_the_port_map(self):
         slot = 'PT08.png'
         product = brief('factory', slot, role='ports', onImageText=['USB-C Charging', 'HDMI'])
         product['variationScope'] = {'description': 'Same chassis', 'evidence': 'Verified port map', 'status': 'pending'}

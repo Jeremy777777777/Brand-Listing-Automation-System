@@ -1,16 +1,27 @@
-# Use feature graphics first for shared Brand galleries
+# Brand main image graphics
 
-Enhanced Front and Enhanced Three-Quarter use the same verified functions shared by all intended variations. Adjust size and placement to the visible display or safe area. Show the exact product in a view that demonstrates the feature, then use an original feature icon and a concise English label for clarity.
+Enhanced Front and Enhanced Three-Quarter show both seller software badges and the same verified hardware functions shared by the intended variations. Adjust size and placement to the visible display or safe area. Show the exact product in a view that demonstrates the feature, then use an original feature icon and a concise English label for clarity.
 
 - Use registered original icons for functions such as folding, touch input, a backlit keyboard, wireless connectivity, charging, and a physical privacy shutter where the intended variations share those features. Verify the hardware and function on the intended group.
-- Keep CPU/GPU badges, configuration and capacity claims, OS marks and UI that advertises an edition, and variation-specific display or performance claims in the listing workflow. The Brand offer specifies Windows 11 Pro in its listing record.
+- Record CPU/GPU badges, configuration and capacity claims, and variation-specific display or performance claims in the listing workflow.
 - Use short function labels such as `360° Flip`, `Touchscreen`, and `Backlit Keyboard`. Use a clear product photo and concise verified function text when the library lacks a matching icon.
 - Maintain legibility at full size, about 400 px and about 200 px. Preserve factory marks on the actual chassis and prioritize the verified shared functions.
+
+## Seller-included software badges
+
+The standing Brand seller offer includes Windows 11 Pro and Microsoft Office, as approved on 2026-12-17. The gallery planner uses this offer as the source of both software facts. It adds the following registered badge layers to each enhanced main plan.
+
+| Buyer-facing name | Badge artwork |
+| --- | --- |
+| Windows 11 Pro | [windows-11-pro-lockup.png](../assets/branding/windows-11-pro-lockup.png) |
+| Microsoft Office | [microsoft-office-suite-logo.png](../assets/branding/library/microsoft-office-suite-logo.png) |
+
+Place both badges together or in the same visible area, with a clear reading order and enough room for their original proportions. Keep the label `Microsoft Office` when the offer specifies the suite generically. Use an edition, year, or license term when it is confirmed for the seller's offer.
 
 ## Main Image placement
 
 - **MAIN-STRICT:** Show the complete product on pure white, with its genuine factory marks. Place feature callouts only on the applicable enhanced candidates.
-- **Enhanced candidates:** Place added marks and labels inside the actual LCD on integrated-display products, or in the existing graphic safe area for screenless products. The existing slot, form-factor and Amazon publishing requirements still apply. Keep registered feature graphics in the deterministic layout layer.
+- **Enhanced candidates:** Place added marks and labels inside the actual LCD on integrated-display products, or in the existing graphic safe area for screenless products. The existing slot, form-factor and Amazon publishing requirements still apply. Apply both seller software badges and the registered feature icons as deterministic image layers.
 
 ## Show the laptop's verified hinge range
 
@@ -24,7 +35,7 @@ Record the verified hinge range, pose and evidence in each image recipe. If the 
 
 ## Reuse and verification
 
-Run `python scripts/brand_assets.py verify --repo .` and use `python scripts/brand_assets.py select --repo . --context <verified-facts.json>`. The selector returns compatible assets, so apply the placement and preference order above when choosing among matches. Pass original feature IDs in `verifiedFeatures`. Example context:
+Run `python scripts/brand_assets.py verify --repo .` and use `python scripts/brand_assets.py select --repo . --context <verified-facts.json>`. The selector returns compatible assets, so apply the placement and preference order above when choosing among matches. The Brand gallery policy supplies the software badges directly. Pass original feature IDs in `verifiedFeatures` for hardware feature graphics. Example context:
 
 ```json
 {

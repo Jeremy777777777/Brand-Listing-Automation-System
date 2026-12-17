@@ -2,6 +2,7 @@
 
 import re
 
+from brand_assets import eligible
 from enhanced_main_graphics import ENHANCED_SLOTS
 
 
@@ -32,7 +33,25 @@ def check_gallery_copy(text, slot):
         raise ValueError(f'{slot}: configuration copy is outside the shared Brand gallery: {match.group()}')
 
 
-def validate_slot_content(product, slot, brief, facts):
+def plan_seller_software(registry, offer):
+    assets = {asset['id']: asset for asset in registry['assets']}
+    facts, points = [], []
+    for badge in offer['badges']:
+        asset = assets.get(badge['assetId'])
+        if (not asset or asset['kind'] not in ('OS_IDENTITY', 'SOFTWARE_IDENTITY')
+                or not eligible(asset, badge['graphicContext'])):
+            raise ValueError(f'{badge["label"]}: seller software requires the registered badge {badge["assetId"]}')
+        fact_id = badge['id']
+        label = badge['label']
+        facts.append({'id': fact_id, 'text': label, 'source': offer['source'],
+                      'status': 'verified', 'scope': 'sold', 'galleryUse': 'seller-software'})
+        graphic = {key: asset[key] for key in ('id', 'identity', 'kind', 'path', 'sha256')}
+        points.append({'id': fact_id, 'label': label, 'factIds': [fact_id],
+                       'graphic': graphic, 'shortText': None, 'reason': None})
+    return facts, points
+
+
+def validate_slot_content(product, slot, brief, facts, seller_labels=()):
     if any(fact.get('galleryUse') not in ('shared-feature', 'product-evidence') for fact in facts):
         raise ValueError(f'{slot}: use shared features or internal exact-model evidence for Brand image facts')
 
@@ -42,7 +61,8 @@ def validate_slot_content(product, slot, brief, facts):
     if slot == 'MAIN-STRICT.jpg' and copy:
         raise ValueError(f'{slot}: Strict cannot have added on-image copy')
     for text in copy:
-        check_gallery_copy(text, slot)
+        if text.strip() not in seller_labels:
+            check_gallery_copy(text, slot)
 
     if slot in ENHANCED_SLOTS:
         claim_ids = {fact['id'] for fact in facts if fact.get('galleryUse') == 'shared-feature'}
