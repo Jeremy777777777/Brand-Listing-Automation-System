@@ -66,6 +66,29 @@
       "status": "AVAILABLE_ORIGINAL"
     },
     {
+      "id": "microsoft-office-suite-logo",
+      "file": "microsoft-office-suite-logo.png",
+      "brand": "Microsoft",
+      "identity": "Microsoft Office suite logo",
+      "sourcePage": "https://learn.microsoft.com/en-us/microsoft-365/cloud-storage-partner-program/online/branding",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/cloud-storage-partner-program/online/images/office-logo.png",
+      "kind": "SOFTWARE_IDENTITY",
+      "purpose": "SUITE_LOGO",
+      "match": {
+        "software": "Microsoft Office",
+        "entitlementRequired": true
+      },
+      "status": "LIBRARY_ONLY_REQUIRES_PRODUCT_ENTITLEMENT",
+      "path": "assets/branding/library/microsoft-office-suite-logo.png",
+      "sha256": "75b6f0110baae0692d542b70ac3ceb3c90f2e8294348b4d0507b4781684abe47",
+      "byteLength": 10718,
+      "contentType": "image/png",
+      "retrievedAtUtc": "2026-12-17T15:40:01.615Z",
+      "authorization": "USER_CONFIRMED_BRAND_ASSETS_2026_10_29",
+      "contrast": "Full-color Microsoft mark and gray wordmark on the original light background.",
+      "provenanceReference": "Microsoft Learn publishes this 501 x 105 PNG as its primary Office suite lockup in the branding guidance updated 2022-05-28."
+    },
+    {
       "id": "microsoft-word-fy26",
       "file": "microsoft-word-fy26.svg",
       "brand": "Microsoft",

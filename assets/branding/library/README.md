@@ -10,6 +10,7 @@ Original brand assets keep their original colors and proportions. Pair an offici
 | AMD corporate | [Open asset](amd-corporate-white.svg) | cpuBrand = AMD |
 | Core Ultra 7 | [Open asset](intel-core-ultra-7.png) | cpuBrand = Intel, cpuFamily = Core Ultra, cpuTier = 7 |
 | Windows 11 | [Open asset](windows-11-official.png) | osFamily = Windows 11 |
+| Microsoft Office suite logo | [Open asset](microsoft-office-suite-logo.png) | software = Microsoft Office, verified suite entitlement and applicable edition |
 | Word FY26 | [Open asset](microsoft-word-fy26.svg) | software = Word |
 | Excel FY26 | [Open asset](microsoft-excel-fy26.svg) | software = Excel |
 | PowerPoint FY26 | [Open asset](microsoft-powerpoint-fy26.svg) | software = PowerPoint |
