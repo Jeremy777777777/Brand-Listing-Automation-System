@@ -23,6 +23,15 @@ GENERIC_KEYWORD_BYTE_LIMITS = {"ATVPDKIKX0DER": 249}
 REQUIRED_LISTING_FIELDS = {"bullet_point": 5, "generic_keyword": 1, "operating_system": 1}
 BRAND_POLICY = Path(__file__).resolve().parents[1] / "assets/listing-gallery-policy.json"
 BULLET_PREFIX = "• "
+# Amazon Product Detail Page Rules allow this line-break tag in the description.
+# https://sellercentral.amazon.com/help/hub/reference/external/G200390640
+DESCRIPTION_BREAK = "</br>"
+WINDOWS_11_COPY_RE = re.compile(
+    r"\b(?:windows|win)[ \t]*11\b"
+    r"(?:[ \t]+(?P<edition>pro(?:fessional)?(?:[ \t]+(?:for[ \t]+workstations|education|n))?"
+    r"|home|enterprise|education|se|iot)\b)?",
+    re.IGNORECASE,
+)
 PRODUCT_ROW = 8
 REFERENCE_RE = re.compile(r"([A-Z]+)([0-9]+)$")
 RANGE_RE = re.compile(r"(?P<sheet>'(?:[^']|'')+'|[^!]+)!\$?(?P<col>[A-Z]+)\$?(?P<first>\d+)(?::\$?(?P=col)\$?(?P<last>\d+))?$")
@@ -64,6 +73,30 @@ def split_bullet_point(value):
         ):
             return BULLET_PREFIX + heading + ":", " " + body
     raise ValueError("start with a literal •, followed by a short heading, a colon, and the benefit")
+
+
+def format_product_description(value):
+    """Convert authored headings and line breaks to the Amazon description format."""
+    value = value.replace("\r\n", "\n").replace("\r", "\n")
+    value = re.sub(r"<(?:br[ \t]*/?|/br)[ \t]*>[ \t]*\n?", "\n", value, flags=re.IGNORECASE)
+    value = re.sub(r"</?(?:strong|b)[ \t]*>", "", value, flags=re.IGNORECASE)
+    if re.search(r"<(?:/?[a-zA-Z]|[!?])[^>\n]*>", value):
+        raise ValueError("use text, headings, and line breaks in the description")
+    value = "\n".join(line.strip() for line in value.splitlines()).strip()
+    if not value:
+        raise ValueError("enter a nonblank description")
+    return re.sub(r"\n{3,}", "\n\n", value).replace("\n", DESCRIPTION_BREAK)
+
+
+def normalize_windows_11(value, sold_os):
+    """Use the sold edition for Windows 11 mentions in customer-facing copy."""
+    def replace_edition(match):
+        edition = match["edition"]
+        if edition and edition.casefold() not in {"pro", "professional"}:
+            raise ValueError(f"use {sold_os} for the seller-delivered system in customer copy")
+        return sold_os
+
+    return WINDOWS_11_COPY_RE.sub(replace_edition, value)
 
 
 class TemplateWorkbook:
@@ -263,7 +296,7 @@ def check_plan(rules, plan):
                 defaults[address] = sold_os
     values = {**values, **defaults}
     errors, review, notes = [], [], {}
-    listing_text = {}
+    listing_text, normalized_copy = {}, {}
     for attribute, expected_count in REQUIRED_LISTING_FIELDS.items():
         count = sum(field["field_key"].split("[", 1)[0] == attribute for field in fields.values())
         if count != expected_count:
@@ -284,6 +317,16 @@ def check_plan(rules, plan):
             errors.append(f"{address}: provide an explicit nonblank text or numeric value.")
             continue
         attribute = field["field_key"].split("[", 1)[0]
+        if attribute in {"bullet_point", "product_description"} and isinstance(value, str):
+            try:
+                formatted = format_product_description(value) if attribute == "product_description" else value
+                normalized = normalize_windows_11(formatted, sold_os)
+            except ValueError as error:
+                errors.append(f"{address} ({field['label']}): {error}.")
+                continue
+            if normalized != value:
+                normalized_copy[address] = normalized
+                value = normalized
         if attribute == "generic_keyword":
             if not isinstance(value, str):
                 errors.append(f"{address} (Generic Keyword): enter English search terms as text.")
@@ -330,9 +373,9 @@ def check_plan(rules, plan):
     if "title_differentiation" in listing_text and len(listing_text.get("item_name", "")) == LISTING_TEXT_LIMITS["item_name"]:
         review.append("The template describes Item Highlight display for titles under 75 characters. Shorten Item Name if the highlight must be shown.")
     if description := listing_text.get("product_description"):
-        paragraphs = re.split(r"\r?\n[ \t]*\r?\n", description)
-        if sum(bool(paragraph.strip()) for paragraph in paragraphs) != 3:
-            review.append("Product Description: use three English paragraphs for use cases, main features, and configuration, separated by blank lines.")
+        sections = description.split(DESCRIPTION_BREAK * 2)
+        if len(sections) < 2 or any(DESCRIPTION_BREAK not in section for section in sections[1:]):
+            review.append("Product Description: put each short heading on its own line above its text and leave a blank line between sections.")
     for address, field in fields.items():
         if field["filled_by"] == "user":
             continue
@@ -365,9 +408,9 @@ def check_plan(rules, plan):
         review.append(f"{address} ({field['label']}): resolve the candidate before Amazon submission.")
     status = "errors_found" if errors else "review_required" if review else "checked_rules_pass"
     return {"status": status, "errors": errors, "review": review, "notes_below": notes,
-            "defaults_applied": defaults,
+            "defaults_applied": defaults, "normalized_copy": normalized_copy,
             "generic_keyword_bytes": generic_keyword_bytes,
-            "remaining_check": "Review keyword relevance and all five bullets in Excel, then check conditional requirements, Excel validation, and seller-owned fields."}
+            "remaining_check": "Review description section breaks, Windows 11 Pro wording, keyword relevance, and all five bold bullet headings in Excel. Then check conditional requirements, Excel validation, and seller-owned fields."}
 
 
 def main():

@@ -1,4 +1,6 @@
-# Brand listing image work
+# Brand Listing work
+
+Use the [Brand Excel copy rules](docs/amazon-excel-template-guide.md) for each workbook. Begin every bullet with a short bold heading. Put each Product Description heading on its own line above the body and leave a blank line between sections. Write **Windows 11 Pro** wherever the delivered OS appears in these two fields.
 
 Follow the [Brand workflow](README.md) and the [Main Image badge rules](docs/main-image-badges.md). For Enhanced Front and Enhanced Three-Quarter, use product views and original feature icons from the [shared asset library](assets/branding/library/README.md) first, with concise labels for shared functions.
 

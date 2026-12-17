@@ -43,7 +43,9 @@
 
 ## Brand 的交付系统
 
-每份 Brand Listing 的 `Operating System` 字段固定为 `Windows 11 Pro`。填写计划省略该字段或留空时，生成器会自动写入 Pro，以实际保存后的单元格为准，即使模板原来预填 Home 也会更新。检查结果的 `defaults_applied` 记录自动填写的字段。如果填写 `Operating System Family`，使用 `Windows`。维持每个变体真实的原厂硬件记录，并按实际交付的系统填写售卖版别。旧原厂资料里的 Home 属于来源记录。顾客看到的配置及系统版本在 Listing 和变体字段中体现，共用图片只说明各变体共有的已核实功能。
+每份 Brand Listing 的卖家交付系统都是 **Windows 11 Pro**。`Operating System` 固定填写 `Windows 11 Pro`。填写计划省略或留空时，生成器自动补齐，以保存后的单元格为准。检查结果的 `defaults_applied` 记录自动填写的字段。`Operating System Family` 使用 `Windows`。
+
+Product Description 和 Bullet Points 只要提到 Windows 11，顾客看到的版本统一写 **Windows 11 Pro**。以系统为卖点时，用 **Windows 11 Pro** 作为段落标题或 Bullet 的开头小标题，并在正文里写明由卖家随机器交付。检查工具会统一常见简写，并提示修正这两处文案中的其他版本。原厂系统版本归入研究记录，共用的增强主图显示两枚卖家提供的软件徽标。
 
 ## 商品标题与 Item Highlight
 
@@ -65,13 +67,15 @@
 
 ## Product Description 商品描述
 
-在 `AF8` 写英文纯文本。三段放在同一个单元格内，段间空一行。
+在 `AF8` 写英文分段描述。每段的小标题单独占一行，下一行写正文，各段之间留一行空白。可用独立一行的准确商品名称开场。按本款机器的已核实卖点选择需要的段落，例如屏幕、性能、内存与存储、连接，以及卖家交付的 Windows 11 Pro。
 
-1. **适用场景**。说明这台 PC 适合做什么，并结合它的实际配置或功能解释原因。
-2. **主要功能**。根据该机型的已核实卖点，解释买家实际能获得的功能，例如显示、连接或便携性。
-3. **配置**。说明该变体实际交付的原厂硬件和 Windows 11 Pro 系统，包括适用的 CPU、GPU、RAM、存储、屏幕和接口信息。
+填写计划可以直接用换行，也可以沿用含 `<br/>` 和 `<strong>` 的描述草稿。生成器保留标题和正文，用 Amazon 支持的 `</br>` 写入实际换行，用 `</br></br>` 留出段间空白。详情页的小标题通过单独占行和段间留白突出。以下是一个单元格的排版示意。
 
-项目默认按 **2,000 字符**检查商品描述，空格和换行都计入。两份模板的 `AF8` 定义未单列长度上限，这个数值来自 Amazon 的通用填写指引。实际类目若给出更低的上限，以较低者为准。优先压缩重复措辞，把已核实的关键规格写完整。 [Amazon 刊登填写指引](https://sellercentral.amazon.com/seller-forums/discussions/t/5477ea7e-c310-4c7d-be0c-d4e7ea845ee9) · [Amazon 商品详情页规则](https://sellercentral.amazon.com/help/hub/reference/external/G200390640?itemid=60951&locale=en-us)
+```text
+[Product name]</br></br>[Feature heading]</br>[Feature text]</br></br>[Next heading]</br>[Next section text]
+```
+
+项目默认按保存后的 **2,000 字符**检查商品描述，含空格和换行标签。实际类目若给出更低的上限，以较低者为准。交付前回读保存的单元格，核对小标题、正文和段间空白。 [Amazon 刊登填写指引](https://sellercentral.amazon.com/seller-forums/discussions/t/5477ea7e-c310-4c7d-be0c-d4e7ea845ee9) · [Amazon 商品详情页规则](https://sellercentral.amazon.com/help/hub/reference/external/G200390640)
 
 ## 候选值和下方注释
 
@@ -104,6 +108,6 @@ AI 先生成 `fill-plan.json`，用 `values` 列出准备写入第 8 行的英�
 }
 ```
 
-工具通过 `notes_below` 指出说明应落在哪一格。它拦下范围、下拉、部分类型及单位错误，还会检查 `Generic Keyword` 是否填好、是否重复或超限，以及五条卖点是否都有实际圆点和小标题。`generic_keyword_bytes` 记录完整关键词的字节数。`errors_found` 先修正，`review_required` 先处理候选或人工核对事项。
+工具通过 `notes_below` 指出说明应落在哪一格。`normalized_copy` 记录经转换后实际保存的描述与卖点文案。工具检查范围、下拉、类型、单位、商品描述的换行和 Windows 11 Pro 写法，以及五条卖点的圆点与小标题。工具也会检查关键词是否去重并符合上限，通过 `generic_keyword_bytes` 记录完整字节数。`errors_found` 先修正，`review_required` 先处理候选或人工核对事项。
 
-使用 `scripts/build_local_listing.py` 保存 `.xlsm` 时，生成程序会复读五条卖点，确认圆点和原生粗体。交付前用 Excel 核对搜索词相关性、五列可见性及文字显示，按需展开列并换行。再复核条件必填项、Excel 本身的校验和用户负责的字段，由用户清除备注并准备上传。
+使用 `scripts/build_local_listing.py` 保存 `.xlsm` 时，生成程序会复读描述和五条卖点，确认实际的换行标签、文字和 Bullet 的原生粗体。交付前用 Excel 核对描述分段、搜索词相关性、五列可见性及文字显示。再复核条件必填项、Excel 本身的校验和用户负责的字段，由用户清除备注并准备上传。

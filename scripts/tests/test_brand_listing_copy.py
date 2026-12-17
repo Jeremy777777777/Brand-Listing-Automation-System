@@ -1,0 +1,131 @@
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+from zipfile import ZipFile
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from amazon_template_rules import (
+    LISTING_TEXT_LIMITS, REQUIRED_LISTING_FIELDS, TemplateWorkbook, check_plan,
+)
+from build_local_listing import build
+
+
+def listing_field(attribute, label):
+    return {
+        "field_key": f"{attribute}[marketplace_id=ATVPDKIKX0DER]#1.value",
+        "label": label,
+        "filled_by": "assistant",
+        "required_by_workflow": attribute in REQUIRED_LISTING_FIELDS,
+        "max_characters": LISTING_TEXT_LIMITS.get(attribute),
+        "max_bytes": 249 if attribute == "generic_keyword" else None,
+        "options": [],
+        "validation_types": [],
+        "definition_match": "exact",
+        "definition": {"requirement": "Optional"},
+    }
+
+
+class BrandListingCopyTest(unittest.TestCase):
+    def setUp(self):
+        self.bullets = ["AG8", "AH8", "AI8", "AJ8", "AK8"]
+        self.rules = {
+            "product_row": 8,
+            "note_row": 9,
+            "fields": {
+                "AF8": listing_field("product_description", "Product Description"),
+                **{address: listing_field("bullet_point", "Bullet Point") for address in self.bullets},
+                "AL8": listing_field("generic_keyword", "Generic Keyword"),
+                "DC8": listing_field("operating_system", "Operating System"),
+            },
+        }
+        self.values = {address: "• Display: See the display specifications." for address in self.bullets}
+        self.values["AL8"] = "work computer"
+
+    def test_save_description_breaks_and_bold_seller_os_bullet(self):
+        self.values.update({
+            "AF8": (
+                "<strong>Product name</strong><br/><br/>\r\n"
+                "<strong>Display</strong><br/>Screen details.<br/><br/>"
+                "<strong>Win11</strong><br/>Includes Windows 11."
+            ),
+            "AG8": "• windows 11 pro: Includes Windows 11.",
+        })
+        expected_description = (
+            "Product name</br></br>Display</br>Screen details.</br></br>"
+            "Windows 11 Pro</br>Includes Windows 11 Pro."
+        )
+        with tempfile.NamedTemporaryFile(suffix=".xlsm", delete=False) as source:
+            template = Path(source.name)
+            self.addCleanup(template.unlink, missing_ok=True)
+            with ZipFile(source, "w") as workbook:
+                workbook.writestr("xl/workbook.xml", (
+                    '<workbook xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+                    '<sheets><sheet name="Template" r:id="rId1"/></sheets></workbook>'
+                ))
+                workbook.writestr("xl/_rels/workbook.xml.rels", (
+                    '<Relationships><Relationship Id="rId1" Target="worksheets/sheet1.xml"/></Relationships>'
+                ))
+                workbook.writestr("xl/worksheets/sheet1.xml", (
+                    '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+                    '<sheetData><row r="8"/></sheetData></worksheet>'
+                ))
+        output = template.with_name(f"{template.stem}-listing.xlsm")
+        self.addCleanup(output.unlink, missing_ok=True)
+        self.addCleanup(output.with_suffix(".qa.json").unlink, missing_ok=True)
+        with patch("build_local_listing.inspect_template", return_value=self.rules):
+            report = build(template, {"values": self.values}, output)
+        self.assertEqual(report["status"], "checked_rules_pass")
+        self.assertEqual(report["normalized_copy"], {
+            "AF8": expected_description,
+            "AG8": "• Windows 11 Pro: Includes Windows 11 Pro.",
+        })
+        with ZipFile(output) as workbook:
+            saved = TemplateWorkbook(workbook)
+            cells = dict(saved.rows("Template"))[8]
+            self.assertEqual(cells["AF"], expected_description)
+            self.assertEqual(cells["AG"], "• Windows 11 Pro: Includes Windows 11 Pro.")
+            self.assertEqual(cells["DC"], "Windows 11 Pro")
+            runs = saved.sheet("Template").findall(".//{*}c[@r='AG8']/{*}is/{*}r")
+            self.assertIsNotNone(runs[0].find("./{*}rPr/{*}b"))
+            self.assertIsNone(runs[1].find("./{*}rPr/{*}b"))
+        self.assertIn("<strong>", self.values["AF8"])
+        self.assertIn("windows 11 pro", self.values["AG8"])
+
+    def test_normalize_plain_line_breaks_and_preserve_canonical_copy(self):
+        self.values["AF8"] = "Display\r\nScreen details.\r\n\r\nWindows 11 Pro\nReady to use."
+        expected = "Display</br>Screen details.</br></br>Windows 11 Pro</br>Ready to use."
+        report = check_plan(self.rules, {"values": self.values})
+        self.assertEqual(report["status"], "checked_rules_pass")
+        self.assertEqual(report["normalized_copy"], {"AF8": expected})
+        self.values["AF8"] = expected
+        self.assertEqual(check_plan(self.rules, {"values": self.values})["normalized_copy"], {})
+
+    def test_review_legacy_plain_layout(self):
+        self.values["AF8"] = "One paragraph.\n\nAnother paragraph."
+        report = check_plan(self.rules, {"values": self.values})
+        self.assertEqual(report["status"], "review_required")
+        self.assertEqual(report["normalized_copy"]["AF8"], "One paragraph.</br></br>Another paragraph.")
+        self.assertTrue(any("short heading" in note for note in report["review"]))
+
+    def test_other_editions_flagged_in_customer_copy(self):
+        for address, value in (
+            ("AF8", "System\nThe factory OS was Windows 11 Home."),
+            ("AG8", "• System: Ships with Windows 11 Pro Education."),
+        ):
+            with self.subTest(address=address):
+                report = check_plan(self.rules, {"values": {**self.values, address: value}})
+                self.assertEqual(report["status"], "errors_found")
+                self.assertTrue(any(error.startswith(address) and "Windows 11 Pro" in error for error in report["errors"]))
+        report = check_plan(
+            self.rules,
+            {"values": {**self.values, "DC8": "Windows 11 Pro"}, "candidates": {"DC8": "Factory records show Windows 11 Home."}},
+        )
+        self.assertIn("Windows 11 Home", report["notes_below"]["DC9"])
+        self.assertFalse(report["errors"])
+
+
+if __name__ == "__main__":
+    unittest.main()
