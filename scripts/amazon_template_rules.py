@@ -231,6 +231,7 @@ def inspect_template(path):
         visible_lists = visible_values(workbook, product_type)
         template_validations = validations_by_column(workbook)
         fields = {}
+        prefilled_highlights = {}
         group = ""
         for column, label in top[4].items():
             group = top[3].get(column, group)
@@ -238,6 +239,8 @@ def inspect_template(path):
                 continue
             key = top[5].get(column, "")
             field_attribute = key.split("[", 1)[0]
+            if field_attribute == "title_differentiation" and column in top[PRODUCT_ROW]:
+                prefilled_highlights[f"{column}{PRODUCT_ROW}"] = top[PRODUCT_ROW][column]
             marketplace = re.search(r"\[marketplace_id=([^\]]+)\]", key)
             max_bytes = (
                 GENERIC_KEYWORD_BYTE_LIMITS.get(marketplace[1])
@@ -279,13 +282,15 @@ def inspect_template(path):
             }
         browse = {cells["A"]: cells["B"] for row, cells in workbook.rows("Browse Data") if row > 1 and "A" in cells and "B" in cells}
         return {"product_type": product_type, "product_row": PRODUCT_ROW, "note_row": PRODUCT_ROW + 1,
-                "sections": SECTIONS, "browse_nodes": browse, "fields": fields}
+                "sections": SECTIONS, "browse_nodes": browse, "fields": fields,
+                "prefilled_highlights": prefilled_highlights}
 
 
 def check_plan(rules, plan):
     if not isinstance(plan, dict) or not isinstance(plan.get("values"), dict) or not isinstance(plan.get("candidates", {}), dict):
         raise ValueError('Use a JSON object with "values" and optional "candidates" objects keyed by row 8 cell.')
-    values, candidates = plan["values"], plan.get("candidates", {})
+    values = {**rules.get("prefilled_highlights", {}), **plan["values"]}
+    candidates = plan.get("candidates", {})
     fields = rules["fields"]
     sold_os = json.loads(BRAND_POLICY.read_text(encoding="utf-8"))["soldOperatingSystem"]
     defaults = {}
@@ -317,7 +322,7 @@ def check_plan(rules, plan):
             errors.append(f"{address}: provide an explicit nonblank text or numeric value.")
             continue
         attribute = field["field_key"].split("[", 1)[0]
-        if attribute in {"bullet_point", "product_description"} and isinstance(value, str):
+        if attribute in {"bullet_point", "product_description", "title_differentiation"} and isinstance(value, str):
             try:
                 formatted = format_product_description(value) if attribute == "product_description" else value
                 normalized = normalize_windows_11(formatted, sold_os)
@@ -410,7 +415,7 @@ def check_plan(rules, plan):
     return {"status": status, "errors": errors, "review": review, "notes_below": notes,
             "defaults_applied": defaults, "normalized_copy": normalized_copy,
             "generic_keyword_bytes": generic_keyword_bytes,
-            "remaining_check": "Review description section breaks, Windows 11 Pro wording, keyword relevance, and all five bold bullet headings in Excel. Then check conditional requirements, Excel validation, and seller-owned fields."}
+            "remaining_check": "Review Item Highlight, description section breaks, Windows 11 Pro wording, keyword relevance, and all five bold bullet headings in Excel. Then check conditional requirements, Excel validation, and seller-owned fields."}
 
 
 def main():

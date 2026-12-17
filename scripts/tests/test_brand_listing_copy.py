@@ -35,6 +35,7 @@ class BrandListingCopyTest(unittest.TestCase):
             "product_row": 8,
             "note_row": 9,
             "fields": {
+                "H8": listing_field("title_differentiation", "Item Highlight"),
                 "AF8": listing_field("product_description", "Product Description"),
                 **{address: listing_field("bullet_point", "Bullet Point") for address in self.bullets},
                 "AL8": listing_field("generic_keyword", "Generic Keyword"),
@@ -44,8 +45,9 @@ class BrandListingCopyTest(unittest.TestCase):
         self.values = {address: "• Display: See the display specifications." for address in self.bullets}
         self.values["AL8"] = "work computer"
 
-    def test_save_description_breaks_and_bold_seller_os_bullet(self):
+    def test_save_highlight_description_breaks_and_bold_seller_os_bullet(self):
         self.values.update({
+            "H8": "USB-C connectivity and Win11",
             "AF8": (
                 "<strong>Product name</strong><br/><br/>\r\n"
                 "<strong>Display</strong><br/>Screen details.<br/><br/>"
@@ -79,18 +81,21 @@ class BrandListingCopyTest(unittest.TestCase):
             report = build(template, {"values": self.values}, output)
         self.assertEqual(report["status"], "checked_rules_pass")
         self.assertEqual(report["normalized_copy"], {
+            "H8": "USB-C connectivity and Windows 11 Pro",
             "AF8": expected_description,
             "AG8": "• Windows 11 Pro: Includes Windows 11 Pro.",
         })
         with ZipFile(output) as workbook:
             saved = TemplateWorkbook(workbook)
             cells = dict(saved.rows("Template"))[8]
+            self.assertEqual(cells["H"], "USB-C connectivity and Windows 11 Pro")
             self.assertEqual(cells["AF"], expected_description)
             self.assertEqual(cells["AG"], "• Windows 11 Pro: Includes Windows 11 Pro.")
             self.assertEqual(cells["DC"], "Windows 11 Pro")
             runs = saved.sheet("Template").findall(".//{*}c[@r='AG8']/{*}is/{*}r")
             self.assertIsNotNone(runs[0].find("./{*}rPr/{*}b"))
             self.assertIsNone(runs[1].find("./{*}rPr/{*}b"))
+        self.assertEqual(self.values["H8"], "USB-C connectivity and Win11")
         self.assertIn("<strong>", self.values["AF8"])
         self.assertIn("windows 11 pro", self.values["AG8"])
 
@@ -110,8 +115,24 @@ class BrandListingCopyTest(unittest.TestCase):
         self.assertEqual(report["normalized_copy"]["AF8"], "One paragraph.</br></br>Another paragraph.")
         self.assertTrue(any("short heading" in note for note in report["review"]))
 
+    def test_item_highlight_length_checks_normalized_copy(self):
+        windows = " Windows 11"
+        self.values["H8"] = "x" * (LISTING_TEXT_LIMITS["title_differentiation"] - len(windows)) + windows
+        report = check_plan(self.rules, {"values": self.values})
+        self.assertEqual(report["status"], "errors_found")
+        self.assertTrue(any(error.startswith("H8 (Item Highlight)") and "125-character limit" in error for error in report["errors"]))
+
+    def test_review_prefilled_item_highlight_before_reusing_it(self):
+        self.rules["prefilled_highlights"] = {"H8": "USB-C and Windows 11 Home"}
+        report = check_plan(self.rules, {"values": self.values})
+        self.assertEqual(report["status"], "errors_found")
+        self.assertTrue(any(error.startswith("H8 (Item Highlight)") and "Windows 11 Pro" in error for error in report["errors"]))
+        corrected = check_plan(self.rules, {"values": {**self.values, "H8": "USB-C and Windows 11 Pro"}})
+        self.assertEqual(corrected["status"], "checked_rules_pass")
+
     def test_other_editions_flagged_in_customer_copy(self):
         for address, value in (
+            ("H8", "USB-C and Windows 11 Home"),
             ("AF8", "System\nThe factory OS was Windows 11 Home."),
             ("AG8", "• System: Ships with Windows 11 Pro Education."),
         ):

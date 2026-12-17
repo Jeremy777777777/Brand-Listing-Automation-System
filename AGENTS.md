@@ -1,6 +1,8 @@
 # Brand Listing work
 
-Use the [Brand Excel copy rules](docs/amazon-excel-template-guide.md) for each workbook. Begin every bullet with a short bold heading. Put each Product Description heading on its own line above the body and leave a blank line between sections. Write **Windows 11 Pro** wherever the delivered OS appears in these two fields.
+Use the [Brand Excel copy rules](docs/amazon-excel-template-guide.md) for each workbook. Begin each of the five Bullet Points with a short Excel-bold heading. Put each Product Description heading on its own line above the body and leave a blank line between sections. Set Operating System to **Windows 11 Pro** and use the same name whenever Item Highlight, Product Description, or Bullet Points mention the seller-delivered Windows 11 system. Record the original factory OS in the research evidence.
+
+For a Brand Excel revision, [replace the current workbook by its verified Drive file ID](README.md#review-and-delivery) in the exact Virtual ID’s `01_LISTING` folder. Check the current revision before the upload and verify the saved bytes and parent path afterward. Move separate, superseded Brand workbooks for that Virtual ID and configuration to Drive Trash after the replacement passes. Keep one active Brand workbook per Virtual ID.
 
 Follow the [Brand workflow](README.md) and the [Main Image badge rules](docs/main-image-badges.md). For Enhanced Front and Enhanced Three-Quarter, use product views and original feature icons from the [shared asset library](assets/branding/library/README.md) first, with concise labels for shared functions.
 

@@ -45,7 +45,7 @@
 
 每份 Brand Listing 的卖家交付系统都是 **Windows 11 Pro**。`Operating System` 固定填写 `Windows 11 Pro`。填写计划省略或留空时，生成器自动补齐，以保存后的单元格为准。检查结果的 `defaults_applied` 记录自动填写的字段。`Operating System Family` 使用 `Windows`。
 
-Product Description 和 Bullet Points 只要提到 Windows 11，顾客看到的版本统一写 **Windows 11 Pro**。以系统为卖点时，用 **Windows 11 Pro** 作为段落标题或 Bullet 的开头小标题，并在正文里写明由卖家随机器交付。检查工具会统一常见简写，并提示修正这两处文案中的其他版本。原厂系统版本归入研究记录，共用的增强主图显示两枚卖家提供的软件徽标。
+Item Highlight、Product Description 和 Bullet Points 只要提到 Windows 11，顾客看到的版本统一写 **Windows 11 Pro**。以系统为卖点时，用 **Windows 11 Pro** 作为段落标题或 Bullet 的开头小标题，并在正文里写明由卖家随机器交付。检查工具会统一常见简写，并拦截这三处文案中的 Home 等其他版本。沿用的模板预填 Item Highlight 也会经过同样的检查。原厂系统版本归入研究记录，共用的增强主图显示两枚卖家提供的软件徽标。
 
 ## 商品标题与 Item Highlight
 
@@ -108,6 +108,8 @@ AI 先生成 `fill-plan.json`，用 `values` 列出准备写入第 8 行的英�
 }
 ```
 
-工具通过 `notes_below` 指出说明应落在哪一格。`normalized_copy` 记录经转换后实际保存的描述与卖点文案。工具检查范围、下拉、类型、单位、商品描述的换行和 Windows 11 Pro 写法，以及五条卖点的圆点与小标题。工具也会检查关键词是否去重并符合上限，通过 `generic_keyword_bytes` 记录完整字节数。`errors_found` 先修正，`review_required` 先处理候选或人工核对事项。
+工具通过 `notes_below` 指出说明应落在哪一格。`normalized_copy` 记录经转换后实际保存的亮点、描述与卖点文案。工具检查范围、下拉、类型、单位、商品描述的换行、三处文案的 Windows 11 Pro 写法，以及五条卖点的圆点与小标题。工具也会检查关键词是否去重并符合上限，通过 `generic_keyword_bytes` 记录完整字节数。`errors_found` 先修正，`review_required` 先处理候选或人工核对事项。
 
-使用 `scripts/build_local_listing.py` 保存 `.xlsm` 时，生成程序会复读描述和五条卖点，确认实际的换行标签、文字和 Bullet 的原生粗体。交付前用 Excel 核对描述分段、搜索词相关性、五列可见性及文字显示。再复核条件必填项、Excel 本身的校验和用户负责的字段，由用户清除备注并准备上传。
+使用 `scripts/build_local_listing.py` 保存 `.xlsm` 时，生成程序会回读 Item Highlight、描述和五条卖点，核对文案、实际的换行标签和 Bullet 的 Excel 原生粗体。交付前核对描述分段、搜索词相关性、五列可见性及文字显示。再复核条件必填项、Excel 本身的校验和用户负责的字段，由用户清除备注并准备上传。
+
+修订已经交付的 Brand Excel 时，按[交付和替换流程](../README.md#review-and-delivery)使用原 Drive 文件 ID。新版核验通过后，将同款另存的过时 Brand Excel 移到回收站，每款在 `01_LISTING` 保留一份现用 Brand Excel。
