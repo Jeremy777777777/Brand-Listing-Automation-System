@@ -17,6 +17,14 @@ Set the Microsoft Office logo directly on the existing background using a transp
 
 Save the approved PNG to `20_PRODUCTS/<Virtual ID>/02_IMAGES/brand/with office/`. Reuse these folders or create the missing ones and verify the uploaded file in the exact Virtual ID’s folder.
 
+## Gift Set Enhanced Front
+
+Prepare one additional front PNG when the seller confirms this five-piece set for the exact Brand Virtual ID. First generate, review, and deliver the standard Enhanced Front to `02_IMAGES/brand/with office/`. Use that approved file as the base for the gift version.
+
+- Use the approved transparent `deliverable/gift set/Gift Set Sticker.png` artwork. Check that it shows the mouse, mouse pad, 7-in-1 USB-C hub, multi-head charging cable, and USB-C cable. The overlay contains only the five physical accessories.
+- Keep the original canvas dimensions, computer scale and position, and all screen artwork and badges. Place the set in a compact foreground group on the left or right side of the touchpad, leaving the touchpad readable. In a tent view or on a desktop with no visible touchpad, use foreground space at one side of the computer. Use the space appropriate to each view so the computer and main selling points stay clear.
+- Deliver the gift version as a new PNG to `20_PRODUCTS/<Virtual ID>/02_IMAGES/brand/with gift set/`, as in `VL-XXXX_BRAND_MAIN-ENHANCED-FRONT_WITH-GIFT-SET.png`. Preserve the standard image and any existing original. If the gift PNG filename is already in use, give the new revision a version suffix. Verify both versions’ independent Drive file IDs and parent folders.
+
 ## Seller-included software badges
 
 The standing Brand seller offer includes Windows 11 Pro and Microsoft Office, as approved on 2026-12-17. The gallery planner uses this offer as the source of both software facts. It adds the following registered badge layers to each enhanced main plan.

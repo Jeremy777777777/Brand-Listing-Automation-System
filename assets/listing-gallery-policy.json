@@ -5,6 +5,12 @@
     "deliveryFolder": "02_IMAGES/brand/with office",
     "officeTreatment": {"background": "transparent", "frame": false}
   },
+  "giftSetFront": {
+    "offerId": "five-piece-accessory-set",
+    "deliveryFolder": "02_IMAGES/brand/with gift set",
+    "referenceAsset": "deliverable/gift set/Gift Set Sticker.png",
+    "items": ["Mouse", "Mouse Pad", "7-in-1 USB-C Hub", "Multi-Charging Cable", "USB-C Cable"]
+  },
   "soldOperatingSystem": "Windows 11 Pro",
   "sellerSoftware": {
     "source": "Brand seller software offer, user decision 2026-12-17",

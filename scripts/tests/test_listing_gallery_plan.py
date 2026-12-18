@@ -175,6 +175,7 @@ class GalleryPlanTest(unittest.TestCase):
         plan = build_plan({'entries': []}, product, rules, registry)
         slots = {slot['slot']: slot for slot in plan['slots']}
         self.assertEqual(plan['listingOperatingSystem'], 'Windows 11 Pro')
+        self.assertNotIn('giftSetFront', plan)
         self.assertNotIn('graphicsPlan', slots[strict])
         self.assertEqual(slots[strict]['onImageText'], [])
         for slot in ENHANCED_SLOTS:
@@ -229,6 +230,58 @@ class GalleryPlanTest(unittest.TestCase):
         self.assertEqual(pending['status'], 'REVIEW_REQUIRED')
         self.assertTrue(any('CPU' in reason for reason in pending['blockers']))
 
+    def test_verified_gift_set_plans_a_separate_front_after_the_standard_image(self):
+        root = Path(__file__).resolve().parents[2]
+        rules = json.loads((root / 'assets/listing-gallery-policy.json').read_text(encoding='utf-8'))
+        registry_path = root / 'assets/branding/library/asset-registry.json'
+        registry = json.loads(registry_path.read_text(encoding='utf-8'))
+        front = ENHANCED_SLOTS[0]
+        product = brief('factory', front, role='enhanced-front', graphicLayout='inside the display',
+                        onImageText=[], productSourceIds=['front-photo'])
+        product['variationScope'] = {'description': 'Same chassis', 'evidence': 'OEM photos',
+                                     'status': 'verified'}
+        product['productSources']['front-photo'] = {
+            'description': 'Exact front view', 'locator': 'front.png', 'status': 'usable',
+        }
+        product['facts']['sku'].update(galleryUse='product-evidence', graphicContext={
+            'cpuBrand': 'Intel', 'cpuFamily': 'Core Ultra', 'cpuTier': '7',
+            'gpuBrand': 'Intel', 'gpuFamily': 'Arc',
+        })
+        product['giftSet'] = {'id': 'five-piece-accessory-set', 'status': 'verified',
+                              'source': 'Seller confirmed the set for this Virtual ID'}
+
+        plan = build_plan({'entries': []}, product, rules, registry)
+        self.assertEqual([slot['slot'] for slot in plan['slots']], [front])
+        self.assertEqual(plan['slots'][0]['deliveryFolder'], '02_IMAGES/brand/with office')
+        self.assertEqual(plan['slots'][0]['status'], 'PLANNED')
+        gift = plan['giftSetFront']
+        self.assertEqual(gift['sourceSlot'], front)
+        self.assertEqual(gift['sourceDeliveryFolder'], '02_IMAGES/brand/with office')
+        self.assertTrue(gift['requiresApprovedSource'])
+        self.assertEqual(gift['deliveryFolder'], '02_IMAGES/brand/with gift set')
+        self.assertEqual(gift['outputFileName'], 'VL-TEST_BRAND_MAIN-ENHANCED-FRONT_WITH-GIFT-SET.png')
+        self.assertEqual(gift['writeMode'], 'create-only')
+        self.assertTrue(gift['preserveCanvasAndProduct'])
+        self.assertEqual(gift['addedText'], [])
+        self.assertEqual(gift['accessories'], ['Mouse', 'Mouse Pad', '7-in-1 USB-C Hub',
+                                               'Multi-Charging Cable', 'USB-C Cable'])
+        self.assertEqual(gift['assetLocator'], 'deliverable/gift set/Gift Set Sticker.png')
+        self.assertEqual(gift['status'], 'PLANNED')
+
+        product['giftSet']['status'] = 'pending'
+        pending = build_plan({'entries': []}, product, rules, registry)
+        self.assertEqual(pending['slots'][0]['status'], 'PLANNED')
+        self.assertEqual(pending['giftSetFront']['status'], 'REVIEW_REQUIRED')
+        self.assertTrue(pending['giftSetFront']['blockers'])
+
+        product['giftSet']['status'] = 'verified'
+        product['giftSet']['assetLocator'] = 'approved/set.png'
+        product['productSources']['front-photo']['status'] = 'missing'
+        pending = build_plan({'entries': []}, product, rules, registry)
+        self.assertEqual(pending['slots'][0]['status'], 'REVIEW_REQUIRED')
+        self.assertEqual(pending['giftSetFront']['status'], 'REVIEW_REQUIRED')
+        self.assertEqual(pending['giftSetFront']['assetLocator'], 'approved/set.png')
+
     def test_brand_ports_image_keeps_configuration_copy_out_of_the_port_map(self):
         slot = 'PT08.png'
         product = brief('factory', slot, role='ports', onImageText=['USB-C Charging', 'HDMI'])
@@ -239,6 +292,7 @@ class GalleryPlanTest(unittest.TestCase):
         result = build_plan({'entries': []}, product, rules)
         self.assertEqual(result['listingOperatingSystem'], 'Windows 11 Pro')
         self.assertNotIn('configuration', result)
+        self.assertNotIn('giftSetFront', result)
         self.assertEqual(result['slots'][0]['onImageText'], ['USB-C Charging', 'HDMI'])
         for label in ('Windows 11 Pro', '512 GB', '1920 × 1200', 'Radeon 880M'):
             with self.subTest(label=label):

@@ -170,6 +170,50 @@ def build_slot(catalog, product, policy, slot, brief, registry):
     return result
 
 
+def plan_gift_set_front(product, policy, slots):
+    offer = product.get('giftSet')
+    front = next((slot for slot in slots if slot['slot'] == ENHANCED_SLOTS[0]), None)
+    if offer is None or front is None:
+        return None
+    if not isinstance(offer, dict) or offer.get('id') != policy['offerId']:
+        raise ValueError('giftSet must identify the supported five-piece accessory set')
+    source = offer.get('source')
+    if offer.get('status') not in ('verified', 'pending') or not isinstance(source, str) or not source.strip():
+        raise ValueError('giftSet needs a verified or pending status and supporting offer evidence')
+    asset_locator = offer.get('assetLocator', policy['referenceAsset'])
+    if not isinstance(asset_locator, str) or not asset_locator.strip():
+        raise ValueError('giftSet needs a usable accessory artwork locator')
+
+    blockers = []
+    if offer['status'] != 'verified':
+        blockers.append('需确认该 Virtual ID 实际附送这套五件赠品。')
+    if front['status'] != 'PLANNED':
+        blockers.append('标准 Brand 正面增强主图仍待核实，先解决标准版缺项。')
+
+    return {
+        'sourceSlot': front['slot'],
+        'sourceDeliveryFolder': front['deliveryFolder'],
+        'requiresApprovedSource': True,
+        'deliveryFolder': policy['deliveryFolder'],
+        'outputFileName': f'{product["virtualId"].strip()}_BRAND_MAIN-ENHANCED-FRONT_WITH-GIFT-SET.png',
+        'writeMode': 'create-only',
+        'offer': {'id': offer['id'], 'status': offer['status'], 'source': source.strip()},
+        'accessories': policy['items'],
+        'assetLocator': asset_locator.strip(),
+        'placement': '实物紧凑置于触控板左侧或右侧的前景。触控板未露出或台式机则放在机身一侧的前景。',
+        'preserveCanvasAndProduct': True,
+        'addedText': [],
+        'status': 'REVIEW_REQUIRED' if blockers else 'PLANNED',
+        'blockers': blockers,
+        'checks': [
+            '先生成、审核并保存标准版，再用批准的标准版叠加赠品。',
+            '保留标准版的画布尺寸、机身大小和位置、屏幕内容及原有标识。',
+            '核对五件实物及紧凑位置，触控板、屏幕与主要卖点清晰可见。赠品区无新增名称、标题、价格或边框。',
+            '在对应型号的 with gift set 文件夹新增文件，核对标准版和赠品版的独立文件及路径。',
+        ],
+    }
+
+
 def build_plan(catalog, product, project_policy, registry=None):
     if product['category'] not in CATEGORIES or product['computerType'] not in COMPUTER_TYPES:
         raise ValueError('Use a supported audience and exact computer type from the shared catalog')
@@ -205,6 +249,11 @@ def build_plan(catalog, product, project_policy, registry=None):
     if gallery_content == 'shared-features':
         result['listingOperatingSystem'] = project_policy['soldOperatingSystem']
         result['variationScope'] = variation
+        gift_policy = project_policy.get('giftSetFront')
+        if gift_policy:
+            gift_front = plan_gift_set_front(product, gift_policy, slots)
+            if gift_front:
+                result['giftSetFront'] = gift_front
     else:
         result['configuration'] = resolve_facts(product['configurationFactIds'], product, route['allowedFactScopes'])
     return result
