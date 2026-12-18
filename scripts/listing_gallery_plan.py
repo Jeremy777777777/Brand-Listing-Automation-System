@@ -214,6 +214,37 @@ def plan_gift_set_front(product, policy, slots):
     }
 
 
+def plan_gift_set_info(product, policy, gift_front):
+    asset_locator = product['giftSet'].get('infoAssetLocator', policy['referenceAsset'])
+    blockers = []
+    if gift_front['status'] != 'PLANNED':
+        blockers.append('先确认并完成本型号的赠品正面主图。')
+    if not isinstance(asset_locator, str) or not asset_locator.strip():
+        blockers.append('需提供已批准的 Gift Set 介绍图底稿。')
+        asset_locator = None
+    else:
+        asset_locator = asset_locator.strip()
+
+    return {
+        'dependsOn': 'giftSetFront',
+        'requiresApprovedGiftSetFront': True,
+        'deliveryFolder': gift_front['deliveryFolder'],
+        'outputFileName': f'{product["virtualId"].strip()}_BRAND_GIFT-SET.png',
+        'writeMode': 'create-only',
+        'assetLocator': asset_locator,
+        'backgroundPaletteOnly': True,
+        'preserve': ['copy', 'amounts', 'logos', 'accessories', 'layout'],
+        'styleReference': '使用同一 Virtual ID 的现有图集确定背景配色、明暗和色温。',
+        'status': 'REVIEW_REQUIRED' if blockers else 'PLANNED',
+        'blockers': blockers,
+        'checks': [
+            '先完成并审核赠品主图，再制作独立的 Gift Set 介绍图。',
+            '介绍图只换背景配色，核对原文案、金额、标识和五件赠品，保留版式。',
+            '在本型号的 with gift set 中新增介绍图，核对两张赠品图的文件和目录，保留原图。',
+        ],
+    }
+
+
 def build_plan(catalog, product, project_policy, registry=None):
     if product['category'] not in CATEGORIES or product['computerType'] not in COMPUTER_TYPES:
         raise ValueError('Use a supported audience and exact computer type from the shared catalog')
@@ -254,6 +285,9 @@ def build_plan(catalog, product, project_policy, registry=None):
             gift_front = plan_gift_set_front(product, gift_policy, slots)
             if gift_front:
                 result['giftSetFront'] = gift_front
+                info_policy = gift_policy.get('infoCard')
+                if info_policy:
+                    result['giftSetInfo'] = plan_gift_set_info(product, info_policy, gift_front)
     else:
         result['configuration'] = resolve_facts(product['configurationFactIds'], product, route['allowedFactScopes'])
     return result

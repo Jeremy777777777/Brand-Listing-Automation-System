@@ -1,6 +1,6 @@
 # PC Listing Workflow Original Plan
 
-This project creates listings for original manufacturer configurations from brands such as Dell, HP, and Lenovo. The workflow starts with a product Virtual ID and produces one listing Excel covering the assigned sections and 11 standard product images, plus a separate gift-set front image for confirmed five-piece offers. The workflow verifies the original hardware configuration before research or image generation begins. Brand offers include seller-provided **Windows 11 Pro** and **Microsoft Office**. The two enhanced main images show both software badges alongside verified features shared by the intended variations. Each Virtual ID has one Enhanced Front with the verified CPU and GPU family logos and a frameless Office logo.
+This project creates listings for original manufacturer configurations from brands such as Dell, HP, and Lenovo. The workflow starts with a product Virtual ID and produces one listing Excel covering the assigned sections and 11 standard product images, plus a separate gift-set front and Gift Set introduction image for confirmed five-piece offers. The workflow verifies the original hardware configuration before research or image generation begins. Brand offers include seller-provided **Windows 11 Pro** and **Microsoft Office**. The two enhanced main images show both software badges alongside verified features shared by the intended variations. Each Virtual ID has one Enhanced Front with the verified CPU and GPU family logos and a frameless Office logo.
 
 ## Workflow
 
@@ -37,7 +37,9 @@ flowchart TD
     W --> GIFT{"Five-piece accessory set confirmed<br/>for this Virtual ID?"}
     GIFT -->|Yes · Standard front approved and saved| GF["Derive a separate front with the five accessories<br/>Keep original canvas and computer size"]
     GF --> GW["Review and upload the new PNG<br/>to 02_IMAGES/brand/with gift set"]
-    GW --> N(["Initial package · 1 listing Excel + 11 standard images<br/>Add one front for confirmed gift-set offers"])
+    GW --> GI["Match the Gift Set master background to the same model's gallery<br/>Preserve the original copy, amounts and accessories"]
+    GI --> GL["Review and save a separate introduction PNG<br/>in the same with gift set folder"]
+    GL --> N(["Initial package · 1 listing Excel + 11 standard images<br/>Add a gift front and introduction for confirmed offers"])
     GIFT -->|No| N
 ```
 
@@ -120,9 +122,11 @@ The seller established **Windows 11 Pro** and **Microsoft Office** as standard i
 - **Convertible and 180° lay-flat laptops** visibly show the verified hinge position in all three Main Images. Use a supported tent pose like VL-1300 for a 360° convertible, or show the screen and base on the same plane for a verified 180° hinge. Make the fold clear at thumbnail size in both enhanced angles. [Hinge posture rule](docs/main-image-badges.md#show-the-laptops-verified-hinge-range)
 - **PT01–PT07** each explain a verified feature shared by the intended variations. **PT08** shows actual ports, with labels for connector types and shared functions such as charging or display output. Use the correct physical views and point each label to its opening. Check exact positions and counts during review. [Port-map requirements](https://github.com/Jeremy777777777/create-custom-pc-listing/blob/main/references/image-spec.md#L39-L41)
 
-### Optional five-piece gift-set front
+### Five-piece gift-set images
 
 For a confirmed five-piece offer, generate, approve and save the standard Enhanced Front first. Add the approved five physical accessories as a compact overlay beside the touchpad on a copy of that front. Keep the original canvas and computer size and position, and retain the standard image as its own deliverable. [Gift set placement and review](docs/main-image-badges.md#gift-set-enhanced-front)
+
+After the gift-set front is complete, use the approved Gift Set introduction master to make one matching companion image. Change the background palette using the same Virtual ID’s existing gallery. Preserve the copy, amounts, layout and five accessories. [Gift Set introduction image](docs/main-image-badges.md#gift-set-introduction-image)
 
 ### Production and review requirements
 
@@ -148,7 +152,7 @@ The listing assistant handles both reviews against the user’s standards and up
 Original-brand and customization deliverables for the same Virtual ID share its product folder. Store both listing workbooks in `01_LISTING` and route images to the child folder for their configuration:
 
 - `20_PRODUCTS/<Virtual ID>/02_IMAGES/brand/with office/` for the approved Enhanced Front with the four required logos. Name the PNG using the SKU, as in `VL-XXXX_BRAND_MAIN-ENHANCED-FRONT_WITH-OFFICE.png`.
-- `20_PRODUCTS/<Virtual ID>/02_IMAGES/brand/with gift set/` for the separate Enhanced Front with the confirmed five-piece set. Use a new PNG such as `VL-XXXX_BRAND_MAIN-ENHANCED-FRONT_WITH-GIFT-SET.png` and add a version suffix if that name is already in use.
+- `20_PRODUCTS/<Virtual ID>/02_IMAGES/brand/with gift set/` for the two new PNGs for a confirmed five-piece set. Use names such as `VL-XXXX_BRAND_MAIN-ENHANCED-FRONT_WITH-GIFT-SET.png` for the front and `VL-XXXX_BRAND_GIFT-SET.png` for the introduction. Add a version suffix if a name is already in use.
 - `20_PRODUCTS/<Virtual ID>/02_IMAGES/brand/` for the remaining original-brand images.
 - `20_PRODUCTS/<Virtual ID>/02_IMAGES/customization/` for customization images.
 
@@ -162,11 +166,11 @@ For an image update with unchanged product information, reuse the existing compl
 
 1. When creating a listing Excel, complete and review it. Once it passes review, upload it to `20_PRODUCTS/<Virtual ID>/01_LISTING/` and proceed to image generation.
 2. Prepare 11 standard images for the initial listing. Review each available image and upload those that pass to its folder above, even if another image is still pending. For Enhanced Front, verify all four logos, the transparent Office treatment, and the file’s exact Virtual ID and Drive parent. Review and upload any pending image once it is ready. For a revision, upload only the approved images that changed.
-3. For a confirmed five-piece offer, make and review the gift-set PNG after saving the standard front in `with office`. Upload it as a separate new file in `with gift set`. Verify both files and leave the standard image and any other existing originals in their folders.
+3. For a confirmed five-piece offer, make and review the gift-set front after saving the standard front in `with office`. Then create the background-matched introduction image from the approved Gift Set master. Upload both gift PNGs as separate new files in `with gift set`. Verify their contents and destination and leave the standard front and existing originals in their folders.
 
 ## Final package
 
 - 1 listing Excel in `.xlsm` format covering Product Identity, Product Details, and Safety & Compliance
 - 3 standard Main Image versions saved in the designated delivery location for the user to choose from
-- 1 additional Gift Set Enhanced Front for a confirmed five-piece offer
+- 2 additional images for a confirmed five-piece offer, the Gift Set Enhanced Front and a gallery-matched Gift Set introduction
 - 8 Side Images. Choose PT01–PT07 based on the specific PC’s researched selling points. PT08 is the required ports image.

@@ -176,6 +176,7 @@ class GalleryPlanTest(unittest.TestCase):
         slots = {slot['slot']: slot for slot in plan['slots']}
         self.assertEqual(plan['listingOperatingSystem'], 'Windows 11 Pro')
         self.assertNotIn('giftSetFront', plan)
+        self.assertNotIn('giftSetInfo', plan)
         self.assertNotIn('graphicsPlan', slots[strict])
         self.assertEqual(slots[strict]['onImageText'], [])
         for slot in ENHANCED_SLOTS:
@@ -230,7 +231,7 @@ class GalleryPlanTest(unittest.TestCase):
         self.assertEqual(pending['status'], 'REVIEW_REQUIRED')
         self.assertTrue(any('CPU' in reason for reason in pending['blockers']))
 
-    def test_verified_gift_set_plans_a_separate_front_after_the_standard_image(self):
+    def test_verified_gift_set_plans_front_then_introduction(self):
         root = Path(__file__).resolve().parents[2]
         rules = json.loads((root / 'assets/listing-gallery-policy.json').read_text(encoding='utf-8'))
         registry_path = root / 'assets/branding/library/asset-registry.json'
@@ -268,11 +269,36 @@ class GalleryPlanTest(unittest.TestCase):
         self.assertEqual(gift['assetLocator'], 'deliverable/gift set/Gift Set Sticker.png')
         self.assertEqual(gift['status'], 'PLANNED')
 
+        info = plan['giftSetInfo']
+        self.assertEqual(info['dependsOn'], 'giftSetFront')
+        self.assertTrue(info['requiresApprovedGiftSetFront'])
+        self.assertEqual(info['deliveryFolder'], gift['deliveryFolder'])
+        self.assertEqual(info['writeMode'], 'create-only')
+        self.assertEqual(info['outputFileName'], 'VL-TEST_BRAND_GIFT-SET.png')
+        self.assertNotEqual(info['outputFileName'], gift['outputFileName'])
+        self.assertEqual(info['assetLocator'], 'deliverable/gift set/Gift Set.png')
+        self.assertTrue(info['backgroundPaletteOnly'])
+        self.assertEqual(info['preserve'], ['copy', 'amounts', 'logos', 'accessories', 'layout'])
+        self.assertEqual(info['status'], 'PLANNED')
+
+        product['giftSet']['infoAssetLocator'] = 'approved/Gift Details.png'
+        custom = build_plan({'entries': []}, product, rules, registry)
+        self.assertEqual(custom['giftSetInfo']['assetLocator'], 'approved/Gift Details.png')
+        self.assertEqual(custom['giftSetFront']['assetLocator'], gift['assetLocator'])
+
+        product['giftSet']['infoAssetLocator'] = ''
+        missing_info = build_plan({'entries': []}, product, rules, registry)
+        self.assertEqual(missing_info['giftSetFront']['status'], 'PLANNED')
+        self.assertEqual(missing_info['giftSetInfo']['status'], 'REVIEW_REQUIRED')
+        del product['giftSet']['infoAssetLocator']
+
         product['giftSet']['status'] = 'pending'
         pending = build_plan({'entries': []}, product, rules, registry)
         self.assertEqual(pending['slots'][0]['status'], 'PLANNED')
         self.assertEqual(pending['giftSetFront']['status'], 'REVIEW_REQUIRED')
         self.assertTrue(pending['giftSetFront']['blockers'])
+        self.assertEqual(pending['giftSetInfo']['status'], 'REVIEW_REQUIRED')
+        self.assertTrue(pending['giftSetInfo']['blockers'])
 
         product['giftSet']['status'] = 'verified'
         product['giftSet']['assetLocator'] = 'approved/set.png'
@@ -281,6 +307,7 @@ class GalleryPlanTest(unittest.TestCase):
         self.assertEqual(pending['slots'][0]['status'], 'REVIEW_REQUIRED')
         self.assertEqual(pending['giftSetFront']['status'], 'REVIEW_REQUIRED')
         self.assertEqual(pending['giftSetFront']['assetLocator'], 'approved/set.png')
+        self.assertEqual(pending['giftSetInfo']['status'], 'REVIEW_REQUIRED')
 
     def test_brand_ports_image_keeps_configuration_copy_out_of_the_port_map(self):
         slot = 'PT08.png'

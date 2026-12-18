@@ -17,7 +17,7 @@ python scripts/listing_gallery_plan.py --brief <work/gallery-brief.json> --outpu
 - 在 `productSources` 中为目标机型素材提供稳定 ID、`description`、`locator` 和 `status`。状态为 `usable`、`review-only` 或 `missing`。用 `review-only` 表示可以核对机身但刊登使用条件尚待核查，用 `missing` 列出具体缺少的角度或细节。图集参考编号不能代替这部分的本机证据。
 - `slots` 的键是标准图位文件名。默认覆盖全部 11 张。局部修订用 `selectedSlots` 声明实际请求范围，只写这些图位的 brief。每张填 `title`、`goal`、`method`、`checks`、`factIds`、`productSourceIds`、`referenceUse` 和 `referenceFallback`。另用 `onImageText` 列出这一图位实际采用的英文标题或标签，纯图片用空数组，Strict 使用空数组。PT08 保留接口类型和各变体共享的连接功能。需要时加 `referenceTerms`（可在图库的主题或复用备注中匹配的原文关键词）和 `blockers`。项目未固定用途的附图需给 `role`，用符合当前系列或原厂卖点的名称。这些灵活图位可用 `referenceSlots` 在 PT01–PT07 中查与主题相符的图库槽位，例如 Brand 的 PT05 若展示隐私，可以指定通常有会议参考的 PT07。
 
-## 五件赠品版正面增强主图
+## 五件赠品主图与介绍图
 
 只有明确附送这套五件赠品的 Virtual ID 才启用赠品版。使用 `giftSet` 记录实际销售方案的确认依据。普通上架省略该字段。
 
@@ -37,6 +37,8 @@ python scripts/listing_gallery_plan.py --brief <work/gallery-brief.json> --outpu
 
 赠品版保持原画布、机身大小与位置，五件实物紧凑放在触控板左侧或右侧的前景，保留触控板和屏幕可见。台式机或触控板未露出的姿态沿用机身一侧的前景空间。赠品区只放实物。使用新文件名将 PNG 放进该型号的 `02_IMAGES/brand/with gift set/`，保留标准版及原图。
 
+赠品主图完成并审核后，按 `giftSetInfo` 制作一张独立的 Gift Set 介绍图。底稿默认是 `deliverable/gift set/Gift Set.png`。已批准的底稿如存放在其他位置，可在 `giftSet.infoAssetLocator` 指定。参考同一型号的现有图集，只换背景配色，保留原文案、金额、标识、版式和五件赠品。若赠品主图有待核实的缺项，介绍图也标记为 `REVIEW_REQUIRED`。计划就绪后，实际制作介绍图仍需等赠品主图审核通过。两张图都以新文件存入该型号的 `02_IMAGES/brand/with gift set/`，保留现有原图和底稿。
+
 ## 怎么选图和读结果
 
 工具先按用途、准确机型类别和图位检索。提供关键词时，按匹配词数量优先，再按品牌推荐、同来源品牌、跨品牌排序。同分保持目录顺序。需要翻折或平放的主图额外匹配对应姿态。每张记录一张选用的视觉参考、最多两张备选及其理由。没有合适候选时记录该图位的替代方案，例如已有用户认可的构图或经核实的本机原图。
@@ -53,4 +55,4 @@ Enhanced Front 和 Enhanced Three-Quarter 共用按优先级排列的 `enhancedS
 
 `graphicsPlan` 逐项输出资产编号、名称、路径、校验值和上图短文字，并记录本角度排版及放置区域。带屏机型使用真实屏幕，屏外机型沿用其规则指定的安全区域。制作时使用登记的原始图形图层，核对本机版本及缩略图可读性。
 
-`PLANNED` 表示已形成制作方案。`REVIEW_REQUIRED` 表示有列出的缺项，例如本机角度或刊登素材条件；标记只作用于涉及的图位。计划是生成前的工作记录。成图仍需通过本项目的实际视觉、事实和交付检查。有图位级 `deliveryFolder` 时按该目录交付。正面增强主图存为 PNG，放进对应型号的 `02_IMAGES/brand/with office/`。赠品版采用 `giftSetFront.deliveryFolder`，并保留独立文件。其余标准图位沿用项目级 `deliveryFolder`。把消费者可见图片、产品 brief 和产品计划按本项目的交付规则保存，GitHub 只维护共用工具、项目策略和工作流说明。
+`PLANNED` 表示已形成制作方案。`REVIEW_REQUIRED` 表示有列出的缺项，例如本机角度或刊登素材条件；标记只作用于涉及的图位。计划是生成前的工作记录。成图仍需通过本项目的实际视觉、事实和交付检查。有图位级 `deliveryFolder` 时按该目录交付。正面增强主图存为 PNG，放进对应型号的 `02_IMAGES/brand/with office/`。赠品主图与介绍图分别按 `giftSetFront.deliveryFolder` 和 `giftSetInfo.deliveryFolder` 交付，两张使用独立文件名。其余标准图位沿用项目级 `deliveryFolder`。把消费者可见图片、产品 brief 和产品计划按本项目的交付规则保存，GitHub 只维护共用工具、项目策略和工作流说明。

@@ -25,6 +25,14 @@ Prepare one additional front PNG when the seller confirms this five-piece set fo
 - Keep the original canvas dimensions, computer scale and position, and all screen artwork and badges. Place the set in a compact foreground group on the left or right side of the touchpad, leaving the touchpad readable. In a tent view or on a desktop with no visible touchpad, use foreground space at one side of the computer. Use the space appropriate to each view so the computer and main selling points stay clear.
 - Deliver the gift version as a new PNG to `20_PRODUCTS/<Virtual ID>/02_IMAGES/brand/with gift set/`, as in `VL-XXXX_BRAND_MAIN-ENHANCED-FRONT_WITH-GIFT-SET.png`. Preserve the standard image and any existing original. If the gift PNG filename is already in use, give the new revision a version suffix. Verify both versions’ independent Drive file IDs and parent folders.
 
+## Gift Set introduction image
+
+Once the Gift Set Enhanced Front is complete and reviewed, create one separate introduction PNG for the same confirmed offer. Use the approved `deliverable/gift set/Gift Set.png` master and the exact Virtual ID’s existing gallery as the palette reference.
+
+Change only the background palette to match the gallery. Preserve the original wording, amounts, software marks, layout and all five accessory images. Review the finished file against the master for legibility and unchanged content.
+
+Save the introduction image as a new PNG, such as `VL-XXXX_BRAND_GIFT-SET.png`, alongside the gift-set front in `20_PRODUCTS/<Virtual ID>/02_IMAGES/brand/with gift set/`. Preserve both original images and the master. If the name already exists, use a new version suffix. Read back both deliverables and check their separate file IDs, saved bytes and common destination folder.
+
 ## Seller-included software badges
 
 The standing Brand seller offer includes Windows 11 Pro and Microsoft Office, as approved on 2026-12-17. The gallery planner uses this offer as the source of both software facts. It adds the following registered badge layers to each enhanced main plan.
