@@ -156,6 +156,10 @@ def brand_title_copy(product, sold_os):
     if identity.casefold().endswith(" " + category.partition(" ")[0].casefold()):
         category = category.partition(" ")[2]
     software = (sold_os, BRAND_PRODUCTIVITY_SOFTWARE)
+    required_highlights = (color, *software) if color else software
+    highlight_limit = LISTING_TEXT_LIMITS["title_differentiation"]
+    if len(", ".join(required_highlights)) > highlight_limit:
+        raise ValueError("Use a verified color name that fits Item Highlight alongside the included software")
     # The workbook's Item Highlight definition describes display with Item Name under 75.
     name_limit = LISTING_TEXT_LIMITS["item_name"] - 1
     variants = cartesian_product(
@@ -184,17 +188,17 @@ def brand_title_copy(product, sold_os):
         phrase("display_details") if display else "",
         cpu.rsplit(" ", 1)[0] if cpu_in_name != cpu else "",
         memory if memory_in_name != memory else "",
-        bundle, *features, color,
+        bundle, *features,
     )
     picked = []
-    seen = {value.casefold() for value in software}
+    seen = {value.casefold() for value in required_highlights}
     for value in optional_highlights:
         if value and value.casefold() not in seen:
-            candidate = ", ".join((*picked, value, *software))
-            if len(candidate) <= LISTING_TEXT_LIMITS["title_differentiation"]:
+            candidate = ", ".join((*picked, value, *required_highlights))
+            if len(candidate) <= highlight_limit:
                 picked.append(value)
                 seen.add(value.casefold())
-    item_highlight = ", ".join((*picked, *software))
+    item_highlight = ", ".join((*picked, *required_highlights))
     return {
         "full_title": full_title,
         "item_name": item_name,
@@ -436,6 +440,8 @@ def check_plan(rules, plan):
                 defaults[address] = sold_os
     values = {**values, **defaults}
     errors, review, notes = [], [], {}
+    if generated_title is not None and not plan["brand_title"].get("color", "").strip():
+        review.append("Brand title: verify the sold unit's color for the review title, Item Highlight, and Color attribute.")
     listing_text, normalized_copy = {}, {}
     for attribute, expected_count in REQUIRED_LISTING_FIELDS.items():
         count = sum(field["field_key"].split("[", 1)[0] == attribute for field in fields.values())

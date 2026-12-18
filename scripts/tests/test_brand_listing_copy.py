@@ -218,6 +218,28 @@ class BrandListingCopyTest(unittest.TestCase):
         self.assertIn("Includes Microsoft 365.", report["normalized_copy"]["AF8"])
         self.assertEqual(self.values["G8"], "Old title")
 
+    def test_highlight_reserves_color_space_before_optional_features(self):
+        product = {
+            "brand": "ASUS",
+            "model": "Zenbook A14",
+            "computer_type": "classic-laptop",
+            "cpu": "Snapdragon X Plus X1P-42-100",
+            "compact_cpu": "X1P-42-100",
+            "memory_capacity": "16GB",
+            "memory_type": "LPDDR5X",
+            "fixed_memory": True,
+            "ssd": "512GB SSD",
+            "display": '14" WUXGA OLED',
+            "display_details": "1920 x 1200 at 60Hz",
+            "features": ["Dual USB4", "2.4 lb Ceraluminum chassis"],
+            "color": "Zabriskie Beige",
+        }
+        copy = brand_title_copy(product, "Windows 11 Pro")
+        self.assertTrue(copy["full_title"].endswith("Zabriskie Beige"))
+        self.assertTrue(copy["item_highlight"].endswith("Zabriskie Beige, Windows 11 Pro, Microsoft 365"))
+        self.assertIn("Dual USB4", copy["item_highlight"])
+        self.assertLessEqual(copy["item_highlight_characters"], LISTING_TEXT_LIMITS["title_differentiation"])
+
     def test_tower_bundle_uses_installed_ssd_and_slot_memory(self):
         product = {
             "brand": "Dell",
