@@ -7,6 +7,7 @@ import posixpath
 import re
 import sys
 import zipfile
+from itertools import product as cartesian_product
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -32,6 +33,15 @@ WINDOWS_11_COPY_RE = re.compile(
     r"|home|enterprise|education|se|iot)\b)?",
     re.IGNORECASE,
 )
+BRAND_TITLE_TYPES = {
+    "classic-laptop": "Laptop",
+    "2-in-1-laptop": "2-in-1 Laptop",
+    "all-in-one-desktop": "All-in-One Desktop",
+    "tower-desktop": "Tower Desktop",
+    "mini": "Mini PC",
+}
+BRAND_TITLE_DISPLAY_TYPES = {"classic-laptop", "2-in-1-laptop", "all-in-one-desktop"}
+BRAND_PRODUCTIVITY_SOFTWARE = "Microsoft 365"
 PRODUCT_ROW = 8
 REFERENCE_RE = re.compile(r"([A-Z]+)([0-9]+)$")
 RANGE_RE = re.compile(r"(?P<sheet>'(?:[^']|'')+'|[^!]+)!\$?(?P<col>[A-Z]+)\$?(?P<first>\d+)(?::\$?(?P=col)\$?(?P<last>\d+))?$")
@@ -97,6 +107,101 @@ def normalize_windows_11(value, sold_os):
         return sold_os
 
     return WINDOWS_11_COPY_RE.sub(replace_edition, value)
+
+
+def brand_title_copy(product, sold_os):
+    """Format verified hardware as review copy and the Amazon title/highlight pair."""
+    if not isinstance(product, dict):
+        raise ValueError("brand_title must be an object with verified product specifications")
+
+    def phrase(key):
+        value = product.get(key, "")
+        if not isinstance(value, str):
+            raise ValueError(f"brand_title.{key} must be text")
+        return " ".join(value.split())
+
+    brand, model, cpu, capacity, ssd = (
+        phrase(key) for key in ("brand", "model", "cpu", "memory_capacity", "ssd")
+    )
+    if not all((brand, model, cpu, capacity, ssd)):
+        raise ValueError("brand_title needs the brand, exact model, CPU, installed memory and installed SSD")
+    computer_type = phrase("computer_type")
+    if computer_type not in BRAND_TITLE_TYPES:
+        raise ValueError(f"Select a brand_title.computer_type from {', '.join(BRAND_TITLE_TYPES)}")
+    audience = phrase("audience")
+    category = BRAND_TITLE_TYPES[computer_type]
+    if computer_type == "classic-laptop" and audience in {"business", "gaming"}:
+        category = f"{audience.title()} {category}"
+    display = phrase("display") if computer_type in BRAND_TITLE_DISPLAY_TYPES else ""
+    short_display = phrase("compact_display") if display else ""
+    compact_cpu = phrase("compact_cpu")
+    if compact_cpu and compact_cpu.split()[-1].casefold() != cpu.split()[-1].casefold():
+        raise ValueError("brand_title.compact_cpu must retain the verified processor model")
+    memory_type = phrase("memory_type").upper()
+    fixed_memory = product.get("fixed_memory", False)
+    if not isinstance(fixed_memory, bool):
+        raise ValueError("brand_title.fixed_memory must be true or false")
+    if memory_type.startswith("LPDDR") and not re.fullmatch(r"LPDDR\d+X?", memory_type):
+        raise ValueError("Use the verified memory type, for example LPDDR5X or LPDDR5")
+    memory = " ".join(filter(None, (capacity, memory_type, "" if fixed_memory else "RAM")))
+    bundle = phrase("storage_bundle")
+    if bundle and ssd.casefold() not in bundle.casefold():
+        raise ValueError("The storage bundle must identify the actual internal SSD")
+    features = product.get("features", [])
+    if not isinstance(features, list) or any(not isinstance(value, str) or not value.strip() for value in features):
+        raise ValueError("brand_title.features must be a list of verified selling points")
+    features = [" ".join(value.split()) for value in features]
+    color = phrase("color")
+    identity = model if model.casefold().startswith(brand.casefold() + " ") else f"{brand} {model}"
+    if identity.casefold().endswith(" " + category.partition(" ")[0].casefold()):
+        category = category.partition(" ")[2]
+    software = (sold_os, BRAND_PRODUCTIVITY_SOFTWARE)
+    # The workbook's Item Highlight definition describes display with Item Name under 75.
+    name_limit = LISTING_TEXT_LIMITS["item_name"] - 1
+    variants = cartesian_product(
+        dict.fromkeys((memory, capacity)),
+        dict.fromkeys((display, short_display, "")),
+        filter(None, dict.fromkeys((cpu, compact_cpu))),
+    )
+    for memory_in_name, screen_in_name, cpu_in_name in variants:
+        lead = " ".join(filter(None, (identity, screen_in_name)))
+        categorized_lead = " ".join(filter(None, (lead, category)))
+        names = (
+            f"{categorized_lead}, {cpu_in_name}, {memory_in_name}, {ssd}",
+            f"{lead}, {cpu_in_name}, {memory_in_name}, {ssd}",
+            f"{lead}, {cpu_in_name}, {memory_in_name} {ssd}",
+        )
+        item_name = next((name for name in names if len(name) <= name_limit), "")
+        if item_name:
+            break
+    else:
+        raise ValueError("Supply a shorter verified CPU or display phrase so the core configuration fits Item Name")
+
+    full_lead = " ".join(filter(None, (identity, display, category)))
+    full_title = ", ".join(filter(None, (full_lead, cpu, memory, bundle or ssd, *features, *software, color)))
+    optional_highlights = (
+        display if screen_in_name != display else "",
+        phrase("display_details") if display else "",
+        cpu.rsplit(" ", 1)[0] if cpu_in_name != cpu else "",
+        memory if memory_in_name != memory else "",
+        bundle, *features, color,
+    )
+    picked = []
+    seen = {value.casefold() for value in software}
+    for value in optional_highlights:
+        if value and value.casefold() not in seen:
+            candidate = ", ".join((*picked, value, *software))
+            if len(candidate) <= LISTING_TEXT_LIMITS["title_differentiation"]:
+                picked.append(value)
+                seen.add(value.casefold())
+    item_highlight = ", ".join((*picked, *software))
+    return {
+        "full_title": full_title,
+        "item_name": item_name,
+        "item_highlight": item_highlight,
+        "item_name_characters": len(item_name),
+        "item_highlight_characters": len(item_highlight),
+    }
 
 
 class TemplateWorkbook:
@@ -294,6 +399,18 @@ def check_plan(rules, plan):
     fields = rules["fields"]
     sold_os = json.loads(BRAND_POLICY.read_text(encoding="utf-8"))["soldOperatingSystem"]
     defaults = {}
+    generated_title = None
+    if "brand_title" in plan:
+        generated_title = brand_title_copy(plan["brand_title"], sold_os)
+        for attribute in ("item_name", "title_differentiation"):
+            addresses = [
+                address for address, field in fields.items()
+                if field["filled_by"] == "assistant" and field["field_key"].split("[", 1)[0] == attribute
+            ]
+            if len(addresses) != 1:
+                raise ValueError(f"The template must expose exactly one assigned {attribute} field")
+            value_key = "item_name" if attribute == "item_name" else "item_highlight"
+            defaults[addresses[0]] = generated_title[value_key]
     for address, field in fields.items():
         if field["filled_by"] == "assistant" and field["field_key"].split("[", 1)[0] == "operating_system":
             value = values.get(address)
@@ -326,6 +443,14 @@ def check_plan(rules, plan):
             try:
                 formatted = format_product_description(value) if attribute == "product_description" else value
                 normalized = normalize_windows_11(formatted, sold_os)
+                if generated_title is not None and attribute == "product_description":
+                    missing_software = [
+                        name for name in (sold_os, BRAND_PRODUCTIVITY_SOFTWARE)
+                        if name.casefold() not in normalized.casefold()
+                    ]
+                    if missing_software:
+                        software_section = "Included Software" + DESCRIPTION_BREAK + "Includes "
+                        normalized += DESCRIPTION_BREAK * 2 + software_section + " and ".join(missing_software) + "."
             except ValueError as error:
                 errors.append(f"{address} ({field['label']}): {error}.")
                 continue
@@ -412,23 +537,30 @@ def check_plan(rules, plan):
         notes[f"{column}{rules['note_row']}"] = f"候选 · 待确认 | {evidence.strip()}"
         review.append(f"{address} ({field['label']}): resolve the candidate before Amazon submission.")
     status = "errors_found" if errors else "review_required" if review else "checked_rules_pass"
-    return {"status": status, "errors": errors, "review": review, "notes_below": notes,
+    report = {"status": status, "errors": errors, "review": review, "notes_below": notes,
             "defaults_applied": defaults, "normalized_copy": normalized_copy,
             "generic_keyword_bytes": generic_keyword_bytes,
             "remaining_check": "Review Item Highlight, description section breaks, Windows 11 Pro wording, keyword relevance, and all five bold bullet headings in Excel. Then check conditional requirements, Excel validation, and seller-owned fields."}
+    if generated_title is not None:
+        report["brand_title"] = generated_title
+    return report
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("template", type=Path, help="The original notebook or desktop .xlsm template")
-    parser.add_argument("--field", action="append", help="Return rules for a specific cell such as L8 (repeatable)")
-    parser.add_argument("--check", type=Path, help="Check a JSON fill plan without modifying the template")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--field", action="append", help="Return rules for a specific cell such as L8 (repeatable)")
+    mode.add_argument("--check", type=Path, help="Check a JSON fill plan without modifying the template")
+    mode.add_argument("--brand-title", type=Path, help="Preview Brand copy from a verified product configuration JSON")
     args = parser.parse_args()
-    if args.field and args.check:
-        parser.error("Use --field for selective rule inspection or --check to validate a full plan.")
     try:
         rules = inspect_template(args.template)
-        if args.check:
+        if args.brand_title:
+            product = json.loads(args.brand_title.read_text(encoding="utf-8-sig"))
+            sold_os = json.loads(BRAND_POLICY.read_text(encoding="utf-8"))["soldOperatingSystem"]
+            report = brand_title_copy(product, sold_os)
+        elif args.check:
             report = check_plan(rules, json.loads(args.check.read_text(encoding="utf-8-sig")))
         else:
             if args.field:

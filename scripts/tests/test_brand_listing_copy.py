@@ -8,7 +8,7 @@ from zipfile import ZipFile
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from amazon_template_rules import (
-    LISTING_TEXT_LIMITS, REQUIRED_LISTING_FIELDS, TemplateWorkbook, check_plan,
+    LISTING_TEXT_LIMITS, REQUIRED_LISTING_FIELDS, TemplateWorkbook, brand_title_copy, check_plan,
 )
 from build_local_listing import build
 
@@ -146,6 +146,63 @@ class BrandListingCopyTest(unittest.TestCase):
         )
         self.assertIn("Windows 11 Home", report["notes_below"]["DC9"])
         self.assertFalse(report["errors"])
+
+    def test_verified_laptop_title_replaces_old_copy_and_adds_seller_software(self):
+        self.rules["fields"]["G8"] = listing_field("item_name", "Item Name")
+        self.values.update({
+            "G8": "Old title",
+            "H8": "Old highlight",
+            "AF8": "Display\n14-inch OLED panel.\n\nWindows 11 Pro\nIncludes Windows 11 Pro.",
+        })
+        product = {
+            "brand": "ASUS",
+            "model": "Zenbook A14",
+            "computer_type": "classic-laptop",
+            "audience": "business",
+            "cpu": "Snapdragon X Plus X1P-42-100",
+            "compact_cpu": "X Plus X1P-42-100",
+            "memory_capacity": "16GB",
+            "memory_type": "LPDDR5X",
+            "fixed_memory": True,
+            "ssd": "512GB SSD",
+            "display": '14" WUXGA OLED',
+            "display_details": "1920 x 1200 at 60Hz",
+            "features": ["Copilot+ PC", "Dual USB4"],
+            "color": "Zabriskie Beige",
+        }
+        report = check_plan(self.rules, {"values": self.values, "brand_title": product})
+        self.assertFalse(report["errors"])
+        self.assertEqual(report["defaults_applied"]["G8"], report["brand_title"]["item_name"])
+        self.assertEqual(report["defaults_applied"]["H8"], report["brand_title"]["item_highlight"])
+        self.assertIn('A14 14" WUXGA OLED', report["defaults_applied"]["G8"])
+        self.assertIn("16GB LPDDR5X", report["defaults_applied"]["G8"])
+        for key in ("full_title", "item_highlight"):
+            self.assertIn("Windows 11 Pro, Microsoft 365", report["brand_title"][key])
+        self.assertLess(report["brand_title"]["item_name_characters"], 75)
+        self.assertLessEqual(report["brand_title"]["item_highlight_characters"], 125)
+        self.assertIn("Includes Microsoft 365.", report["normalized_copy"]["AF8"])
+        self.assertEqual(self.values["G8"], "Old title")
+
+    def test_tower_bundle_uses_installed_ssd_and_slot_memory(self):
+        product = {
+            "brand": "Dell",
+            "model": "Dell Pro Max Tower",
+            "computer_type": "tower-desktop",
+            "cpu": "Core Ultra 7 265",
+            "memory_capacity": "32GB",
+            "memory_type": "DDR5",
+            "ssd": "4TB SSD",
+            "storage_bundle": "5TB Storage (4TB SSD + 1TB Dock)",
+            "display": '27" FHD',
+            "features": ["RTX 5070"],
+        }
+        title = brand_title_copy(product, "Windows 11 Pro")
+        self.assertTrue(title["full_title"].startswith("Dell Pro Max Tower Desktop,"))
+        self.assertIn("32GB DDR5 RAM", title["full_title"])
+        self.assertNotIn("FHD", title["full_title"])
+        self.assertNotIn("FHD", title["item_name"])
+        self.assertIn("4TB SSD", title["item_name"])
+        self.assertIn("5TB Storage (4TB SSD + 1TB Dock)", title["item_highlight"])
 
 
 if __name__ == "__main__":

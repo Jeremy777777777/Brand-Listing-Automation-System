@@ -41,17 +41,45 @@
 
 **填一个字段时，先查定义，再查允许值，最后匹配证据。** `Required` 必须检查完整性。`Conditionally Required` 先判断当前配置是否触发条件，例如产品是否有适用的电池。`Optional` 只填有依据、适用于本机的内容。同名列用字段键区分，例如多条 `Bullet Point` 各有自己的序号。示例、旧预填值和下拉选项只能说明格式或允许范围，产品事实来自本次研究。下拉列表允许的宽泛选项仍须符合该字段更具体的定义和实际配置。
 
-## Brand 的交付系统
+## Brand 的交付软件
 
 每份 Brand Listing 的卖家交付系统都是 **Windows 11 Pro**。`Operating System` 固定填写 `Windows 11 Pro`。填写计划省略或留空时，生成器自动补齐，以保存后的单元格为准。检查结果的 `defaults_applied` 记录自动填写的字段。`Operating System Family` 使用 `Windows`。
 
 Item Highlight、Product Description 和 Bullet Points 只要提到 Windows 11，顾客看到的版本统一写 **Windows 11 Pro**。以系统为卖点时，用 **Windows 11 Pro** 作为段落标题或 Bullet 的开头小标题，并在正文里写明由卖家随机器交付。检查工具会统一常见简写，并拦截这三处文案中的 Home 等其他版本。沿用的模板预填 Item Highlight 也会经过同样的检查。原厂系统版本归入研究记录，共用的增强主图显示两枚卖家提供的软件徽标。
 
+**Windows 11 Pro** 和 **Microsoft 365** 是每份 Brand Listing 的固定卖点。两项都写入完整审稿标题和 Item Highlight，并在 Product Description 的卖家交付软件段注明。Microsoft 365 的套餐名称、期限和授权细节以卖家确认的实售内容为准。
+
 ## 商品标题与 Item Highlight
 
-- **商品标题 `Item Name`（`G8`）** 写英文，必须包含准确品牌、原厂型号、CPU 型号、实际 RAM 容量和实际 SSD 容量。按这台 PC 最重要的已核实卖点调整顺序，再根据剩余字符加入触屏、独立显卡等其他卖点。
-- Amazon 美国站的 PC 标题上限是 **75 个字符，含空格**。额外的已核实信息可以写到 `Item Highlight`（`H8`，最多 **125 个字符**）及对应的 `Product Details` 字段。`Item Highlight` 用短语补充相关卖点，避免重复标题。两份模板的定义都写明，标题少于 75 个字符时才显示 `Item Highlight`，所以依赖这栏展示时把 `G8` 控制在 74 个字符以内。 [Amazon 美国站标题与 Item Highlights 公告](https://sellercentral.amazon.com/seller-forums/discussions/t/2f40628c-eb97-4b24-b983-cb1e331e06dc)
-- 交付前逐项核对标题的五项必备信息和长度。先压缩措辞，再把其他放不下的信息补到对应的 Listing 字段。若五项本身无法同时确认或简写后仍放不下，标记标题待复核。检查工具会拦下超过字符上限的填写计划。
+- **完整英文审稿标题** 依次写品牌和准确机型、内置屏幕和机型类别、CPU、已装内存和 SSD，再写与当前机型相关的显卡、接口、Copilot+ PC 或其他高价值卖点，最后列出 Windows 11 Pro、Microsoft 365 和已核对的颜色。规格来自当前实售配置。
+- **普通笔记本、2-in-1 和 All-in-One** 在机型后集中写已核实的屏幕尺寸、分辨率、面板、刷新率和触控。根据实际配置和标题空间选用，例如 `14" WUXGA OLED` 或 `14" 3K OLED 120Hz Touchscreen`。**Tower 和 Mini** 接着机型标出实际机型类别，并优先用处理器、显卡和已装容量表达配置。
+- **板载固定内存** 用实际容量和已核实的内存类型，例如 `16GB LPDDR5X`、`24GB LPDDR5`。可升级内存可写 `32GB DDR5 RAM`。存储按实际安装的 SSD 写，附带外部存储的套餐才使用总容量及拆分说明，例如 `5TB Storage (4TB SSD + 1TB Dock)`。
+- **Amazon `Item Name`（`G8`）** 保留准确品牌、原厂机型、CPU 型号、已装内存和内部 SSD。优先保留能放下的屏幕卖点。上限是 **75 个字符，含空格**，生成器使用 **74 个字符**以满足模板中 Item Highlight 的显示说明。`Item Highlight`（`H8`）最多 **125 个字符**，固定给两项软件留出空间，再写屏幕细节、接口或其他已核实的卖点。 [Amazon 美国站标题与 Item Highlights 公告](https://sellercentral.amazon.com/seller-forums/discussions/t/2f40628c-eb97-4b24-b983-cb1e331e06dc)
+
+新建或修订 Brand Listing 时，用填写计划的 `brand_title` 对象提供下列信息。启用该对象后，校验和生成程序会使用生成的 G8、H8 并在 QA 中记录完整审稿标题。选择实物的 `computer_type`，适用值为 `classic-laptop`、`2-in-1-laptop`、`all-in-one-desktop`、`tower-desktop` 和 `mini`。`compact_cpu` 可提供保留精确型号的简写。只做标题审阅时，把对象内容单独存为 JSON 并使用 `--brand-title`。
+
+```json
+{
+  "brand": "ASUS",
+  "model": "Zenbook A14",
+  "computer_type": "classic-laptop",
+  "audience": "business",
+  "display": "14\" WUXGA OLED",
+  "display_details": "1920 x 1200 at 60Hz",
+  "cpu": "Snapdragon X Plus X1P-42-100",
+  "compact_cpu": "X Plus X1P-42-100",
+  "memory_capacity": "16GB",
+  "memory_type": "LPDDR5X",
+  "fixed_memory": true,
+  "ssd": "512GB SSD",
+  "features": ["Copilot+ PC", "Dual USB4"],
+  "color": "Zabriskie Beige"
+}
+```
+
+```text
+python scripts/amazon_template_rules.py "NOTEBOOK_COMPUTER - Expanded.xlsm" --brand-title verified-product.json
+```
 
 ## 原厂版的五条 Bullet Points
 
@@ -67,7 +95,7 @@ Item Highlight、Product Description 和 Bullet Points 只要提到 Windows 11�
 
 ## Product Description 商品描述
 
-在 `AF8` 写英文分段描述。每段的小标题单独占一行，下一行写正文，各段之间留一行空白。可用独立一行的准确商品名称开场。按本款机器的已核实卖点选择需要的段落，例如屏幕、性能、内存与存储、连接，以及卖家交付的 Windows 11 Pro。
+在 `AF8` 写英文分段描述。每段的小标题单独占一行，下一行写正文，各段之间留一行空白。可用独立一行的准确商品名称开场。按本款机器的已核实卖点选择屏幕、性能、内存与存储、连接等段落。卖家交付软件段写明 Windows 11 Pro 和 Microsoft 365。
 
 填写计划可以直接用换行，也可以沿用含 `<br/>` 和 `<strong>` 的描述草稿。生成器保留标题和正文，用 Amazon 支持的 `</br>` 写入实际换行，用 `</br></br>` 留出段间空白。详情页的小标题通过单独占行和段间留白突出。以下是一个单元格的排版示意。
 
