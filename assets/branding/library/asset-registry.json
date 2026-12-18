@@ -5,6 +5,13 @@
     "scope": "Accurate catalog product marketing using existing hardware and software brand assets; direct user confirmation that brand authorization is resolved.",
     "softwareEntitlementSeparate": true
   },
+  "designReferenceGuide": {
+    "path": "assets/branding/library/design-reference-patterns.md",
+    "status": "REFERENCE_ONLY",
+    "sha256": "accde33a18a31170d229997584b5e3ad6568d7098d66f9b1bb92d40d5432965e",
+    "patterns": 18,
+    "exampleImages": 26
+  },
   "assets": [
     {
       "id": "amd-corporate-white",

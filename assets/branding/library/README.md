@@ -3,6 +3,10 @@
 The [asset registry](asset-registry.json) contains the verified source, file hash and matching facts for each item.
 Original brand assets keep their original colors and proportions. Pair an official family badge with the exact verified model or edition as separate text when the badge lacks it.
 
+## Non-official logo and badge design references
+
+Browse feature-icon layouts, pictograms, and seller badge treatments by use, with links to the exact archived gallery images. [Design references](design-reference-patterns.md)
+
 ## Brand assets
 
 | Identity | File | Applies when |
