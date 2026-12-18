@@ -209,11 +209,13 @@ class BrandListingCopyTest(unittest.TestCase):
         self.assertFalse(report["errors"])
         self.assertEqual(report["defaults_applied"]["G8"], report["brand_title"]["item_name"])
         self.assertEqual(report["defaults_applied"]["H8"], report["brand_title"]["item_highlight"])
-        self.assertIn('A14 14" WUXGA OLED', report["defaults_applied"]["G8"])
+        self.assertTrue(report["defaults_applied"]["G8"].startswith("ASUS Zenbook A14"))
+        self.assertTrue(report["defaults_applied"]["G8"].endswith(", Zabriskie Beige"))
+        self.assertIn('14" WUXGA OLED', report["defaults_applied"]["H8"])
         self.assertIn("16GB LPDDR5X", report["defaults_applied"]["G8"])
         for key in ("full_title", "item_highlight"):
             self.assertIn("Windows 11 Pro, Microsoft 365", report["brand_title"][key])
-        self.assertLess(report["brand_title"]["item_name_characters"], 75)
+        self.assertLessEqual(report["brand_title"]["item_name_characters"], 75)
         self.assertLessEqual(report["brand_title"]["item_highlight_characters"], 125)
         self.assertIn("Includes Microsoft 365.", report["normalized_copy"]["AF8"])
         self.assertEqual(self.values["G8"], "Old title")
@@ -240,6 +242,56 @@ class BrandListingCopyTest(unittest.TestCase):
         self.assertIn("Dual USB4", copy["item_highlight"])
         self.assertLessEqual(copy["item_highlight_characters"], LISTING_TEXT_LIMITS["title_differentiation"])
 
+    def test_exact_75_character_item_name_retains_full_verified_color(self):
+        self.rules["fields"]["G8"] = listing_field("item_name", "Item Name")
+        product = {
+            "brand": "ASUS",
+            "model": "Zenbook A14 UX3407QA-X1P512",
+            "computer_type": "classic-laptop",
+            "cpu": "Snapdragon X Plus X1P-42-100",
+            "compact_cpu": "X1P-42-100",
+            "memory_capacity": "16GB",
+            "memory_type": "LPDDR5X",
+            "fixed_memory": True,
+            "ssd": "512GB SSD",
+            "color": "Zabriskie Beige",
+        }
+        report = check_plan(self.rules, {"values": self.values, "brand_title": product})
+        self.assertEqual(report["status"], "checked_rules_pass")
+        title = report["defaults_applied"]["G8"]
+        self.assertEqual(len(title), 75)
+        self.assertEqual(title, "ASUS Zenbook A14 UX3407QA-X1P512 X1P-42-100 16GB/512GB SSD, Zabriskie Beige")
+
+        with self.assertRaisesRegex(ValueError, r"brand_title\.color"):
+            brand_title_copy({**product, "color": " "}, "Windows 11 Pro")
+        with self.assertRaisesRegex(ValueError, "75 characters"):
+            brand_title_copy({**product, "color": "Zabriskie Beige X"}, "Windows 11 Pro")
+
+        manual = check_plan(self.rules, {"values": {**self.values, "G8": title}})
+        self.assertEqual(manual["status"], "review_required")
+        self.assertTrue(any("manufacturer color name" in note for note in manual["review"]))
+        too_long = check_plan(self.rules, {"values": {**self.values, "G8": title + " X"}})
+        self.assertEqual(too_long["status"], "errors_found")
+        self.assertTrue(any("75-character limit" in error for error in too_long["errors"]))
+
+    def test_color_can_shorten_core_ultra_without_dropping_cpu_model(self):
+        product = {
+            "brand": "ASUS",
+            "model": "Zenbook S14 UX5406AA",
+            "computer_type": "classic-laptop",
+            "cpu": "Intel Core Ultra 9 386H",
+            "compact_cpu": "Core Ultra 9 386H",
+            "memory_capacity": "32GB",
+            "memory_type": "LPDDR5X",
+            "fixed_memory": True,
+            "ssd": "1TB SSD",
+            "color": "Scandinavian White",
+        }
+        title = brand_title_copy(product, "Windows 11 Pro")
+        self.assertIn("Ultra 9 386H", title["item_name"])
+        self.assertTrue(title["item_name"].endswith(", Scandinavian White"))
+        self.assertLessEqual(title["item_name_characters"], 75)
+
     def test_tower_bundle_uses_installed_ssd_and_slot_memory(self):
         product = {
             "brand": "Dell",
@@ -252,6 +304,7 @@ class BrandListingCopyTest(unittest.TestCase):
             "storage_bundle": "5TB Storage (4TB SSD + 1TB Dock)",
             "display": '27" FHD',
             "features": ["RTX 5070"],
+            "color": "Black",
         }
         title = brand_title_copy(product, "Windows 11 Pro")
         self.assertTrue(title["full_title"].startswith("Dell Pro Max Tower Desktop,"))

@@ -54,9 +54,9 @@ Item Highlight、Product Description 和 Bullet Points 只要提到 Windows 11�
 - **完整英文审稿标题** 依次写品牌和准确机型、内置屏幕和机型类别、CPU、已装内存和 SSD，再写与当前机型相关的显卡、接口、Copilot+ PC 或其他高价值卖点，最后列出 Windows 11 Pro、Microsoft 365 和已核对的颜色。规格来自当前实售配置。
 - **普通笔记本、2-in-1 和 All-in-One** 在机型后集中写已核实的屏幕尺寸、分辨率、面板、刷新率和触控。根据实际配置和标题空间选用，例如 `14" WUXGA OLED` 或 `14" 3K OLED 120Hz Touchscreen`。**Tower 和 Mini** 接着机型标出实际机型类别，并优先用处理器、显卡和已装容量表达配置。
 - **板载固定内存** 用实际容量和已核实的内存类型，例如 `16GB LPDDR5X`、`24GB LPDDR5`。可升级内存可写 `32GB DDR5 RAM`。存储按实际安装的 SSD 写，附带外部存储的套餐才使用总容量及拆分说明，例如 `5TB Storage (4TB SSD + 1TB Dock)`。
-- **Amazon `Item Name`（`G8`）** 保留准确品牌、原厂机型、CPU 型号、已装内存和内部 SSD。优先保留能放下的屏幕卖点。上限是 **75 个字符，含空格**，生成器使用 **74 个字符**以满足模板中 Item Highlight 的显示说明。`Item Highlight`（`H8`）最多 **125 个字符**，先给两项软件和已核实的原厂色名留出空间，再写屏幕细节、接口或其他已核实的卖点。 [Amazon 美国站标题与 Item Highlights 公告](https://sellercentral.amazon.com/seller-forums/discussions/t/2f40628c-eb97-4b24-b983-cb1e331e06dc)
+- **Amazon `Item Name`（`G8`）** 保留准确品牌、原厂机型、CPU 型号、已装内存、内部 SSD 和已核实的原厂色名。先给完整色名留出空间，再按篇幅选用屏幕卖点或简写配置。上限是 **75 个字符，含空格**。交付前回读已保存的 `G8`，核对色名与实售机型一致，并重新检查字符数。`Item Highlight`（`H8`）最多 **125 个字符**，先给两项软件和已核实的原厂色名留出空间，再写屏幕细节、接口或其他已核实的卖点。 [Amazon 美国站标题与 Item Highlights 公告](https://sellercentral.amazon.com/seller-forums/discussions/t/2f40628c-eb97-4b24-b983-cb1e331e06dc)
 
-核对当前实售机型的机身颜色后，把准确色名填入 `brand_title.color`。完整审稿标题和 `Item Highlight` 都写同一个色名，例如 `Zabriskie Beige`。另核对模板的 `Color` 属性，当前笔记本模板为 `BE8`，台式机模板为 `BA8`。下拉允许通用色名时使用有依据的对应值，例如 `Luna Grey` 对应 `Gray`。下拉没有合适选项时保留准确色名在亮点中，属性按现有待确认流程处理。未核实实售颜色时，先标记待确认。
+核对当前实售机型的机身颜色后，把准确色名填入 `brand_title.color`。`Item Name`、完整审稿标题和 `Item Highlight` 都写同一个原厂色名，例如 `Zabriskie Beige`。另核对模板的 `Color` 属性，当前笔记本模板为 `BE8`，台式机模板为 `BA8`。下拉允许通用色名时使用有依据的对应值，例如 `Luna Grey` 对应 `Gray`。下拉没有合适选项时，标题和亮点仍写准确色名，属性按现有待确认流程处理。实售颜色待核实时，先确认原厂色名，再完成标题交付。
 
 新建或修订 Brand Listing 时，用填写计划的 `brand_title` 对象提供下列信息。启用该对象后，校验和生成程序会使用生成的 G8、H8 并在 QA 中记录完整审稿标题。选择实物的 `computer_type`，适用值为 `classic-laptop`、`2-in-1-laptop`、`all-in-one-desktop`、`tower-desktop` 和 `mini`。`compact_cpu` 可提供保留精确型号的简写。只做标题审阅时，把对象内容单独存为 JSON 并使用 `--brand-title`。
 

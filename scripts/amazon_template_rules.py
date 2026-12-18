@@ -152,20 +152,23 @@ def brand_title_copy(product, sold_os):
         raise ValueError("brand_title.features must be a list of verified selling points")
     features = [" ".join(value.split()) for value in features]
     color = phrase("color")
+    if not color:
+        raise ValueError("brand_title.color must contain the verified manufacturer color name for the sold model")
     identity = model if model.casefold().startswith(brand.casefold() + " ") else f"{brand} {model}"
     if identity.casefold().endswith(" " + category.partition(" ")[0].casefold()):
         category = category.partition(" ")[2]
     software = (sold_os, BRAND_PRODUCTIVITY_SOFTWARE)
-    required_highlights = (color, *software) if color else software
+    required_highlights = (color, *software)
     highlight_limit = LISTING_TEXT_LIMITS["title_differentiation"]
     if len(", ".join(required_highlights)) > highlight_limit:
         raise ValueError("Use a verified color name that fits Item Highlight alongside the included software")
-    # The workbook's Item Highlight definition describes display with Item Name under 75.
-    name_limit = LISTING_TEXT_LIMITS["item_name"] - 1
+    color_suffix = f", {color}"
+    name_limit = LISTING_TEXT_LIMITS["item_name"] - len(color_suffix)
+    short_ultra = re.sub(r"^(?:Intel )?Core (?=Ultra )", "", compact_cpu or cpu, flags=re.IGNORECASE)
     variants = cartesian_product(
         dict.fromkeys((memory, capacity)),
         dict.fromkeys((display, short_display, "")),
-        filter(None, dict.fromkeys((cpu, compact_cpu))),
+        filter(None, dict.fromkeys((cpu, compact_cpu, short_ultra))),
     )
     for memory_in_name, screen_in_name, cpu_in_name in variants:
         lead = " ".join(filter(None, (identity, screen_in_name)))
@@ -173,13 +176,17 @@ def brand_title_copy(product, sold_os):
         names = (
             f"{categorized_lead}, {cpu_in_name}, {memory_in_name}, {ssd}",
             f"{lead}, {cpu_in_name}, {memory_in_name}, {ssd}",
-            f"{lead}, {cpu_in_name}, {memory_in_name} {ssd}",
+            f"{lead}, {cpu_in_name}, {memory_in_name}/{ssd}",
+            f"{lead} {cpu_in_name} {memory_in_name}/{ssd}",
         )
-        item_name = next((name for name in names if len(name) <= name_limit), "")
+        item_name = next((name + color_suffix for name in names if len(name) <= name_limit), "")
         if item_name:
             break
     else:
-        raise ValueError("Supply a shorter verified CPU or display phrase so the core configuration fits Item Name")
+        raise ValueError(
+            "Item Name must fit the exact model, core configuration and verified color in 75 characters. "
+            "Supply a shorter verified compact_cpu that keeps the processor model."
+        )
 
     full_lead = " ".join(filter(None, (identity, display, category)))
     full_title = ", ".join(filter(None, (full_lead, cpu, memory, bundle or ssd, *features, *software, color)))
@@ -440,8 +447,6 @@ def check_plan(rules, plan):
                 defaults[address] = sold_os
     values = {**values, **defaults}
     errors, review, notes = [], [], {}
-    if generated_title is not None and not plan["brand_title"].get("color", "").strip():
-        review.append("Brand title: verify the sold unit's color for the review title, Item Highlight, and Color attribute.")
     listing_text, normalized_copy = {}, {}
     for attribute, expected_count in REQUIRED_LISTING_FIELDS.items():
         count = sum(field["field_key"].split("[", 1)[0] == attribute for field in fields.values())
@@ -524,8 +529,8 @@ def check_plan(rules, plan):
             errors.append(f"{address} ({field['label']}): enter an integer.")
         if field["definition"] is None:
             review.append(f"{address} ({field['label']}): confirm the field definition manually.")
-    if "title_differentiation" in listing_text and len(listing_text.get("item_name", "")) == LISTING_TEXT_LIMITS["item_name"]:
-        review.append("The template describes Item Highlight display for titles under 75 characters. Shorten Item Name if the highlight must be shown.")
+    if generated_title is None and "item_name" in listing_text:
+        review.append("Item Name: confirm the exact manufacturer color name for this sold model before delivery.")
     if description := listing_text.get("product_description"):
         sections = description.split(DESCRIPTION_BREAK * 2)
         if len(sections) < 2 or any(DESCRIPTION_BREAK not in section for section in sections[1:]):
@@ -573,7 +578,7 @@ def check_plan(rules, plan):
     report = {"status": status, "errors": errors, "review": review, "notes_below": notes,
             "defaults_applied": defaults, "normalized_copy": normalized_copy,
             "generic_keyword_bytes": generic_keyword_bytes,
-            "remaining_check": "Review Item Highlight, description section breaks, Windows 11 Pro wording, keyword relevance, and all five bold bullet headings in Excel. Then check conditional requirements, Excel validation, and seller-owned fields."}
+            "remaining_check": "Read back Item Name and verify the exact manufacturer color and 75-character limit including spaces. Review Item Highlight, description section breaks, Windows 11 Pro wording, keyword relevance, and all five bold bullet headings in Excel. Then check conditional requirements, Excel validation, and seller-owned fields."}
     if generated_title is not None:
         report["brand_title"] = generated_title
     return report
