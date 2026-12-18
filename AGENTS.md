@@ -2,6 +2,8 @@
 
 Use the [Brand Excel copy rules](docs/amazon-excel-template-guide.md) for each workbook. Begin each of the five Bullet Points with a short Excel-bold heading. Put each Product Description heading on its own line above the body and leave a blank line between sections. Set Operating System to **Windows 11 Pro** and use the same name whenever Item Highlight, Product Description, or Bullet Points mention the seller-delivered Windows 11 system. Record the original factory OS in the research evidence.
 
+Write Product Description and all five Bullet Points for the exact model's actual use cases and verified buyer benefits. Give each bullet a distinct benefit. Keep installed RAM and SSD capacity details in the applicable title and specification fields. Mention verified CPU or GPU models in either section when they help explain a relevant use or benefit. Review the finished copy against the product evidence before delivery.
+
 Generate each Brand Listing's title and Item Highlight from the verified model configuration using the `brand_title` fill-plan section. Include **Windows 11 Pro** and **Microsoft 365** in the full review title, Item Highlight and seller software description. Use the verified memory standard with the capacity for fixed memory, such as **16GB LPDDR5X**.
 
 For a Brand Excel revision, [replace the current workbook by its verified Drive file ID](README.md#review-and-delivery) in the exact Virtual ID’s `01_LISTING` folder. Check the current revision before the upload and verify the saved bytes and parent path afterward. Move separate, superseded Brand workbooks for that Virtual ID and configuration to Drive Trash after the replacement passes. Keep one active Brand workbook per Virtual ID.

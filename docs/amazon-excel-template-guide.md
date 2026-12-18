@@ -83,7 +83,12 @@ python scripts/amazon_template_rules.py "NOTEBOOK_COMPUTER - Expanded.xlsm" --br
 
 ## 原厂版的五条 Bullet Points
 
-在 `AG8:AK8` 各写一条英文 Bullet Point，五格均为流程必填。每格以真正的圆点 `•` 加一个空格开头，后面写简短小标题、冒号和卖点正文。填写计划可用 `• Display: ...` 的结构。保存时给小标题加原生 Excel 字符级粗体，正文用常规字重。第一条写最有购买价值、已核实的卖点。五条可围绕性能、功能、实际装机配置、接口和其他已核实的特点展开。保修由用户在单独的 `Warranty Description` 字段补充。 [Amazon 美国站卖点指南](https://sellercentral.amazon.com/help/hub/reference/external/GX5L8BF8GLMML6CX?language=en_us)
+在 `AG8:AK8` 各写一条英文 Bullet Point，五格均为流程必填。每格以真正的圆点 `•` 加一个空格开头，后面写简短小标题、冒号和卖点正文。填写计划可用 `• Display: ...` 的结构。保存时给小标题加原生 Excel 字符级粗体，正文用常规字重。保修由用户在单独的 `Warranty Description` 字段补充。 [Amazon 美国站卖点指南](https://sellercentral.amazon.com/help/hub/reference/external/GX5L8BF8GLMML6CX?language=en_us)
+
+- 第一条写该型号最有购买价值的实际用途。五条各讲一个不同的好处，每个好处都要有已核实的本机功能支撑。按机型选取屏幕、便携、翻转、键盘、摄像头隐私或连接等真实卖点。
+- 已安装的 RAM 和 SSD 容量放在适用的标题与规格字段。五条卖点留给买家用得上的信息，避免写成内存和存储配置清单。
+- CPU 和 GPU 可以写已核实的品牌、系列或具体型号。提到它们时，说明它们与哪项使用场景有关。性能、软件兼容性和加速能力必须有相应证据。
+- 例如，已核实支持 360° 翻转的机型可写 `• 360-degree hinge: Switch from typing in laptop mode to sharing slides in stand mode.`。
 
 ## Generic Keyword 后台搜索词
 
@@ -95,7 +100,7 @@ python scripts/amazon_template_rules.py "NOTEBOOK_COMPUTER - Expanded.xlsm" --br
 
 ## Product Description 商品描述
 
-在 `AF8` 写英文分段描述。每段的小标题单独占一行，下一行写正文，各段之间留一行空白。可用独立一行的准确商品名称开场。按本款机器的已核实卖点选择屏幕、性能、内存与存储、连接等段落。卖家交付软件段写明 Windows 11 Pro 和 Microsoft 365。
+在 `AF8` 写英文分段描述。每段的小标题单独占一行，下一行写正文，各段之间留一行空白。可用独立一行的准确商品名称开场。按该型号的实际使用场景安排段落，用已核实的卖点解释具体好处。例如，说明大屏如何帮助并排查看文档、翻转机身如何方便分享演示，或小机箱怎样给桌面腾出空间。需要说明某个用途时，可以写已核实的 CPU 或 GPU 型号及其作用。配置数字以标题与规格字段为主。卖家交付软件段写明 Windows 11 Pro 和 Microsoft 365。
 
 填写计划可以直接用换行，也可以沿用含 `<br/>` 和 `<strong>` 的描述草稿。生成器保留标题和正文，用 Amazon 支持的 `</br>` 写入实际换行，用 `</br></br>` 留出段间空白。详情页的小标题通过单独占行和段间留白突出。以下是一个单元格的排版示意。
 
@@ -103,7 +108,7 @@ python scripts/amazon_template_rules.py "NOTEBOOK_COMPUTER - Expanded.xlsm" --br
 [Product name]</br></br>[Feature heading]</br>[Feature text]</br></br>[Next heading]</br>[Next section text]
 ```
 
-项目默认按保存后的 **2,000 字符**检查商品描述，含空格和换行标签。实际类目若给出更低的上限，以较低者为准。交付前回读保存的单元格，核对小标题、正文和段间空白。 [Amazon 刊登填写指引](https://sellercentral.amazon.com/seller-forums/discussions/t/5477ea7e-c310-4c7d-be0c-d4e7ea845ee9) · [Amazon 商品详情页规则](https://sellercentral.amazon.com/help/hub/reference/external/G200390640)
+项目默认按保存后的 **2,000 字符**检查商品描述，含空格和换行标签。实际类目若给出更低的上限，以较低者为准。交付前回读保存的单元格，核对小标题、正文、段间空白和每项使用场景的依据。 [Amazon 刊登填写指引](https://sellercentral.amazon.com/seller-forums/discussions/t/5477ea7e-c310-4c7d-be0c-d4e7ea845ee9) · [Amazon 商品详情页规则](https://sellercentral.amazon.com/help/hub/reference/external/G200390640)
 
 ## 候选值和下方注释
 
@@ -138,6 +143,6 @@ AI 先生成 `fill-plan.json`，用 `values` 列出准备写入第 8 行的英�
 
 工具通过 `notes_below` 指出说明应落在哪一格。`normalized_copy` 记录经转换后实际保存的亮点、描述与卖点文案。工具检查范围、下拉、类型、单位、商品描述的换行、三处文案的 Windows 11 Pro 写法，以及五条卖点的圆点与小标题。工具也会检查关键词是否去重并符合上限，通过 `generic_keyword_bytes` 记录完整字节数。`errors_found` 先修正，`review_required` 先处理候选或人工核对事项。
 
-使用 `scripts/build_local_listing.py` 保存 `.xlsm` 时，生成程序会回读 Item Highlight、描述和五条卖点，核对文案、实际的换行标签和 Bullet 的 Excel 原生粗体。交付前核对描述分段、搜索词相关性、五列可见性及文字显示。再复核条件必填项、Excel 本身的校验和用户负责的字段，由用户清除备注并准备上传。
+使用 `scripts/build_local_listing.py` 保存 `.xlsm` 时，生成程序会回读 Item Highlight、描述和五条卖点，核对文案、实际的换行标签和 Bullet 的 Excel 原生粗体。交付前核对描述是否围绕实际用途、五条卖点是否各有依据并各讲一个好处，以及搜索词相关性、五列可见性和文字显示。再复核条件必填项、Excel 本身的校验和用户负责的字段，由用户清除备注并准备上传。
 
 修订已经交付的 Brand Excel 时，按[交付和替换流程](../README.md#review-and-delivery)使用原 Drive 文件 ID。新版核验通过后，将同款另存的过时 Brand Excel 移到回收站，每款在 `01_LISTING` 保留一份现用 Brand Excel。
