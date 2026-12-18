@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "library": "LISTING_IMAGE_REFERENCE_LIBRARY",
-  "catalogDate": "2026-12-17",
+  "catalogDate": "2026-12-18",
   "lookupOrder": [
     "designCategory",
     "formFactor",
@@ -10932,6 +10932,68 @@
       "storedFilename": "B0GYQWLSR4-09.avif",
       "storedSha256": "3b9e400acaea5dc9dc52616572d16d7431e82040b5c9be3c197c9b48e9d83c60",
       "storedBytes": 146965,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HK83BXXD-01",
+      "asin": "B0HK83BXXD",
+      "designCategory": "gaming",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Alienware"
+      ],
+      "sourceProduct": "Dell Alienware 15 AI Gaming Laptop",
+      "referenceDevice": "Gaming Classic Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 1,
+      "targetSlots": [
+        "MAIN-ENHANCED-FRONT-CANDIDATE.png"
+      ],
+      "theme": "增强主图｜白底正面与屏幕破框",
+      "palette": "白底、石墨黑、冷青灰与红橙",
+      "reuse": "让正面机身在白底居中，完整保留键盘与掌托。用屏幕右侧主体穿越上边缘形成焦点，短标签沿屏幕左侧和下角组织。",
+      "imageUrl": "https://drive.google.com/file/d/1xFq0ly7LAEVYUe4sFNrCDKdsiKwj5F80/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HK83BXXD?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71-nOT0vQYL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "27da90706bffedda85943f38adeaf3081365784771ca3f0641962b2a520fb80c",
+      "storedFilename": "B0HK83BXXD-01.jpg",
+      "storedSha256": "27da90706bffedda85943f38adeaf3081365784771ca3f0641962b2a520fb80c",
+      "storedBytes": 178418,
+      "width": 1500,
+      "height": 1205
+    },
+    {
+      "id": "B0HK83BXXD-02",
+      "asin": "B0HK83BXXD",
+      "designCategory": "gaming",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "Dell",
+      "recommendedBrands": [
+        "Alienware"
+      ],
+      "sourceProduct": "Dell Alienware 15 AI Gaming Laptop",
+      "referenceDevice": "Gaming Classic Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "sourceGalleryPosition": 2,
+      "targetSlots": [
+        "PT03.png"
+      ],
+      "theme": "配置总览｜中央整机与渐变边框卡片",
+      "palette": "炭黑、蓝紫、青绿与白字",
+      "reuse": "把整机放在中央大卡，周围以大小不同的图标卡和接口侧视图分组。用细渐变线和一致的字重区分主次，底部保留一个使用场景窗口。",
+      "imageUrl": "https://drive.google.com/file/d/1fWJfP41gKBmUV7fW2LvONr_Nvs8_Xjq8/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HK83BXXD?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/814+n7nR92L._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "124b3f3a92bad8f42232ea99337ee15212ddbbbd5a543c37de2b9732eddf5c6e",
+      "storedFilename": "B0HK83BXXD-02.jpg",
+      "storedSha256": "124b3f3a92bad8f42232ea99337ee15212ddbbbd5a543c37de2b9732eddf5c6e",
+      "storedBytes": 199953,
       "width": 1500,
       "height": 1500
     }
