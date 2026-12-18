@@ -3,9 +3,19 @@
 Enhanced Front and Enhanced Three-Quarter show both seller software badges and the same verified hardware functions shared by the intended variations. Adjust size and placement to the visible display or safe area. Show the exact product in a view that demonstrates the feature, then use an original feature icon and a concise English label for clarity.
 
 - Use registered original icons for functions such as folding, touch input, a backlit keyboard, wireless connectivity, charging, and a physical privacy shutter where the intended variations share those features. Verify the hardware and function on the intended group.
-- Record CPU/GPU badges, configuration and capacity claims, and variation-specific display or performance claims in the listing workflow.
+- Record exact CPU and GPU models, configuration and capacity claims, and variation-specific display or performance claims in the listing workflow.
 - Use short function labels such as `360° Flip`, `Touchscreen`, and `Backlit Keyboard`. Use a clear product photo and concise verified function text when the library lacks a matching icon.
 - Maintain legibility at full size, about 400 px and about 200 px. Preserve factory marks on the actual chassis and prioritize the verified shared functions.
+
+## Required Enhanced Front
+
+Create one Enhanced Front for each Brand Virtual ID. Include the applicable CPU family logo, the applicable GPU family logo, Windows 11 Pro, and Microsoft Office as four distinct marks. Use the verified factory components to choose original family artwork. A series or tier printed in the original badge is acceptable. Leave exact component identifiers such as `256V`, `140V`, and `840M` off the image, including in any callouts.
+
+Keep both hardware badges distinct and readable at thumbnail size. If a compatible family asset is missing, source and document a genuine badge before approving this image. For integrated graphics, use the graphics family verified in the hardware evidence.
+
+Set the Microsoft Office logo directly on the existing background using a transparent logo layer. Remove the source artwork’s white backing when present and omit any added box, frame, or card. Choose placement and wordmark contrast for the background.
+
+Save the approved PNG to `20_PRODUCTS/<Virtual ID>/02_IMAGES/brand/with office/`. Reuse these folders or create the missing ones and verify the uploaded file in the exact Virtual ID’s folder.
 
 ## Seller-included software badges
 
@@ -35,7 +45,7 @@ Record the verified hinge range, pose and evidence in each image recipe. If the 
 
 ## Reuse and verification
 
-Run `python scripts/brand_assets.py verify --repo .` and use `python scripts/brand_assets.py select --repo . --context <verified-facts.json>`. The selector returns compatible assets, so apply the placement and preference order above when choosing among matches. The Brand gallery policy supplies the software badges directly. Pass original feature IDs in `verifiedFeatures` for hardware feature graphics. Example context:
+Run `python scripts/brand_assets.py verify --repo .` and use `python scripts/brand_assets.py select --repo . --context <verified-facts.json>`. The selector returns compatible assets, so apply the placement and preference order above when choosing among matches. The Brand gallery policy supplies the software badges directly. Enhanced Front additionally selects family badges from verified `product-evidence` identities in the gallery brief. Pass original feature IDs in `verifiedFeatures` for hardware feature graphics. Example context:
 
 ```json
 {

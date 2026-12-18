@@ -1,6 +1,10 @@
 {
   "project": "Brand",
   "deliveryFolder": "02_IMAGES/brand",
+  "enhancedFront": {
+    "deliveryFolder": "02_IMAGES/brand/with office",
+    "officeTreatment": {"background": "transparent", "frame": false}
+  },
   "soldOperatingSystem": "Windows 11 Pro",
   "sellerSoftware": {
     "source": "Brand seller software offer, user decision 2026-12-17",

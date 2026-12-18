@@ -44,14 +44,16 @@ def select_graphic(registry, point, context, slot):
     return {key: asset[key] for key in ('id', 'identity', 'kind', 'path', 'sha256')}
 
 
-def plan_graphics(registry, points, facts, slot, computer_type, layout):
-    if not points or not isinstance(layout, str) or not layout.strip():
-        raise ValueError(f'{slot}: enhanced selling points and this angle’s graphic layout are required')
+def plan_graphics(registry, points, facts, slot, computer_type, layout, *, require_points=True):
+    if not isinstance(layout, str) or not layout.strip():
+        raise ValueError(f'{slot}: this angle’s graphic layout is required')
+    if require_points and not points:
+        raise ValueError(f'{slot}: enhanced selling points are required')
     by_id = {fact['id']: fact for fact in facts}
     rows = []
     point_ids = set()
     asset_ids = set()
-    for point in points:
+    for point in points or []:
         point_id = point['id']
         if not point_id.strip() or point_id in point_ids:
             raise ValueError(f'{slot}: enhanced selling point IDs must be nonempty and unique')

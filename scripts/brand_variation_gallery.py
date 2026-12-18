@@ -3,7 +3,7 @@
 import re
 
 from brand_assets import eligible
-from enhanced_main_graphics import ENHANCED_SLOTS
+from enhanced_main_graphics import ENHANCED_SLOTS, graphic_context, select_graphic
 
 
 CONFIGURATION_COPY = re.compile(
@@ -49,6 +49,31 @@ def plan_seller_software(registry, offer):
         points.append({'id': fact_id, 'label': label, 'factIds': [fact_id],
                        'graphic': graphic, 'shortText': None, 'reason': None})
     return facts, points
+
+
+def plan_front_component_badges(registry, facts, slot):
+    points = []
+    for component in ('cpu', 'gpu'):
+        keys = {f'{component}{field}' for field in ('Brand', 'Family', 'Tier', 'Series')}
+        evidence = []
+        for fact in facts:
+            if fact['status'] != 'verified' or fact.get('galleryUse') != 'product-evidence':
+                continue
+            identity = {key: value for key, value in fact.get('graphicContext', {}).items() if key in keys}
+            if identity:
+                evidence.append({'id': fact['id'], 'graphicContext': identity})
+
+        label = component.upper()
+        context = graphic_context(evidence)
+        asset = select_graphic(registry, {'assetKinds': [f'{label}_FAMILY_BADGE']}, context, slot)
+        reason = None
+        if not asset:
+            reason = (f'{label}：缺少匹配的系列徽标，需补充可核实的原版素材。' if evidence
+                      else f'{label}：正面增强主图缺少已核实的硬件系列依据。')
+        points.append({'id': f'front-{component}-badge', 'label': label,
+                       'factIds': [fact['id'] for fact in evidence], 'graphic': asset,
+                       'shortText': None, 'reason': reason})
+    return points
 
 
 def validate_slot_content(product, slot, brief, facts, seller_labels=()):

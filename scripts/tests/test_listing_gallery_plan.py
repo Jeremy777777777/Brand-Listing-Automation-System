@@ -151,6 +151,22 @@ class GalleryPlanTest(unittest.TestCase):
         }
         for slot in ENHANCED_SLOTS:
             product['slots'][slot]['factIds'].append('original-os')
+        product['facts']['factory-cpu'] = {
+            'text': 'Intel Core Ultra 7 256V', 'source': 'OEM specifications',
+            'status': 'verified', 'scope': 'factory', 'galleryUse': 'product-evidence',
+            'graphicContext': {'cpuBrand': 'Intel', 'cpuFamily': 'Core Ultra',
+                               'cpuTier': '7', 'cpuModel': '256V'},
+        }
+        product['facts']['factory-gpu'] = {
+            'text': 'Intel Arc 140V', 'source': 'OEM specifications',
+            'status': 'verified', 'scope': 'factory', 'galleryUse': 'product-evidence',
+            'graphicContext': {'gpuBrand': 'Intel', 'gpuFamily': 'Arc', 'gpuModel': '140V'},
+        }
+        product['productSources']['front-photo'] = {
+            'description': 'Exact front view', 'locator': 'front.png', 'status': 'usable',
+        }
+        product['slots'][front]['factIds'].extend(['factory-cpu', 'factory-gpu'])
+        product['slots'][front]['productSourceIds'].append('front-photo')
         product['enhancedSellingPoints'] = [{
             'id': 'backlit', 'label': 'Backlit keyboard', 'factIds': ['sku'],
             'assetKinds': ['FEATURE_ICON'], 'feature': 'backlit-keyboard',
@@ -175,6 +191,43 @@ class GalleryPlanTest(unittest.TestCase):
                 self.assertEqual(row['onImageText'].count('Windows 11 Pro'), 1)
                 self.assertEqual(row['onImageText'].count('Microsoft Office'), 1)
         self.assertEqual(product['slots'][front]['onImageText'], ['Backlit Keyboard', 'Windows 11 Pro'])
+        self.assertEqual(slots[front]['status'], 'PLANNED')
+        self.assertEqual(plan['deliveryFolder'], '02_IMAGES/brand')
+        self.assertEqual(slots[front]['deliveryFolder'], '02_IMAGES/brand/with office')
+        self.assertNotIn('deliveryFolder', slots[angle])
+        front_points = slots[front]['graphicsPlan']['sellingPoints']
+        self.assertEqual([point['id'] for point in front_points],
+                         ['backlit', 'front-cpu-badge', 'front-gpu-badge',
+                          'seller-windows-11-pro', 'seller-microsoft-office'])
+        self.assertEqual([point['graphic']['id'] for point in front_points[1:3]],
+                         ['intel-core-ultra-7', 'intel-arc-graphics'])
+        self.assertEqual([point['shortText'] for point in front_points[1:3]], [None, None])
+        self.assertEqual(front_points[-1]['renderTreatment'], {'background': 'transparent', 'frame': False})
+        angle_points = slots[angle]['graphicsPlan']['sellingPoints']
+        self.assertEqual([point['id'] for point in angle_points],
+                         ['backlit', 'seller-windows-11-pro', 'seller-microsoft-office'])
+        self.assertNotIn('renderTreatment', angle_points[-1])
+
+        # A stale brief or a registry lacking the actual family cannot approve the front.
+        product['selectedSlots'] = [front]
+        product['slots'] = {front: product['slots'][front]}
+        del product['enhancedSellingPoints']
+        family_only = [asset for asset in registry['assets'] if asset['id'] != 'intel-arc-graphics']
+        gpu_master = next(asset for asset in registry['assets'] if asset['id'] == 'intel-arc-graphics')
+        exact_model = {**gpu_master, 'id': 'arc-140v-model',
+                       'match': {**gpu_master['match'], 'gpuModel': '140V'}}
+        pending = build_plan({'entries': []}, product, rules,
+                             {'assets': [*family_only, exact_model]})['slots'][0]
+        self.assertEqual(pending['status'], 'REVIEW_REQUIRED')
+        self.assertTrue(any('GPU' in reason for reason in pending['blockers']))
+        gpu_point = next(p for p in pending['graphicsPlan']['sellingPoints'] if p['id'] == 'front-gpu-badge')
+        self.assertIsNone(gpu_point['graphic'])
+        self.assertIsNone(gpu_point['shortText'])
+
+        product['slots'][front]['factIds'].remove('factory-cpu')
+        pending = build_plan({'entries': []}, product, rules, registry)['slots'][0]
+        self.assertEqual(pending['status'], 'REVIEW_REQUIRED')
+        self.assertTrue(any('CPU' in reason for reason in pending['blockers']))
 
     def test_brand_ports_image_keeps_configuration_copy_out_of_the_port_map(self):
         slot = 'PT08.png'

@@ -1,6 +1,6 @@
 # PC Listing Workflow Original Plan
 
-This project creates listings for original manufacturer configurations from brands such as Dell, HP, and Lenovo. The workflow starts with a product Virtual ID and produces one listing Excel covering the assigned sections and 11 product images. The workflow verifies the original hardware configuration before research or image generation begins. Brand offers include seller-provided **Windows 11 Pro** and **Microsoft Office**. The two enhanced main images show both software badges alongside verified features shared by the intended variations.
+This project creates listings for original manufacturer configurations from brands such as Dell, HP, and Lenovo. The workflow starts with a product Virtual ID and produces one listing Excel covering the assigned sections and 11 product images. The workflow verifies the original hardware configuration before research or image generation begins. Brand offers include seller-provided **Windows 11 Pro** and **Microsoft Office**. The two enhanced main images show both software badges alongside verified features shared by the intended variations. Each Virtual ID has one Enhanced Front with the verified CPU and GPU family logos and a frameless Office logo.
 
 ## Workflow
 
@@ -29,9 +29,9 @@ flowchart TD
     J -->|Gaming| L["Gaming audience"]
     K --> Z["Pick reference candidates by audience, computer type, and image topic<br/>and build the per-image plan with exact-model evidence"]
     L --> Z
-    Z --> M["Generate 3 Main Images and PT01–PT08<br/>Add both seller software badges to the enhanced main images"]
+    Z --> M["Generate 3 Main Images and PT01–PT08<br/>Put the four required logos on Enhanced Front"]
     M --> P["Check the new or revised images<br/>against the user’s standards"]
-    P -->|Images that meet requirements| W["Upload approved images to 02_IMAGES/brand"]
+    P -->|Images that meet requirements| W["Upload Enhanced Front to 02_IMAGES/brand/with office<br/>Upload other Brand images to 02_IMAGES/brand"]
     P -->|Missing exact-model imagery| AA["Tell the user which image is pending"]
     AA -->|User provides a source or requests deeper research| Z
     W -->|All required images delivered| N(["Initial package · 1 listing Excel + 11 images<br/>Image revision · changed images only"])
@@ -103,7 +103,7 @@ The decisions in this project control product scope, slot assignment, research, 
 
 Before styling a gallery, use the [shared image reference library](docs/listing-image-reference-library.md). Search by Business or Gaming, desktop or laptop, and the requested image slot. For each target product, prioritize recommended brands and consider cross-brand design references. Rebuild the selected design with the target model's real images and confirmed factory specifications. Use the same guide to synchronize each library addition across Drive and both GitHub repositories.
 
-Before creating images, define which variations share the pictured chassis, color, controls, port layout, and featured capabilities. Build the [per-image gallery plan](docs/listing-gallery-plan.md) from that common evidence. Hardware copy and overlays show shared functions. Record CPU/GPU models and badges, RAM and SSD capacities, and variation-specific display or performance specs in the listing records. Keep authentic marks physically present on the product.
+Before creating images, define which variations share the pictured chassis, color, controls, port layout, and featured capabilities. Build the [per-image gallery plan](docs/listing-gallery-plan.md) from that common evidence. Hardware copy and overlays show shared functions. Use verified CPU and GPU family logos on Enhanced Front. Record exact component models, RAM and SSD capacities, and variation-specific display or performance specs in the listing records. Keep authentic marks physically present on the product.
 
 ### Seller software in Brand images
 
@@ -112,7 +112,7 @@ The seller established **Windows 11 Pro** and **Microsoft Office** as standard i
 ### Main and Side Images
 
 - **MAIN-STRICT** defaults to a straight-on front view on pure white. For convertible and verified 180° lay-flat laptops, use the angle that shows the supported hinge position most clearly. Show the complete original machine at its true proportions. Preserve factory marks and keep the image free of added copy, badges, Windows graphics, and marketing overlays. Laptops show the computer alone. Tower, Mini, and All-in-One presentations include a keyboard and mouse in all Main Image versions and ordinary full-product Side Images. Use verified accessories or a documented same-brand visual reference when the exact units are unknown. [Image specification](https://github.com/Jeremy777777777/create-custom-pc-listing/blob/main/references/image-spec.md#deliverables-and-ownership) · [Accessory policy](https://github.com/Jeremy777777777/create-custom-pc-listing/blob/main/references/confirmed-catalog-defaults.md#L50-L64)
-- **Enhanced Front** and **Enhanced Three-Quarter** use separate, accurate views of the exact model. For a PC with an integrated display, keep added scene and information elements inside its real screen. Carry the same core selling points into both angles, with placement adapted to the view. Present shared features through the correct product view and original feature icons with short English function labels. Place the registered Windows 11 Pro and Microsoft Office badges in both views. For a screenless PC, use a separate graphic area clear of the chassis and keep standalone monitors out of the image. [Main Image badge rules](docs/main-image-badges.md) · [Reusable asset catalog](assets/branding/library/README.md) · [Form-factor requirements](https://github.com/Jeremy777777777/create-custom-pc-listing/blob/main/references/confirmed-catalog-defaults.md#L107-L113)
+- **Enhanced Front** and **Enhanced Three-Quarter** use separate, accurate views of the exact model. For a PC with an integrated display, keep added scene and information elements inside its real screen. Carry the same core selling points into both angles, with placement adapted to the view. Present shared features through the correct product view and original feature icons with short English function labels. Place the registered Windows 11 Pro and Microsoft Office badges in both views. For Enhanced Front, add distinct CPU and GPU family logos, leave out exact component models, and place the Office logo on the background with a transparent layer and no frame. For a screenless PC, use a separate graphic area clear of the chassis and keep standalone monitors out of the image. [Main Image badge rules](docs/main-image-badges.md) · [Reusable asset catalog](assets/branding/library/README.md) · [Form-factor requirements](https://github.com/Jeremy777777777/create-custom-pc-listing/blob/main/references/confirmed-catalog-defaults.md#L107-L113)
 - **Convertible and 180° lay-flat laptops** visibly show the verified hinge position in all three Main Images. Use a supported tent pose like VL-1300 for a 360° convertible, or show the screen and base on the same plane for a verified 180° hinge. Make the fold clear at thumbnail size in both enhanced angles. [Hinge posture rule](docs/main-image-badges.md#show-the-laptops-verified-hinge-range)
 - **PT01–PT07** each explain a verified feature shared by the intended variations. **PT08** shows actual ports, with labels for connector types and shared functions such as charging or display output. Use the correct physical views and point each label to its opening. Check exact positions and counts during review. [Port-map requirements](https://github.com/Jeremy777777777/create-custom-pc-listing/blob/main/references/image-spec.md#L39-L41)
 
@@ -139,7 +139,8 @@ The listing assistant handles both reviews against the user’s standards and up
 
 Original-brand and customization deliverables for the same Virtual ID share its product folder. Store both listing workbooks in `01_LISTING` and route images to the child folder for their configuration:
 
-- `20_PRODUCTS/<Virtual ID>/02_IMAGES/brand/` for original-brand images.
+- `20_PRODUCTS/<Virtual ID>/02_IMAGES/brand/with office/` for the approved Enhanced Front with the four required logos. Name the PNG using the SKU, as in `VL-XXXX_BRAND_MAIN-ENHANCED-FRONT_WITH-OFFICE.png`.
+- `20_PRODUCTS/<Virtual ID>/02_IMAGES/brand/` for the remaining original-brand images.
 - `20_PRODUCTS/<Virtual ID>/02_IMAGES/customization/` for customization images.
 
 Use the lowercase folder names shown above. Reuse existing child folders and create the applicable child if it is missing. When organizing a product's existing images, move each file by its Drive ID and verify its new parent and original bytes. This preserves the existing file links.
@@ -151,7 +152,7 @@ For a Brand Excel revision, identify the active workbook for the exact Virtual I
 For an image update with unchanged product information, reuse the existing completed Brand Excel as model evidence. Check the Windows 11 Pro rule before using a prior workbook as the active sale listing. Generate, review, and upload a versioned file for each image that changes. Keep the other images in place.
 
 1. When creating a listing Excel, complete and review it. Once it passes review, upload it to `20_PRODUCTS/<Virtual ID>/01_LISTING/` and proceed to image generation.
-2. Prepare 11 images for the initial listing. Review each available image and upload those that pass directly to `20_PRODUCTS/<Virtual ID>/02_IMAGES/brand/`, even if another image is still pending. Review and upload any pending image once it is ready. For a revision, upload only the approved images that changed.
+2. Prepare 11 images for the initial listing. Review each available image and upload those that pass to its folder above, even if another image is still pending. For Enhanced Front, verify all four logos, the transparent Office treatment, and the file’s exact Virtual ID and Drive parent. Review and upload any pending image once it is ready. For a revision, upload only the approved images that changed.
 
 ## Final package
 
