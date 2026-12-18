@@ -7,6 +7,7 @@
   },
   "giftSetFront": {
     "offerId": "five-piece-accessory-set",
+    "listingPhrase": "a set of five accessories",
     "deliveryFolder": "02_IMAGES/brand/with gift set",
     "referenceAsset": "deliverable/gift set/Gift Set Sticker.png",
     "items": ["Mouse", "Mouse Pad", "7-in-1 USB-C Hub", "Multi-Charging Cable", "USB-C Cable"],

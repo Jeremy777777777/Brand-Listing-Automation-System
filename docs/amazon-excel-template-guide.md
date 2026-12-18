@@ -110,6 +110,24 @@ python scripts/amazon_template_rules.py "NOTEBOOK_COMPUTER - Expanded.xlsm" --br
 
 项目默认按保存后的 **2,000 字符**检查商品描述，含空格和换行标签。实际类目若给出更低的上限，以较低者为准。交付前回读保存的单元格，核对小标题、正文、段间空白和每项使用场景的依据。 [Amazon 刊登填写指引](https://sellercentral.amazon.com/seller-forums/discussions/t/5477ea7e-c310-4c7d-be0c-d4e7ea845ee9) · [Amazon 商品详情页规则](https://sellercentral.amazon.com/help/hub/reference/external/G200390640)
 
+## 五件赠品文案
+
+确认该 Virtual ID 随单赠送这套五件赠品后，在 `Product Description`（`AF8`）正文中写一次 `a set of five accessories`，再在五条 `Bullet Points`（`AG8:AK8`）中选一条相关的卖点写一次。用一句自然的英文说明随单附送，例如 `Includes a set of five accessories.`。两处都用整套赠品来表述，无需逐件列名。
+
+将该型号已核实的赠品记录从图集 brief 复制到 `fill-plan.json` 的顶层 `giftSet`。使用同一个赠品 ID、状态及证据来源。以下是字段示意，实际计划使用该型号的实售证据。
+
+```json
+{
+  "giftSet": {
+    "id": "five-piece-accessory-set",
+    "status": "verified",
+    "source": "Seller-confirmed offer for this Virtual ID"
+  }
+}
+```
+
+检查工具会核对商品描述中的一次和五条卖点合计的一次。交付前回读已保存的工作簿，确认赠品措辞放在相关卖点正文，并沿用现有的五条卖点结构。
+
 ## 候选值和下方注释
 
 1. 必填项完成研究后仍无法核实，且有合理证据时，把**最有依据的候选值**放进第 8 行的目标格。`Safety & Compliance` 同样按这个规则准备待复核的内容。候选值仍须符合字段类型和允许值。有独立单位列时分开填写数字和单位，例如笔记本的电池能量和单位分别是 `PD8`、`PE8`，台式机对应 `LU8`、`LV8`。

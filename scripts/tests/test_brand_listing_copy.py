@@ -99,6 +99,41 @@ class BrandListingCopyTest(unittest.TestCase):
         self.assertIn("<strong>", self.values["AF8"])
         self.assertIn("windows 11 pro", self.values["AG8"])
 
+    def test_confirmed_five_piece_set_checks_both_copy_mentions(self):
+        phrase = "a set of five accessories"
+        offer = {
+            "id": "five-piece-accessory-set",
+            "status": "verified",
+            "source": "Confirmed offer for this model",
+        }
+        description = "Display\nScreen details.\n\nAccessories\nIncludes "
+        bullet = "• Included accessories: Comes with "
+        values = {
+            **self.values,
+            "AF8": f"{description}{phrase}.",
+            "AH8": f"{bullet}{phrase}.",
+        }
+        report = check_plan(self.rules, {"values": values, "giftSet": offer})
+        self.assertEqual(report["status"], "checked_rules_pass")
+
+        for changes, section in (
+            ({"AF8": f"{description}extras."}, "Product Description"),
+            ({"AF8": f"{description}{phrase}. Also includes {phrase}."}, "Product Description"),
+            ({"AH8": f"{bullet}extras."}, "Bullet Points"),
+            ({"AH8": f"{bullet}{phrase}. Also includes {phrase}."}, "Bullet Points"),
+            ({"AK8": f"{bullet}{phrase}."}, "Bullet Points"),
+        ):
+            with self.subTest(changes=changes):
+                report = check_plan(self.rules, {"values": {**values, **changes}, "giftSet": offer})
+                self.assertEqual(report["status"], "errors_found")
+                self.assertEqual(len(report["errors"]), 1)
+                self.assertTrue(report["errors"][0].startswith(section))
+
+        for unconfirmed_offer in ({**offer, "status": "pending"}, {**offer, "id": "another-set"}):
+            with self.subTest(offer=unconfirmed_offer):
+                report = check_plan(self.rules, {"values": self.values, "giftSet": unconfirmed_offer})
+                self.assertEqual(report["status"], "checked_rules_pass")
+
     def test_normalize_plain_line_breaks_and_preserve_canonical_copy(self):
         self.values["AF8"] = "Display\r\nScreen details.\r\n\r\nWindows 11 Pro\nReady to use."
         expected = "Display</br>Screen details.</br></br>Windows 11 Pro</br>Ready to use."

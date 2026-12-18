@@ -391,13 +391,31 @@ def inspect_template(path):
                 "prefilled_highlights": prefilled_highlights}
 
 
+def gift_set_copy_errors(fields, values, phrase):
+    literal_phrase = re.compile(r"\b" + re.escape(phrase) + r"\b", re.IGNORECASE)
+    counts = {"product_description": 0, "bullet_point": 0}
+    for address, field in fields.items():
+        attribute = field["field_key"].split("[", 1)[0]
+        value = values.get(address)
+        if attribute in counts and isinstance(value, str):
+            counts[attribute] += len(literal_phrase.findall(value))
+
+    errors = []
+    if counts["product_description"] != 1:
+        errors.append(f'Product Description: use "{phrase}" exactly once for the confirmed gift set.')
+    if counts["bullet_point"] != 1:
+        errors.append(f'Bullet Points: use "{phrase}" exactly once across the five bullets for the confirmed gift set.')
+    return errors
+
+
 def check_plan(rules, plan):
     if not isinstance(plan, dict) or not isinstance(plan.get("values"), dict) or not isinstance(plan.get("candidates", {}), dict):
         raise ValueError('Use a JSON object with "values" and optional "candidates" objects keyed by row 8 cell.')
     values = {**rules.get("prefilled_highlights", {}), **plan["values"]}
     candidates = plan.get("candidates", {})
     fields = rules["fields"]
-    sold_os = json.loads(BRAND_POLICY.read_text(encoding="utf-8"))["soldOperatingSystem"]
+    brand_policy = json.loads(BRAND_POLICY.read_text(encoding="utf-8"))
+    sold_os = brand_policy["soldOperatingSystem"]
     defaults = {}
     generated_title = None
     if "brand_title" in plan:
@@ -536,6 +554,15 @@ def check_plan(rules, plan):
         column = REFERENCE_RE.fullmatch(address)[1]
         notes[f"{column}{rules['note_row']}"] = f"候选 · 待确认 | {evidence.strip()}"
         review.append(f"{address} ({field['label']}): resolve the candidate before Amazon submission.")
+    offer = plan.get("giftSet")
+    gift_policy = brand_policy.get("giftSetFront", {})
+    if (
+        (phrase := gift_policy.get("listingPhrase"))
+        and isinstance(offer, dict)
+        and offer.get("id") == gift_policy["offerId"]
+        and offer.get("status") == "verified"
+    ):
+        errors.extend(gift_set_copy_errors(fields, {**values, **normalized_copy}, phrase))
     status = "errors_found" if errors else "review_required" if review else "checked_rules_pass"
     report = {"status": status, "errors": errors, "review": review, "notes_below": notes,
             "defaults_applied": defaults, "normalized_copy": normalized_copy,
