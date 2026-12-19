@@ -281,6 +281,25 @@ class GalleryPlanTest(unittest.TestCase):
         self.assertEqual(info['preserve'], ['copy', 'amounts', 'logos', 'accessories', 'layout'])
         self.assertEqual(info['status'], 'PLANNED')
 
+        product['giftSet']['variant'] = 'jtd'
+        jtd = build_plan({'entries': []}, product, rules, registry)
+        self.assertEqual(jtd['slots'], plan['slots'])
+        jtd_front = jtd['giftSetFront']
+        self.assertEqual(jtd_front['offer']['variant'], 'jtd')
+        self.assertEqual(jtd_front['assetLocator'], 'deliverable/gift set/Gift Set Box JTD.png')
+        self.assertFalse(jtd_front['preserveCanvasAndProduct'])
+        self.assertIn('完整露出键盘和触控板', jtd_front['placement'])
+        jtd_info = jtd['giftSetInfo']
+        self.assertEqual(jtd_info['assetLocator'], 'deliverable/gift set/Gift Set JTD.png')
+        self.assertEqual(jtd_info['preserve'], info['preserve'])
+        self.assertTrue(any('JTD 标志和黑色锁边' in check for check in jtd_info['checks']))
+        self.assertTrue(jtd_info['backgroundPaletteOnly'])
+
+        product['giftSet']['variant'] = 'unrecognized'
+        with self.assertRaisesRegex(ValueError, 'giftSet.variant is unsupported'):
+            build_plan({'entries': []}, product, rules, registry)
+        del product['giftSet']['variant']
+
         product['giftSet']['infoAssetLocator'] = 'approved/Gift Details.png'
         custom = build_plan({'entries': []}, product, rules, registry)
         self.assertEqual(custom['giftSetInfo']['assetLocator'], 'approved/Gift Details.png')

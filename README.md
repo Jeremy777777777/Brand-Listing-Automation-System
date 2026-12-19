@@ -35,7 +35,7 @@ flowchart TD
     P -->|Missing exact-model imagery| AA["Tell the user which image is pending"]
     AA -->|User provides a source or requests deeper research| Z
     W --> GIFT{"Five-piece accessory set confirmed<br/>for this Virtual ID?"}
-    GIFT -->|Yes · Standard front approved and saved| GF["Derive a separate front with the five accessories<br/>Keep original canvas and computer size"]
+    GIFT -->|Yes · Standard front approved and saved| GF["Use the approved artwork for the verified offer<br/>Place the gift group beside the touchpad"]
     GF --> GW["Review and upload the new PNG<br/>to 02_IMAGES/brand/with gift set"]
     GW --> GI["Match the Gift Set master background to the same model's gallery<br/>Preserve the original copy, amounts and accessories"]
     GI --> GL["Review and save a separate introduction PNG<br/>in the same with gift set folder"]
@@ -126,9 +126,9 @@ The seller established **Windows 11 Pro** and **Microsoft Office** as standard i
 
 ### Five-piece gift-set images
 
-For a confirmed five-piece offer, generate, approve and save the standard Enhanced Front first. Add the approved five physical accessories as a compact overlay beside the touchpad on a copy of that front. Keep the original canvas and computer size and position, and retain the standard image as its own deliverable. [Gift set placement and review](docs/main-image-badges.md#gift-set-enhanced-front)
+For a confirmed five-piece offer, generate, approve and save the standard Enhanced Front first. Use it as the base for a separate gift version with the approved artwork. For JTD offers, set `giftSet.variant` to `jtd` and place the box close to either side of the touchpad with the keyboard and touchpad fully visible. [Gift set placement and review](docs/main-image-badges.md#gift-set-enhanced-front)
 
-After the gift-set front is complete, use the approved Gift Set introduction master to make one matching companion image. Change the background palette using the same Virtual ID’s existing gallery. Preserve the copy, amounts, layout and five accessories. [Gift Set introduction image](docs/main-image-badges.md#gift-set-introduction-image)
+After the gift-set front is complete, use the matching introduction master to make one companion image. Use the same Virtual ID’s gallery for the background palette. Preserve the copy, amounts, layout and accessories, including the JTD logo and black stitched mouse pad binding on the JTD master. [Gift Set introduction image](docs/main-image-badges.md#gift-set-introduction-image)
 
 ### Production and review requirements
 

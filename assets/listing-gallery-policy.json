@@ -13,6 +13,21 @@
     "items": ["Mouse", "Mouse Pad", "7-in-1 USB-C Hub", "Multi-Charging Cable", "USB-C Cable"],
     "infoCard": {
       "referenceAsset": "deliverable/gift set/Gift Set.png"
+    },
+    "variants": {
+      "jtd": {
+        "referenceAsset": "deliverable/gift set/Gift Set Box JTD.png",
+        "preserveCanvasAndProduct": false,
+        "placement": "将 JTD 盒装赠品靠近触控板左侧或右侧的机身前角，完整露出键盘和触控板。帐篷姿态或台式机沿用靠近机身底部的一侧。原底图空白不足时，为赠品版留出白底空间。",
+        "layoutChecks": [
+          "保留机身原有姿态、比例、屏幕内容及标识。核对赠品盒靠近机身，留白足够，键盘、触控板和主要卖点完整可见。",
+          "使用获批的 JTD 盒装图，核对鼠标垫带 JTD 标志和黑色锁边。赠品区仅展示盒装实物。"
+        ],
+        "infoCard": {
+          "referenceAsset": "deliverable/gift set/Gift Set JTD.png",
+          "accessoryCheck": "核对鼠标垫使用获批的实物款，保留 JTD 标志和黑色锁边。"
+        }
+      }
     }
   },
   "soldOperatingSystem": "Windows 11 Pro",

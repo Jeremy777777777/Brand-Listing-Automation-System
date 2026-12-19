@@ -180,7 +180,17 @@ def plan_gift_set_front(product, policy, slots):
     source = offer.get('source')
     if offer.get('status') not in ('verified', 'pending') or not isinstance(source, str) or not source.strip():
         raise ValueError('giftSet needs a verified or pending status and supporting offer evidence')
-    asset_locator = offer.get('assetLocator', policy['referenceAsset'])
+    offer_summary = {'id': offer['id'], 'status': offer['status'], 'source': source.strip()}
+    artwork = {}
+    if 'variant' in offer:
+        variant = offer['variant']
+        variants = policy.get('variants', {})
+        if not isinstance(variant, str) or variant not in variants:
+            raise ValueError(f'giftSet.variant is unsupported: {variant!r}')
+        artwork = variants[variant]
+        offer_summary['variant'] = variant
+
+    asset_locator = offer.get('assetLocator', artwork.get('referenceAsset', policy['referenceAsset']))
     if not isinstance(asset_locator, str) or not asset_locator.strip():
         raise ValueError('giftSet needs a usable accessory artwork locator')
 
@@ -190,6 +200,10 @@ def plan_gift_set_front(product, policy, slots):
     if front['status'] != 'PLANNED':
         blockers.append('标准 Brand 正面增强主图仍待核实，先解决标准版缺项。')
 
+    layout_checks = artwork.get('layoutChecks', [
+        '保留标准版的画布尺寸、机身大小和位置、屏幕内容及原有标识。',
+        '核对五件实物及紧凑位置，触控板、屏幕与主要卖点清晰可见。赠品区无新增名称、标题、价格或边框。',
+    ])
     return {
         'sourceSlot': front['slot'],
         'sourceDeliveryFolder': front['deliveryFolder'],
@@ -197,18 +211,19 @@ def plan_gift_set_front(product, policy, slots):
         'deliveryFolder': policy['deliveryFolder'],
         'outputFileName': f'{product["virtualId"].strip()}_BRAND_MAIN-ENHANCED-FRONT_WITH-GIFT-SET.png',
         'writeMode': 'create-only',
-        'offer': {'id': offer['id'], 'status': offer['status'], 'source': source.strip()},
+        'offer': offer_summary,
         'accessories': policy['items'],
         'assetLocator': asset_locator.strip(),
-        'placement': '实物紧凑置于触控板左侧或右侧的前景。触控板未露出或台式机则放在机身一侧的前景。',
-        'preserveCanvasAndProduct': True,
+        'placement': artwork.get(
+            'placement', '实物紧凑置于触控板左侧或右侧的前景。触控板未露出或台式机则放在机身一侧的前景。'
+        ),
+        'preserveCanvasAndProduct': artwork.get('preserveCanvasAndProduct', True),
         'addedText': [],
         'status': 'REVIEW_REQUIRED' if blockers else 'PLANNED',
         'blockers': blockers,
         'checks': [
             '先生成、审核并保存标准版，再用批准的标准版叠加赠品。',
-            '保留标准版的画布尺寸、机身大小和位置、屏幕内容及原有标识。',
-            '核对五件实物及紧凑位置，触控板、屏幕与主要卖点清晰可见。赠品区无新增名称、标题、价格或边框。',
+            *layout_checks,
             '在对应型号的 with gift set 文件夹新增文件，核对标准版和赠品版的独立文件及路径。',
         ],
     }
@@ -225,6 +240,13 @@ def plan_gift_set_info(product, policy, gift_front):
     else:
         asset_locator = asset_locator.strip()
 
+    checks = [
+        '先完成并审核赠品主图，再制作独立的 Gift Set 介绍图。',
+        '介绍图只换背景配色，核对原文案、金额、标识和五件赠品，保留版式。',
+    ]
+    if policy.get('accessoryCheck'):
+        checks.append(policy['accessoryCheck'])
+    checks.append('在本型号的 with gift set 中新增介绍图，核对两张赠品图的文件和目录，保留原图。')
     return {
         'dependsOn': 'giftSetFront',
         'requiresApprovedGiftSetFront': True,
@@ -237,11 +259,7 @@ def plan_gift_set_info(product, policy, gift_front):
         'styleReference': '使用同一 Virtual ID 的现有图集确定背景配色、明暗和色温。',
         'status': 'REVIEW_REQUIRED' if blockers else 'PLANNED',
         'blockers': blockers,
-        'checks': [
-            '先完成并审核赠品主图，再制作独立的 Gift Set 介绍图。',
-            '介绍图只换背景配色，核对原文案、金额、标识和五件赠品，保留版式。',
-            '在本型号的 with gift set 中新增介绍图，核对两张赠品图的文件和目录，保留原图。',
-        ],
+        'checks': checks,
     }
 
 
@@ -287,6 +305,9 @@ def build_plan(catalog, product, project_policy, registry=None):
                 result['giftSetFront'] = gift_front
                 info_policy = gift_policy.get('infoCard')
                 if info_policy:
+                    variant = gift_front['offer'].get('variant')
+                    if variant:
+                        info_policy = {**info_policy, **gift_policy['variants'][variant].get('infoCard', {})}
                     result['giftSetInfo'] = plan_gift_set_info(product, info_policy, gift_front)
     else:
         result['configuration'] = resolve_facts(product['configurationFactIds'], product, route['allowedFactScopes'])

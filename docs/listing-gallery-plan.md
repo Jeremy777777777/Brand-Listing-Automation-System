@@ -31,13 +31,13 @@ python scripts/listing_gallery_plan.py --brief <work/gallery-brief.json> --outpu
 }
 ```
 
-赠品素材默认使用工作区中的 `deliverable/gift set/Gift Set Sticker.png`。若已批准的实物素材存放在其他位置，可填 `giftSet.assetLocator`。仍待确认的方案用 `pending`，该赠品图会标记为 `REVIEW_REQUIRED`，标准图照常审核。
+确认赠品是 JTD 盒装款时，在 `giftSet` 中填写 `"variant": "jtd"`。从 Drive 的 `40_DELIVERABLES/gift set` 将获批的 `Gift Set Box JTD.png` 和 `Gift Set JTD.png` 取到工作区的 `deliverable/gift set`，并核对文件名。通用赠品素材默认用 `deliverable/gift set/Gift Set Sticker.png`。已批准的实物素材存放在其他位置时，可填 `giftSet.assetLocator`。仍待确认的方案用 `pending`，该赠品图会标记为 `REVIEW_REQUIRED`，标准图照常审核。
 
 标准正面增强主图仍是原有图位。计划在 `giftSetFront` 记录独立的赠品图、依赖图位、素材和交付路径。先生成、审核并保存标准图到 `02_IMAGES/brand/with office/`，再用该标准图做赠品版。局部修订若要重做赠品版，需将 Enhanced Front 纳入本次计划并先确认标准底图。
 
-赠品版保持原画布、机身大小与位置，五件实物紧凑放在触控板左侧或右侧的前景，保留触控板和屏幕可见。台式机或触控板未露出的姿态沿用机身一侧的前景空间。赠品区只放实物。使用新文件名将 PNG 放进该型号的 `02_IMAGES/brand/with gift set/`，保留标准版及原图。
+通用赠品版保持原画布、机身大小与位置，并将五件实物放在触控板一侧。JTD 版把整个赠品盒靠近触控板左侧或右侧的机身前角，完整露出键盘和触控板，需要时为赠品版留出白底空间。台式机或触控板未露出的姿态将赠品放在靠近机身底部的一侧。核对机身和原有画面。使用新文件名将 PNG 放进该型号的 `02_IMAGES/brand/with gift set/`，保留标准版及原图。
 
-赠品主图完成并审核后，按 `giftSetInfo` 制作一张独立的 Gift Set 介绍图。底稿默认是 `deliverable/gift set/Gift Set.png`。已批准的底稿如存放在其他位置，可在 `giftSet.infoAssetLocator` 指定。参考同一型号的现有图集，只换背景配色，保留原文案、金额、标识、版式和五件赠品。若赠品主图有待核实的缺项，介绍图也标记为 `REVIEW_REQUIRED`。计划就绪后，实际制作介绍图仍需等赠品主图审核通过。两张图都以新文件存入该型号的 `02_IMAGES/brand/with gift set/`，保留现有原图和底稿。
+赠品主图完成并审核后，按 `giftSetInfo` 制作一张独立的 Gift Set 介绍图。通用底稿默认用 `deliverable/gift set/Gift Set.png`。JTD 底稿用 `deliverable/gift set/Gift Set JTD.png`，核对实物鼠标垫的 JTD 标志和黑色锁边。底稿必须与实际赠品一致，其他品牌或其他位置的获批底稿可用 `giftSet.infoAssetLocator` 指定。参考同一型号的现有图集，只换背景配色，保留原文案、金额、标识、版式和五件赠品。若赠品主图有待核实的缺项，介绍图也标记为 `REVIEW_REQUIRED`。计划就绪后，实际制作介绍图仍需等赠品主图审核通过。两张图都以新文件存入该型号的 `02_IMAGES/brand/with gift set/`，保留现有原图和底稿。
 
 ## 怎么选图和读结果
 
