@@ -31,13 +31,36 @@ python scripts/listing_gallery_plan.py --brief <work/gallery-brief.json> --outpu
 }
 ```
 
-确认赠品是 JTD 盒装款时，在 `giftSet` 中填写 `"variant": "jtd"`。从 Drive 的 `40_DELIVERABLES/gift set` 将获批的 `Gift Set Box JTD.png` 和 `Gift Set JTD.png` 取到工作区的 `deliverable/gift set`，并核对文件名。通用赠品素材默认用 `deliverable/gift set/Gift Set Sticker.png`。已批准的实物素材存放在其他位置时，可填 `giftSet.assetLocator`。仍待确认的方案用 `pending`，该赠品图会标记为 `REVIEW_REQUIRED`，标准图照常审核。
+确认赠品是含独立 USB-C 线的 JTD 套装时，在 `giftSet` 中填写 `"variant": "jtd"`。从 Drive 的 `40_DELIVERABLES/gift set` 将获批的 `Gift Set Box JTD.png` 和 `Gift Set JTD.png` 取到工作区的 `deliverable/gift set`，并核对文件名。通用赠品素材默认用 `deliverable/gift set/Gift Set Sticker.png`。已批准的实物素材存放在其他位置时，可填 `giftSet.assetLocator`。仍待确认的方案用 `pending`，该赠品图会标记为 `REVIEW_REQUIRED`，标准图照常审核。
 
 标准正面增强主图仍是原有图位。计划在 `giftSetFront` 记录独立的赠品图、依赖图位、素材和交付路径。先生成、审核并保存标准图到 `02_IMAGES/brand/with office/`，再用该标准图做赠品版。局部修订若要重做赠品版，需将 Enhanced Front 纳入本次计划并先确认标准底图。
 
 通用赠品版保持原画布、机身大小与位置，并将五件实物放在触控板一侧。JTD 版把整个赠品盒靠近触控板左侧或右侧的机身前角，完整露出键盘和触控板，需要时为赠品版留出白底空间。台式机或触控板未露出的姿态将赠品放在靠近机身底部的一侧。核对机身和原有画面。使用新文件名将 PNG 放进该型号的 `02_IMAGES/brand/with gift set/`，保留标准版及原图。
 
-赠品主图完成并审核后，按 `giftSetInfo` 制作一张独立的 Gift Set 介绍图。通用底稿默认用 `deliverable/gift set/Gift Set.png`。JTD 底稿用 `deliverable/gift set/Gift Set JTD.png`，核对实物鼠标垫的 JTD 标志和黑色锁边。底稿必须与实际赠品一致，其他品牌或其他位置的获批底稿可用 `giftSet.infoAssetLocator` 指定。参考同一型号的现有图集，只换背景配色，保留原文案、金额、标识、版式和五件赠品。若赠品主图有待核实的缺项，介绍图也标记为 `REVIEW_REQUIRED`。计划就绪后，实际制作介绍图仍需等赠品主图审核通过。两张图都以新文件存入该型号的 `02_IMAGES/brand/with gift set/`，保留现有原图和底稿。
+赠品主图完成并审核后，按 `giftSetInfo` 制作一张独立的 Gift Set 介绍图。通用底稿默认用 `deliverable/gift set/Gift Set.png`。JTD 线材版底稿用 `deliverable/gift set/Gift Set JTD.png`，核对实物鼠标垫的 JTD 标志和黑色锁边。底稿必须与实际赠品一致，其他品牌或其他位置的获批底稿可用 `giftSet.infoAssetLocator` 指定。参考同一型号的现有图集，只换背景配色，保留原文案、金额、标识、版式和五件赠品。若赠品主图有待核实的缺项，介绍图也标记为 `REVIEW_REQUIRED`。计划就绪后，实际制作介绍图仍需等赠品主图审核通过。两张图都以新文件存入该型号的 `02_IMAGES/brand/with gift set/`，保留现有原图和底稿。
+
+### 触屏电脑搭配 Stylus Pen
+
+确认销售套装带笔时，填写 `giftSet.variant` 为 `jtd-stylus`，沿用 `five-piece-accessory-set` 和实际销售依据。仅确认电脑有触屏时，仍按实际赠品清单选套装。下面是正面增强主图 `factIds` 应引用的屏幕事实示例，制作时填写本型号的真实来源。
+
+```json
+{
+  "display": {
+    "text": "各适用变体均有触摸屏",
+    "source": "该型号的原厂屏幕规格及变体核对记录",
+    "status": "verified",
+    "scope": "shared",
+    "galleryUse": "shared-feature",
+    "graphicContext": {"verifiedFeatures": ["touchscreen"]}
+  }
+}
+```
+
+机身翻折角度不能证明有触屏。套装、触屏事实或变体范围待核实时，两张赠品图均标为 `REVIEW_REQUIRED`。使用此方案时清除旧线材套装的 `assetLocator` 和 `infoAssetLocator`，由计划选择配套底稿。
+
+- 主图参照 VL-1125 的带笔版，取工作流 `templates/JTD Stylus Pen/` 下的四件盒装图和白色笔图层。按 `giftSetFront.boxedItems` 核对鼠标、黑色锁边 JTD 鼠标垫、7 合 1 扩展坞和多头充电线。帐篷模式优先把盒子靠在机身左下角，普通笔记本靠触控板一侧。按 `giftSetFront.stylus.placement` 让唯一一支笔从右上方斜向屏幕，笔尖接触屏幕，有波纹时对准中心。
+- Gift 图使用 `40_DELIVERABLES/gift set/Gift Set JTD - Stylus Pen.png`，把四件配件和触控笔完整列成五件套，保留笔身的环境光色。套装保留多头充电线，去掉单独的 USB-C 线。
+- 两张文件名都在扩展名前加 `_STYLUS-PEN`。同名时另加版本后缀，上传后核对新文件的目录、内容和独立 ID，保留原有版本。
 
 ## 怎么选图和读结果
 

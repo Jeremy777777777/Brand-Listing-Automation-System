@@ -35,9 +35,12 @@ flowchart TD
     P -->|Missing exact-model imagery| AA["Tell the user which image is pending"]
     AA -->|User provides a source or requests deeper research| Z
     W --> GIFT{"Five-piece accessory set confirmed<br/>for this Virtual ID?"}
-    GIFT -->|Yes · Standard front approved and saved| GF["Use the approved artwork for the verified offer<br/>Place the gift group beside the touchpad"]
+    GIFT -->|Yes · Standard front approved and saved| GS{"Which set is confirmed?"}
+    GS -->|Cable| GF["Place the approved gift group next to the computer"]
+    GS -->|Stylus Pen| GT["Verify shared touchscreen support<br/>Place four items in the box and touch the screen with the separate pen"]
+    GT --> GW
     GF --> GW["Review and upload the new PNG<br/>to 02_IMAGES/brand/with gift set"]
-    GW --> GI["Match the Gift Set master background to the same model's gallery<br/>Preserve the original copy, amounts and accessories"]
+    GW --> GI["Use the matching five-piece master, including the pen for Stylus Pen offers<br/>Match the background to the same model's gallery"]
     GI --> GL["Review and save a separate introduction PNG<br/>in the same with gift set folder"]
     GL --> N(["Initial package · 1 listing Excel + 11 standard images<br/>Add a gift front and introduction for confirmed offers"])
     GIFT -->|No| N
@@ -126,9 +129,9 @@ The seller established **Windows 11 Pro** and **Microsoft Office** as standard i
 
 ### Five-piece gift-set images
 
-For a confirmed five-piece offer, generate, approve and save the standard Enhanced Front first. Use it as the base for a separate gift version with the approved artwork. For JTD offers, set `giftSet.variant` to `jtd` and place the box close to either side of the touchpad with the keyboard and touchpad fully visible. [Gift set placement and review](docs/main-image-badges.md#gift-set-enhanced-front)
+For a confirmed five-piece offer, generate, approve and save the standard Enhanced Front first. Use it as the base for a separate gift version. Place the box beside the touchpad, keeping the keyboard and touchpad visible. In tent mode, position it near a lower chassis corner. Use `giftSet.variant` = `jtd` for the JTD cable set. When a verified touchscreen computer includes a Stylus Pen, use [`jtd-stylus`](docs/main-image-badges.md#stylus-pen-on-a-touchscreen). Follow the VL-1125 layout with four boxed accessories and one separate white pen touching the screen.
 
-After the gift-set front is complete, use the matching introduction master to make one companion image. Use the same Virtual ID’s gallery for the background palette. Preserve the copy, amounts, layout and accessories, including the JTD logo and black stitched mouse pad binding on the JTD master. [Gift Set introduction image](docs/main-image-badges.md#gift-set-introduction-image)
+After the gift-set front is complete, use the matching five-piece introduction master. The pen offer uses `Gift Set JTD - Stylus Pen.png`. Use the same Virtual ID’s gallery for the background palette. Preserve the copy, amounts, layout and accessories, including the JTD logo and black stitched mouse pad binding on the JTD master. [Gift Set introduction image](docs/main-image-badges.md#gift-set-introduction-image)
 
 ### Production and review requirements
 
@@ -154,7 +157,7 @@ The listing assistant handles both reviews against the user’s standards and up
 Original-brand and customization deliverables for the same Virtual ID share its product folder. Store both listing workbooks in `01_LISTING` and route images to the child folder for their configuration:
 
 - `20_PRODUCTS/<Virtual ID>/02_IMAGES/brand/with office/` for the approved Enhanced Front with the four required logos. Name the PNG using the SKU, as in `VL-XXXX_BRAND_MAIN-ENHANCED-FRONT_WITH-OFFICE.png`.
-- `20_PRODUCTS/<Virtual ID>/02_IMAGES/brand/with gift set/` for the two new PNGs for a confirmed five-piece set. Use names such as `VL-XXXX_BRAND_MAIN-ENHANCED-FRONT_WITH-GIFT-SET.png` for the front and `VL-XXXX_BRAND_GIFT-SET.png` for the introduction. Add a version suffix if a name is already in use.
+- `20_PRODUCTS/<Virtual ID>/02_IMAGES/brand/with gift set/` for the two new PNGs for a confirmed five-piece set. Use names such as `VL-XXXX_BRAND_MAIN-ENHANCED-FRONT_WITH-GIFT-SET.png` for the front and `VL-XXXX_BRAND_GIFT-SET.png` for the introduction. For the Stylus Pen pair, append `_STYLUS-PEN` before each extension. Add a version suffix if a name is already in use.
 - `20_PRODUCTS/<Virtual ID>/02_IMAGES/brand/` for the remaining original-brand images.
 - `20_PRODUCTS/<Virtual ID>/02_IMAGES/customization/` for customization images.
 

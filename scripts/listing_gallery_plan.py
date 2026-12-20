@@ -8,7 +8,7 @@ from brand_assets import REGISTRY, read as read_brand_registry
 from brand_variation_gallery import (
     plan_front_component_badges, plan_seller_software, validate_slot_content, validate_variation_scope,
 )
-from enhanced_main_graphics import ENHANCED_SLOTS, plan_graphics
+from enhanced_main_graphics import ENHANCED_SLOTS, SCREENLESS_TYPES, plan_graphics
 from listing_image_reference import (
     CATEGORIES, COMPUTER_TYPES, DEFAULT_CATALOG, SLOTS, find_references, load_catalog,
 )
@@ -170,6 +170,19 @@ def build_slot(catalog, product, policy, slot, brief, registry):
     return result
 
 
+def has_shared_touchscreen(product, front):
+    if product['computerType'] in SCREENLESS_TYPES or product['variationScope']['status'] != 'verified':
+        return False
+    for fact in front['facts']:
+        if (fact['status'] == 'verified' and fact['scope'] == 'shared'
+                and fact['galleryUse'] == 'shared-feature'):
+            context = product['facts'][fact['id']].get('graphicContext', {})
+            features = context.get('verifiedFeatures', [])
+            if isinstance(features, list) and 'touchscreen' in features:
+                return True
+    return False
+
+
 def plan_gift_set_front(product, policy, slots):
     offer = product.get('giftSet')
     front = next((slot for slot in slots if slot['slot'] == ENHANCED_SLOTS[0]), None)
@@ -200,6 +213,23 @@ def plan_gift_set_front(product, policy, slots):
     if front['status'] != 'PLANNED':
         blockers.append('标准 Brand 正面增强主图仍待核实，先解决标准版缺项。')
 
+    components = {'accessories': policy['items']}
+    if 'stylus' in artwork:
+        # A stale locator from the cable set would put the wrong accessory back in the artwork.
+        for key, master in [('assetLocator', artwork), ('infoAssetLocator', artwork['infoCard'])]:
+            if key in offer and offer[key] != master['referenceAsset']:
+                raise ValueError(f'giftSet.{key} conflicts with the approved Stylus Pen artwork')
+        if not has_shared_touchscreen(product, front):
+            blockers.append('触屏动作需要核实该型号及全部适用变体均有触摸屏。')
+        components = {
+            'boxedItems': artwork['boxedItems'],
+            'stylus': artwork['stylus'],
+            'accessories': [*artwork['boxedItems'], artwork['stylus']['item']],
+            'fileSuffix': artwork['fileSuffix'],
+        }
+
+    suffix = components.get('fileSuffix', '')
+    output_stem = f'{product["virtualId"].strip()}_BRAND_MAIN-ENHANCED-FRONT_WITH-GIFT-SET'
     layout_checks = artwork.get('layoutChecks', [
         '保留标准版的画布尺寸、机身大小和位置、屏幕内容及原有标识。',
         '核对五件实物及紧凑位置，触控板、屏幕与主要卖点清晰可见。赠品区无新增名称、标题、价格或边框。',
@@ -209,10 +239,10 @@ def plan_gift_set_front(product, policy, slots):
         'sourceDeliveryFolder': front['deliveryFolder'],
         'requiresApprovedSource': True,
         'deliveryFolder': policy['deliveryFolder'],
-        'outputFileName': f'{product["virtualId"].strip()}_BRAND_MAIN-ENHANCED-FRONT_WITH-GIFT-SET.png',
+        'outputFileName': f'{output_stem}{suffix}.png',
         'writeMode': 'create-only',
         'offer': offer_summary,
-        'accessories': policy['items'],
+        **components,
         'assetLocator': asset_locator.strip(),
         'placement': artwork.get(
             'placement', '实物紧凑置于触控板左侧或右侧的前景。触控板未露出或台式机则放在机身一侧的前景。'
@@ -231,6 +261,7 @@ def plan_gift_set_front(product, policy, slots):
 
 def plan_gift_set_info(product, policy, gift_front):
     asset_locator = product['giftSet'].get('infoAssetLocator', policy['referenceAsset'])
+    suffix = gift_front.get('fileSuffix', '')
     blockers = []
     if gift_front['status'] != 'PLANNED':
         blockers.append('先确认并完成本型号的赠品正面主图。')
@@ -251,9 +282,10 @@ def plan_gift_set_info(product, policy, gift_front):
         'dependsOn': 'giftSetFront',
         'requiresApprovedGiftSetFront': True,
         'deliveryFolder': gift_front['deliveryFolder'],
-        'outputFileName': f'{product["virtualId"].strip()}_BRAND_GIFT-SET.png',
+        'outputFileName': f'{product["virtualId"].strip()}_BRAND_GIFT-SET{suffix}.png',
         'writeMode': 'create-only',
         'assetLocator': asset_locator,
+        'accessories': gift_front['accessories'],
         'backgroundPaletteOnly': True,
         'preserve': ['copy', 'amounts', 'logos', 'accessories', 'layout'],
         'styleReference': '使用同一 Virtual ID 的现有图集确定背景配色、明暗和色温。',

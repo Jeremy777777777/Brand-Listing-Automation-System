@@ -231,7 +231,7 @@ class GalleryPlanTest(unittest.TestCase):
         self.assertEqual(pending['status'], 'REVIEW_REQUIRED')
         self.assertTrue(any('CPU' in reason for reason in pending['blockers']))
 
-    def test_verified_gift_set_plans_front_then_introduction(self):
+    def _gift_inputs(self, stylus=False):
         root = Path(__file__).resolve().parents[2]
         rules = json.loads((root / 'assets/listing-gallery-policy.json').read_text(encoding='utf-8'))
         registry_path = root / 'assets/branding/library/asset-registry.json'
@@ -250,7 +250,19 @@ class GalleryPlanTest(unittest.TestCase):
         })
         product['giftSet'] = {'id': 'five-piece-accessory-set', 'status': 'verified',
                               'source': 'Seller confirmed the set for this Virtual ID'}
+        if stylus:
+            product['giftSet'].update(variant='jtd-stylus', source='Seller confirmed the Stylus Pen set')
+            product['facts']['display'] = {
+                'text': 'Touchscreen', 'source': 'OEM panel specification', 'status': 'verified',
+                'scope': 'shared', 'galleryUse': 'shared-feature',
+                'graphicContext': {'verifiedFeatures': ['touchscreen']},
+            }
+            product['slots'][front]['factIds'].append('display')
+        return product, rules, registry
 
+    def test_verified_gift_set_plans_front_then_introduction(self):
+        product, rules, registry = self._gift_inputs()
+        front = ENHANCED_SLOTS[0]
         plan = build_plan({'entries': []}, product, rules, registry)
         self.assertEqual([slot['slot'] for slot in plan['slots']], [front])
         self.assertEqual(plan['slots'][0]['deliveryFolder'], '02_IMAGES/brand/with office')
@@ -327,6 +339,63 @@ class GalleryPlanTest(unittest.TestCase):
         self.assertEqual(pending['giftSetFront']['status'], 'REVIEW_REQUIRED')
         self.assertEqual(pending['giftSetFront']['assetLocator'], 'approved/set.png')
         self.assertEqual(pending['giftSetInfo']['status'], 'REVIEW_REQUIRED')
+
+    def test_stylus_front_separates_pen_and_info_shows_all_five(self):
+        product, rules, registry = self._gift_inputs(stylus=True)
+        plan = build_plan({'entries': []}, product, rules, registry)
+        front, info = plan['giftSetFront'], plan['giftSetInfo']
+        boxed = ['Mouse', 'Mouse Pad', '7-in-1 USB-C Hub', 'Multi-Charging Cable']
+        self.assertEqual(front['boxedItems'], boxed)
+        self.assertTrue(front['assetLocator'].endswith('Gift Set Box JTD - 4 Piece.png'))
+        self.assertTrue(front['stylus']['assetLocator'].endswith('Stylus Pen - White.png'))
+        self.assertIn('笔尖', front['stylus']['placement'])
+        self.assertTrue(info['assetLocator'].endswith('Gift Set JTD - Stylus Pen.png'))
+        self.assertEqual(front['outputFileName'], 'VL-TEST_BRAND_MAIN-ENHANCED-FRONT_WITH-GIFT-SET_STYLUS-PEN.png')
+        self.assertEqual(info['outputFileName'], 'VL-TEST_BRAND_GIFT-SET_STYLUS-PEN.png')
+        for image in (front, info):
+            self.assertEqual(image['accessories'], boxed + ['Stylus Pen'])
+            self.assertEqual(image['status'], 'PLANNED')
+            self.assertEqual(image['writeMode'], 'create-only')
+            self.assertEqual(image['deliveryFolder'], '02_IMAGES/brand/with gift set')
+
+        product['giftSet']['variant'] = 'jtd'
+        regular = build_plan({'entries': []}, product, rules, registry)
+        self.assertEqual(regular['slots'], plan['slots'])
+        self.assertNotIn('stylus', regular['giftSetFront'])
+        self.assertEqual(regular['giftSetFront']['accessories'], boxed + ['USB-C Cable'])
+        self.assertTrue(regular['giftSetInfo']['assetLocator'].endswith('Gift Set JTD.png'))
+
+    def test_stylus_requires_verified_offer_and_shared_touchscreen(self):
+        for case in ('no-touch', 'pending-touch', 'unshared-touch', 'unused-touch', 'pending-offer',
+                     'pending-scope', 'screenless'):
+            with self.subTest(case=case):
+                product, rules, registry = self._gift_inputs(stylus=True)
+                if case == 'no-touch':
+                    product['facts']['display']['graphicContext']['verifiedFeatures'] = []
+                elif case == 'pending-touch':
+                    product['facts']['display']['status'] = 'pending'
+                elif case == 'unshared-touch':
+                    product['facts']['display']['scope'] = 'factory'
+                elif case == 'unused-touch':
+                    product['slots'][ENHANCED_SLOTS[0]]['factIds'].remove('display')
+                elif case == 'pending-offer':
+                    product['giftSet']['status'] = 'pending'
+                elif case == 'pending-scope':
+                    product['variationScope']['status'] = 'pending'
+                else:
+                    product['computerType'] = 'mini'
+                plan = build_plan({'entries': []}, product, rules, registry)
+                for key in ('giftSetFront', 'giftSetInfo'):
+                    self.assertEqual(plan[key]['status'], 'REVIEW_REQUIRED')
+                    self.assertTrue(plan[key]['blockers'])
+
+    def test_stylus_rejects_cable_set_artwork(self):
+        for key, name in [('assetLocator', 'Gift Set Box JTD.png'), ('infoAssetLocator', 'Gift Set JTD.png')]:
+            with self.subTest(key=key):
+                product, rules, registry = self._gift_inputs(stylus=True)
+                product['giftSet'][key] = 'deliverable/gift set/' + name
+                with self.assertRaises(ValueError):
+                    build_plan({'entries': []}, product, rules, registry)
 
     def test_brand_ports_image_keeps_configuration_copy_out_of_the_port_map(self):
         slot = 'PT08.png'

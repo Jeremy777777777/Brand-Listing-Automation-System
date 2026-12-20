@@ -27,6 +27,26 @@
           "referenceAsset": "deliverable/gift set/Gift Set JTD.png",
           "accessoryCheck": "核对鼠标垫使用获批的实物款，保留 JTD 标志和黑色锁边。"
         }
+      },
+      "jtd-stylus": {
+        "fileSuffix": "_STYLUS-PEN",
+        "referenceAsset": "templates/JTD Stylus Pen/Gift Set Box JTD - 4 Piece.png",
+        "boxedItems": ["Mouse", "Mouse Pad", "7-in-1 USB-C Hub", "Multi-Charging Cable"],
+        "stylus": {
+          "item": "Stylus Pen",
+          "assetLocator": "templates/JTD Stylus Pen/Stylus Pen - White.png",
+          "placement": "白色触控笔单独从右上方向左下方倾斜，笔尖接触实际屏幕。已有触控波纹时对准波纹中心，笔尾可伸出边框。参考 VL-1125，避开卖点和徽标。"
+        },
+        "preserveCanvasAndProduct": false,
+        "placement": "把四件套盒子靠近触控板一侧，完整露出键盘和触控板。帐篷模式优先放在机身左下角，无触控板时靠近机身底部一侧。可等比放大电脑，保留白边和完整外形。",
+        "layoutChecks": [
+          "核对盒内只有鼠标、JTD 标志和黑色锁边的鼠标垫、7 合 1 扩展坞及多头充电线。移除独立 USB-C 线，盒内没有笔。",
+          "整张图只出现一支白色笔，笔尖在屏幕内触屏，保留原机身姿态、屏幕内容和标识。缩略图中核对触点和赠品盒，避免遮挡主要信息。"
+        ],
+        "infoCard": {
+          "referenceAsset": "deliverable/gift set/Gift Set JTD - Stylus Pen.png",
+          "accessoryCheck": "按带笔五件套底稿核对四件配件和 Stylus Pen，保留多头充电线、鼠标垫的 JTD 标志和黑色锁边。笔身沿用底稿的环境光色，去掉独立 USB-C 线。"
+        }
       }
     }
   },
