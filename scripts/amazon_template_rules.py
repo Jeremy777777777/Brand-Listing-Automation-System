@@ -25,8 +25,16 @@ REQUIRED_LISTING_FIELDS = {"bullet_point": 5, "generic_keyword": 1, "operating_s
 BRAND_POLICY = Path(__file__).resolve().parents[1] / "assets/listing-gallery-policy.json"
 BRAND_RULES = json.loads(BRAND_POLICY.read_text(encoding="utf-8"))
 GIFT_POLICY = BRAND_RULES["giftSetFront"]
-GIFT_LABEL = GIFT_POLICY["titleSuffix"].removeprefix("w/ ")
+GIFT_LABEL = GIFT_POLICY["highlightSuffix"].removeprefix("w/ ")
 GIFT_LABEL_RE = re.compile(rf"(?<!\w)(?:(?:w/|/w|with)\s+)?{re.escape(GIFT_LABEL)}\b", re.IGNORECASE)
+# Legacy model fields sometimes combine the marketing name and an OEM code.
+# Restrict fallback matching to chassis/part formats, not CPU IDs, S14, A14, or Wi-Fi 7.
+OEM_CODE_RE = re.compile(
+    r"(?<![\w-])(?!(?:RTX|GTX|RX)\d)(?:[A-Z]{2,4}\d{4,6}[A-Z]{1,3}(?:-[A-Z0-9]{3,})?|"
+    r"\d{2}[A-Z]{3}\d{2}|\d{2}[A-Z]{2}\d{4}[A-Z]{2}|\d{2}-[A-Z]{2}\d{4}[A-Z]{2}|"
+    r"\d{2}[A-Z]\d{2}[A-Z]{1,3}-[A-Z]\.[A-Z0-9]{4,})(?![\w-])",
+    re.IGNORECASE,
+)
 BULLET_PREFIX = "• "
 # Amazon Product Detail Page Rules allow this line-break tag in the description.
 # https://sellercentral.amazon.com/help/hub/reference/external/G200390640
@@ -113,50 +121,47 @@ def normalize_windows_11(value, sold_os):
     return WINDOWS_11_COPY_RE.sub(replace_edition, value)
 
 
-def gift_title_suffix(offer):
+def gift_highlight_suffix(offer):
     """Use the same confirmed offer for titles, description and bullet points."""
     if not isinstance(offer, dict) or offer.get("id") != GIFT_POLICY["offerId"] or offer.get("status") != "verified":
         return ""
     if "variant" in offer and (not isinstance(offer["variant"], str) or offer["variant"] not in GIFT_POLICY["variants"]):
         raise ValueError(f"Unsupported giftSet.variant: {offer['variant']!r}")
-    return GIFT_POLICY["titleSuffix"]
+    return GIFT_POLICY["highlightSuffix"]
 
 
-def manual_gift_title(title, suffix):
-    """Normalize a previously added bundle label without truncating seller copy."""
-    base = GIFT_LABEL_RE.sub("", " ".join(title.split()))
-    base = re.sub(r"(?:\s*,\s*)+", ", ", " ".join(base.split())).strip(" ,")
-    if not base:
-        raise ValueError("enter a product name before the gift suffix")
-    return f"{base} {suffix}"
+def clean_title_text(value, model_numbers=()):
+    """Remove product identifiers and legacy bundle text only from the display copy."""
+    text = GIFT_LABEL_RE.sub("", " ".join(value.split()))
+    for number in sorted(set(model_numbers), key=len, reverse=True):
+        if number:
+            text = re.sub(rf"(?<![\w-]){re.escape(number)}(?![\w-])", "", text, flags=re.IGNORECASE)
+    text = OEM_CODE_RE.sub("", text)
+    text = re.sub(r"\(\s*\)|\[\s*\]", "", text)
+    return re.sub(r"(?:\s*,\s*)+", ", ", " ".join(text.split())).strip(" ,")
 
 
-def gift_item_name(identity, cpu_names, capacity, memory, ssd, color, suffix):
-    """Keep the complete suffix. Move details that do not fit to required highlights."""
-    limit = LISTING_TEXT_LIMITS["item_name"] - len(suffix) - 1
-    cpu = cpu_names[0]
-    short_ssd = re.sub(r"\s+SSD$", "", ssd, flags=re.IGNORECASE)
-
-    def candidates():
-        for storage in dict.fromkeys((ssd, short_ssd)):
-            for processor in dict.fromkeys(cpu_names):
-                if processor:
-                    moved = () if storage == ssd else (ssd,)
-                    yield f"{identity} {processor}, {capacity}/{storage}", moved
-        yield f"{identity}, {capacity}/{ssd}", (cpu,)
-        if short_ssd != ssd:
-            yield f"{identity}, {capacity}/{short_ssd}", (cpu, ssd)
-        yield identity, (cpu, memory, ssd)
-
-    for base, moved in candidates():
-        if len(base) <= limit:
-            if len(f"{base}, {color}") <= limit:
-                base += f", {color}"
-            return f"{base} {suffix}", moved
-    raise ValueError(f"Use a verified brand and model of at most {limit} characters to fit the gift suffix in Item Name.")
+def gift_item_name(identity, cpu_names, capacity, ssd, display, short_display, computer_type):
+    """Use the 75-character name for the display, processor and installed configuration."""
+    limit = LISTING_TEXT_LIMITS["item_name"]
+    if computer_type == "2-in-1-laptop" and "2-in-1" not in identity.casefold():
+        identity += " 2-in-1"
+    for screen in dict.fromkeys((display, short_display, "")):
+        lead = " ".join(filter(None, (identity, screen)))
+        # "gram Max 17" with a 17-inch display should show the size once.
+        lead = re.sub(r'\b(\d{2}) \1"', r'\1"', lead)
+        for processor in dict.fromkeys(cpu_names):
+            if processor:
+                name = f"{lead}, {processor}, {capacity}/{ssd}"
+                if len(name) <= limit:
+                    return name, screen, ()
+    name = f"{identity}, {capacity}/{ssd}"
+    if len(name) <= limit:
+        return name, "", (cpu_names[0],)
+    raise ValueError("Item Name must fit the brand, series, memory and SSD in 75 characters.")
 
 
-def brand_title_copy(product, sold_os, *, gift_suffix=""):
+def brand_title_copy(product, sold_os, *, gift_suffix="", model_numbers=()):
     """Format verified hardware as review copy and the Amazon title/highlight pair."""
     if not isinstance(product, dict):
         raise ValueError("brand_title must be an object with verified product specifications")
@@ -170,6 +175,8 @@ def brand_title_copy(product, sold_os, *, gift_suffix=""):
     brand, model, cpu, capacity, ssd = (
         phrase(key) for key in ("brand", "model", "cpu", "memory_capacity", "ssd")
     )
+    model_numbers = (*model_numbers, phrase("model_number"), phrase("part_number"), phrase("sku"))
+    model = clean_title_text(model, model_numbers)
     if not all((brand, model, cpu, capacity, ssd)):
         raise ValueError("brand_title needs the brand, exact model, CPU, installed memory and installed SSD")
     computer_type = phrase("computer_type")
@@ -179,8 +186,8 @@ def brand_title_copy(product, sold_os, *, gift_suffix=""):
     category = BRAND_TITLE_TYPES[computer_type]
     if computer_type == "classic-laptop" and audience in {"business", "gaming"}:
         category = f"{audience.title()} {category}"
-    display = phrase("display") if computer_type in BRAND_TITLE_DISPLAY_TYPES else ""
-    short_display = phrase("compact_display") if display else ""
+    display = clean_title_text(phrase("display"), model_numbers) if computer_type in BRAND_TITLE_DISPLAY_TYPES else ""
+    short_display = clean_title_text(phrase("compact_display"), model_numbers) if display else ""
     compact_cpu = phrase("compact_cpu")
     if compact_cpu and compact_cpu.split()[-1].casefold() != cpu.split()[-1].casefold():
         raise ValueError("brand_title.compact_cpu must retain the verified processor model")
@@ -191,15 +198,13 @@ def brand_title_copy(product, sold_os, *, gift_suffix=""):
     if memory_type.startswith("LPDDR") and not re.fullmatch(r"LPDDR\d+X?", memory_type):
         raise ValueError("Use the verified memory type, for example LPDDR5X or LPDDR5")
     memory = " ".join(filter(None, (capacity, memory_type, "" if fixed_memory else "RAM")))
-    bundle = phrase("storage_bundle")
+    bundle = clean_title_text(phrase("storage_bundle"), model_numbers)
     if bundle and ssd.casefold() not in bundle.casefold():
         raise ValueError("The storage bundle must identify the actual internal SSD")
     features = product.get("features", [])
     if not isinstance(features, list) or any(not isinstance(value, str) or not value.strip() for value in features):
         raise ValueError("brand_title.features must be a list of verified selling points")
-    features = [" ".join(value.split()) for value in features]
-    # Offer status alone controls this claim, even when reusing an old feature list.
-    features = [value for value in features if not GIFT_LABEL_RE.search(value)]
+    features = [clean_title_text(value, model_numbers) for value in features]
     color = phrase("color")
     if not color:
         raise ValueError("brand_title.color must contain the verified manufacturer color name for the sold model")
@@ -211,8 +216,10 @@ def brand_title_copy(product, sold_os, *, gift_suffix=""):
     cpu_names = (cpu, compact_cpu, short_ultra)
     moved = ()
     if gift_suffix:
-        item_name, moved = gift_item_name(identity, cpu_names, capacity, memory, ssd, color, gift_suffix)
-        memory_in_name, screen_in_name, cpu_in_name = capacity, "", cpu
+        item_name, screen_in_name, moved = gift_item_name(
+            identity, cpu_names, capacity, ssd, display, short_display, computer_type
+        )
+        memory_in_name, cpu_in_name = capacity, cpu
     else:
         color_suffix = f", {color}"
         name_limit = LISTING_TEXT_LIMITS["item_name"] - len(color_suffix)
@@ -240,22 +247,22 @@ def brand_title_copy(product, sold_os, *, gift_suffix=""):
             )
 
     required_highlights = (*moved, color, *software)
-    highlight_limit = LISTING_TEXT_LIMITS["title_differentiation"]
+    ending = f" {gift_suffix}" if gift_suffix else ""
+    highlight_limit = LISTING_TEXT_LIMITS["title_differentiation"] - len(ending)
     if len(", ".join(required_highlights)) > highlight_limit:
         raise ValueError("Item Highlight must fit the required specifications, verified color and included software")
 
-    full_lead = " ".join(filter(None, (identity, display, category)))
+    full_lead = re.sub(r'\b(\d{2}) \1"', r'\1"', " ".join(filter(None, (identity, display, category))))
     full_title = ", ".join(filter(None, (full_lead, cpu, memory, bundle or ssd, *features, *software, color)))
     if GIFT_LABEL_RE.search(full_title):
         raise ValueError("Keep the JTD accessory label out of product specifications. Use giftSet instead.")
-    if gift_suffix:
-        full_title += f" {gift_suffix}"
     optional_highlights = (
-        display if screen_in_name != display else "",
-        phrase("display_details") if display else "",
+        display if screen_in_name != display and not (gift_suffix and screen_in_name) else "",
+        clean_title_text(phrase("display_details"), model_numbers) if display else "",
         cpu.rsplit(" ", 1)[0] if cpu_in_name != cpu else "",
-        memory if memory_in_name != memory else "",
+        memory if not gift_suffix and memory_in_name != memory else "",
         bundle, *features,
+        f"{memory_type} RAM" if gift_suffix and memory_type else "",
     )
     picked = []
     seen = {value.casefold() for value in required_highlights}
@@ -265,7 +272,7 @@ def brand_title_copy(product, sold_os, *, gift_suffix=""):
             if len(candidate) <= highlight_limit:
                 picked.append(value)
                 seen.add(value.casefold())
-    item_highlight = ", ".join((*picked, *required_highlights))
+    item_highlight = ", ".join((*picked, *required_highlights)) + ending
     return {
         "full_title": full_title,
         "item_name": item_name,
@@ -279,7 +286,7 @@ def preview_brand_title(data):
     """Accept a complete fill plan as well as the original standalone product JSON."""
     if not isinstance(data, dict):
         raise ValueError("Provide a product or Brand Listing fill plan")
-    suffix = gift_title_suffix(data.get("giftSet"))
+    suffix = gift_highlight_suffix(data.get("giftSet"))
     return brand_title_copy(data.get("brand_title", data), BRAND_RULES["soldOperatingSystem"], gift_suffix=suffix)
 
 
@@ -494,11 +501,18 @@ def check_plan(rules, plan):
     candidates = plan.get("candidates", {})
     fields = rules["fields"]
     sold_os = BRAND_RULES["soldOperatingSystem"]
-    gift_suffix = gift_title_suffix(plan.get("giftSet"))
+    gift_suffix = gift_highlight_suffix(plan.get("giftSet"))
+    model_numbers = tuple(
+        str(values[address]).strip() for address, field in fields.items()
+        if field["field_key"].split("[", 1)[0] in {"model_number", "part_number", "contribution_sku"}
+        and values.get(address)
+    )
     defaults = {}
     generated_title = None
     if "brand_title" in plan:
-        generated_title = brand_title_copy(plan["brand_title"], sold_os, gift_suffix=gift_suffix)
+        generated_title = brand_title_copy(
+            plan["brand_title"], sold_os, gift_suffix=gift_suffix, model_numbers=model_numbers
+        )
         for attribute in ("item_name", "title_differentiation"):
             addresses = [
                 address for address, field in fields.items()
@@ -516,11 +530,11 @@ def check_plan(rules, plan):
     values = {**values, **defaults}
     errors, review, notes = [], [], {}
     listing_text, normalized_copy = {}, {}
-    if gift_suffix and not any(
-        address in values and field["field_key"].split("[", 1)[0] == "item_name"
-        for address, field in fields.items()
-    ):
-        errors.append("Item Name: supply a product title or brand_title for the confirmed gift set.")
+    if gift_suffix:
+        for attribute, label in (("item_name", "Item Name"), ("title_differentiation", "Item Highlight")):
+            if not any(address in values and field["field_key"].split("[", 1)[0] == attribute
+                       for address, field in fields.items()):
+                errors.append(f"{label}: supply {label} or brand_title for the confirmed gift set.")
     for attribute, expected_count in REQUIRED_LISTING_FIELDS.items():
         count = sum(field["field_key"].split("[", 1)[0] == attribute for field in fields.values())
         if count != expected_count:
@@ -541,18 +555,19 @@ def check_plan(rules, plan):
             errors.append(f"{address}: provide an explicit nonblank text or numeric value.")
             continue
         attribute = field["field_key"].split("[", 1)[0]
-        if attribute == "item_name" and generated_title is None and isinstance(value, str):
-            if gift_suffix:
-                try:
-                    normalized = manual_gift_title(value, gift_suffix)
-                except ValueError as error:
-                    errors.append(f"{address} (Item Name): {error}.")
-                    continue
-                if normalized != value:
-                    normalized_copy[address] = normalized
-                    value = normalized
-            elif GIFT_LABEL_RE.search(" ".join(value.split())):
-                errors.append(f"{address} (Item Name): the JTD suffix requires a verified giftSet.")
+        if attribute in {"item_name", "title_differentiation"} and generated_title is None and isinstance(value, str):
+            if not gift_suffix and GIFT_LABEL_RE.search(" ".join(value.split())):
+                errors.append(f"{address} ({field['label']}): the JTD suffix requires a verified giftSet.")
+                continue
+            normalized = clean_title_text(value, model_numbers)
+            if not normalized or normalized.startswith("="):
+                errors.append(f"{address} ({field['label']}): provide product copy without codes or the gift suffix.")
+                continue
+            if attribute == "title_differentiation" and gift_suffix:
+                normalized += f" {gift_suffix}"
+            if normalized != value:
+                normalized_copy[address] = normalized
+                value = normalized
         if attribute in {"bullet_point", "product_description", "title_differentiation"} and isinstance(value, str):
             try:
                 formatted = format_product_description(value) if attribute == "product_description" else value
@@ -653,17 +668,20 @@ def check_plan(rules, plan):
         review.append(f"{address} ({field['label']}): resolve the candidate before Amazon submission.")
     if gift_suffix:
         errors.extend(gift_set_copy_errors(fields, {**values, **normalized_copy}, GIFT_POLICY["listingPhrase"]))
-    if GIFT_LABEL_RE.search(" ".join(listing_text.get("title_differentiation", "").split())):
-        errors.append("Item Highlight: keep the JTD gift suffix only in the verified offer title.")
+        highlight = listing_text.get("title_differentiation")
+        if highlight and (not highlight.endswith(" " + gift_suffix) or len(GIFT_LABEL_RE.findall(highlight)) != 1):
+            errors.append("Item Highlight: end with the verified JTD gift suffix exactly once.")
+    if GIFT_LABEL_RE.search(listing_text.get("item_name", "")):
+        errors.append("Item Name: keep the bundle label in Item Highlight only.")
     title_check = (
-        f'Read back Item Name and verify it ends exactly once with "{gift_suffix}". Check the color in Item Highlight.'
+        f'Check the color in Item Highlight and verify it ends exactly once with "{gift_suffix}".'
         if gift_suffix else "Read back Item Name and verify the exact manufacturer color."
     )
     status = "errors_found" if errors else "review_required" if review else "checked_rules_pass"
     report = {"status": status, "errors": errors, "review": review, "notes_below": notes,
             "defaults_applied": defaults, "normalized_copy": normalized_copy,
             "generic_keyword_bytes": generic_keyword_bytes,
-            "remaining_check": f"{title_check} Verify the 75-character limit including spaces. Review Item Highlight, description section breaks, Windows 11 Pro wording, keyword relevance, and all five bold bullet headings in Excel. Then check conditional requirements, Excel validation, and seller-owned fields."}
+            "remaining_check": f"{title_check} Verify Item Name (75) and Item Highlight (125) including spaces. Keep computer model numbers out of both. Review description section breaks, Windows 11 Pro wording, keyword relevance, and all five bold bullet headings in Excel. Then check conditional requirements, Excel validation, and seller-owned fields."}
     if generated_title is not None:
         report["brand_title"] = generated_title
     return report

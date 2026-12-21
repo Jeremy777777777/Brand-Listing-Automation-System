@@ -124,32 +124,38 @@ class BrandListingCopyTest(unittest.TestCase):
         }
 
     def test_gift_titles_match_preview_and_saved_workbook(self):
-        for variant, ssd, in_title in (
-            ("jtd", "1TB SSD", "1TB SSD"), ("jtd-stylus", "512GB SSD", "512GB"), (None, "2TB SSD", "2TB SSD"),
-        ):
+        for variant, ssd in (("jtd", "1TB SSD"), ("jtd-stylus", "512GB SSD"), (None, "2TB SSD")):
             with self.subTest(variant=variant, ssd=ssd):
                 plan = self.gift_plan()
                 if variant:
                     plan["giftSet"]["variant"] = variant
-                plan["brand_title"].update(ssd=ssd, features=[GIFT_SUFFIX, "Dual Thunderbolt 4"])
-                expected = f"ASUS Zenbook S14 Ultra 9 386H, 32GB/{in_title} {GIFT_SUFFIX}"
+                plan["brand_title"].update(
+                    ssd=ssd, model="Zenbook S14 UX5406AA", compact_display='14" 3K OLED 120Hz Touch',
+                    features=[GIFT_SUFFIX, "Dual Thunderbolt 4", "Wi-Fi 7", "UX5406AA"],
+                )
                 report, output = self.save_listing(plan)
                 self.assertEqual(report["status"], "checked_rules_pass")
                 copy = report["brand_title"]
                 self.assertEqual(copy, preview_brand_title(plan))
-                self.assertEqual(copy["item_name"], expected)
-                self.assertEqual(copy["item_name_characters"], 73 if ssd == "512GB SSD" else 75)
-                self.assertTrue(copy["full_title"].endswith("Scandinavian White " + GIFT_SUFFIX))
-                self.assertEqual(copy["full_title"].count(GIFT_SUFFIX), 1)
-                self.assertNotIn(GIFT_SUFFIX, copy["item_highlight"])
-                self.assertIn("Scandinavian White, Windows 11 Pro, Microsoft 365", copy["item_highlight"])
-                self.assertLessEqual(len(copy["item_highlight"]), 125)
-                if ssd != in_title:
-                    self.assertIn(ssd, copy["item_highlight"])
+                name, highlight = copy["item_name"], copy["item_highlight"]
+                for detail in ("ASUS Zenbook S14", '14"', "3K OLED", "Ultra 9 386H", "32GB", ssd):
+                    self.assertIn(detail, name)
+                for text in (name, highlight, copy["full_title"]):
+                    self.assertNotIn("UX5406AA", text)
+                self.assertNotIn(GIFT_SUFFIX, name)
+                self.assertNotIn(GIFT_SUFFIX, copy["full_title"])
+                self.assertIn("Scandinavian White", copy["full_title"])
+                self.assertTrue(highlight.endswith(" " + GIFT_SUFFIX))
+                self.assertEqual(highlight.count(GIFT_SUFFIX), 1)
+                for detail in ("Scandinavian White", "Windows 11 Pro", "Microsoft 365"):
+                    self.assertIn(detail, highlight)
+                self.assertEqual(copy["item_name_characters"], len(name))
+                self.assertEqual(copy["item_highlight_characters"], len(highlight))
+                self.assertLessEqual(len(name), 75)
+                self.assertLessEqual(len(highlight), 125)
                 with ZipFile(output) as package:
                     saved = dict(TemplateWorkbook(package).rows("Template"))[8]
-                self.assertEqual(saved["G"], expected)
-                self.assertEqual(saved["H"], copy["item_highlight"])
+                self.assertEqual((saved["G"], saved["H"]), (name, highlight))
                 self.assertEqual(plan["values"]["G8"], "Old title")
 
     def test_pending_absent_and_other_offers_keep_standard_title(self):
@@ -158,48 +164,120 @@ class BrandListingCopyTest(unittest.TestCase):
         standard = preview_brand_title(plan["brand_title"])
         plan["brand_title"]["features"] = [GIFT_SUFFIX]
         self.assertTrue(standard["item_name"].endswith(", Scandinavian White"))
+        for key in ("item_name", "item_highlight", "full_title"):
+            self.assertNotIn(GIFT_SUFFIX, standard[key])
         for changes in ({}, {"giftSet": {**offer, "status": "pending"}}, {"giftSet": {**offer, "id": "other"}}):
             with self.subTest(changes=changes):
                 report = check_plan(self.rules, {**plan, **changes, "values": self.values})
                 self.assertEqual(report["brand_title"], standard)
                 self.assertFalse(report["errors"])
 
-    def test_gift_title_moves_cpu_and_keeps_verified_model(self):
+    def test_hardware_codes_are_removed_but_product_family_and_processor_remain(self):
         plan = self.gift_plan()
-        plan["brand_title"]["model"] = "Zenbook S14 UX5406AA"
-        copy = check_plan(self.rules, plan)["brand_title"]
-        self.assertEqual(copy["item_name"], f"ASUS Zenbook S14 UX5406AA, 32GB/1TB SSD {GIFT_SUFFIX}")
-        self.assertIn("Intel Core Ultra 9 386H", copy["item_highlight"])
-        plan["brand_title"].update(model="X1", cpu="N100", color="Blue")
-        self.assertTrue(check_plan(self.rules, plan)["brand_title"]["item_name"].endswith("Blue " + GIFT_SUFFIX))
-        plan["brand_title"]["model"] = "X" * 44
-        with self.assertRaisesRegex(ValueError, "gift suffix"):
-            check_plan(self.rules, plan)
+        for brand, family, code in (
+            ("ASUS", "Zenbook S14", "UX5406AA"),
+            ("Lenovo", "Yoga 7i", "14IPH11"),
+            ("Lenovo", "IdeaPad Slim 3i", "15IWC11"),
+            ("Lenovo", "Yoga Slim 9i", "83CX0005US"),
+            ("LG", "gram Book", "16U55U-H.AU77U3"),
+        ):
+            with self.subTest(code=code):
+                plan["brand_title"].update(brand=brand, model=f"{family} {code}", features=[code, "Wi-Fi 7"])
+                copy = preview_brand_title(plan)
+                self.assertIn(f"{brand} {family}", copy["item_name"])
+                self.assertIn("386H", copy["item_name"])
+                for field in ("item_name", "item_highlight", "full_title"):
+                    self.assertNotIn(code, copy[field])
 
-    def test_manual_title_suffix_is_idempotent_and_checked_after_normalization(self):
+    def test_oem_identifiers_do_not_displace_graphics_or_processor_specs(self):
+        plan = self.gift_plan()
+        plan["brand_title"].update(
+            model="Zenbook S14 (UX5406AA)", sku="STORE-ID", part_number="BASE-PART",
+            features=["STORE-ID", "BASE-PART", "RTX4060Ti", "Wi-Fi 7"],
+        )
+        copy = preview_brand_title(plan)
+        self.assertIn("RTX4060Ti", copy["item_highlight"])
+        self.assertIn("386H", copy["item_name"])
+        for field in ("item_name", "item_highlight", "full_title"):
+            for excluded in ("UX5406AA", "STORE-ID", "BASE-PART", "()"):
+                self.assertNotIn(excluded, copy[field])
+
+    def test_explicit_model_number_is_not_title_copy(self):
+        plan = self.gift_plan()
+        plan["brand_title"].update(model="Zenbook S14 DEMO", model_number="DEMO", features=["DEMO", "Wi-Fi 7"])
+        copy = preview_brand_title(plan)
+        for field in ("item_name", "item_highlight", "full_title"):
+            self.assertNotIn("DEMO", copy[field])
+        self.assertIn("Zenbook S14", copy["item_name"])
+
+    def test_template_model_number_is_preserved_and_excluded_from_both_fields(self):
+        self.rules["fields"]["P8"] = listing_field("model_number", "Model Number")
+        for generated in (True, False):
+            with self.subTest(generated=generated):
+                plan = self.gift_plan()
+                plan["values"].update(P8="DEMO", G8="ASUS Zenbook S14 DEMO", H8="DEMO, Wi-Fi 7, Windows 11 Pro, Microsoft 365")
+                if generated:
+                    plan["brand_title"].update(model="Zenbook S14 DEMO", features=["DEMO", "Wi-Fi 7"])
+                else:
+                    del plan["brand_title"]
+                _, output = self.save_listing(plan)
+                with ZipFile(output) as package:
+                    saved = dict(TemplateWorkbook(package).rows("Template"))[8]
+                self.assertEqual(saved["P"], "DEMO")
+                self.assertNotIn("DEMO", saved["G"] + saved["H"])
+                self.assertIn("Zenbook S14", saved["G"])
+
+    def test_manual_title_moves_old_suffix_to_highlight_once_and_preserves_model_field(self):
         plan = self.gift_plan()
         del plan["brand_title"]
-        name = "ASUS Zenbook S14"
-        expected = f"{name} {GIFT_SUFFIX}"
-        for title in (name, expected, f"{expected} {GIFT_SUFFIX}", f"{name} /w JTD  5-Piece Accessory Bundle"):
-            with self.subTest(title=title):
-                plan["values"]["G8"] = title
+        self.rules["fields"]["P8"] = listing_field("model_number", "Model Number")
+        name = "ASUS Zenbook S14 Ultra 9 386H, 32GB/1TB SSD"
+        body = "Wi-Fi 7, Scandinavian White, Windows 11 Pro, Microsoft 365"
+        for old_name, old_highlight in (
+            (name, body),
+            (f"{name} {GIFT_SUFFIX}", f"UX5406AA, {body}"),
+            (f"{name} /w JTD  5-Piece Accessory Bundle", f"{body} {GIFT_SUFFIX} {GIFT_SUFFIX}"),
+            (name.replace("S14", "S14 UX5406AA"), f"{body} {GIFT_SUFFIX}"),
+        ):
+            with self.subTest(old_name=old_name, old_highlight=old_highlight):
+                plan["values"].update(G8=old_name, H8=old_highlight, P8="UX5406AA")
                 report, output = self.save_listing(plan)
                 self.assertFalse(report["errors"])
                 with ZipFile(output) as package:
-                    self.assertEqual(dict(TemplateWorkbook(package).rows("Template"))[8]["G"], expected)
-        for title in ("X" * 44, GIFT_SUFFIX):
-            plan["values"]["G8"] = title
-            self.assertTrue(check_plan(self.rules, plan)["errors"])
-        del plan["values"]["G8"]
-        self.assertTrue(check_plan(self.rules, plan)["errors"])
-        plan["values"]["G8"] = expected
-        plan["values"]["H8"] = GIFT_SUFFIX
-        self.assertTrue(check_plan(self.rules, plan)["errors"])
+                    saved = dict(TemplateWorkbook(package).rows("Template"))[8]
+                self.assertEqual((saved["G"], saved["H"], saved["P"]), (name, f"{body} {GIFT_SUFFIX}", "UX5406AA"))
+                self.assertEqual(plan["values"]["G8"], old_name)
+                self.assertEqual(plan["values"]["H8"], old_highlight)
+
+    def test_manual_gift_copy_requires_both_fields_and_reserves_the_complete_suffix(self):
+        plan = self.gift_plan()
+        del plan["brand_title"]
+        body = "Scandinavian White, Windows 11 Pro, Microsoft 365"
+        limit = 125 - len(" " + GIFT_SUFFIX)
+        body = "x" * (limit - len(body) - 2) + ", " + body
+        plan["values"].update(G8="ASUS Zenbook S14", H8=body)
+        report = check_plan(self.rules, plan)
+        self.assertFalse(report["errors"])
+        self.assertEqual(report["normalized_copy"]["H8"], f"{body} {GIFT_SUFFIX}")
+        for highlight in ("x" + body, GIFT_SUFFIX, ""):
+            with self.subTest(highlight=highlight):
+                plan["values"]["H8"] = highlight
+                self.assertTrue(check_plan(self.rules, plan)["errors"])
         del plan["values"]["H8"]
-        plan["giftSet"]["status"] = "pending"
-        plan["values"]["G8"] = expected.replace("w/", "with")
         self.assertTrue(check_plan(self.rules, plan)["errors"])
+        del plan["values"]["G8"]
+        plan["values"]["H8"] = body
+        self.assertTrue(check_plan(self.rules, plan)["errors"])
+
+    def test_unconfirmed_manual_gift_claim_rejected_in_either_field(self):
+        plan = self.gift_plan()
+        del plan["brand_title"]
+        plan["giftSet"]["status"] = "pending"
+        for field in ("G8", "H8"):
+            with self.subTest(field=field):
+                plan["values"].update(G8="ASUS Zenbook S14", H8="Wi-Fi 7")
+                plan["values"][field] += " with JTD 5-Piece Accessory Bundle"
+                self.assertTrue(check_plan(self.rules, plan)["errors"])
 
     def test_long_desktop_model_keeps_specs_in_highlight_and_full_title(self):
         plan = self.gift_plan()
@@ -208,10 +286,12 @@ class BrandListingCopyTest(unittest.TestCase):
             computer_type="tower-desktop", memory_type="DDR5", fixed_memory=False,
         )
         copy = check_plan(self.rules, plan)["brand_title"]
-        self.assertEqual(copy["item_name"], f"Dell Pro Max Tower Desktop T2 Premium {GIFT_SUFFIX}")
-        for detail in ("Intel Core Ultra 9 386H", "32GB DDR5 RAM", "1TB SSD", "Scandinavian White"):
-            self.assertEqual(copy["item_highlight"].count(detail), 1)
-            self.assertIn(detail, copy["full_title"])
+        for detail in ("Dell Pro Max Tower Desktop T2 Premium", "386H", "32GB", "1TB SSD"):
+            self.assertIn(detail, copy["item_name"])
+        self.assertIn("32GB DDR5 RAM", copy["full_title"])
+        self.assertNotIn("OLED", copy["item_name"] + copy["item_highlight"])
+        self.assertTrue(copy["item_highlight"].endswith(" " + GIFT_SUFFIX))
+        self.assertLessEqual(len(copy["item_name"]), 75)
         self.assertLessEqual(len(copy["item_highlight"]), 125)
         plan["giftSet"]["variant"] = "unknown"
         with self.assertRaisesRegex(ValueError, "giftSet.variant"):
@@ -360,10 +440,20 @@ class BrandListingCopyTest(unittest.TestCase):
         self.assertIn("Dual USB4", copy["item_highlight"])
         self.assertLessEqual(copy["item_highlight_characters"], LISTING_TEXT_LIMITS["title_differentiation"])
 
+    def test_standard_title_removes_chassis_code_but_keeps_snapdragon_processor(self):
+        product = self.gift_plan()["brand_title"]
+        product.update(model="Zenbook A14 UX3407QA-X1P512", cpu="Snapdragon X Plus X1P-42-100",
+                       compact_cpu="X1P-42-100", features=["UX3407QA-X1P512", "Dual USB4"])
+        copy = preview_brand_title(product)
+        self.assertIn("ASUS Zenbook A14", copy["item_name"])
+        self.assertIn("X1P-42-100", copy["item_name"])
+        for field in ("item_name", "item_highlight", "full_title"):
+            self.assertNotIn("UX3407QA-X1P512", copy[field])
+
     def test_exact_75_character_item_name_retains_full_verified_color(self):
         product = {
             "brand": "ASUS",
-            "model": "Zenbook A14 UX3407QA-X1P512",
+            "model": "Zenbook A14 Special Edition",
             "computer_type": "classic-laptop",
             "cpu": "Snapdragon X Plus X1P-42-100",
             "compact_cpu": "X1P-42-100",
@@ -377,7 +467,7 @@ class BrandListingCopyTest(unittest.TestCase):
         self.assertEqual(report["status"], "checked_rules_pass")
         title = report["defaults_applied"]["G8"]
         self.assertEqual(len(title), 75)
-        self.assertEqual(title, "ASUS Zenbook A14 UX3407QA-X1P512 X1P-42-100 16GB/512GB SSD, Zabriskie Beige")
+        self.assertEqual(title, "ASUS Zenbook A14 Special Edition X1P-42-100 16GB/512GB SSD, Zabriskie Beige")
 
         with self.assertRaisesRegex(ValueError, r"brand_title\.color"):
             brand_title_copy({**product, "color": " "}, "Windows 11 Pro")
