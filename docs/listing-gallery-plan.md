@@ -37,7 +37,22 @@ python scripts/listing_gallery_plan.py --brief <work/gallery-brief.json> --outpu
 
 通用赠品版保持原画布、机身大小与位置，并将五件实物放在触控板一侧。JTD 版把整个赠品盒靠近触控板左侧或右侧的机身前角，完整露出键盘和触控板，需要时为赠品版留出白底空间。台式机或触控板未露出的姿态将赠品放在靠近机身底部的一侧。核对机身和原有画面。使用新文件名将 PNG 放进该型号的 `02_IMAGES/brand/with gift set/`，保留标准版及原图。
 
-赠品主图完成并审核后，按 `giftSetInfo` 制作一张独立的 Gift Set 介绍图。通用底稿默认用 `deliverable/gift set/Gift Set.png`。JTD 线材版底稿用 `deliverable/gift set/Gift Set JTD.png`，核对实物鼠标垫的 JTD 标志和黑色锁边。底稿必须与实际赠品一致，其他品牌或其他位置的获批底稿可用 `giftSet.infoAssetLocator` 指定。参考同一型号的现有图集，只换背景配色，保留原文案、金额、标识、版式和五件赠品。若赠品主图有待核实的缺项，介绍图也标记为 `REVIEW_REQUIRED`。计划就绪后，实际制作介绍图仍需等赠品主图审核通过。两张图都以新文件存入该型号的 `02_IMAGES/brand/with gift set/`，保留现有原图和底稿。
+### 赠品介绍图
+
+若赠品主图有待核实的缺项，介绍图也标记为 `REVIEW_REQUIRED`。赠品主图审核通过后，按 `giftSetInfo` 制作一张独立的 Gift Set 介绍图。从 `deliverable/gift set/` 选取与实际赠品一致的底稿。通用版默认用 `Gift Set.png`，JTD 线材版用 `Gift Set JTD.png`，带笔版用 `Gift Set JTD - Stylus Pen.png`。两版 JTD 都要核对鼠标垫的 JTD 标志和黑色锁边。其他品牌或其他位置的获批底稿可用 `giftSet.infoAssetLocator` 指定。
+
+若旧记录未填 `giftSet.variant`，但已核实赠品品牌为 JTD，可在 `giftSet` 中填写 `"brand": "JTD"`，计划器会选用 JTD 线材版介绍图底稿。其他品牌或未注明品牌时，使用通用或指定底稿，配件标题为 `5-Piece Accessory Bundle`，沿用对应底稿的金额和标志，不添加 JTD 名称或标志。
+
+策略中的 `giftSetFront.infoCard.copy` 提供介绍图文案。`giftSetInfo` 中的 `backgroundPaletteOnly` 为 `false`，制作时按 `generationPrompt` 替换旧文字，用 `onImageText` 核对成图文字，按 `preserve` 及 `checks` 核对需保留的内容和审核项。
+
+两版 JTD 介绍图均可沿用旧底稿的视觉设计。在副本上应用[介绍图定稿文案](main-image-badges.md#gift-set-introduction-image)，保留版式、字体、配色、图标及五件实物，背景与同型号图集协调。逐项核对成图。
+
+- 笔记本和二合一电脑用 `Included with This Laptop`，台式机和一体机用 `Included with This Computer`。
+- 软件栏标题为 `Included Software`，下方保留 `Windows 11 Pro` 及 `$199.99`，将 `Lifetime Office 365` 改为 `Microsoft 365`。保留下方的 `$179.99` 及原有 `Office Home 2024` 零售价参考小字，不得将 Office Home 2024 列为随附软件或承诺终身订阅。
+- 配件标题为 `JTD 5-Piece Accessory Bundle`，右侧保留 `$129 Value`。
+- 底部完整写入 `All software and accessories shown are included with your purchase.`，保留句号。
+
+确认文字清晰且无旧字残留。两张图都以新文件存入该型号的 `02_IMAGES/brand/with gift set/`，保留现有原图和底稿。
 
 ### 触屏电脑搭配 Stylus Pen
 

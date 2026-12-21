@@ -40,7 +40,7 @@ flowchart TD
     GS -->|Stylus Pen| GT["Verify shared touchscreen support<br/>Place four items in the box and touch the screen with the separate pen"]
     GT --> GW
     GF --> GW["Review and upload the new PNG<br/>to 02_IMAGES/brand/with gift set"]
-    GW --> GI["Use the matching five-piece master, including the pen for Stylus Pen offers<br/>Match the background to the same model's gallery"]
+    GW --> GI["Apply the approved introduction text to the matching five-piece artwork<br/>Match the background to the same model's gallery"]
     GI --> GL["Review and save a separate introduction PNG<br/>in the same with gift set folder"]
     GL --> N(["Initial package · 1 listing Excel + 11 standard images<br/>Add a gift front and introduction for confirmed offers"])
     GIFT -->|No| N
@@ -135,7 +135,7 @@ The seller established **Windows 11 Pro** and **Microsoft Office** as standard i
 
 For a confirmed five-piece offer, generate, approve and save the standard Enhanced Front first. Use it as the base for a separate gift version. Place the box beside the touchpad, keeping the keyboard and touchpad visible. In tent mode, position it near a lower chassis corner. Use `giftSet.variant` = `jtd` for the JTD cable set. When a verified touchscreen computer includes a Stylus Pen, use [`jtd-stylus`](docs/main-image-badges.md#stylus-pen-on-a-touchscreen). Follow the VL-1125 layout with four boxed accessories and one separate white pen touching the screen.
 
-After the gift-set front is complete, use the matching five-piece introduction master. The pen offer uses `Gift Set JTD - Stylus Pen.png`. Use the same Virtual ID’s gallery for the background palette. Preserve the copy, amounts, layout and accessories, including the JTD logo and black stitched mouse pad binding on the JTD master. [Gift Set introduction image](docs/main-image-badges.md#gift-set-introduction-image)
+After the gift-set front is complete, use the matching five-piece introduction master. For the JTD cable and Stylus Pen sets, apply the [approved introduction text](docs/main-image-badges.md#gift-set-introduction-image) to a copy of `Gift Set JTD.png` or `Gift Set JTD - Stylus Pen.png`, respectively. Replace outdated software wording with `Microsoft 365` and remove any lifetime claim. Keep the layout, colors, amounts, icons and accessories, including the JTD logo and black stitched mouse pad binding. Match the background to the same Virtual ID’s gallery. Use JTD branding only for verified JTD sets.
 
 ### Production and review requirements
 

@@ -13,7 +13,29 @@
     "referenceAsset": "deliverable/gift set/Gift Set Sticker.png",
     "items": ["Mouse", "Mouse Pad", "7-in-1 USB-C Hub", "Multi-Charging Cable", "USB-C Cable"],
     "infoCard": {
-      "referenceAsset": "deliverable/gift set/Gift Set.png"
+      "referenceAsset": "deliverable/gift set/Gift Set.png",
+      "styleReference": "沿用同一 Virtual ID 现有图集的背景配色、明暗和色温。",
+      "copy": {
+        "titles": {
+          "laptop": "Included with This Laptop",
+          "desktop": "Included with This Computer"
+        },
+        "softwareHeading": "Included Software",
+        "windowsName": "Windows 11 Pro",
+        "officeName": "Microsoft 365",
+        "accessoryHeading": "5-Piece Accessory Bundle",
+        "footer": "All software and accessories shown are included with your purchase.",
+        "remove": ["Software & Gift Options", "Lifetime Office 365", "5-Piece Set", "See package details for included items."],
+        "jtd": {
+          "accessoryHeading": "JTD 5-Piece Accessory Bundle",
+          "accessoryValue": "$129 Value",
+          "layout": "标题左对齐，软件卡片保持左右并排。配件标题在两条分隔线间靠左排成一行，右侧留出金额空间。五张配件照片及下方标签维持上三下二，左下角的多头线标签按原图拼为「Multi Charging Cable」。底部说明左对齐、单行完整显示，保留句号。",
+          "windowsReference": "Standalone retail price",
+          "windowsPrice": "$199.99",
+          "officeReference": "Office Home 2024 retail reference",
+          "officePrice": "$179.99"
+        }
+      }
     },
     "variants": {
       "jtd": {
@@ -26,7 +48,8 @@
         ],
         "infoCard": {
           "referenceAsset": "deliverable/gift set/Gift Set JTD.png",
-          "accessoryCheck": "核对鼠标垫使用获批的实物款，保留 JTD 标志和黑色锁边。"
+          "brand": "JTD",
+          "accessoryCheck": "保留多头充电线和独立 USB-C 线，不加触控笔。核对鼠标垫使用获批的实物款，保留 JTD 标志和黑色锁边。"
         }
       },
       "jtd-stylus": {
@@ -46,6 +69,7 @@
         ],
         "infoCard": {
           "referenceAsset": "deliverable/gift set/Gift Set JTD - Stylus Pen.png",
+          "brand": "JTD",
           "accessoryCheck": "按带笔五件套底稿核对四件配件和 Stylus Pen，保留多头充电线、鼠标垫的 JTD 标志和黑色锁边。笔身沿用底稿的环境光色，去掉独立 USB-C 线。"
         }
       }

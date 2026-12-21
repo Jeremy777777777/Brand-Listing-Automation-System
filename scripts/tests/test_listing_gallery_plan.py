@@ -289,8 +289,10 @@ class GalleryPlanTest(unittest.TestCase):
         self.assertEqual(info['outputFileName'], 'VL-TEST_BRAND_GIFT-SET.png')
         self.assertNotEqual(info['outputFileName'], gift['outputFileName'])
         self.assertEqual(info['assetLocator'], 'deliverable/gift set/Gift Set.png')
-        self.assertTrue(info['backgroundPaletteOnly'])
-        self.assertEqual(info['preserve'], ['copy', 'amounts', 'logos', 'accessories', 'layout'])
+        self.assertFalse(info['backgroundPaletteOnly'])
+        self.assertNotIn('copy', info['preserve'])
+        self.assertEqual(set(info['preserve']), {'amounts', 'priceReferences', 'logos', 'icons',
+                                                 'accessories', 'layout', 'modelPalette'})
         self.assertEqual(info['status'], 'PLANNED')
 
         product['giftSet']['variant'] = 'jtd'
@@ -305,7 +307,7 @@ class GalleryPlanTest(unittest.TestCase):
         self.assertEqual(jtd_info['assetLocator'], 'deliverable/gift set/Gift Set JTD.png')
         self.assertEqual(jtd_info['preserve'], info['preserve'])
         self.assertTrue(any('JTD 标志和黑色锁边' in check for check in jtd_info['checks']))
-        self.assertTrue(jtd_info['backgroundPaletteOnly'])
+        self.assertFalse(jtd_info['backgroundPaletteOnly'])
 
         product['giftSet']['variant'] = 'unrecognized'
         with self.assertRaisesRegex(ValueError, 'giftSet.variant is unsupported'):
@@ -339,6 +341,71 @@ class GalleryPlanTest(unittest.TestCase):
         self.assertEqual(pending['giftSetFront']['status'], 'REVIEW_REQUIRED')
         self.assertEqual(pending['giftSetFront']['assetLocator'], 'approved/set.png')
         self.assertEqual(pending['giftSetInfo']['status'], 'REVIEW_REQUIRED')
+
+    def test_jtd_info_uses_approved_copy_in_prompt_and_review_for_both_sets(self):
+        approved = [
+            'Included with This Laptop', 'Included Software', 'Windows 11 Pro',
+            'Standalone retail price', '$199.99', 'Microsoft 365', 'Office Home 2024 retail reference',
+            '$179.99', 'JTD 5-Piece Accessory Bundle', '$129 Value',
+            'All software and accessories shown are included with your purchase.',
+        ]
+        for variant in ('jtd', 'jtd-stylus'):
+            with self.subTest(variant=variant):
+                product, rules, registry = self._gift_inputs(stylus=variant == 'jtd-stylus')
+                product['giftSet']['variant'] = variant
+                plan = build_plan({'entries': []}, product, rules, registry)
+                info = plan['giftSetInfo']
+                self.assertEqual(info['onImageText'], approved)
+                self.assertEqual(plan['giftSetFront']['addedText'], [])
+                self.assertNotIn('generationPrompt', plan['giftSetFront'])
+                self.assertEqual(plan['slots'][0]['onImageText'], ['Windows 11 Pro', 'Microsoft Office'])
+                for content in (info['generationPrompt'], '\n'.join(info['checks'])):
+                    for phrase in [*approved, *info['accessories'], info['styleReference'],
+                                   '仅作价格参考', '软件图标', 'JTD 标志和黑色锁边', 'Multi Charging Cable',
+                                   '上三下二', '保留句号']:
+                        self.assertIn(phrase, content)
+                    self.assertIn('不得残留', content)
+                    self.assertIn('Lifetime Office 365', content)
+                    self.assertNotIn('只换背景', content)
+                    self.assertNotIn('保留原文案', content)
+
+    def test_gift_info_uses_form_factor_and_reads_copy_from_policy(self):
+        product, rules, registry = self._gift_inputs()
+        product['giftSet']['variant'] = 'jtd'
+        copy = rules['giftSetFront']['infoCard']['copy']
+        copy['footer'] = 'Updated approved footer.'
+        copy['jtd']['accessoryValue'] = 'Updated approved value'
+        for computer in ('classic-laptop', 'all-in-one-desktop', 'tower-desktop', 'mini'):
+            with self.subTest(computer=computer):
+                product['computerType'] = computer
+                info = build_plan({'entries': []}, product, rules, registry)['giftSetInfo']
+                expected = 'Included with This Laptop' if computer == 'classic-laptop' else 'Included with This Computer'
+                for content in (info['onImageText'], info['generationPrompt'], '\n'.join(info['checks'])):
+                    self.assertIn(expected, content)
+                    self.assertIn(copy['footer'], content)
+                    self.assertIn(copy['jtd']['accessoryValue'], content)
+
+    def test_legacy_gift_info_respects_verified_accessory_brand(self):
+        product, rules, registry = self._gift_inputs()
+        base_front = build_plan({'entries': []}, product, rules, registry)['giftSetFront']
+        product['giftSet']['brand'] = ' JTD '
+        plan = build_plan({'entries': []}, product, rules, registry)
+        self.assertEqual(plan['giftSetFront'], base_front)
+        self.assertTrue(plan['giftSetInfo']['assetLocator'].endswith('Gift Set JTD.png'))
+        self.assertIn('JTD 5-Piece Accessory Bundle', plan['giftSetInfo']['onImageText'])
+
+        product['giftSet']['infoAssetLocator'] = 'approved/other.png'
+        for brand in ('', 'Another Brand'):
+            with self.subTest(brand=brand):
+                product['giftSet']['brand'] = brand
+                info = build_plan({'entries': []}, product, rules, registry)['giftSetInfo']
+                self.assertEqual(info['assetLocator'], 'approved/other.png')
+                self.assertIn('5-Piece Accessory Bundle', info['onImageText'])
+                for phrase in ('JTD', '$129', '$179.99', '$199.99'):
+                    self.assertNotIn(phrase, json.dumps(info))
+        product['giftSet']['variant'] = 'jtd'
+        with self.assertRaisesRegex(ValueError, 'giftSet.brand conflicts'):
+            build_plan({'entries': []}, product, rules, registry)
 
     def test_stylus_front_separates_pen_and_info_shows_all_five(self):
         product, rules, registry = self._gift_inputs(stylus=True)

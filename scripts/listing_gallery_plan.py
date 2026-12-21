@@ -259,6 +259,50 @@ def plan_gift_set_front(product, policy, slots):
     }
 
 
+def gift_info_policy(offer, gift_policy):
+    policy = gift_policy['infoCard']
+    variant = offer.get('variant')
+    brand = offer.get('brand', '')
+    if not isinstance(brand, str):
+        raise ValueError('giftSet.brand must be a brand name')
+    brand = brand.strip().casefold()
+    # Legacy offers have the cable set. Only an explicit accessory brand can identify JTD.
+    if not variant and offer['status'] == 'verified' and brand == 'jtd':
+        variant = 'jtd'
+    if variant:
+        policy = {**policy, **gift_policy['variants'][variant].get('infoCard', {})}
+        if brand and brand != policy['brand'].casefold():
+            raise ValueError('giftSet.brand conflicts with giftSet.variant')
+    return policy
+
+
+def gift_info_copy(computer_type, policy):
+    copy = policy['copy']
+    title = copy['titles'][COMPUTER_TYPES[computer_type]]
+    text = [title, copy['softwareHeading'], copy['windowsName']]
+    lines = [
+        f'主标题「{title}」，软件栏标题「{copy["softwareHeading"]}」。',
+        f'两款随附软件分别标为「{copy["windowsName"]}」和「{copy["officeName"]}」。',
+    ]
+    if policy.get('brand') == 'JTD':
+        jtd = copy['jtd']
+        text.extend([jtd['windowsReference'], jtd['windowsPrice'], copy['officeName'],
+                     jtd['officeReference'], jtd['officePrice'], jtd['accessoryHeading'], jtd['accessoryValue']])
+        lines.extend([
+            f'左栏保留小字「{jtd["windowsReference"]}」和「{jtd["windowsPrice"]}」。'
+            f'右栏保留小字「{jtd["officeReference"]}」和「{jtd["officePrice"]}」，'
+            '仅作价格参考，不列为随附软件或订阅价格。',
+            f'配件栏合并为一个标题「{jtd["accessoryHeading"]}」，保留「{jtd["accessoryValue"]}」。',
+            jtd['layout'],
+        ])
+    else:
+        text.extend([copy['officeName'], copy['accessoryHeading']])
+        lines.append(f'配件栏标题「{copy["accessoryHeading"]}」。沿用获批底稿的配件品牌、金额和价格参考小字。')
+    text.append(copy['footer'])
+    lines.append(f'底部完整显示「{copy["footer"]}」')
+    return text, lines
+
+
 def plan_gift_set_info(product, policy, gift_front):
     asset_locator = product['giftSet'].get('infoAssetLocator', policy['referenceAsset'])
     suffix = gift_front.get('fileSuffix', '')
@@ -271,13 +315,15 @@ def plan_gift_set_info(product, policy, gift_front):
     else:
         asset_locator = asset_locator.strip()
 
-    checks = [
-        '先完成并审核赠品主图，再制作独立的 Gift Set 介绍图。',
-        '介绍图只换背景配色，核对原文案、金额、标识和五件赠品，保留版式。',
-    ]
+    text, lines = gift_info_copy(product['computerType'], policy)
+    removed = '、'.join(f'「{old}」' for old in policy['copy']['remove'])
+    lines.extend([
+        f'不得残留{removed}，不重复标题或添加终身授权声明。',
+        policy['styleReference'],
+        '保留原版式、软件图标和标识。按底稿保留' + '、'.join(gift_front['accessories']) + '五件实物和各自的标签。',
+    ])
     if policy.get('accessoryCheck'):
-        checks.append(policy['accessoryCheck'])
-    checks.append('在本型号的 with gift set 中新增介绍图，核对两张赠品图的文件和目录，保留原图。')
+        lines.append(policy['accessoryCheck'])
     return {
         'dependsOn': 'giftSetFront',
         'requiresApprovedGiftSetFront': True,
@@ -286,12 +332,19 @@ def plan_gift_set_info(product, policy, gift_front):
         'writeMode': 'create-only',
         'assetLocator': asset_locator,
         'accessories': gift_front['accessories'],
-        'backgroundPaletteOnly': True,
-        'preserve': ['copy', 'amounts', 'logos', 'accessories', 'layout'],
-        'styleReference': '使用同一 Virtual ID 的现有图集确定背景配色、明暗和色温。',
+        'backgroundPaletteOnly': False,
+        'preserve': ['amounts', 'priceReferences', 'logos', 'icons', 'accessories', 'layout', 'modelPalette'],
+        'styleReference': policy['styleReference'],
+        'onImageText': text,
+        'generationPrompt': '\n'.join(['在获批的介绍图底稿上替换旧文案，逐字照排指定的新文案和价格信息。', *lines]),
         'status': 'REVIEW_REQUIRED' if blockers else 'PLANNED',
         'blockers': blockers,
-        'checks': checks,
+        'checks': [
+            '先完成并审核赠品主图，再制作独立的 Gift Set 介绍图。',
+            '回读成图，逐项核对以下文案和画面，确保文字完整清晰、无裁切。',
+            *lines,
+            '在本型号的 with gift set 中新增介绍图，核对两张赠品图的文件和目录，保留原图。',
+        ],
     }
 
 
@@ -335,11 +388,8 @@ def build_plan(catalog, product, project_policy, registry=None):
             gift_front = plan_gift_set_front(product, gift_policy, slots)
             if gift_front:
                 result['giftSetFront'] = gift_front
-                info_policy = gift_policy.get('infoCard')
-                if info_policy:
-                    variant = gift_front['offer'].get('variant')
-                    if variant:
-                        info_policy = {**info_policy, **gift_policy['variants'][variant].get('infoCard', {})}
+                if gift_policy.get('infoCard'):
+                    info_policy = gift_info_policy(product['giftSet'], gift_policy)
                     result['giftSetInfo'] = plan_gift_set_info(product, info_policy, gift_front)
     else:
         result['configuration'] = resolve_facts(product['configurationFactIds'], product, route['allowedFactScopes'])

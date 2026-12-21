@@ -38,7 +38,21 @@ Use `giftSet.variant` = `jtd-stylus` when the offer includes a Stylus Pen. Verif
 
 Once the Gift Set Enhanced Front is complete and reviewed, create one separate introduction PNG for the same confirmed offer. The standard master defaults to `deliverable/gift set/Gift Set.png`. For JTD, use `Gift Set JTD.png` for the cable set or `Gift Set JTD - Stylus Pen.png` for the pen set from Drive's `40_DELIVERABLES/gift set` folder in the working `deliverable/gift set` folder. The pen master shows all five items together. Keep the multi-head cable and the scene-lit Stylus Pen in place of the standalone USB-C cable. The mouse pad must show the JTD logo and black stitched binding. Confirm that the master artwork matches the offer. For a different accessory brand, set `giftSet.infoAssetLocator` to that brand's approved master. Use the exact Virtual ID’s existing gallery as the palette reference.
 
-Change only the background palette to match the gallery. Preserve the original wording, amounts, software marks, layout and all five accessory images. Review the finished file against the master for legibility and unchanged content.
+Use the master as a visual reference. Keep its layout, typography, colors, software icons, logos, amounts and five accessory photos. Match the background to the gallery. For both JTD variants (`jtd` and `jtd-stylus`), replace any older text in the working copy with the wording below. These instructions apply only to the introduction PNG.
+
+| Position | Approved wording |
+| --- | --- |
+| Main heading | `Included with This Laptop` for laptops and 2-in-1s, `Included with This Computer` for desktops including all-in-ones |
+| Software heading | `Included Software` |
+| Software names | `Windows 11 Pro` and `Microsoft 365` |
+| Accessory heading | `JTD 5-Piece Accessory Bundle` with `$129 Value` on the right |
+| Footer | `All software and accessories shown are included with your purchase.` |
+
+Keep `$199.99` with Windows 11 Pro and `$179.99` below Microsoft 365. Retain the existing `Office Home 2024` small print solely as the retail price reference for `$179.99`. The included product is `Microsoft 365`. Remove `Lifetime Office 365` and any claim of a lifetime subscription.
+
+For a record without `giftSet.variant`, a verified `giftSet.brand` of `JTD` selects the JTD cable introduction master. For another or unspecified accessory brand, use the generic or designated master and the heading `5-Piece Accessory Bundle`. Keep that master’s own amounts and logos. Omit JTD branding.
+
+Check the exported image against the approved text and the matching artwork. Confirm that each line is legible, no old wording shows through, and the correct five accessories, prices and marks remain visible.
 
 Save the introduction image as a new PNG, such as `VL-XXXX_BRAND_GIFT-SET.png`, alongside the gift-set front in `20_PRODUCTS/<Virtual ID>/02_IMAGES/brand/with gift set/`. Preserve both original images and the master. If the name already exists, use a new version suffix. Read back both deliverables and check their separate file IDs, saved bytes and common destination folder.
 
