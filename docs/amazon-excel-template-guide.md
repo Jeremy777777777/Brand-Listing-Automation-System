@@ -51,18 +51,20 @@ Item Highlight、Product Description 和 Bullet Points 只要提到 Windows 11�
 
 ## 商品标题与 Item Highlight
 
-所有 Brand Listing 的 `brand_title.model` 都填写市场系列名，例如 `Zenbook S14`。完整英文审稿标题、`G8` 和 `H8` 都不写整机型号编号、料号或 SKU。若旧文案混入 `UX5406AA` 等整机编号，可单独传入 `brand_title.model_number` 供剔除。保留系列名中的数字、CPU 型号和模板 `Model Number` 字段的原值。
+所有 Brand Listing 的 `brand_title.model` 都填写市场系列名，例如 `Zenbook S14`。完整英文审稿标题、`G8` 和 `H8` 都不写整机型号编号、料号或 SKU。若旧文案混入 `UX5406AA` 等整机编号，可单独传入 `brand_title.model_number` 供剔除。保留系列名中的数字和模板 `Model Number` 字段的原值。
+
+CPU 名称只去掉骁龙的长编号。例如 `Snapdragon X Plus X1P-42-100` 在上述三处均写作 `Snapdragon X Plus`。保留 `386H`、`258V`、`445` 等短 CPU 型号。
 
 - **完整英文审稿标题** 依次写品牌和系列、内置屏幕和机型类别、CPU、已装内存和 SSD，再写显卡、接口、Copilot+ PC 等已核实的卖点，最后列出 Windows 11 Pro、Microsoft 365 和原厂色名。审稿标题不写赠品。
 - **普通笔记本、2-in-1 和 All-in-One** 在系列名后集中写已核实的屏幕尺寸、分辨率、面板、刷新率和触控。根据实际配置和标题空间选用，例如 `14" WUXGA OLED` 或 `14" 3K OLED 120Hz Touchscreen`。**Tower 和 Mini** 在系列名后标出实际机型类别，并优先用处理器、显卡和已装容量表达配置。
-- **板载固定内存** 用实际容量和已核实的内存类型，例如 `16GB LPDDR5X`、`24GB LPDDR5`。可升级内存可写 `32GB DDR5 RAM`。存储按实际安装的 SSD 写，附带外部存储的套餐才使用总容量及拆分说明，例如 `5TB Storage (4TB SSD + 1TB Dock)`。
-- **Amazon `Item Name`（`G8`）** 最多 **75 个字符，含空格**。普通款保留品牌、系列名、CPU 型号、已装内存、内部 SSD 和完整原厂色名。预留色名空间后，再按篇幅选择屏幕卖点或简写配置。
-- **五件赠品款** 的 `G8` 依次写品牌、系列、屏幕卖点或机型类别、CPU 型号、内存及 SSD 容量。容量可简写为 `32GB/1TB SSD`。色名和赠品信息放在 `H8`。
+- **所有 `G8` 均须写明内存容量和实际类型**。依据实售配置核对 `brand_title.memory_capacity` 和 `brand_title.memory_type`，不能凭能否升级推断类型。`fixed_memory` 只决定写法。已核实为板载 LPDDR5X 时优先写 `16GB LPDDR5X`，可更换的 DDR5 内存优先写 `16GB DDR5 RAM`。篇幅紧张时可省略单词 `RAM` 或精简其他卖点，不能删去容量或类型，也不能把其中一项移至 `H8`。存储按实际安装的 SSD 写，附带外部存储的套餐才使用总容量及拆分说明，例如 `5TB Storage (4TB SSD + 1TB Dock)`。
+- **Amazon `Item Name`（`G8`）** 最多 **75 个字符，含空格**。普通款保留品牌、系列名、CPU 名称及短型号、内存容量和类型、内部 SSD 和完整原厂色名。预留色名空间后，再按篇幅选择屏幕卖点。
+- **五件赠品款** 的 `G8` 依次写品牌、系列、屏幕卖点或机型类别、CPU 名称及短型号、内存容量和类型、SSD 容量。可用 `32GB LPDDR5X/1TB SSD` 紧凑排列。色名和赠品信息放在 `H8`。
 - **`Item Highlight`（`H8`）** 最多 **125 个字符，含空格**。赠品款为[固定后缀](#五件赠品文案)和前面的一个空格预留 32 个字符。先确保原厂色名、Windows 11 Pro 和 Microsoft 365 写全，再利用剩余空间在色名前添加接口、连接能力等重要卖点。 [Amazon 美国站标题与 Item Highlights 公告](https://sellercentral.amazon.com/seller-forums/discussions/t/2f40628c-eb97-4b24-b983-cb1e331e06dc)
 
 核对当前实售机型的机身颜色后，把准确色名填入 `brand_title.color`。各处统一使用原厂色名，例如 `Zabriskie Beige`。另核对模板的 `Color` 属性，当前笔记本模板为 `BE8`，台式机模板为 `BA8`。下拉允许通用色名时使用有依据的对应值，例如 `Luna Grey` 对应 `Gray`。下拉没有合适选项时，完整审稿标题和亮点仍写准确色名，属性按现有待确认流程处理。实售颜色待核实时，先确认原厂色名，再完成标题交付。
 
-新建或修订 Brand Listing 时，用填写计划的 `brand_title` 对象提供下列信息。启用该对象后，校验和生成程序会使用生成的 G8、H8 并在 QA 中记录完整审稿标题。选择实物的 `computer_type`，适用值为 `classic-laptop`、`2-in-1-laptop`、`all-in-one-desktop`、`tower-desktop` 和 `mini`。`compact_cpu` 可提供保留精确型号的简写。使用 `--brand-title` 预览时，普通款可以直接传入下方的产品 JSON。预览赠品款时，传入含顶层 `brand_title` 和 `giftSet` 的 `fill-plan.json`。
+新建或修订 Brand Listing 时，用填写计划的 `brand_title` 对象提供下列信息。启用该对象后，校验和生成程序会使用生成的 G8、H8 并在 QA 中记录完整审稿标题。选择实物的 `computer_type`，适用值为 `classic-laptop`、`2-in-1-laptop`、`all-in-one-desktop`、`tower-desktop` 和 `mini`。`compact_cpu` 可提供保留短型号的简写，例如 `Core Ultra 9 386H`。使用 `--brand-title` 预览时，普通款可以直接传入下方的产品 JSON。预览赠品款时，传入含顶层 `brand_title` 和 `giftSet` 的 `fill-plan.json`。
 
 ```json
 {
@@ -72,8 +74,7 @@ Item Highlight、Product Description 和 Bullet Points 只要提到 Windows 11�
   "audience": "business",
   "display": "14\" WUXGA OLED",
   "display_details": "1920 x 1200 at 60Hz",
-  "cpu": "Snapdragon X Plus X1P-42-100",
-  "compact_cpu": "X Plus X1P-42-100",
+  "cpu": "Snapdragon X Plus",
   "memory_capacity": "16GB",
   "memory_type": "LPDDR5X",
   "fixed_memory": true,
@@ -125,8 +126,8 @@ python scripts/amazon_template_rules.py "NOTEBOOK_COMPUTER - Expanded.xlsm" --br
 
 | 字段 | 字符数 | 英文文案 |
 | --- | ---: | --- |
-| `G8` | 73 | `ASUS Zenbook S14 14" 3K OLED 120Hz Touch, Core Ultra 9 386H, 32GB/1TB SSD` |
-| `H8` | 123 | `Dual Thunderbolt 4, Wi-Fi 7, LPDDR5X RAM, Scandinavian White, Windows 11 Pro, Microsoft 365 w/ JTD 5-Piece Accessory Bundle` |
+| `G8` | 75 | `ASUS Zenbook S14 14" 3K OLED Touch, Core Ultra 9 386H, 32GB LPDDR5X/1TB SSD` |
+| `H8` | 117 | `120Hz, Dual Thunderbolt 4, Wi-Fi 7, Scandinavian White, Windows 11 Pro, Microsoft 365 w/ JTD 5-Piece Accessory Bundle` |
 
 确认该 Virtual ID 随单赠送这套五件赠品后，在 `Product Description`（`AF8`）正文中写一次 `a set of five accessories`，再在五条 `Bullet Points`（`AG8:AK8`）中选一条相关的卖点写一次。用一句自然的英文说明随单附送，例如 `Includes a set of five accessories.`。两处都用整套赠品来表述，无需逐件列名。
 
@@ -142,7 +143,7 @@ python scripts/amazon_template_rules.py "NOTEBOOK_COMPUTER - Expanded.xlsm" --br
 }
 ```
 
-对于已核实的赠品款，检查工具会将手填 `G8` 中的旧后缀移到 `H8` 末尾。若超长，请精简可选卖点，保留完整后缀。交付前回读 `G8`、`H8`，确认没有整机编号，核对赠品位置、配置、原厂色名和字符数。检查工具还会核对赠品短语在商品描述和五条卖点中是否各出现一次。确认赠品措辞放在相关卖点正文，并沿用现有的五条卖点结构。
+对于已核实的赠品款，检查工具会将手填 `G8` 中的旧后缀移到 `H8` 末尾。若超长，请精简可选卖点，保留完整后缀。交付前回读 `G8`、`H8`，确认 `G8` 有内存容量和类型，两格均无整机编号或骁龙长编号，并核对 CPU 名称、赠品位置、原厂色名和字符数。检查工具还会核对赠品短语在商品描述和五条卖点中是否各出现一次。确认赠品措辞放在相关卖点正文，并沿用现有的五条卖点结构。
 
 ## 候选值和下方注释
 

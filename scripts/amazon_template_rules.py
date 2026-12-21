@@ -27,6 +27,11 @@ BRAND_RULES = json.loads(BRAND_POLICY.read_text(encoding="utf-8"))
 GIFT_POLICY = BRAND_RULES["giftSetFront"]
 GIFT_LABEL = GIFT_POLICY["highlightSuffix"].removeprefix("w/ ")
 GIFT_LABEL_RE = re.compile(rf"(?<!\w)(?:(?:w/|/w|with)\s+)?{re.escape(GIFT_LABEL)}\b", re.IGNORECASE)
+# Keep Snapdragon's family name and short Intel/AMD models in the display copy.
+SNAPDRAGON_CODE_RE = re.compile(r"\bX\d[PE]?[-‐‑– ]\d{2}[-‐‑– ]\d{3}\b", re.IGNORECASE)
+MEMORY_TYPE_RE = re.compile(r"(?:LP)?DDR\d+X?", re.IGNORECASE)
+TITLE_RAM_RE = re.compile(rf"\b(\d+(?:\.\d+)?)\s*(GB|MB|TB)\s+({MEMORY_TYPE_RE.pattern})\b", re.IGNORECASE)
+REFRESH_RATE_RE = re.compile(r"\b(?:\d+-)?\d+Hz\b", re.IGNORECASE)
 # Legacy model fields sometimes combine the marketing name and an OEM code.
 # Restrict fallback matching to chassis/part formats, not CPU IDs, S14, A14, or Wi-Fi 7.
 OEM_CODE_RE = re.compile(
@@ -136,29 +141,37 @@ def clean_title_text(value, model_numbers=()):
     for number in sorted(set(model_numbers), key=len, reverse=True):
         if number:
             text = re.sub(rf"(?<![\w-]){re.escape(number)}(?![\w-])", "", text, flags=re.IGNORECASE)
-    text = OEM_CODE_RE.sub("", text)
+    text = SNAPDRAGON_CODE_RE.sub("", OEM_CODE_RE.sub("", text))
     text = re.sub(r"\(\s*\)|\[\s*\]", "", text)
     return re.sub(r"(?:\s*,\s*)+", ", ", " ".join(text.split())).strip(" ,")
 
 
-def gift_item_name(identity, cpu_names, capacity, ssd, display, short_display, computer_type):
+def gift_item_name(identity, cpu_names, memory_names, ssd, display, short_display, computer_type):
     """Use the 75-character name for the display, processor and installed configuration."""
     limit = LISTING_TEXT_LIMITS["item_name"]
     if computer_type == "2-in-1-laptop" and "2-in-1" not in identity.casefold():
         identity += " 2-in-1"
-    for screen in dict.fromkeys((display, short_display, "")):
+    screens = list(dict.fromkeys(filter(None, (display, short_display))))
+    for screen in screens.copy():
+        shorter = re.sub(r"\bTouchscreen\b", "Touch", screen, flags=re.IGNORECASE)
+        shorter = REFRESH_RATE_RE.sub("", shorter)
+        shorter = " ".join(shorter.split())
+        if shorter and shorter not in screens:
+            screens.append(shorter)
+    for screen in (*screens, ""):
         lead = " ".join(filter(None, (identity, screen)))
         # "gram Max 17" with a 17-inch display should show the size once.
         lead = re.sub(r'\b(\d{2}) \1"', r'\1"', lead)
-        for processor in dict.fromkeys(cpu_names):
-            if processor:
-                name = f"{lead}, {processor}, {capacity}/{ssd}"
+        for memory, processor in cartesian_product(memory_names, cpu_names):
+            for separator in (", ", "/"):
+                name = f"{lead}, {processor}, {memory}{separator}{ssd}"
                 if len(name) <= limit:
                     return name, screen, ()
-    name = f"{identity}, {capacity}/{ssd}"
-    if len(name) <= limit:
-        return name, "", (cpu_names[0],)
-    raise ValueError("Item Name must fit the brand, series, memory and SSD in 75 characters.")
+    for memory in memory_names:
+        name = f"{identity}, {memory}/{ssd}"
+        if len(name) <= limit:
+            return name, "", (cpu_names[0],)
+    raise ValueError("Item Name must fit the brand, series, memory capacity and type, and SSD in 75 characters.")
 
 
 def brand_title_copy(product, sold_os, *, gift_suffix="", model_numbers=()):
@@ -177,6 +190,7 @@ def brand_title_copy(product, sold_os, *, gift_suffix="", model_numbers=()):
     )
     model_numbers = (*model_numbers, phrase("model_number"), phrase("part_number"), phrase("sku"))
     model = clean_title_text(model, model_numbers)
+    cpu = clean_title_text(cpu)
     if not all((brand, model, cpu, capacity, ssd)):
         raise ValueError("brand_title needs the brand, exact model, CPU, installed memory and installed SSD")
     computer_type = phrase("computer_type")
@@ -188,16 +202,23 @@ def brand_title_copy(product, sold_os, *, gift_suffix="", model_numbers=()):
         category = f"{audience.title()} {category}"
     display = clean_title_text(phrase("display"), model_numbers) if computer_type in BRAND_TITLE_DISPLAY_TYPES else ""
     short_display = clean_title_text(phrase("compact_display"), model_numbers) if display else ""
-    compact_cpu = phrase("compact_cpu")
+    compact_cpu = clean_title_text(phrase("compact_cpu"))
+    if re.search(r"\bSnapdragon\b", cpu, re.IGNORECASE):
+        # An older compact_cpu may consist entirely of the code, or omit "Snapdragon".
+        compact_cpu = re.sub(r"^Qualcomm ", "", cpu, flags=re.IGNORECASE)
     if compact_cpu and compact_cpu.split()[-1].casefold() != cpu.split()[-1].casefold():
         raise ValueError("brand_title.compact_cpu must retain the verified processor model")
     memory_type = phrase("memory_type").upper()
     fixed_memory = product.get("fixed_memory", False)
     if not isinstance(fixed_memory, bool):
         raise ValueError("brand_title.fixed_memory must be true or false")
-    if memory_type.startswith("LPDDR") and not re.fullmatch(r"LPDDR\d+X?", memory_type):
-        raise ValueError("Use the verified memory type, for example LPDDR5X or LPDDR5")
-    memory = " ".join(filter(None, (capacity, memory_type, "" if fixed_memory else "RAM")))
+    if not MEMORY_TYPE_RE.fullmatch(memory_type):
+        raise ValueError("Supply the verified brand_title.memory_type, for example DDR4, DDR5, LPDDR4X or LPDDR5X")
+    typed_capacity = f"{capacity} {memory_type}"
+    if not TITLE_RAM_RE.fullmatch(typed_capacity):
+        raise ValueError("Use the installed brand_title.memory_capacity with its unit, for example 16GB")
+    memory = typed_capacity if fixed_memory else f"{typed_capacity} RAM"
+    memory_names = tuple(dict.fromkeys((memory, typed_capacity)))
     bundle = clean_title_text(phrase("storage_bundle"), model_numbers)
     if bundle and ssd.casefold() not in bundle.casefold():
         raise ValueError("The storage bundle must identify the actual internal SSD")
@@ -212,21 +233,21 @@ def brand_title_copy(product, sold_os, *, gift_suffix="", model_numbers=()):
     if identity.casefold().endswith(" " + category.partition(" ")[0].casefold()):
         category = category.partition(" ")[2]
     software = (sold_os, BRAND_PRODUCTIVITY_SOFTWARE)
-    short_ultra = re.sub(r"^(?:Intel )?Core (?=Ultra )", "", compact_cpu or cpu, flags=re.IGNORECASE)
-    cpu_names = (cpu, compact_cpu, short_ultra)
+    short_cpu = re.sub(r"^(?:Intel |AMD )", "", cpu, flags=re.IGNORECASE)
+    short_ultra = re.sub(r"^Core (?=Ultra )", "", short_cpu, flags=re.IGNORECASE)
+    cpu_names = tuple(dict.fromkeys(filter(None, (cpu, compact_cpu, short_cpu, short_ultra))))
     moved = ()
     if gift_suffix:
         item_name, screen_in_name, moved = gift_item_name(
-            identity, cpu_names, capacity, ssd, display, short_display, computer_type
+            identity, cpu_names, memory_names, ssd, display, short_display, computer_type
         )
-        memory_in_name, cpu_in_name = capacity, cpu
     else:
         color_suffix = f", {color}"
         name_limit = LISTING_TEXT_LIMITS["item_name"] - len(color_suffix)
         variants = cartesian_product(
-            dict.fromkeys((memory, capacity)),
+            memory_names,
             dict.fromkeys((display, short_display, "")),
-            filter(None, dict.fromkeys(cpu_names)),
+            cpu_names,
         )
         for memory_in_name, screen_in_name, cpu_in_name in variants:
             lead = " ".join(filter(None, (identity, screen_in_name)))
@@ -256,13 +277,12 @@ def brand_title_copy(product, sold_os, *, gift_suffix="", model_numbers=()):
     full_title = ", ".join(filter(None, (full_lead, cpu, memory, bundle or ssd, *features, *software, color)))
     if GIFT_LABEL_RE.search(full_title):
         raise ValueError("Keep the JTD accessory label out of product specifications. Use giftSet instead.")
+    refresh = REFRESH_RATE_RE.search(display)
     optional_highlights = (
         display if screen_in_name != display and not (gift_suffix and screen_in_name) else "",
+        refresh[0] if gift_suffix and screen_in_name and refresh and refresh[0] not in screen_in_name else "",
         clean_title_text(phrase("display_details"), model_numbers) if display else "",
-        cpu.rsplit(" ", 1)[0] if cpu_in_name != cpu else "",
-        memory if not gift_suffix and memory_in_name != memory else "",
         bundle, *features,
-        f"{memory_type} RAM" if gift_suffix and memory_type else "",
     )
     picked = []
     seen = {value.casefold() for value in required_highlights}
@@ -648,6 +668,23 @@ def check_plan(rules, plan):
     addresses_by_label = {}
     for address, field in fields.items():
         addresses_by_label.setdefault(field["label"], address)
+    if "item_name" in listing_text:
+        ram = TITLE_RAM_RE.search(listing_text["item_name"])
+        technology = values.get(addresses_by_label.get("RAM Memory Technology"))
+        installed = values.get(addresses_by_label.get("RAM Memory Installed"))
+        unit = values.get(addresses_by_label.get("RAM Memory Installed Size Unit"))
+        if not ram:
+            issues = errors if "RAM Memory Technology" in addresses_by_label else review
+            issues.append("Item Name: include the verified installed capacity and memory type together, e.g. 16GB LPDDR5X.")
+        else:
+            if technology and ram[3].casefold() != str(technology).casefold():
+                errors.append("Item Name: memory type must match RAM Memory Technology.")
+            if installed and unit:
+                units = {"bytes": 1, "kb": 1024, "mb": 1024**2, "gb": 1024**3, "tb": 1024**4}
+                scale = units.get(str(unit).casefold())
+                if (scale and re.fullmatch(r"\d+(?:\.\d+)?", str(installed))
+                        and float(installed) * scale != float(ram[1]) * units[ram[2].casefold()]):
+                    errors.append("Item Name: capacity must match RAM Memory Installed.")
     for quantity_label, (unit_label, required_unit) in MEASUREMENT_UNITS.items():
         quantity = addresses_by_label.get(quantity_label)
         unit = addresses_by_label.get(unit_label)
