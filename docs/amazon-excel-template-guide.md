@@ -51,14 +51,16 @@ Item Highlight、Product Description 和 Bullet Points 只要提到 Windows 11�
 
 ## 商品标题与 Item Highlight
 
-- **完整英文审稿标题** 依次写品牌和准确机型、内置屏幕和机型类别、CPU、已装内存和 SSD，再写与当前机型相关的显卡、接口、Copilot+ PC 或其他高价值卖点，最后列出 Windows 11 Pro、Microsoft 365 和已核对的颜色。规格来自当前实售配置。
+- **完整英文审稿标题** 依次写品牌和准确机型、内置屏幕和机型类别、CPU、已装内存和 SSD，再写与当前机型相关的显卡、接口、Copilot+ PC 或其他高价值卖点，接着列出 Windows 11 Pro、Microsoft 365 和已核对的颜色。有五件赠品时，在色名后加上[固定后缀](#五件赠品文案)。规格来自当前实售配置。
 - **普通笔记本、2-in-1 和 All-in-One** 在机型后集中写已核实的屏幕尺寸、分辨率、面板、刷新率和触控。根据实际配置和标题空间选用，例如 `14" WUXGA OLED` 或 `14" 3K OLED 120Hz Touchscreen`。**Tower 和 Mini** 接着机型标出实际机型类别，并优先用处理器、显卡和已装容量表达配置。
 - **板载固定内存** 用实际容量和已核实的内存类型，例如 `16GB LPDDR5X`、`24GB LPDDR5`。可升级内存可写 `32GB DDR5 RAM`。存储按实际安装的 SSD 写，附带外部存储的套餐才使用总容量及拆分说明，例如 `5TB Storage (4TB SSD + 1TB Dock)`。
-- **Amazon `Item Name`（`G8`）** 保留准确品牌、原厂机型、CPU 型号、已装内存、内部 SSD 和已核实的原厂色名。先给完整色名留出空间，再按篇幅选用屏幕卖点或简写配置。上限是 **75 个字符，含空格**。交付前回读已保存的 `G8`，核对色名与实售机型一致，并重新检查字符数。`Item Highlight`（`H8`）最多 **125 个字符**，先给两项软件和已核实的原厂色名留出空间，再写屏幕细节、接口或其他已核实的卖点。 [Amazon 美国站标题与 Item Highlights 公告](https://sellercentral.amazon.com/seller-forums/discussions/t/2f40628c-eb97-4b24-b983-cb1e331e06dc)
+- **Amazon `Item Name`（`G8`）** 最多 **75 个字符，含空格**。普通款保留品牌、原厂机型、CPU 型号、已装内存、内部 SSD 和完整原厂色名。预留色名空间后，再按篇幅选择屏幕卖点或简写配置。
+- **五件赠品款** 先给固定后缀及前面的空格留出 32 个字符。其余 43 个字符优先写品牌、机型、CPU、内存及 SSD 容量。放得下时，在后缀前保留完整色名。空间不足时，可用 `32GB/1TB SSD` 等简写，或将完整 CPU 型号移至 `H8`。完整审稿标题和 `H8` 始终保留原厂色名。
+- **`Item Highlight`（`H8`）** 最多 **125 个字符**，优先保留两项软件、原厂色名和从 `G8` 移入的配置，再写屏幕细节、接口等卖点。赠品后缀只写在标题中。 [Amazon 美国站标题与 Item Highlights 公告](https://sellercentral.amazon.com/seller-forums/discussions/t/2f40628c-eb97-4b24-b983-cb1e331e06dc)
 
-核对当前实售机型的机身颜色后，把准确色名填入 `brand_title.color`。`Item Name`、完整审稿标题和 `Item Highlight` 都写同一个原厂色名，例如 `Zabriskie Beige`。另核对模板的 `Color` 属性，当前笔记本模板为 `BE8`，台式机模板为 `BA8`。下拉允许通用色名时使用有依据的对应值，例如 `Luna Grey` 对应 `Gray`。下拉没有合适选项时，标题和亮点仍写准确色名，属性按现有待确认流程处理。实售颜色待核实时，先确认原厂色名，再完成标题交付。
+核对当前实售机型的机身颜色后，把准确色名填入 `brand_title.color`。各处统一使用原厂色名，例如 `Zabriskie Beige`。另核对模板的 `Color` 属性，当前笔记本模板为 `BE8`，台式机模板为 `BA8`。下拉允许通用色名时使用有依据的对应值，例如 `Luna Grey` 对应 `Gray`。下拉没有合适选项时，完整审稿标题和亮点仍写准确色名，属性按现有待确认流程处理。实售颜色待核实时，先确认原厂色名，再完成标题交付。
 
-新建或修订 Brand Listing 时，用填写计划的 `brand_title` 对象提供下列信息。启用该对象后，校验和生成程序会使用生成的 G8、H8 并在 QA 中记录完整审稿标题。选择实物的 `computer_type`，适用值为 `classic-laptop`、`2-in-1-laptop`、`all-in-one-desktop`、`tower-desktop` 和 `mini`。`compact_cpu` 可提供保留精确型号的简写。只做标题审阅时，把对象内容单独存为 JSON 并使用 `--brand-title`。
+新建或修订 Brand Listing 时，用填写计划的 `brand_title` 对象提供下列信息。启用该对象后，校验和生成程序会使用生成的 G8、H8 并在 QA 中记录完整审稿标题。选择实物的 `computer_type`，适用值为 `classic-laptop`、`2-in-1-laptop`、`all-in-one-desktop`、`tower-desktop` 和 `mini`。`compact_cpu` 可提供保留精确型号的简写。使用 `--brand-title` 预览时，普通款可以直接传入下方的产品 JSON。预览赠品款时，传入含顶层 `brand_title` 和 `giftSet` 的 `fill-plan.json`。
 
 ```json
 {
@@ -81,6 +83,7 @@ Item Highlight、Product Description 和 Bullet Points 只要提到 Windows 11�
 
 ```text
 python scripts/amazon_template_rules.py "NOTEBOOK_COMPUTER - Expanded.xlsm" --brand-title verified-product.json
+python scripts/amazon_template_rules.py "NOTEBOOK_COMPUTER - Expanded.xlsm" --brand-title fill-plan.json
 ```
 
 ## 原厂版的五条 Bullet Points
@@ -114,6 +117,12 @@ python scripts/amazon_template_rules.py "NOTEBOOK_COMPUTER - Expanded.xlsm" --br
 
 ## 五件赠品文案
 
+仅当顶层 `giftSet.id` 为 `five-piece-accessory-set` 且 `giftSet.status` 为 `verified` 时，`G8` 和完整审稿标题都以 `w/ JTD 5-Piece Accessory Bundle` 结尾，各出现一次。线缆版 `jtd`、触控笔版 `jtd-stylus` 和未填写 `variant` 的已核实旧记录都适用。无赠品或尚未核实时，沿用普通款标题。
+
+VL-1295 的 1TB 版本共 75 个字符，含空格。
+
+`ASUS Zenbook S14 Ultra 9 386H, 32GB/1TB SSD w/ JTD 5-Piece Accessory Bundle`
+
 确认该 Virtual ID 随单赠送这套五件赠品后，在 `Product Description`（`AF8`）正文中写一次 `a set of five accessories`，再在五条 `Bullet Points`（`AG8:AK8`）中选一条相关的卖点写一次。用一句自然的英文说明随单附送，例如 `Includes a set of five accessories.`。两处都用整套赠品来表述，无需逐件列名。
 
 将该型号已核实的赠品记录从图集 brief 复制到 `fill-plan.json` 的顶层 `giftSet`。使用同一个赠品 ID、状态及证据来源。以下是字段示意，实际计划使用该型号的实售证据。
@@ -128,7 +137,7 @@ python scripts/amazon_template_rules.py "NOTEBOOK_COMPUTER - Expanded.xlsm" --br
 }
 ```
 
-检查工具会核对商品描述中的一次和五条卖点合计的一次。交付前回读已保存的工作簿，确认赠品措辞放在相关卖点正文，并沿用现有的五条卖点结构。
+手填 `G8` 缺少后缀时，检查工具会为已核实的赠品款补上。若超长，请精简前面的机型配置文字或使用 `brand_title` 重新生成，保留完整后缀。交付前回读 `G8`、`H8`，核对赠品、配置、原厂色名和字符数。检查工具还会核对赠品短语在商品描述和五条卖点中是否各出现一次。确认赠品措辞放在相关卖点正文，并沿用现有的五条卖点结构。
 
 ## 候选值和下方注释
 
@@ -161,8 +170,8 @@ AI 先生成 `fill-plan.json`，用 `values` 列出准备写入第 8 行的英�
 }
 ```
 
-工具通过 `notes_below` 指出说明应落在哪一格。`normalized_copy` 记录经转换后实际保存的亮点、描述与卖点文案。工具检查范围、下拉、类型、单位、商品描述的换行、三处文案的 Windows 11 Pro 写法，以及五条卖点的圆点与小标题。工具也会检查关键词是否去重并符合上限，通过 `generic_keyword_bytes` 记录完整字节数。`errors_found` 先修正，`review_required` 先处理候选或人工核对事项。
+工具通过 `notes_below` 指出说明应落在哪一格。`normalized_copy` 记录经转换后实际保存的手填标题、亮点、描述与卖点文案。工具检查范围、下拉、类型、单位、商品描述的换行、三处文案的 Windows 11 Pro 写法，以及五条卖点的圆点与小标题。工具也会检查关键词是否去重并符合上限，通过 `generic_keyword_bytes` 记录完整字节数。`errors_found` 先修正，`review_required` 先处理候选或人工核对事项。
 
-使用 `scripts/build_local_listing.py` 保存 `.xlsm` 时，生成程序会回读 Item Highlight、描述和五条卖点，核对文案、实际的换行标签和 Bullet 的 Excel 原生粗体。交付前核对描述是否围绕实际用途、五条卖点是否各有依据并各讲一个好处，以及搜索词相关性、五列可见性和文字显示。再复核条件必填项、Excel 本身的校验和用户负责的字段，由用户清除备注并准备上传。
+使用 `scripts/build_local_listing.py` 保存 `.xlsm` 时，生成程序会回读 Item Name、Item Highlight、描述和五条卖点，核对文案、实际的换行标签和 Bullet 的 Excel 原生粗体。交付前核对描述是否围绕实际用途、五条卖点是否各有依据并各讲一个好处，以及搜索词相关性、五列可见性和文字显示。再复核条件必填项、Excel 本身的校验和用户负责的字段，由用户清除备注并准备上传。
 
 修订已经交付的 Brand Excel 时，按[交付和替换流程](../README.md#review-and-delivery)使用原 Drive 文件 ID。新版核验通过后，将同款另存的过时 Brand Excel 移到回收站，每款在 `01_LISTING` 保留一份现用 Brand Excel。
