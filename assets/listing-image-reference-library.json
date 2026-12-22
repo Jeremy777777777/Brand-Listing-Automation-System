@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "library": "LISTING_IMAGE_REFERENCE_LIBRARY",
-  "catalogDate": "2026-12-20",
+  "catalogDate": "2026-12-21",
   "lookupOrder": [
     "designCategory",
     "formFactor",
@@ -12672,6 +12672,35 @@
       "height": 1500
     },
     {
+      "id": "B0HV4CW7CX-04",
+      "asin": "B0HV4CW7CX",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "LG",
+      "recommendedBrands": [],
+      "sourceProduct": "LG gram Book 16 Business Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Classic Laptop",
+      "sourceGalleryPosition": 4,
+      "targetSlots": [
+        "PT04.png"
+      ],
+      "theme": "屏幕展示｜彩色鹦鹉与暗色边缘",
+      "palette": "墨绿、青蓝、红橙与白",
+      "reuse": "深色四周压低亮度，把高饱和主体集中在屏幕与下沿，顶部居中留白，用一排小图标建立信息层次。",
+      "imageUrl": "https://drive.google.com/file/d/1CuPlSWi8Tj_tRzR1NuTMIdflaEfRs3vO/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HV4CW7CX?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71PN7nCchbL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "34c67d7dc381a993ff6d618c03bc2363eaaec9c19651c12c628b46ed13048209",
+      "storedFilename": "B0HV4CW7CX-04.jpg",
+      "storedSha256": "34c67d7dc381a993ff6d618c03bc2363eaaec9c19651c12c628b46ed13048209",
+      "storedBytes": 164375,
+      "width": 1500,
+      "height": 1500
+    },
+    {
       "id": "B0HV4CW7CX-07",
       "asin": "B0HV4CW7CX",
       "designCategory": "business",
@@ -12697,6 +12726,35 @@
       "storedFilename": "B0HV4CW7CX-07.jpg",
       "storedSha256": "10b115a91db9ec41867973332064d3fba2fbaff6151590d324a92b54a002419f",
       "storedBytes": 96360,
+      "width": 1500,
+      "height": 1500
+    },
+    {
+      "id": "B0HV4CW7CX-08",
+      "asin": "B0HV4CW7CX",
+      "designCategory": "business",
+      "formFactor": "laptop",
+      "computerType": "classic-laptop",
+      "sourceBrand": "LG",
+      "recommendedBrands": [],
+      "sourceProduct": "LG gram Book 16 Business Laptop",
+      "selection": "USER_SUPPLIED_DESIGN_REFERENCE",
+      "referenceDevice": "Business Classic Laptop",
+      "sourceGalleryPosition": 8,
+      "targetSlots": [
+        "PT07.png"
+      ],
+      "theme": "续航版式｜中心整机与环形光轨",
+      "palette": "海军蓝、深紫、洋红与白",
+      "reuse": "让孤立整机位于画面中轴，底部浅亮环形光标将视线引回主体。上方留出标题区，脚注收在底边。",
+      "imageUrl": "https://drive.google.com/file/d/1Ig6UtQL0v525qhVn-n6q8LliofPEG6pv/view?usp=drivesdk",
+      "sourcePage": "https://www.amazon.com/dp/B0HV4CW7CX?th=1",
+      "sourceImage": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61qPjj+H0NL._AC_SL1500_.jpg",
+      "sourceFormat": "JPEG",
+      "sourceSha256": "fd4f630f9eaf7c792c84816c7e6be091ab15638bb71854f43e0aa055946e80e3",
+      "storedFilename": "B0HV4CW7CX-08.jpg",
+      "storedSha256": "fd4f630f9eaf7c792c84816c7e6be091ab15638bb71854f43e0aa055946e80e3",
+      "storedBytes": 118754,
       "width": 1500,
       "height": 1500
     }
