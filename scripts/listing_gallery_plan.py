@@ -101,6 +101,8 @@ def gaming_references(catalog, product, slot, brief, sources):
                                 else '根据本机真实外观、已核实功能和本图目标独立创作 Gaming 画面。')
 
     inputs = [brief.get(key, '') for key in ('method', 'graphicLayout', 'referenceUse')]
+    if slot in ENHANCED_SLOTS and isinstance(brief.get('oemLogoDesign'), dict):
+        inputs.extend(brief['oemLogoDesign'].get(key, '') for key in ('role', 'composition'))
     inputs.extend(source.get('locator', '') for source in sources)
     inputs.extend(ref['imageUrl'] for ref in (refs['selected'], refs.get('frontStyle'), *refs['alternatives']) if ref)
     for value in inputs:
