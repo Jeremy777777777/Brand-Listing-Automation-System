@@ -9,7 +9,7 @@ Enhanced Front and Enhanced Three-Quarter show both seller software badges and t
 
 ## Required Enhanced Front
 
-Create one Enhanced Front for each Brand Virtual ID. Include the applicable CPU family logo, the applicable GPU family logo, Windows 11 Pro, and Microsoft Office as four distinct marks. Use the verified factory components to choose original family artwork. A series or tier printed in the original badge is acceptable. Leave exact component identifiers such as `256V`, `140V`, and `840M` off the image, including in any callouts.
+Create one Enhanced Front for each Brand Virtual ID. Include the applicable CPU family logo, the applicable GPU family logo, Windows 11 Pro, and Microsoft Office as four distinct component and software marks. On a laptop or All-in-One, include the computer manufacturer’s logo as a fifth mark inside the LCD. Use the verified factory components to choose original family artwork. A series or tier printed in the original badge is acceptable. Leave exact component identifiers such as `256V`, `140V`, and `840M` off the image, including in any callouts.
 
 Keep both hardware badges distinct and readable at thumbnail size. If a compatible family asset is missing, source and document a genuine badge before approving this image. For integrated graphics, use the graphics family verified in the hardware evidence.
 
@@ -69,6 +69,7 @@ Place both badges together or in the same visible area, with a clear reading ord
 
 ## Main Image placement
 
+- **Integrated displays:** Design one original computer manufacturer logo into the LCD artwork for both Enhanced Front and Enhanced Three-Quarter. Fit the whole mark to the screen perspective and keep it clear of feature labels and other badges. Keep it visible when adding gifts. Preserve the actual bezel or chassis mark separately. The [OEM logo check](listing-gallery-plan.md#整机品牌-logo) also applies to all eight supporting images. Screenless main images retain their existing graphic area and badge requirements.
 - **MAIN-STRICT:** Show the complete product on pure white, with its genuine factory marks. Place feature callouts only on the applicable enhanced candidates.
 - **Enhanced candidates:** Place added marks and labels inside the actual LCD on integrated-display products, or in the existing graphic safe area for screenless products. The existing slot, form-factor and Amazon publishing requirements still apply. Apply both seller software badges and the registered feature icons as deterministic image layers.
 

@@ -1,11 +1,15 @@
+import hashlib
 import json
 import sys
 import unittest
+from base64 import b64decode
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from listing_gallery_plan import build_plan, lookup_references
+from listing_gallery_plan import LISTING_INDEX, build_plan, lookup_references
 from enhanced_main_graphics import ENHANCED_SLOTS, plan_graphics
 
 
@@ -33,6 +37,16 @@ def policy(scope, scopes, roles=None):
 
 
 class GalleryPlanTest(unittest.TestCase):
+    def _logo_asset(self):
+        folder = TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        # A tiny PNG stand-in for testing the local file and checksum contract.
+        path = Path(folder.name) / 'hp.png'
+        path.write_bytes(b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk'
+                                   '+A8AAQUBAScY42YAAAAASUVORK5CYII='))
+        return {'brand': 'HP', 'status': 'verified', 'path': str(path),
+                'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}
+
     def test_main_hinge_and_visual_relevance_before_brand(self):
         slot = 'MAIN-ENHANCED-FRONT-CANDIDATE.png'
         catalog = {'entries': [reference('flat-keyboard', slot, '键盘 正面'),
@@ -53,6 +67,65 @@ class GalleryPlanTest(unittest.TestCase):
         result = build_plan(catalog, product, policy('factory', ['shared', 'factory']))
         self.assertEqual(result['slots'][0]['slot'], 'PT05.png')
         self.assertEqual(result['slots'][0]['references']['selected']['id'], 'video')
+
+    def test_brand_gaming_uses_index_and_front_colors_for_an_unmatched_angle(self):
+        product, rules, registry = self._gift_inputs(stylus=True)
+        product['category'] = 'gaming'
+        front, angle = ENHANCED_SLOTS
+        product['selectedSlots'].append(angle)
+        product['slots'][angle] = brief('factory', angle, role='enhanced-angle', factIds=['display'],
+                                        onImageText=[], graphicLayout='LCD')['slots'][angle]
+        product['enhancedSellingPoints'] = [dict(id='touch', label='Touch', feature='touchscreen',
+                                                factIds=['display'], assetKinds=['FEATURE_ICON'], shortText='Touch')]
+        product['slots'][front]['referenceTerms'] = ['光轨']
+        product['slots'][angle]['referenceFallback'] = '主图风格图库'
+        gaming = dict(reference('racing', front, '赛车光轨'), designCategory='gaming', palette='蓝紫')
+        catalog = {'library': 'LISTING_IMAGE_REFERENCE_LIBRARY', 'driveIndex': LISTING_INDEX,
+                   'entries': [reference('business', front, '光轨'), dict(gaming, id='other', theme='', reuse=''),
+                               gaming]}
+        first, second = build_plan(catalog, product, rules, registry)['slots']
+        self.assertEqual(first['references']['selected']['id'], 'racing')
+        self.assertEqual(first['references']['selected']['palette'], '蓝紫')
+        self.assertEqual(first['graphicsPlan']['oemLogo']['placement'], 'LCD')
+        self.assertIsNone(second['references']['selected'])
+        self.assertEqual(second['references']['frontStyle']['id'], 'racing')
+        self.assertNotIn('主图风格图库', second['references']['fallback'])
+        self.assertEqual(second['status'], 'REVIEW_REQUIRED')  # No verified angle photograph.
+        catalog['entries'].append(dict(gaming, id='angle', targetSlots=[angle]))
+        actual = build_plan(catalog, product, rules, registry)['slots'][1]['references']
+        self.assertEqual(actual['selected']['id'], 'angle')
+        self.assertNotIn('frontStyle', actual)
+
+    def test_gaming_never_falls_back_to_wallpapers_or_another_computer_type(self):
+        slot = 'PT08.png'
+        product = brief('factory', slot, role='ports', referenceFallback='主图风格图库')
+        rules = dict(policy('factory', ['shared']), project='Brand')
+        catalog = {'library': 'LISTING_IMAGE_REFERENCE_LIBRARY', 'driveIndex': LISTING_INDEX,
+                   'entries': [dict(reference('laptop', slot, '接口'), designCategory='gaming')]}
+        product.update(computerType='tower-desktop', category='gaming')
+
+        def plan():
+            return build_plan(catalog, product, rules)['slots'][0]['references']
+
+        self.assertIsNone(plan()['selected'])
+        self.assertIn('独立创作', plan()['fallback'])
+        product['category'] = 'business'
+        self.assertEqual(plan()['fallback'], '主图风格图库')
+        product['category'] = 'gaming'
+        del product['slots'][slot]['referenceFallback']
+        self.assertEqual(plan()['index'], LISTING_INDEX)
+        for locator in ('80_TEMPLATES/主图风格图库/a.jpg', 'Windows Spotlight'):
+            with self.subTest(locator=locator), self.assertRaisesRegex(ValueError, '主图风格图库'):
+                product['slots'][slot]['method'] = locator
+                plan()
+        folder = 'Example_Excluded-Folder-ID'
+        product['slots'][slot]['method'] = 'https://drive.google.com/drive/folders/' + folder
+        with patch('listing_gallery_plan.WALLPAPER_FOLDER_SHA256', hashlib.sha256(folder.casefold().encode()).hexdigest()):
+            with self.assertRaisesRegex(ValueError, '主图风格图库'):
+                plan()
+        catalog['driveIndex'] = 'https://example.test/other'
+        with self.assertRaisesRegex(ValueError, '图片参考索引'):
+            plan()
 
     def test_missing_reference_does_not_replace_product_evidence(self):
         product = brief('factory', 'MAIN-STRICT.jpg', role='strict')
@@ -124,6 +197,48 @@ class GalleryPlanTest(unittest.TestCase):
             product = brief('factory', slot, role=role)
             plan = build_plan({'entries': []}, product, policy('factory', ['shared']))
             self.assertNotIn('graphicsPlan', plan['slots'][0])
+            self.assertNotIn('oemLogo', plan['slots'][0])
+
+    def test_brand_logo_is_required_on_each_pt_including_screenless_and_partial_runs(self):
+        root = Path(__file__).resolve().parents[2]
+        rules = json.loads((root / 'assets/listing-gallery-policy.json').read_text(encoding='utf-8'))
+        product = brief('factory', 'PT01.png', onImageText=[])
+        product['variationScope'] = {'description': 'Same chassis', 'evidence': 'Photos', 'status': 'verified'}
+        product['facts']['sku']['galleryUse'] = 'shared-feature'
+        product['productSources']['ports'] = {'description': 'Ports', 'locator': 'ports.png', 'status': 'usable'}
+        product['computerType'] = 'mini'
+        product['oemLogo'] = self._logo_asset()
+        path = Path(product['oemLogo']['path'])
+        product['oemLogo']['path'] = path.name
+        placements = ('BRAND_AREA', 'PRODUCT_IDENTITY', 'FEATURE_HEADER')
+        product['selectedSlots'] = [f'PT{i:02}.png' for i in range(1, 9)]
+        template = product['slots']['PT01.png']
+        for index, slot in enumerate(product['selectedSlots']):
+            product['slots'][slot] = {**template, 'oemLogoPlacement': placements[index % len(placements)]}
+        product['slots']['PT08.png'].update(role='ports', productSourceIds=['ports'])
+
+        def plan():
+            return build_plan({'entries': []}, product, rules, brief_dir=path.parent)['slots']
+
+        rows = plan()
+        self.assertEqual([row['slot'] for row in rows], product['selectedSlots'])
+        for row in rows:
+            with self.subTest(slot=row['slot']):
+                self.assertEqual(row['status'], 'PLANNED')
+                self.assertIs(row['oemLogo']['required'], True)
+                self.assertEqual(row['oemLogo']['brand'], 'HP')
+                self.assertEqual(row['oemLogo']['placement'], product['slots'][row['slot']]['oemLogoPlacement'])
+                self.assertEqual(row['oemLogo']['reviewStatus'], 'PENDING')
+                self.assertTrue(any('HP' in check and 'Logo' in check for check in row['checks']))
+
+        del product['slots']['PT02.png']['oemLogoPlacement']
+        product['slots']['PT08.png']['oemLogoPlacement'] = 'LCD'
+        blocked = [row['slot'] for row in plan() if row['status'] == 'REVIEW_REQUIRED' and row['blockers']]
+        self.assertEqual(blocked, ['PT02.png', 'PT08.png'])
+        product['selectedSlots'] = ['PT03.png']
+        product['slots'] = {'PT03.png': product['slots']['PT03.png']}
+        del product['oemLogo']
+        self.assertEqual(plan()[0]['status'], 'REVIEW_REQUIRED')
 
     def test_brand_policy_adds_seller_software_to_both_enhanced_views(self):
         root = Path(__file__).resolve().parents[2]
@@ -140,6 +255,7 @@ class GalleryPlanTest(unittest.TestCase):
         product['slots'][strict] = brief('factory', strict, role='strict',
                                          onImageText=[])['slots'][strict]
         product['selectedSlots'] = [front, angle, strict]
+        product['oemLogo'] = self._logo_asset()
         product['variationScope'] = {'description': 'Same chassis', 'evidence': 'Verified shared controls',
                                      'status': 'verified'}
         product['facts']['sku'].update(galleryUse='shared-feature',
@@ -167,6 +283,11 @@ class GalleryPlanTest(unittest.TestCase):
         }
         product['slots'][front]['factIds'].extend(['factory-cpu', 'factory-gpu'])
         product['slots'][front]['productSourceIds'].append('front-photo')
+        product['slots'][strict]['productSourceIds'].append('front-photo')
+        product['productSources']['angle-photo'] = {
+            'description': 'Exact angle view', 'locator': 'angle.png', 'status': 'usable',
+        }
+        product['slots'][angle]['productSourceIds'].append('angle-photo')
         product['enhancedSellingPoints'] = [{
             'id': 'backlit', 'label': 'Backlit keyboard', 'factIds': ['sku'],
             'assetKinds': ['FEATURE_ICON'], 'feature': 'backlit-keyboard',
@@ -178,10 +299,24 @@ class GalleryPlanTest(unittest.TestCase):
         self.assertNotIn('giftSetFront', plan)
         self.assertNotIn('giftSetInfo', plan)
         self.assertNotIn('graphicsPlan', slots[strict])
+        self.assertNotIn('oemLogo', slots[strict])
+        self.assertEqual(slots[strict]['status'], 'PLANNED')
         self.assertEqual(slots[strict]['onImageText'], [])
+        product['slots'][strict]['oemLogoPlacement'] = 'LCD'
+        with self.assertRaisesRegex(ValueError, strict):
+            build_plan({'entries': []}, product, rules, registry)
+        del product['slots'][strict]['oemLogoPlacement']
         for slot in ENHANCED_SLOTS:
             with self.subTest(slot=slot):
                 row = slots[slot]
+                self.assertEqual(row['status'], 'PLANNED')
+                self.assertIs(row['oemLogo']['required'], True)
+                self.assertEqual(row['oemLogo']['placement'], 'LCD')
+                self.assertEqual(row['oemLogo']['brand'], 'HP')
+                self.assertEqual(row['oemLogo']['reviewStatus'], 'PENDING')
+                self.assertTrue(any('HP' in check and 'LCD' in check for check in row['checks']))
+                self.assertEqual(row['graphicsPlan']['oemLogo']['placement'], 'LCD')
+                self.assertEqual(row['graphicsPlan']['oemLogo']['sha256'], product['oemLogo']['sha256'])
                 points = row['graphicsPlan']['sellingPoints']
                 self.assertIn('backlit', [point['id'] for point in points])
                 self.assertEqual([point['graphic']['id'] for point in points[-2:]],
@@ -209,6 +344,24 @@ class GalleryPlanTest(unittest.TestCase):
         self.assertEqual([point['id'] for point in angle_points],
                          ['backlit', 'seller-windows-11-pro', 'seller-microsoft-office'])
         self.assertNotIn('renderTreatment', angle_points[-1])
+
+        for computer in ('classic-laptop', 'all-in-one-desktop', 'tower-desktop', 'mini'):
+            with self.subTest(computer=computer):
+                variant = {**product, 'computerType': computer}
+                del variant['oemLogo']
+                rows = build_plan({'entries': []}, variant, rules, registry)['slots']
+                for row in rows:
+                    if row['slot'] == strict or computer in ('tower-desktop', 'mini'):
+                        self.assertNotIn('oemLogo', row)
+                        self.assertEqual(row['status'], 'PLANNED')
+                    else:
+                        self.assertEqual(row['oemLogo']['placement'], 'LCD')
+                        self.assertEqual(row['status'], 'REVIEW_REQUIRED')
+                        self.assertTrue(row['blockers'])
+
+        product['slots'][angle]['oemLogoPlacement'] = 'SAFE_AREA'
+        outside = build_plan({'entries': []}, product, rules, registry)['slots']
+        self.assertEqual([row['slot'] for row in outside if row['status'] == 'REVIEW_REQUIRED'], [angle])
 
         # A stale brief or a registry lacking the actual family cannot approve the front.
         product['selectedSlots'] = [front]
@@ -239,6 +392,7 @@ class GalleryPlanTest(unittest.TestCase):
         front = ENHANCED_SLOTS[0]
         product = brief('factory', front, role='enhanced-front', graphicLayout='inside the display',
                         onImageText=[], productSourceIds=['front-photo'])
+        product['oemLogo'] = self._logo_asset()
         product['variationScope'] = {'description': 'Same chassis', 'evidence': 'OEM photos',
                                      'status': 'verified'}
         product['productSources']['front-photo'] = {
@@ -259,6 +413,18 @@ class GalleryPlanTest(unittest.TestCase):
             }
             product['slots'][front]['factIds'].append('display')
         return product, rules, registry
+
+    def test_invalid_oem_artwork_blocks_the_front_and_dependent_gift_images(self):
+        product, rules, registry = self._gift_inputs()
+        product['giftSet']['variant'] = 'jtd'
+        for change in ({'brand': 'JTD'}, {'brand': 'Intel'}, {'status': 'pending'},
+                       {'sha256': '0' * 64}, {'path': 'missing.png'}):
+            with self.subTest(change=change):
+                variant = {**product, 'oemLogo': {**product['oemLogo'], **change}}
+                plan = build_plan({'entries': []}, variant, rules, registry)
+                for row in (plan['slots'][0], plan['giftSetFront'], plan['giftSetInfo']):
+                    self.assertEqual(row['status'], 'REVIEW_REQUIRED')
+                    self.assertTrue(row['blockers'])
 
     def test_verified_gift_set_plans_front_then_introduction(self):
         product, rules, registry = self._gift_inputs()

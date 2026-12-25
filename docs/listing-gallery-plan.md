@@ -17,6 +17,64 @@ python scripts/listing_gallery_plan.py --brief <work/gallery-brief.json> --outpu
 - 在 `productSources` 中为目标机型素材提供稳定 ID、`description`、`locator` 和 `status`。状态为 `usable`、`review-only` 或 `missing`。用 `review-only` 表示可以核对机身但刊登使用条件尚待核查，用 `missing` 列出具体缺少的角度或细节。图集参考编号不能代替这部分的本机证据。
 - `slots` 的键是标准图位文件名。默认覆盖全部 11 张。局部修订用 `selectedSlots` 声明实际请求范围，只写这些图位的 brief。每张填 `title`、`goal`、`method`、`checks`、`factIds`、`productSourceIds`、`referenceUse` 和 `referenceFallback`。另用 `onImageText` 列出这一图位实际采用的英文标题或标签，纯图片用空数组，Strict 使用空数组。PT08 保留接口类型和各变体共享的连接功能。需要时加 `referenceTerms`（可在图库的主题或复用备注中匹配的原文关键词）和 `blockers`。项目未固定用途的附图需给 `role`，用符合当前系列或原厂卖点的名称。这些灵活图位可用 `referenceSlots` 在 PT01–PT07 中查与主题相符的图库槽位，例如 Brand 的 PT05 若展示隐私，可以指定通常有会议参考的 PT07。
 
+## Gaming 参考与原创
+
+Gaming 电脑的增强主图和附图从 [Listing 图片参考索引](https://docs.google.com/spreadsheets/d/1kLrvpKyQnSODbkmOX-5gw078tTi7cFv41DaZCeTSBcU/edit) 的 `gaming` 分类取材。使用同步目录 `assets/listing-image-reference-library.json` 检索，打开选中编号对应的图片，观察构图、配色、光感和信息层级。结合本机的真实素材和已核实卖点重新创作。禁止使用「主图风格图库」或其中的 Spotlight 壁纸，包括无匹配时的备选。Business 的选图和壁纸规则保持原样。
+
+- 按具体机型和图位检索。用 `referenceUse` 说明借鉴什么，用 `method` 说明本机的新设计。增强图的 `graphicLayout` 分别说明各视角的布局。计划在 `references` 下记录索引、选中编号、链接、主题、配色和设计要求。
+- 斜角增强图缺少直接匹配时，`frontStyle` 只提供正面参考的配色和光感。按真实斜角和屏幕透视重排，斜角实物证据仍须独立核实。无合适参考时按本机与该图位的目标原创。Gaming 可省略 `referenceFallback`，旧值会被忽略。
+- 主图的白底、真实屏幕边界、无屏安全区、整机 Logo 和原有徽标要求继续生效。引用图里出现的破框效果、赠品、参数、角色或其他品牌标记不能直接照搬。Strict 只展示真实产品和原厂标识。PT08 按本机真实端口制作。
+
+## 整机品牌 Logo
+
+以目标电脑的 `brand` 为准。保留机身原有标记，另外使用一枚已核实的整机厂商原版 Logo。机身标记、品牌名称文字、图库参考图上的标志、软硬件徽标和赠品品牌都不能代替这枚 Logo。
+
+| 图位 | 必查内容 |
+| --- | --- |
+| PT01–PT08 | 每张附图都要放，包括无电脑的说明页、无屏机型附图和接口图。各图位分别填写 `oemLogoPlacement`，可选品牌区 `BRAND_AREA`、产品名称旁 `PRODUCT_IDENTITY` 或功能标题旁 `FEATURE_HEADER`。保留原色、比例和清晰度，避开机身、卖点和端口引线。 |
+| 带屏增强正面和斜角 | 笔记本、二合一和一体机两张图自动指定 `LCD`。按各自视角把整枚 Logo 融入实际屏幕，不能贴在边框或屏外。正面的 CPU、GPU 系列徽标和两张图的软件徽标照常保留。赠品主图保留已审核的屏内 Logo，避免遮挡和重复。 |
+| 白底 Strict、塔式和 Mini 的增强主图 | 沿用原规则，不增加整机品牌 Logo，不填 `oemLogoPlacement`。 |
+
+### 制作前
+
+在 brief 顶层登记一次整机品牌原稿。核实来源和品牌后填 `verified`。原稿和成图的相对路径均以 brief 所在目录为准。用文件实际 SHA256 小写值替换示例中的占位文字。位图检查使用 Pillow。
+
+```json
+{
+  "oemLogo": {
+    "brand": "Dell",
+    "status": "verified",
+    "path": "art/dell.svg",
+    "sha256": "<原稿 SHA256>"
+  }
+}
+```
+
+例如在 `slots["PT08.png"]` 中加 `"oemLogoPlacement": "FEATURE_HEADER"`。计划器逐图输出 `oemLogo` 和验收要求。原稿缺失、品牌不符、摘要不匹配或位置不合规时，相关图位标记为 `REVIEW_REQUIRED`。素材和位置齐全时，成图复核状态仍为 `PENDING`。
+
+### 交付前
+
+执行者打开每张最终文件，在原尺寸和缩略图下核对品牌、完整性、位置和清晰度。按实际看到的结果记录 `placement`、清晰完整可见的 `visible` 和额外添加的枚数 `addedCount`。只计算整机品牌图层，排除机身原标。下面是单独修订 PT08 的记录格式。
+
+```json
+{
+  "virtualId": "VL-XXXX",
+  "slots": {
+    "PT08.png": {
+      "brand": "Dell", "placement": "FEATURE_HEADER", "visible": true, "addedCount": 1,
+      "logoSha256": "<原稿 SHA256>",
+      "path": "out/VL-XXXX_BRAND_PT08.png", "sha256": "<成图 SHA256>"
+    }
+  }
+}
+```
+
+```text
+python scripts/listing_gallery_plan.py --brief work/gallery-brief.json --logo-review work/reviews.json --output work/reviewed-plan.json
+```
+
+完整带屏图集要复核十个图位，无屏图集复核八个。局部修订仅复核本次涉及的图位。脚本核对复核记录与实际文件，Logo 的视觉判断由看图的执行者完成。漏审、错位、同一成图重复报审或文件变动时，命令写出结果并以非零状态列出待复核图位。只有 `oemLogo.reviewStatus` 为 `PASSED` 且其余检查通过的图位才能交付。改图后重新看图并复核。
+
 ## 五件赠品主图与介绍图
 
 只有明确附送这套五件赠品的 Virtual ID 才启用赠品版。使用 `giftSet` 记录实际销售方案的确认依据。普通上架省略该字段。

@@ -5,7 +5,7 @@ description: Collect Windows desktop Spotlight wallpapers, inspect their real pi
 
 # Spotlight listing wallpaper collection
 
-Use `80_TEMPLATES/主图风格图库` in the listing project for production-ready image assets. `80_TEMPLATES/LISTING_IMAGE_REFERENCE_LIBRARY` is for visual references. For the Brand workflow, use wallpapers as source artwork in the allowed area of an enhanced image, such as the product LCD. Follow the active main-image rules, including the pure white background for `MAIN-STRICT`.
+Use `80_TEMPLATES/主图风格图库` for collected wallpapers. Brand Business can use approved wallpapers in the allowed area of an enhanced image, such as the product LCD. For **Brand Gaming**, exclude this wallpaper collection completely, even when a matching reference is missing. Follow the [Gaming index workflow](../../../docs/listing-gallery-plan.md#gaming-参考与原创) to create original artwork from Gaming references in `80_TEMPLATES/LISTING_IMAGE_REFERENCE_LIBRARY`. Keep `MAIN-STRICT` on pure white with authentic product marks only.
 
 ## Collect and prepare
 

@@ -1,10 +1,14 @@
 """Build a preproduction image plan from researched product evidence and the shared catalog."""
 
 import argparse
+import hashlib
 import json
+import re
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 from brand_assets import REGISTRY, read as read_brand_registry
+from brand_gallery_logo import apply_logo_checks
 from brand_variation_gallery import (
     plan_front_component_badges, plan_seller_software, validate_slot_content, validate_variation_scope,
 )
@@ -25,9 +29,12 @@ COMMON_CHECKS = {
 }
 BRAND_RANK = {'recommended': 0, 'same-source': 1, 'cross-brand': 2, 'unclassified': 3}
 HINGE_TERMS = {'360': ('帐篷', '翻折', 'tent'), '180': ('平放', '平展', 'lay-flat', 'flat-open')}
+LISTING_INDEX = 'https://docs.google.com/spreadsheets/d/1kLrvpKyQnSODbkmOX-5gw078tTi7cFv41DaZCeTSBcU/edit'
+# Recognize the excluded Drive folder without publishing its ID.
+WALLPAPER_FOLDER_SHA256 = 'cbbb3293991a03c5014d108a2ac6484c970bfdfde9e54fa0c078a049f62d286d'
 
 
-def lookup_references(catalog, product, slot, brief):
+def lookup_references(catalog, product, slot, brief, *, gaming_index=False):
     reference_slots = brief.get('referenceSlots', [slot])
     if not reference_slots or not set(reference_slots) <= set(SLOTS):
         raise ValueError(f'{slot}: invalid reference catalog slots')
@@ -55,7 +62,8 @@ def lookup_references(catalog, product, slot, brief):
     references = [
         {'id': row['id'], 'sourceBrand': row['sourceBrand'], 'imageUrl': row['imageUrl'],
          'sourcePage': row['sourcePage'], 'catalogReuse': row['reuse'], 'catalogSlots': row['targetSlots'],
-         'brandMatch': row['brandMatch'], 'matchedTerms': matches}
+         'brandMatch': row['brandMatch'], 'matchedTerms': matches,
+         **({'theme': row.get('theme'), 'palette': row.get('palette')} if gaming_index else {})}
         for row, matches in ranked[:3]
     ]
     selected = None
@@ -64,7 +72,46 @@ def lookup_references(catalog, product, slot, brief):
     return {'catalogSlotsSearched': reference_slots, 'catalogMatches': len(rows),
             'eligibleMatches': len(ranked), 'selected': selected,
             'alternatives': references[1:],
-            'fallback': None if selected else brief['referenceFallback']}
+            'fallback': None if selected or gaming_index else brief['referenceFallback']}
+
+
+def gaming_references(catalog, product, slot, brief, sources):
+    """Use the Gaming index for inspiration. Never reuse a wallpaper fallback from an old brief."""
+    index = urlsplit(catalog.get('driveIndex', ''))
+    if (catalog.get('library') != 'LISTING_IMAGE_REFERENCE_LIBRARY'
+            or index._replace(query='', fragment='').geturl().rstrip('/') != LISTING_INDEX):
+        raise ValueError('Brand Gaming requires the Listing 图片参考索引 catalog')
+
+    refs = lookup_references(catalog, product, slot, brief, gaming_index=True)
+    refs['index'] = LISTING_INDEX
+    if slot == SLOTS[0]:
+        refs['direction'] = '白底展示真实完整机身及原厂标记，不添加壁纸、场景或营销元素。'
+    else:
+        refs['direction'] = '参考 Gaming 索引的构图、配色、光感和信息层级，结合本机实物和已核实卖点原创画面。'
+        if not refs['selected'] and slot == ENHANCED_SLOTS[1]:
+            # A front view can guide the palette but cannot establish the hardware at an angle.
+            front = product['slots'].get(ENHANCED_SLOTS[0], {})
+            style = lookup_references(catalog, product, ENHANCED_SLOTS[0],
+                                      {'referenceTerms': front.get('referenceTerms', []),
+                                       'referenceUse': '仅借鉴正面图的配色和光感。'}, gaming_index=True)
+            if style['selected']:
+                refs['frontStyle'] = style['selected']
+        if not refs['selected']:
+            refs['fallback'] = ('沿用正面参考的配色和光感，按本机真实斜角重新构图。' if refs.get('frontStyle')
+                                else '根据本机真实外观、已核实功能和本图目标独立创作 Gaming 画面。')
+
+    inputs = [brief.get(key, '') for key in ('method', 'graphicLayout', 'referenceUse')]
+    inputs.extend(source.get('locator', '') for source in sources)
+    inputs.extend(ref['imageUrl'] for ref in (refs['selected'], refs.get('frontStyle'), *refs['alternatives']) if ref)
+    for value in inputs:
+        value = unquote(str(value)).casefold()
+        folder_match = any(hashlib.sha256(token.encode()).hexdigest() == WALLPAPER_FOLDER_SHA256
+                           for token in re.findall(r'[a-z0-9_-]{20,}', value))
+        if ('主图风格图库' in value or folder_match
+                or value.strip() == 'spotlight' or any(term in value for term in
+                    ('windows spotlight', 'spotlight/', 'spotlight\\', 'spotlight 壁纸', 'spotlight wallpaper'))):
+            raise ValueError(f'{slot}: Gaming 请使用 Listing 图片参考索引或原创画面，禁用主图风格图库。')
+    return refs
 
 
 def resolve_facts(ids, product, scopes):
@@ -100,7 +147,11 @@ def build_slot(catalog, product, policy, slot, brief, registry):
         raise ValueError(f'{slot}: expected role {fixed_role or "description"}')
     if 'referenceSlots' in brief and (fixed_role or not set(brief['referenceSlots']) <= set(SLOTS[3:-1])):
         raise ValueError(f'{slot}: alternate reference slots are for flexible supporting pages only')
-    for field in ('title', 'goal', 'method', 'referenceUse', 'referenceFallback'):
+    gaming = policy.get('gamingIndex', False)
+    fields = ['title', 'goal', 'method', 'referenceUse']
+    if not gaming:
+        fields.append('referenceFallback')
+    for field in fields:
         if not brief[field].strip():
             raise ValueError(f'{slot}: {field} is required')
     if not brief['checks'] or any(not condition.strip() for condition in brief['checks']):
@@ -133,8 +184,15 @@ def build_slot(catalog, product, policy, slot, brief, registry):
     checks = [*COMMON_CHECKS.get(role, []), *brief['checks']]
     if slot.startswith('MAIN-') and product.get('hinge') in HINGE_TERMS:
         checks.append('缩略图能看清已核实的翻折或平放姿态，机身结构与同型号证据一致。')
+    if gaming:
+        references = gaming_references(catalog, product, slot, brief, sources)
+        checks.append(references['direction'])
+        if slot != SLOTS[0]:
+            checks.append('核对参考编号或原创方案。保留本机结构、品牌和图位边界，禁止直接套用参考图及其他产品的配件和参数。')
+    else:
+        references = lookup_references(catalog, product, slot, brief)
     result = {'slot': slot, 'role': role, 'title': brief['title'], 'goal': brief['goal'],
-              'references': lookup_references(catalog, product, slot, brief),
+              'references': references,
               'facts': facts, 'productSources': sources, 'method': brief['method'], 'checks': checks,
               'blockers': blockers}
     if feature_only:
@@ -253,6 +311,7 @@ def plan_gift_set_front(product, policy, slots):
         'blockers': blockers,
         'checks': [
             '先生成、审核并保存标准版，再用批准的标准版叠加赠品。',
+            *(['保留已审核的屏内整机品牌 Logo 一枚，不得遮挡或重复添加。'] if 'oemLogo' in front else []),
             *layout_checks,
             '在对应型号的 with gift set 文件夹新增文件，核对标准版和赠品版的独立文件及路径。',
         ],
@@ -348,7 +407,7 @@ def plan_gift_set_info(product, policy, gift_front):
     }
 
 
-def build_plan(catalog, product, project_policy, registry=None):
+def build_plan(catalog, product, project_policy, registry=None, *, brief_dir=None, logo_review=None):
     if product['category'] not in CATEGORIES or product['computerType'] not in COMPUTER_TYPES:
         raise ValueError('Use a supported audience and exact computer type from the shared catalog')
     if not product['virtualId'].strip() or not product['brand'].strip() or not product['model'].strip():
@@ -372,10 +431,15 @@ def build_plan(catalog, product, project_policy, registry=None):
     if gallery_content == 'shared-features':
         variation = validate_variation_scope(product)
     slot_policy = {**route, 'galleryContent': gallery_content,
+                   'gamingIndex': project_policy['project'] == 'Brand' and product['category'] == 'gaming',
                    'sellerSoftware': project_policy.get('sellerSoftware'),
                    'enhancedFront': project_policy.get('enhancedFront')}
     slots = [build_slot(catalog, product, slot_policy, slot, briefs[slot], registry)
              for slot in SLOTS if slot in briefs]
+    if project_policy['project'] == 'Brand':
+        apply_logo_checks(product, slots, brief_dir, logo_review)
+    elif logo_review is not None:
+        raise ValueError('Logo review requires the Brand project policy')
     result = {'schemaVersion': 1, 'project': project_policy['project'], 'virtualId': product['virtualId'],
               'brand': product['brand'], 'model': product['model'], 'category': product['category'],
               'computerType': product['computerType'], 'configurationScope': configuration_scope,
@@ -402,6 +466,7 @@ def main():
     parser.add_argument('--catalog', type=Path, default=DEFAULT_CATALOG)
     parser.add_argument('--policy', type=Path, default=DEFAULT_POLICY)
     parser.add_argument('--registry', type=Path, default=Path(__file__).resolve().parents[1] / REGISTRY)
+    parser.add_argument('--logo-review', type=Path, help='Check per-slot visual reviews before delivery')
     parser.add_argument('--output', type=Path, help='New JSON plan path, defaults to stdout')
     args = parser.parse_args()
     try:
@@ -410,7 +475,12 @@ def main():
         policy = json.loads(args.policy.read_text(encoding='utf-8'))
         has_enhanced = set(brief['slots']).intersection(ENHANCED_SLOTS)
         registry = read_brand_registry(args.registry) if has_enhanced else None
-        plan = build_plan(catalog, brief, policy, registry)
+        review = None
+        if args.logo_review:
+            review = json.loads(args.logo_review.read_text(encoding='utf-8'))
+            if not isinstance(review, dict):
+                raise ValueError('Expected a logo review object')
+        plan = build_plan(catalog, brief, policy, registry, brief_dir=args.brief.parent, logo_review=review)
         plan['catalogDate'] = catalog.get('catalogDate')
         output = json.dumps(plan, ensure_ascii=False, indent=2) + '\n'
         if args.output is None:
@@ -418,6 +488,11 @@ def main():
         else:
             with args.output.open('x', encoding='utf-8', newline='\n') as handle:
                 handle.write(output)
+        if args.logo_review:
+            failed = [row['slot'] for row in plan['slots']
+                      if 'oemLogo' in row and row['oemLogo']['reviewStatus'] != 'PASSED']
+            if failed:
+                parser.exit(1, 'OEM logo review required: ' + ', '.join(failed) + '\n')
     except (KeyError, OSError, TypeError, ValueError) as error:
         parser.exit(1, f'{error}\n')
 
