@@ -29,12 +29,16 @@ class LogoReviewTest(unittest.TestCase):
         self.product = {
             'virtualId': 'VL-TEST', 'brand': 'Example', 'computerType': 'classic-laptop',
             'oemLogo': dict(master, brand='Example', status='verified'),
-            'slots': {'PT01.png': {'oemLogoPlacement': 'FEATURE_HEADER'}, ENHANCED_SLOTS[1]: {}},
+            'slots': {'PT01.png': {'oemLogoPlacement': 'FEATURE_HEADER'}, ENHANCED_SLOTS[1]: {
+                'oemLogoDesign': {'role': 'Lead into the feature labels',
+                                  'composition': 'Follow the diagonal edge of the light beside the product name.'}
+            }},
         }
         self.side = dict(fixture('side.png', 'windows-11-pro-lockup.png'), brand='Example',
                          placement='FEATURE_HEADER', addedCount=1, visible=True, logoSha256=master['sha256'])
         self.angle = {**self.side, **fixture('angle.png', 'library/microsoft-office-suite-logo.png'),
-                      'placement': 'LCD'}
+                      'placement': 'LCD', 'designIntegrated': True,
+                      'integrationEvidence': 'The diagonal highlight leads from the wordmark to the title.'}
         self.review = {'virtualId': 'VL-TEST', 'slots': {'PT01.png': self.side, ENHANCED_SLOTS[1]: self.angle}}
 
     def check_slots(self):
@@ -56,11 +60,32 @@ class LogoReviewTest(unittest.TestCase):
         self.assertEqual(self.check_slots(), ['REVIEW_REQUIRED', 'PASSED'])
 
     def test_cannot_reuse_one_final_file_or_another_products_review(self):
-        self.review['slots'][ENHANCED_SLOTS[1]] = dict(self.side, placement='LCD')
+        self.review['slots'][ENHANCED_SLOTS[1]] = dict(self.angle, path=self.side['path'], sha256=self.side['sha256'])
         self.assertEqual(self.check_slots(), ['REVIEW_REQUIRED', 'REVIEW_REQUIRED'])
         self.review['virtualId'] = 'VL-OTHER'
         with self.assertRaisesRegex(ValueError, 'virtualId'):
             self.check_slots()
+
+    def test_visible_angle_logo_needs_a_design_and_a_visual_observation(self):
+        slot = ENHANCED_SLOTS[1]
+        for field in ('designIntegrated', 'integrationEvidence'):
+            record = self.angle.copy()
+            del record[field]
+            self.review['slots'][slot] = record
+            self.assertEqual(self.check_slots(), ['PASSED', 'REVIEW_REQUIRED'])
+        for change in ({'designIntegrated': False}, {'designIntegrated': 'true'}, {'designIntegrated': 1},
+                       {'integrationEvidence': True}, {'integrationEvidence': '  '}, {'integrationEvidence': 'PASS'},
+                       {'integrationEvidence': '可见'}, {'integrationEvidence': 'Logo 清晰可见。'}):
+            with self.subTest(change=change):
+                self.review['slots'][slot] = {**self.angle, **change}
+                self.assertEqual(self.check_slots(), ['PASSED', 'REVIEW_REQUIRED'])
+
+        self.review['slots'][slot] = self.angle
+        self.assertEqual(self.check_slots(), ['PASSED', 'PASSED'])
+        for design in (None, 'LCD', {}, {'role': 'Header'}, {'role': 'Brand identity', 'composition': ' '}):
+            with self.subTest(design=design):
+                self.product['slots'][slot]['oemLogoDesign'] = design
+                self.assertEqual(self.check_slots(), ['PASSED', 'REVIEW_REQUIRED'])
 
     def test_cli_rejects_missing_review_and_accepts_reviewed_partial_run(self):
         self.product.update(model='Sample', category='gaming', configurationScope='factory',

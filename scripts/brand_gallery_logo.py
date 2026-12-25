@@ -45,6 +45,18 @@ def matches_brand(record, brand):
     return isinstance(name, str) and name.strip().casefold() == brand.casefold()
 
 
+def design_description(value):
+    """Require a description, without prescribing a layout or design vocabulary."""
+    if not isinstance(value, str):
+        return False
+    words = ''.join(c for c in value.casefold() if c.isalpha())
+    return words not in {
+        '', 'ok', 'pass', 'passed', 'yes', 'no', 'true', 'false', 'na', 'none', 'tbd',
+        'lcd', 'logo', 'visible', 'integrated', '是', '否', '通过', '已通过', '已融合',
+        '待定', '已放置', '可见', '清晰可见', 'logo可见', 'logo清晰可见',
+    }
+
+
 def check_review(review, logo, directory):
     if not isinstance(review, dict):
         return '缺少本图的整机品牌 Logo 成图复核记录。'
@@ -54,9 +66,20 @@ def check_review(review, logo, directory):
     if (review.get('visible') is not True or type(review.get('addedCount')) is not int
             or review['addedCount'] != 1):
         return '成图须额外完整显示一枚清晰可见的整机品牌 Logo。'
+    if logo['placement'] == 'LCD':
+        if review.get('designIntegrated') is not True:
+            return '必须看图确认 Logo 融入增强主图整体构图。仅贴放一枚可见标识不能通过。'
+        if not design_description(review.get('integrationEvidence')):
+            return '请在 integrationEvidence 中说明成图上 Logo 与背景、卖点或视觉焦点的具体关系。'
     if review.get('sha256') == logo['sha256'] or not verified_image(review, directory):
         return 'Logo 复核的成图缺失、无效或已修改，请重新查看并复核当前文件。'
     return None
+
+
+def record_approval(logo, review):
+    logo.update(reviewStatus='PASSED', imagePath=review['path'], imageSha256=review['sha256'])
+    if logo['placement'] == 'LCD':
+        logo.update(designIntegrated=True, integrationEvidence=review['integrationEvidence'].strip())
 
 
 def apply_gift_logo_check(gift, slots, brief_dir, logo_review):
@@ -66,10 +89,13 @@ def apply_gift_logo_check(gift, slots, brief_dir, logo_review):
     if source is None:
         return  # Screenless main images have no added display logo.
 
-    logo = {key: source[key] for key in ('required', 'brand', 'placement', 'path', 'sha256') if key in source}
+    plan_fields = ('required', 'brand', 'placement', 'path', 'sha256', 'design')
+    logo = {key: source[key] for key in plan_fields if key in source}
     gift['oemLogo'] = logo
     gift['checks'].append(f'单独复核赠品主图。屏内须完整保留一枚 {logo["brand"]} 整机品牌 Logo，'
                           '不得被赠品盒或触控笔遮挡、重复添加或用配件标识替代。')
+    gift['checks'].append('查看叠加赠品后的最终 PNG，独立判断 Logo 与屏内主视觉、卖点和赠品的构图关系。'
+                          '若赠品打乱视觉层次，调整合成后重新复核，不能沿用标准版结论。')
     if front['status'] != 'PLANNED':
         # The gift planner already recorded the dependency on the blocked standard front.
         logo['reviewStatus'] = 'REVIEW_REQUIRED'
@@ -94,7 +120,7 @@ def apply_gift_logo_check(gift, slots, brief_dir, logo_review):
         gift['blockers'].append(failure)
         gift['status'] = logo['reviewStatus'] = 'REVIEW_REQUIRED'
     else:
-        logo.update(reviewStatus='PASSED', imagePath=review['path'], imageSha256=review['sha256'])
+        record_approval(logo, review)
 
 
 def apply_logo_checks(product, slots, brief_dir, logo_review):
@@ -138,14 +164,23 @@ def apply_logo_checks(product, slots, brief_dir, logo_review):
         else:
             issues.append(f'需核实 {brand} 整机品牌 Logo 的原稿、品牌、文件路径和 SHA256。')
         if enhanced:
+            design = brief.get('oemLogoDesign')
+            if not (isinstance(design, dict) and design_description(design.get('role'))
+                    and design_description(design.get('composition'))):
+                issues.append('请在 oemLogoDesign 中说明品牌 Logo 的视觉作用（role）以及如何融入本图构图（composition）。')
+            else:
+                logo['design'] = {key: design[key].strip() for key in ('role', 'composition')}
             # Keep the maker's logo independent of the existing hardware/software selling points.
             row['graphicsPlan']['oemLogo'] = (
-                {'brand': brand, 'placement': 'LCD', 'path': master['path'], 'sha256': master['sha256']}
+                {'brand': brand, 'placement': 'LCD', 'path': master['path'], 'sha256': master['sha256'],
+                 'design': logo.get('design')}
                 if valid_master else None
             )
             if placement != 'LCD':
                 issues.append('加强主图的整机品牌 Logo 必须完全位于实际屏幕内。')
             instruction = '在实际 LCD 内按当前视角排版，不能越过屏幕边缘。'
+            row['checks'].append('按本机风格和视角设计 Logo 的视觉作用。位置、大小、对齐及组合方式自由。'
+                                 '在原图和缩略图中核对 Logo 与背景、卖点的视觉层次，生硬贴标须重新设计。')
         else:
             area = PT_PLACEMENTS.get(placement) if isinstance(placement, str) else None
             if not area:
@@ -161,7 +196,7 @@ def apply_logo_checks(product, slots, brief_dir, logo_review):
             elif images[review['sha256']] > 1:
                 issues.append('多个图位使用同一张成图，请逐张核对实际文件和 Logo。')
             else:
-                logo.update(reviewStatus='PASSED', imagePath=review['path'], imageSha256=review['sha256'])
+                record_approval(logo, review)
         if issues:
             row['blockers'].extend(issues)
             row['status'] = 'REVIEW_REQUIRED'
