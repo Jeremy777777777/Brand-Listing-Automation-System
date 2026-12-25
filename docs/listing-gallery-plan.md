@@ -73,7 +73,7 @@ Gaming 电脑的增强主图和附图从 [Listing 图片参考索引](https://do
 python scripts/listing_gallery_plan.py --brief work/gallery-brief.json --logo-review work/reviews.json --output work/reviewed-plan.json
 ```
 
-完整带屏图集要复核十个图位，无屏图集复核八个。局部修订仅复核本次涉及的图位。脚本核对复核记录与实际文件，Logo 的视觉判断由看图的执行者完成。漏审、错位、同一成图重复报审或文件变动时，命令写出结果并以非零状态列出待复核图位。只有 `oemLogo.reviewStatus` 为 `PASSED` 且其余检查通过的图位才能交付。改图后重新看图并复核。
+带屏机型的标准图集要复核十个图位，另有赠品加强正面主图时加验这一张，共十一张。无屏图集仍复核八个图位。局部修订仅复核本次涉及的图位。脚本核对复核记录与实际文件，Logo 的视觉判断由看图的执行者完成。漏审、错位、同一成图重复报审或文件变动时，命令写出结果并以非零状态列出待复核图位。只有 `oemLogo.reviewStatus` 为 `PASSED` 且其余检查通过的图位才能交付。改图后重新看图并复核。
 
 ## 五件赠品主图与介绍图
 
@@ -92,6 +92,10 @@ python scripts/listing_gallery_plan.py --brief work/gallery-brief.json --logo-re
 确认赠品是含独立 USB-C 线的 JTD 套装时，在 `giftSet` 中填写 `"variant": "jtd"`。从 Drive 的 `40_DELIVERABLES/gift set` 将获批的 `Gift Set Box JTD.png` 和 `Gift Set JTD.png` 取到工作区的 `deliverable/gift set`，并核对文件名。通用赠品素材默认用 `deliverable/gift set/Gift Set Sticker.png`。已批准的实物素材存放在其他位置时，可填 `giftSet.assetLocator`。仍待确认的方案用 `pending`，该赠品图会标记为 `REVIEW_REQUIRED`，标准图照常审核。
 
 标准正面增强主图仍是原有图位。计划在 `giftSetFront` 记录独立的赠品图、依赖图位、素材和交付路径。先生成、审核并保存标准图到 `02_IMAGES/brand/with office/`，再用该标准图做赠品版。局部修订若要重做赠品版，需将 Enhanced Front 纳入本次计划并先确认标准底图。
+
+**只对 `02_IMAGES/brand/with gift set/` 中的加强正面主图增加独立的屏内 Logo 复核。** 带屏机型叠加赠品后，打开这张最终 PNG，核对实际屏幕内仍有且仅有一枚完整、清晰的整机品牌 Logo。赠品盒或触控笔不能遮挡它，配件上的 JTD 标识不能替代它。独立的 Gift Set 介绍图沿用原有规则。
+
+在 `--logo-review` 的 `slots` 中，用本次计划的 `giftSetFront.outputFileName` 作为键，例如 `VL-XXXX_BRAND_MAIN-ENHANCED-FRONT_WITH-GIFT-SET.png`。带笔版使用对应的 `_STYLUS-PEN.png` 文件名。按上面的成图复核格式填写，保留相同的 `brand`、`logoSha256` 和 `LCD` 位置，另填赠品成图自己的 `path` 和 `sha256`。有版本后缀时填写实际路径。标准正面图的复核结果独立保留，赠品版须等 `giftSetFront.oemLogo.reviewStatus` 为 `PASSED` 并通过其余检查才可交付。
 
 通用赠品版保持原画布、机身大小与位置，并将五件实物放在触控板一侧。JTD 版把整个赠品盒靠近触控板左侧或右侧的机身前角，完整露出键盘和触控板，需要时为赠品版留出白底空间。台式机或触控板未露出的姿态将赠品放在靠近机身底部的一侧。核对机身和原有画面。使用新文件名将 PNG 放进该型号的 `02_IMAGES/brand/with gift set/`，保留标准版及原图。
 

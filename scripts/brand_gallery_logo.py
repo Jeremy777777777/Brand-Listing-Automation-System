@@ -59,6 +59,44 @@ def check_review(review, logo, directory):
     return None
 
 
+def apply_gift_logo_check(gift, slots, brief_dir, logo_review):
+    """Reuse the standard front's logo artwork, never its final-image approval."""
+    front = next(row for row in slots if row['slot'] == gift['sourceSlot'])
+    source = front.get('oemLogo')
+    if source is None:
+        return  # Screenless main images have no added display logo.
+
+    logo = {key: source[key] for key in ('required', 'brand', 'placement', 'path', 'sha256') if key in source}
+    gift['oemLogo'] = logo
+    gift['checks'].append(f'单独复核赠品主图。屏内须完整保留一枚 {logo["brand"]} 整机品牌 Logo，'
+                          '不得被赠品盒或触控笔遮挡、重复添加或用配件标识替代。')
+    if front['status'] != 'PLANNED':
+        # The gift planner already recorded the dependency on the blocked standard front.
+        logo['reviewStatus'] = 'REVIEW_REQUIRED'
+        return
+    if logo_review is None:
+        logo['reviewStatus'] = 'PENDING'
+        return
+
+    review = logo_review['slots'].get(gift['outputFileName'])
+    failure = check_review(review, logo, Path(brief_dir or '.'))
+    if not failure:
+        # Allow version suffixes, but keep the introduction card and other variants out of this review.
+        expected = Path(gift['outputFileName']).stem.casefold()
+        actual = Path(review['path'])
+        stem = actual.stem.casefold()
+        if (actual.suffix.casefold() != '.png' or not stem.startswith(expected)
+                or ('_stylus-pen' in stem) != ('_stylus-pen' in expected)):
+            failure = '请复核对应版本的 WITH-GIFT-SET 加强正面主图 PNG。'
+        elif any(review['sha256'] == row.get('oemLogo', {}).get('imageSha256') for row in slots):
+            failure = '赠品主图须复核叠加赠品后的独立成图，不能沿用标准主图或附图文件。'
+    if failure:
+        gift['blockers'].append(failure)
+        gift['status'] = logo['reviewStatus'] = 'REVIEW_REQUIRED'
+    else:
+        logo.update(reviewStatus='PASSED', imagePath=review['path'], imageSha256=review['sha256'])
+
+
 def apply_logo_checks(product, slots, brief_dir, logo_review):
     """Run after planning the requested slots and before deriving gift variants."""
     directory = Path(brief_dir or '.')

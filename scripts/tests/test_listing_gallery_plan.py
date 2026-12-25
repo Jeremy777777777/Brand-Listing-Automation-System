@@ -426,6 +426,65 @@ class GalleryPlanTest(unittest.TestCase):
                     self.assertEqual(row['status'], 'REVIEW_REQUIRED')
                     self.assertTrue(row['blockers'])
 
+    def test_gift_front_requires_its_own_lcd_logo_review_for_each_variant(self):
+        # Use different sample PNG bytes to distinguish the standard and gift outputs.
+        def record(master, name, sample):
+            path = Path(master['path']).with_name(name)
+            data = (Path(__file__).resolve().parents[2] / 'assets/branding' / sample).read_bytes()
+            path.write_bytes(data)
+            return dict(brand='HP', placement='LCD', visible=True, addedCount=1, logoSha256=master['sha256'],
+                        path=str(path), sha256=hashlib.sha256(data).hexdigest())
+
+        for variant in (None, 'jtd', 'jtd-stylus'):
+            with self.subTest(variant=variant):
+                product, rules, registry = self._gift_inputs(stylus=variant == 'jtd-stylus')
+                if variant:
+                    product['giftSet']['variant'] = variant
+                plan = build_plan({'entries': []}, product, rules, registry)
+                gift = plan['giftSetFront']
+                logo = gift['oemLogo']
+                self.assertIs(logo['required'], True)
+                self.assertEqual(logo['reviewStatus'], 'PENDING')
+                self.assertEqual(logo['placement'], 'LCD')
+                for key in ('brand', 'placement', 'sha256'):
+                    self.assertEqual(logo[key], plan['slots'][0]['oemLogo'][key])
+                self.assertNotIn('oemLogo', plan['giftSetInfo'])
+
+                name = gift['outputFileName']
+                front = record(product['oemLogo'], ENHANCED_SLOTS[0], 'windows-11-pro-lockup.png')
+                sample = 'library/microsoft-office-suite-logo.png'
+                final = record(product['oemLogo'], name, sample)
+                intro = record(product['oemLogo'], plan['giftSetInfo']['outputFileName'], sample)
+                revision = record(product['oemLogo'], name.replace('.png', '_v2.png'), sample)
+                copied = record(product['oemLogo'], name.replace('.png', '_v3.png'), 'windows-11-pro-lockup.png')
+                for candidate in (None, front, intro, copied, dict(final, brand='JTD'), dict(final, visible=False),
+                                  dict(final, addedCount=2), dict(final, placement='SAFE_AREA'),
+                                  dict(final, path='missing.png'), final, revision):
+                    with self.subTest(candidate=candidate):
+                        review = {'virtualId': product['virtualId'], 'slots': {ENHANCED_SLOTS[0]: front}}
+                        if candidate is not None:
+                            review['slots'][name] = candidate
+                        result = build_plan({'entries': []}, product, rules, registry, logo_review=review)
+                        self.assertEqual(result['slots'][0]['oemLogo']['reviewStatus'], 'PASSED')
+                        self.assertEqual(result['slots'][0]['status'], 'PLANNED')
+                        valid = candidate is final or candidate is revision
+                        expected = 'PASSED' if valid else 'REVIEW_REQUIRED'
+                        self.assertEqual(result['giftSetFront']['oemLogo']['reviewStatus'], expected)
+                        status = 'PLANNED' if valid else 'REVIEW_REQUIRED'
+                        for key in ('giftSetFront', 'giftSetInfo'):
+                            self.assertEqual(result[key]['status'], status)
+
+    def test_screenless_gift_front_has_no_new_logo_requirement(self):
+        product, rules, registry = self._gift_inputs()
+        del product['oemLogo']
+        for computer in ('tower-desktop', 'mini'):
+            product['computerType'] = computer
+            result = build_plan({'entries': []}, product, rules, registry,
+                                logo_review={'virtualId': product['virtualId'], 'slots': {}})
+            for key in ('giftSetFront', 'giftSetInfo'):
+                self.assertNotIn('oemLogo', result[key])
+                self.assertEqual(result[key]['status'], 'PLANNED')
+
     def test_verified_gift_set_plans_front_then_introduction(self):
         product, rules, registry = self._gift_inputs()
         front = ENHANCED_SLOTS[0]
