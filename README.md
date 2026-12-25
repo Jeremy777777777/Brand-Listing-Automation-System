@@ -29,8 +29,8 @@ flowchart TD
     J -->|Gaming| L["Gaming audience"]
     K --> Z["Pick reference candidates by audience, computer type, and image topic<br/>and build the per-image plan with exact-model evidence"]
     L --> Z
-    Z --> M["Generate 3 Main Images and PT01–PT08<br/>Put the four required logos on Enhanced Front"]
-    M --> P["Check the new or revised images<br/>against the user’s standards"]
+    Z --> M["Generate 3 Main Images and PT01–PT08<br/>Include the PC maker’s logo on all PT images and inside both enhanced displays"]
+    M --> P["Review each new or revised image<br/>Run the OEM logo check before upload"]
     P -->|Images that meet requirements| W["Upload Enhanced Front to 02_IMAGES/brand/with office<br/>Upload other Brand images to 02_IMAGES/brand"]
     P -->|Missing exact-model imagery| AA["Tell the user which image is pending"]
     AA -->|User provides a source or requests deeper research| Z
@@ -126,6 +126,7 @@ The seller established **Windows 11 Pro** and **Microsoft Office** as standard i
 
 ### Main and Side Images
 
+- **Computer manufacturer logo** — Add one genuine logo for the exact computer brand to **each PT01–PT08**, including port maps and layouts without a product photo. Integrate it into the brand area, product name or feature heading. On laptops and All-in-Ones, also place one entirely inside the actual LCD on **both Enhanced Front and Enhanced Three-Quarter**. Keep it on the gift front. Preserve existing chassis marks separately. Keep Strict and screenless main images unchanged. Follow the [per-image logo review](docs/listing-gallery-plan.md#整机品牌-logo) for new images and partial revisions.
 - **MAIN-STRICT** defaults to a straight-on front view on pure white. For convertible and verified 180° lay-flat laptops, use the angle that shows the supported hinge position most clearly. Show the complete original machine at its true proportions. Preserve factory marks and keep the image free of added copy, badges, Windows graphics, and marketing overlays. Laptops show the computer alone. Tower, Mini, and All-in-One presentations include a keyboard and mouse in all Main Image versions and ordinary full-product Side Images. Use verified accessories or a documented same-brand visual reference when the exact units are unknown. [Image specification](https://github.com/Jeremy777777777/create-custom-pc-listing/blob/main/references/image-spec.md#deliverables-and-ownership) · [Accessory policy](https://github.com/Jeremy777777777/create-custom-pc-listing/blob/main/references/confirmed-catalog-defaults.md#L50-L64)
 - **Enhanced Front** and **Enhanced Three-Quarter** use separate, accurate views of the exact model. For a PC with an integrated display, keep added scene and information elements inside its real screen. Carry the same core selling points into both angles, with placement adapted to the view. Present shared features through the correct product view and original feature icons with short English function labels. Place the registered Windows 11 Pro and Microsoft Office badges in both views. For Enhanced Front, add distinct CPU and GPU family logos, leave out exact component models, and place the Office logo on the background with a transparent layer and no frame. For a screenless PC, use a separate graphic area clear of the chassis and keep standalone monitors out of the image. [Main Image badge rules](docs/main-image-badges.md) · [Reusable asset catalog](assets/branding/library/README.md) · [Form-factor requirements](https://github.com/Jeremy777777777/create-custom-pc-listing/blob/main/references/confirmed-catalog-defaults.md#L107-L113)
 - **Convertible and 180° lay-flat laptops** visibly show the verified hinge position in all three Main Images. Use a supported tent pose like VL-1300 for a 360° convertible, or show the screen and base on the same plane for a verified 180° hinge. Make the fold clear at thumbnail size in both enhanced angles. [Hinge posture rule](docs/main-image-badges.md#show-the-laptops-verified-hinge-range)
@@ -145,13 +146,13 @@ After the gift-set front is complete, use the matching five-piece introduction m
 
 ### Parallel style references
 
-Business and Gaming remain the audience classifications in this project. For each new model, the listing assistant selects a direction from the approved style library based on the model’s audience, form factor, and researched selling points. The assistant then produces the images, reviews them against this project’s standards, and uploads the images that pass.
+Business retains its approved styles and wallpaper sources. For every Gaming form factor, including Mini PCs, use the [Gaming rows in Listing 图片参考索引](https://docs.google.com/spreadsheets/d/1kLrvpKyQnSODbkmOX-5gw078tTi7cFv41DaZCeTSBcU/edit) for visual direction. Create original scenes and layouts for the verified model. Exclude `主图风格图库` and its Spotlight wallpapers from Gaming work, including fallbacks.
 
 | Style | Visual direction |
 | --- | --- |
 | **Business Daylight** | Bright workplace photography, natural screen scenes, and a clean hierarchy of verified features. [Daylight Business reference](https://github.com/Jeremy777777777/create-custom-pc-listing/blob/main/references/business-daylight-enhanced-main.md) |
 | **Graphite Business (B17/BG17)** | Laptop style with graphite and navy tones, a prominent accurate product, and focused feature callouts. [Graphite Business reference](https://github.com/Jeremy777777777/create-custom-pc-listing/blob/main/references/business-graphite-design-system.md) |
-| **Gaming (G22/A22/GG22)** | Strong product and game-art hierarchy, with genuine applicable brand assets and supporting imagery that explains verified performance features. [Gaming Main Image reference](https://github.com/Jeremy777777777/create-custom-pc-listing/blob/main/references/gaming-enhanced-main-approved-layout.md) · [Gaming Side Image reference](https://github.com/Jeremy777777777/create-custom-pc-listing/blob/main/references/gaming-visual-explanation.md) |
+| **Gaming** | Use the [Gaming index workflow](docs/listing-gallery-plan.md#gaming-参考与原创) for enhanced main and supporting images. Adapt lighting, composition and color to the actual product. With no suitable reference, create a fresh design around the verified selling point. |
 | **Mini PC (M/MG)** | A compact-chassis visual option for Mini PCs, with clean studio, everyday desktop, technical studio, and gaming editorial directions. [Mini PC design system](https://github.com/Jeremy777777777/create-custom-pc-listing/blob/main/references/mini-pc-design-system.md) |
 
 ## Review and delivery
@@ -160,7 +161,7 @@ The listing assistant handles both reviews against the user’s standards and up
 
 Original-brand and customization deliverables for the same Virtual ID share its product folder. Store both listing workbooks in `01_LISTING` and route images to the child folder for their configuration:
 
-- `20_PRODUCTS/<Virtual ID>/02_IMAGES/brand/with office/` for the approved Enhanced Front with the four required logos. Name the PNG using the SKU, as in `VL-XXXX_BRAND_MAIN-ENHANCED-FRONT_WITH-OFFICE.png`.
+- `20_PRODUCTS/<Virtual ID>/02_IMAGES/brand/with office/` for the approved Enhanced Front with its required component, software and applicable in-screen manufacturer logos. Name the PNG using the SKU, as in `VL-XXXX_BRAND_MAIN-ENHANCED-FRONT_WITH-OFFICE.png`.
 - `20_PRODUCTS/<Virtual ID>/02_IMAGES/brand/with gift set/` for the two new PNGs for a confirmed five-piece set. Use names such as `VL-XXXX_BRAND_MAIN-ENHANCED-FRONT_WITH-GIFT-SET.png` for the front and `VL-XXXX_BRAND_GIFT-SET.png` for the introduction. For the Stylus Pen pair, append `_STYLUS-PEN` before each extension. Add a version suffix if a name is already in use.
 - `20_PRODUCTS/<Virtual ID>/02_IMAGES/brand/` for the remaining original-brand images.
 - `20_PRODUCTS/<Virtual ID>/02_IMAGES/customization/` for customization images.
@@ -174,7 +175,7 @@ For a Brand Excel revision, identify the active workbook for the exact Virtual I
 For an image update with unchanged product information, reuse the existing completed Brand Excel as model evidence. Check the Windows 11 Pro rule before using a prior workbook as the active sale listing. Generate, review, and upload a versioned file for each image that changes. Keep the other images in place.
 
 1. Before delivering each new or revised listing Excel, read back `G8` and `H8`. Check the `G8` memory capacity and type, CPU wording, manufacturer color, `H8` ending for confirmed sets, absence of computer identifiers, and limits of 75 and 125 characters including spaces. Once the workbook passes review, deliver it to `20_PRODUCTS/<Virtual ID>/01_LISTING/` and proceed to image generation as applicable.
-2. Prepare 11 standard images for the initial listing. Review each available image and upload those that pass to its folder above, even if another image is still pending. For Enhanced Front, verify all four logos, the transparent Office treatment, and the file’s exact Virtual ID and Drive parent. Review and upload any pending image once it is ready. For a revision, upload only the approved images that changed.
+2. Prepare 11 standard images for the initial listing. Review each available image and upload those that pass to its folder above, even if another image is still pending. Run the [per-image logo review](docs/listing-gallery-plan.md#整机品牌-logo) before uploading each applicable image. On Enhanced Front also verify the four component and software marks, the transparent Office treatment, and the file’s exact Virtual ID and Drive parent. Review and upload any pending image once it is ready. For a revision, upload only the approved images that changed.
 3. For a confirmed five-piece offer, make and review the gift-set front after saving the standard front in `with office`. Then create the background-matched introduction image from the approved Gift Set master. Upload both gift PNGs as separate new files in `with gift set`. Verify their contents and destination and leave the standard front and existing originals in their folders.
 
 ## Final package
