@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from brand_assets import REGISTRY, read as read_brand_registry
-from brand_gallery_logo import apply_logo_checks
+from brand_gallery_logo import apply_gift_logo_check, apply_logo_checks
 from brand_variation_gallery import (
     plan_front_component_badges, plan_seller_software, validate_slot_content, validate_variation_scope,
 )
@@ -311,7 +311,6 @@ def plan_gift_set_front(product, policy, slots):
         'blockers': blockers,
         'checks': [
             '先生成、审核并保存标准版，再用批准的标准版叠加赠品。',
-            *(['保留已审核的屏内整机品牌 Logo 一枚，不得遮挡或重复添加。'] if 'oemLogo' in front else []),
             *layout_checks,
             '在对应型号的 with gift set 文件夹新增文件，核对标准版和赠品版的独立文件及路径。',
         ],
@@ -451,6 +450,7 @@ def build_plan(catalog, product, project_policy, registry=None, *, brief_dir=Non
         if gift_policy:
             gift_front = plan_gift_set_front(product, gift_policy, slots)
             if gift_front:
+                apply_gift_logo_check(gift_front, slots, brief_dir, logo_review)
                 result['giftSetFront'] = gift_front
                 if gift_policy.get('infoCard'):
                     info_policy = gift_info_policy(product['giftSet'], gift_policy)
@@ -491,6 +491,9 @@ def main():
         if args.logo_review:
             failed = [row['slot'] for row in plan['slots']
                       if 'oemLogo' in row and row['oemLogo']['reviewStatus'] != 'PASSED']
+            gift = plan.get('giftSetFront', {})
+            if 'oemLogo' in gift and gift['oemLogo']['reviewStatus'] != 'PASSED':
+                failed.append(gift['outputFileName'])
             if failed:
                 parser.exit(1, 'OEM logo review required: ' + ', '.join(failed) + '\n')
     except (KeyError, OSError, TypeError, ValueError) as error:
