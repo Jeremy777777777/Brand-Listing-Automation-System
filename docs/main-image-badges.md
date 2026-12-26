@@ -9,7 +9,7 @@ Enhanced Front and Enhanced Three-Quarter show both seller software badges and t
 
 ## Required Enhanced Front
 
-Create one Enhanced Front for each Brand Virtual ID. Include the applicable CPU family logo, the applicable GPU family logo, Windows 11 Pro, and Microsoft Office as four distinct component and software marks. On a laptop or All-in-One, include the computer manufacturer’s logo as a fifth mark inside the LCD. Use the verified factory components to choose original family artwork. A series or tier printed in the original badge is acceptable. Leave exact component identifiers such as `256V`, `140V`, and `840M` off the image, including in any callouts.
+Create one standard Enhanced Front for each Brand Virtual ID. Include the applicable CPU family logo, the applicable GPU family logo, Windows 11 Pro, and Microsoft Office as four distinct component and software marks. Preserve factory marks without adding a computer manufacturer logo to the base image. Use the verified factory components to choose original family artwork. A series or tier printed in the original badge is acceptable. Leave exact component identifiers such as `256V`, `140V`, and `840M` off the image, including in any callouts.
 
 Keep both hardware badges distinct and readable at thumbnail size. If a compatible family asset is missing, source and document a genuine badge before approving this image. For integrated graphics, use the graphics family verified in the hardware evidence.
 
@@ -20,8 +20,6 @@ Save the approved PNG to `20_PRODUCTS/<Virtual ID>/02_IMAGES/brand/with office/`
 ## Gift Set Enhanced Front
 
 Prepare one additional front PNG when the seller confirms this five-piece set for the exact Brand Virtual ID. First generate, review, and deliver the standard Enhanced Front to `02_IMAGES/brand/with office/`. Use that approved file as the base for the gift version.
-
-On a laptop or All-in-One, independently inspect the finished Enhanced Front in `02_IMAGES/brand/with gift set/`. Keep exactly one computer manufacturer logo visible inside the LCD after placing the box and any pen. Enter a [separate logo review](listing-gallery-plan.md#整机品牌-logo) under `slots[giftSetFront.outputFileName]` with the final file path and SHA256. Require `giftSetFront.oemLogo.reviewStatus` of `PASSED` before uploading that image. The Gift Set introduction card has no added OEM logo requirement.
 
 - For the standard accessory artwork, use `deliverable/gift set/Gift Set Sticker.png`. Check that it shows the mouse, mouse pad, 7-in-1 USB-C hub, multi-head charging cable, and USB-C cable. Keep the base canvas and the computer's size and position, and place the compact group beside the touchpad or near a front corner on screen-only views and desktops.
 - For a JTD cable set, set `giftSet.variant` to `jtd`. Bring the approved transparent `Gift Set Box JTD.png` from Drive's `40_DELIVERABLES/gift set` folder into the working `deliverable/gift set` folder. Place the gift box close to the computer's front edge on the left or right side of the touchpad. Keep the keyboard and touchpad fully visible. In a tent view or on a desktop, place the box beside the lower front of the chassis. Allow enough white space around the box on the gift version and preserve the computer's proportions, pose, screen artwork and badges.
@@ -69,10 +67,17 @@ The standing Brand seller offer includes Windows 11 Pro and Microsoft Office, as
 
 Place both badges together or in the same visible area, with a clear reading order and enough room for their original proportions. Keep the label `Microsoft Office` when the offer specifies the suite generically. Use an edition, year, or license term when it is confirmed for the seller's offer.
 
+## Separate manufacturer logo versions
+
+Follow the [two-stage delivery sequence](listing-gallery-plan.md#两套图集的交付顺序). Finish, review and verify the complete `baseGallery` in its original folders, including the confirmed gift pair. Preserve those files. Create eligible `withLogo` copies in `20_PRODUCTS/<Virtual ID>/02_IMAGES/brand/with logo/`, starting with the gift-set Enhanced Front. Keep every valid variant separate.
+
+- For laptops and All-in-Ones, integrate one genuine manufacturer logo entirely inside the LCD on each Enhanced Front and Enhanced Three-Quarter. Fit its position and scale to the scene, perspective, typography and selling points. Preserve factory marks, hardware and software badges and feature labels. Reject a detached sticker effect.
+- Apply the [OEM logo check](listing-gallery-plan.md#整机品牌-logo) to every PT01–PT08 copy. Exclude MAIN-STRICT, screenless main images and gift introduction cards from logo production.
+- Record the [design intent and visual review](listing-gallery-plan.md#增强主图的-logo-构图验收) independently for each enhanced copy. Check the finished gift front again for box or pen overlap. Record its own file path and SHA256 in the `--logo-review` input. Require `PASSED` for each copy and `withLogo.status` of `READY_FOR_UPLOAD` before upload.
+- Verify each new file’s ID, parent and bytes by readback before removing older logo copies for that Virtual ID, slot and variant. Keep the latest official copy and any user-requested alternatives separately. Show the base and logo versions side by side.
+
 ## Main Image placement
 
-- **Required design review:** In each integrated-display enhanced view, give the manufacturer's mark a deliberate role in the composition. Choose its position and scale freely to suit the scene, perspective, typography and selling points. Reject a detached sticker effect even if the logo is clearly visible. Record the [design intent and visual review](listing-gallery-plan.md#增强主图的-logo-构图验收) separately for each angle. Review the finished `with gift set/` Enhanced Front again after adding accessories.
-- **Integrated displays:** Design one original computer manufacturer logo into the LCD artwork for both Enhanced Front and Enhanced Three-Quarter. Fit the whole mark to the screen perspective and keep it clear of feature labels and other badges. Keep it visible when adding gifts. Preserve the actual bezel or chassis mark separately. The [OEM logo check](listing-gallery-plan.md#整机品牌-logo) also applies to all eight supporting images. Screenless main images retain their existing graphic area and badge requirements.
 - **MAIN-STRICT:** Show the complete product on pure white, with its genuine factory marks. Place feature callouts only on the applicable enhanced candidates.
 - **Enhanced candidates:** Place added marks and labels inside the actual LCD on integrated-display products, or in the existing graphic safe area for screenless products. The existing slot, form-factor and Amazon publishing requirements still apply. Apply both seller software badges and the registered feature icons as deterministic image layers.
 

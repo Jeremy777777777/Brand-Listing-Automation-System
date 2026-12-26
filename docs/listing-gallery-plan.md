@@ -25,9 +25,18 @@ Gaming 电脑的增强主图和附图从 [Listing 图片参考索引](https://do
 - 斜角增强图缺少直接匹配时，`frontStyle` 只提供正面参考的配色和光感。按真实斜角和屏幕透视重排，斜角实物证据仍须独立核实。无合适参考时按本机与该图位的目标原创。Gaming 可省略 `referenceFallback`，旧值会被忽略。
 - 主图的白底、真实屏幕边界、无屏安全区、整机 Logo 和原有徽标要求继续生效。引用图里出现的破框效果、赠品、参数、角色或其他品牌标记不能直接照搬。Strict 只展示真实产品和原厂标识。PT08 按本机真实端口制作。
 
+## 两套图集的交付顺序
+
+每个 Brand 产品默认分两步交付。执行者负责准备文件和复核记录，无需用户再提出加标要求。
+
+1. **先完成基础图集。** 按 `baseGallery.items` 逐张制作、审核、保存并回读本次原图。保留原厂机身标记和规定的软硬件徽标，基础版不额外添加整机 Logo。正面增强图留在 `02_IMAGES/brand/with office/`。确认有赠品时，先用获批正面图完成礼盒加强正面，再完成介绍卡，二者留在 `02_IMAGES/brand/with gift set/`。其余原图保留在 `02_IMAGES/brand/`。按基础记录的 `checks`、`blockers` 和 `status` 执行，`PLANNED` 仅表示可以制作。第二步缺 Logo 素材或需要改图，不影响基础版的验收。
+2. **整套原图核验后，再单独制作 Logo 版。** 读取 `withLogo.items`，按 `reviewKey` 和 `sourceFolder` 找到同产品、同图位、同变体的获批原图，用副本制作。优先检查礼盒加强正面，普通版和触控笔版分别处理。保留原图尺寸、机身、文案、参数和赠品细节。原图已经含有一枚合格的独立整机标识时，另存副本并复核，避免重复叠加。先完成本次范围内的全部基础图，再检查每个副本。单图修订以 `selectedSlots` 及相关赠品图为范围。
+3. **分目录交付。** 在同一 Virtual ID 下复用或新建 `02_IMAGES/brand/with logo/`，仅上传复核通过的独立副本。按 `outputFileName` 命名，例如 `VA-XXX_BRAND_MAIN-ENHANCED-FRONT_WITH-GIFT-SET_WITH-LOGO.png`。不移动或覆盖任何基础图。用户点名保留的备选单独存放，交付时给出链接，按产品并排展示二选一方案。礼盒版提供完整主图和对应的屏幕放大对比。
+4. **正式目录仅保留最新版。** 按 Virtual ID、图位和实际变体匹配。核对原有文件 ID 和内容，完全相同则复用。修订时先核实新版的 Drive 文件 ID、上级文件夹和 SHA256，再将同一变体已被取代的独立旧 Logo 文件移到回收站。上传或回读失败时保留上版。不得仅按修改时间或文件名中的版本号清理。Office、不同赠品和配置、斜角、各附图及指定备选都要区分。报告两套图的数量、目录链接和待处理图位。
+
 ## 整机品牌 Logo
 
-以目标电脑的 `brand` 为准。保留机身原有标记，另外使用一枚已核实的整机厂商原版 Logo。机身标记、品牌名称文字、图库参考图上的标志、软硬件徽标和赠品品牌都不能代替这枚 Logo。
+以下检查只针对第二步的 `with logo` 副本。以目标电脑的 `brand` 为准，使用一枚已核实的整机厂商原版 Logo。机身原标、品牌名称文字、图库参考图上的标志、软硬件徽标和赠品品牌都不能代替这枚 Logo。
 
 | 图位 | 必查内容 |
 | --- | --- |
@@ -37,7 +46,7 @@ Gaming 电脑的增强主图和附图从 [Listing 图片参考索引](https://do
 
 ### 增强主图的 Logo 构图验收
 
-带屏机型的增强正面、增强斜角及 `with gift set/` 里的加强正面主图都必须通过构图验收。设计屏幕画面时就考虑品牌 Logo 的作用，让它与主视觉、留白、标题或卖点形成清晰的阅读顺序。Logo 须完整位于实际屏幕内。具体位置、尺寸、对齐、视觉权重和组合方式按机型与视角自由设计。保持品牌原稿的比例与辨识度。
+带屏机型的增强正面、增强斜角及礼盒加强正面的 Logo 副本都必须通过构图验收。结合图例与实际屏幕背景，让标识与主视觉、留白、标题或卖点形成清晰的阅读顺序。Logo 须完整位于实际屏幕内。具体位置、尺寸、对齐、视觉权重和组合方式按机型与视角自由设计。保持品牌原稿的比例与辨识度。
 
 索引里的 `B0HCC1N8CY-01` 用上方字标引出标题和下方卖点，`B0HCZPWFRK-01` 用大幅圆形标识呼应背景曲线。它们展示了两种不同的构图思路，其他排法同样可以通过。引用时仍需遵守目标产品的图位和文案规则。
 
@@ -82,16 +91,21 @@ Gaming 电脑的增强主图和附图从 [Listing 图片参考索引](https://do
 
 ### 交付前
 
-执行者打开每张最终文件，在原尺寸和缩略图下核对品牌、完整性、位置和清晰度。按实际看到的结果记录 `placement`、清晰完整可见的 `visible` 和额外添加的枚数 `addedCount`。只计算整机品牌图层，排除机身原标。下面是单独修订 PT08 的记录格式。
+执行者在 `--logo-review` 文件的 `baseGallery` 中按计划的 `key` 登记本次全部已验收原图，包含适用的 Strict 和赠品介绍卡。填写原图路径、实际 SHA256 和验收结果。打开每张 Logo 副本，在原尺寸和缩略图下核对品牌、完整性、位置和清晰度，按 `reviewKey` 记录到 `slots`。`addedCount` 只计算独立整机标识，排除机身原标。下面是单独修订 PT08 的示例。
 
 ```json
 {
   "virtualId": "VL-XXXX",
+  "baseGallery": {
+    "PT08.png": {
+      "path": "base/VL-XXXX_BRAND_PT08.png", "sha256": "<原图 SHA256>", "approved": true
+    }
+  },
   "slots": {
     "PT08.png": {
       "brand": "Dell", "placement": "FEATURE_HEADER", "visible": true, "addedCount": 1,
       "logoSha256": "<原稿 SHA256>",
-      "path": "out/VL-XXXX_BRAND_PT08.png", "sha256": "<成图 SHA256>"
+      "path": "with logo/VL-XXXX_BRAND_PT08_WITH-LOGO.png", "sha256": "<成图 SHA256>"
     }
   }
 }
@@ -101,7 +115,9 @@ Gaming 电脑的增强主图和附图从 [Listing 图片参考索引](https://do
 python scripts/listing_gallery_plan.py --brief work/gallery-brief.json --logo-review work/reviews.json --output work/reviewed-plan.json
 ```
 
-带屏机型的标准图集要复核十个图位，另有赠品加强正面主图时加验这一张，共十一张。无屏图集仍复核八个图位。局部修订仅复核本次涉及的图位。脚本核对复核记录与实际文件，Logo 的视觉判断由看图的执行者完成。漏审、错位、同一成图重复报审或文件变动时，命令写出结果并以非零状态列出待复核图位。只有 `oemLogo.reviewStatus` 为 `PASSED` 且其余检查通过的图位才能交付。改图后重新看图并复核。
+标准带屏图集有 11 张基础图和 10 张 Logo 副本。增加一套赠品时为 13 张基础图和 11 张 Logo 副本。无屏机型仅制作 8 张附图副本。按实际变体和修订范围核对数量。
+
+脚本核对记录和实际文件，视觉判断由看图的执行者完成。仅提供旧格式 `slots` 时可单独审图，`WAITING_FOR_BASE` 表示还不能交付第二套。提交基础图清单后，缺图、文件变动、路径重叠或复核不合格时，命令返回非零状态并列出待处理项。仅当每张副本的 `oemLogo.reviewStatus` 为 `PASSED` 且 `withLogo.status` 为 `READY_FOR_UPLOAD` 才上传副本。`NOT_APPLICABLE` 表示本次没有适用图位。脚本生成计划并检查本地文件，执行者负责合成、上传和 Drive 回读。
 
 ## 五件赠品主图与介绍图
 
@@ -121,7 +137,7 @@ python scripts/listing_gallery_plan.py --brief work/gallery-brief.json --logo-re
 
 标准正面增强主图仍是原有图位。计划在 `giftSetFront` 记录独立的赠品图、依赖图位、素材和交付路径。先生成、审核并保存标准图到 `02_IMAGES/brand/with office/`，再用该标准图做赠品版。局部修订若要重做赠品版，需将 Enhanced Front 纳入本次计划并先确认标准底图。
 
-**只对 `02_IMAGES/brand/with gift set/` 中的加强正面主图增加独立的屏内 Logo 复核。** 带屏机型叠加赠品后，打开这张最终 PNG，核对实际屏幕内仍有且仅有一枚完整、清晰的整机品牌 Logo。赠品盒或触控笔不能遮挡它，配件上的 JTD 标识不能替代它。独立的 Gift Set 介绍图沿用原有规则。
+**礼盒加强正面须单独审核 Logo 副本。** 从 `with gift set/` 取已保存的礼盒原图，在 `with logo/` 的最终 PNG 上核对带屏机型的屏内标识。完整清晰的整机品牌 Logo 仅一枚。赠品盒或触控笔不能遮挡它，配件上的 JTD 标识不能替代它。独立的 Gift Set 介绍图只交付基础版。
 
 在 `--logo-review` 的 `slots` 中，用本次计划的 `giftSetFront.outputFileName` 作为键，例如 `VL-XXXX_BRAND_MAIN-ENHANCED-FRONT_WITH-GIFT-SET.png`。带笔版使用对应的 `_STYLUS-PEN.png` 文件名。按上面的成图复核格式填写，保留相同的 `brand`、`logoSha256` 和 `LCD` 位置，另填赠品成图自己的 `path` 和 `sha256`。有版本后缀时填写实际路径。标准正面图的复核结果独立保留，赠品版须等 `giftSetFront.oemLogo.reviewStatus` 为 `PASSED` 并通过其余检查才可交付。
 

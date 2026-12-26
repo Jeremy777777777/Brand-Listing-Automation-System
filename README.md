@@ -1,6 +1,6 @@
 # PC Listing Workflow Original Plan
 
-This project creates listings for original manufacturer configurations from brands such as Dell, HP, and Lenovo. The workflow starts with a product Virtual ID and produces one listing Excel covering the assigned sections and 11 standard product images, plus a separate gift-set front and Gift Set introduction image for confirmed five-piece offers. The workflow verifies the original hardware configuration before research or image generation begins. Brand offers include seller-provided **Windows 11 Pro** and **Microsoft Office**. The two enhanced main images show both software badges alongside verified features shared by the intended variations. Each Virtual ID has one Enhanced Front with the verified CPU and GPU family logos and a frameless Office logo.
+This project creates listings for original manufacturer configurations from brands such as Dell, HP, and Lenovo. The workflow starts with a product Virtual ID and produces one listing Excel covering the assigned sections and 11 standard product images, plus a separate gift-set front and Gift Set introduction image for confirmed five-piece offers. The workflow verifies the original hardware configuration before research or image generation begins. Brand offers include seller-provided **Windows 11 Pro** and **Microsoft Office**. The two enhanced main images show both software badges alongside verified features shared by the intended variations. Each Virtual ID has one standard Enhanced Front with the verified CPU and GPU family logos and a frameless Office logo. Once the complete base gallery is approved and saved, deliver separate versions with the computer manufacturer’s logo for applicable images.
 
 ## Workflow
 
@@ -29,8 +29,8 @@ flowchart TD
     J -->|Gaming| L["Gaming audience"]
     K --> Z["Pick reference candidates by audience, computer type, and image topic<br/>and build the per-image plan with exact-model evidence"]
     L --> Z
-    Z --> M["Generate 3 Main Images and PT01–PT08<br/>Include the PC maker’s logo on all PT images and inside both enhanced displays"]
-    M --> P["Review each new or revised image<br/>Run the OEM logo check before upload"]
+    Z --> M["Generate the base gallery · 3 Main Images and PT01–PT08"]
+    M --> P["Review each base image and preserve factory marks and required badges"]
     P -->|Images that meet requirements| W["Upload Enhanced Front to 02_IMAGES/brand/with office<br/>Upload other Brand images to 02_IMAGES/brand"]
     P -->|Missing exact-model imagery| AA["Tell the user which image is pending"]
     AA -->|User provides a source or requests deeper research| Z
@@ -42,8 +42,11 @@ flowchart TD
     GF --> GW["Review and upload the new PNG<br/>to 02_IMAGES/brand/with gift set"]
     GW --> GI["Apply the approved introduction text to the matching five-piece artwork<br/>Match the background to the same model's gallery"]
     GI --> GL["Review and save a separate introduction PNG<br/>in the same with gift set folder"]
-    GL --> N(["Initial package · 1 listing Excel + 11 standard images<br/>Add a gift front and introduction for confirmed offers"])
+    GL --> N["Verify the complete approved baseGallery in its original folders"]
     GIFT -->|No| N
+    N --> O["Create withLogo copies for applicable images<br/>Start with eligible gift fronts and keep variants separate"]
+    O --> ORV["Review each logo copy and verify upload readiness"]
+    ORV --> OD(["Upload to 02_IMAGES/brand/with logo<br/>Verify saved copies and compare with originals"])
 ```
 
 ## Product identification
@@ -126,7 +129,7 @@ The seller established **Windows 11 Pro** and **Microsoft Office** as standard i
 
 ### Main and Side Images
 
-- **Computer manufacturer logo** — Add one genuine logo for the exact computer brand to **each PT01–PT08**, including port maps and layouts without a product photo. Integrate it into the brand area, product name or feature heading. On laptops and All-in-Ones, also place one entirely inside the actual LCD on **both Enhanced Front and Enhanced Three-Quarter**. Inspect that logo again on the final Enhanced Front in `with gift set/`. Record a separate review for this PNG only. The gift introduction card keeps its existing artwork. Choose a composition for each view and record [how the logo fits the design](docs/listing-gallery-plan.md#增强主图的-logo-构图验收). Choose size and placement freely within the LCD. Require visual confirmation with a specific observation for each final enhanced view, including the gift front. Preserve existing chassis marks separately. Keep Strict and screenless main images unchanged. Follow the [per-image logo review](docs/listing-gallery-plan.md#整机品牌-logo) for new images and partial revisions.
+- **Computer manufacturer logo** — Follow the [two-stage delivery sequence](docs/listing-gallery-plan.md#两套图集的交付顺序). Preserve factory marks and required badges throughout. Finish and save the reviewed `baseGallery` without adding an OEM logo. Then create `withLogo` copies, starting with applicable gift fronts. On laptops and All-in-Ones, integrate one genuine manufacturer logo entirely inside the LCD of each Enhanced Front and Enhanced Three-Quarter. Adapt its position and scale to each scene and record [how it fits the design](docs/listing-gallery-plan.md#增强主图的-logo-构图验收). On every PT01–PT08, including port maps and product-free layouts, integrate one logo into the brand area, product name or feature heading. Exclude MAIN-STRICT, screenless main images and gift introduction cards.
 - **MAIN-STRICT** defaults to a straight-on front view on pure white. For convertible and verified 180° lay-flat laptops, use the angle that shows the supported hinge position most clearly. Show the complete original machine at its true proportions. Preserve factory marks and keep the image free of added copy, badges, Windows graphics, and marketing overlays. Laptops show the computer alone. Tower, Mini, and All-in-One presentations include a keyboard and mouse in all Main Image versions and ordinary full-product Side Images. Use verified accessories or a documented same-brand visual reference when the exact units are unknown. [Image specification](https://github.com/Jeremy777777777/create-custom-pc-listing/blob/main/references/image-spec.md#deliverables-and-ownership) · [Accessory policy](https://github.com/Jeremy777777777/create-custom-pc-listing/blob/main/references/confirmed-catalog-defaults.md#L50-L64)
 - **Enhanced Front** and **Enhanced Three-Quarter** use separate, accurate views of the exact model. For a PC with an integrated display, keep added scene and information elements inside its real screen. Carry the same core selling points into both angles, with placement adapted to the view. Present shared features through the correct product view and original feature icons with short English function labels. Place the registered Windows 11 Pro and Microsoft Office badges in both views. For Enhanced Front, add distinct CPU and GPU family logos, leave out exact component models, and place the Office logo on the background with a transparent layer and no frame. For a screenless PC, use a separate graphic area clear of the chassis and keep standalone monitors out of the image. [Main Image badge rules](docs/main-image-badges.md) · [Reusable asset catalog](assets/branding/library/README.md) · [Form-factor requirements](https://github.com/Jeremy777777777/create-custom-pc-listing/blob/main/references/confirmed-catalog-defaults.md#L107-L113)
 - **Convertible and 180° lay-flat laptops** visibly show the verified hinge position in all three Main Images. Use a supported tent pose like VL-1300 for a 360° convertible, or show the screen and base on the same plane for a verified 180° hinge. Make the fold clear at thumbnail size in both enhanced angles. [Hinge posture rule](docs/main-image-badges.md#show-the-laptops-verified-hinge-range)
@@ -161,12 +164,13 @@ The listing assistant handles both reviews against the user’s standards and up
 
 Original-brand and customization deliverables for the same Virtual ID share its product folder. Store both listing workbooks in `01_LISTING` and route images to the child folder for their configuration:
 
-- `20_PRODUCTS/<Virtual ID>/02_IMAGES/brand/with office/` for the approved Enhanced Front with its required component, software and applicable in-screen manufacturer logos. Name the PNG using the SKU, as in `VL-XXXX_BRAND_MAIN-ENHANCED-FRONT_WITH-OFFICE.png`.
+- `20_PRODUCTS/<Virtual ID>/02_IMAGES/brand/with office/` for the approved Enhanced Front with its required component and software badges. Name the PNG using the SKU, as in `VL-XXXX_BRAND_MAIN-ENHANCED-FRONT_WITH-OFFICE.png`.
 - `20_PRODUCTS/<Virtual ID>/02_IMAGES/brand/with gift set/` for the two new PNGs for a confirmed five-piece set. Use names such as `VL-XXXX_BRAND_MAIN-ENHANCED-FRONT_WITH-GIFT-SET.png` for the front and `VL-XXXX_BRAND_GIFT-SET.png` for the introduction. For the Stylus Pen pair, append `_STYLUS-PEN` before each extension. Add a version suffix if a name is already in use.
-- `20_PRODUCTS/<Virtual ID>/02_IMAGES/brand/` for the remaining original-brand images.
+- `20_PRODUCTS/<Virtual ID>/02_IMAGES/brand/` for the remaining base images.
+- `20_PRODUCTS/<Virtual ID>/02_IMAGES/brand/with logo/` for separate approved OEM logo versions of eligible images.
 - `20_PRODUCTS/<Virtual ID>/02_IMAGES/customization/` for customization images.
 
-Use the lowercase folder names shown above. Reuse existing child folders and create the applicable child if it is missing. When organizing a product's existing images, move each file by its Drive ID and verify its new parent and original bytes. This preserves the existing file links.
+Use the lowercase folder names shown above. Reuse existing child folders and create the applicable child if it is missing. For a requested reorganization of existing images, move each file by its Drive ID and verify its new parent and original bytes. This preserves the existing file links. Keep base files in their original locations when creating logo copies.
 
 Place `_BRAND_` between the Virtual ID and the deliverable name in every original-brand Excel and image filename. For example, use `VL-XXXX_BRAND_LISTING.xlsm` for the workbook and `VL-XXXX_BRAND_PT01.png` for a side image.
 
@@ -175,8 +179,9 @@ For a Brand Excel revision, identify the active workbook for the exact Virtual I
 For an image update with unchanged product information, reuse the existing completed Brand Excel as model evidence. Check the Windows 11 Pro rule before using a prior workbook as the active sale listing. Generate, review, and upload a versioned file for each image that changes. Keep the other images in place.
 
 1. Before delivering each new or revised listing Excel, read back `G8` and `H8`. Check the `G8` memory capacity and type, CPU wording, manufacturer color, `H8` ending for confirmed sets, absence of computer identifiers, and limits of 75 and 125 characters including spaces. Once the workbook passes review, deliver it to `20_PRODUCTS/<Virtual ID>/01_LISTING/` and proceed to image generation as applicable.
-2. Prepare 11 standard images for the initial listing. Review each available image and upload those that pass to its folder above, even if another image is still pending. Run the [per-image logo review](docs/listing-gallery-plan.md#整机品牌-logo) before uploading each applicable image. On Enhanced Front also verify the four component and software marks, the transparent Office treatment, and the file’s exact Virtual ID and Drive parent. Review and upload any pending image once it is ready. For a revision, upload only the approved images that changed.
+2. Prepare 11 standard base images for the initial listing. Review each available image and upload those that pass to its folder above, even if another image is still pending. On Enhanced Front also verify the four component and software marks, the transparent Office treatment, and the file’s exact Virtual ID and Drive parent. Review and upload any pending image once it is ready. For a revision, upload only the approved images that changed.
 3. For a confirmed five-piece offer, make and review the gift-set front after saving the standard front in `with office`. Then create the background-matched introduction image from the approved Gift Set master. Upload both gift PNGs as separate new files in `with gift set`. Verify their contents and destination and leave the standard front and existing originals in their folders.
+4. Verify the complete saved base gallery first. Create and [review each logo copy](docs/listing-gallery-plan.md#整机品牌-logo) independently, keeping all valid variants separate. Upload once `withLogo.status` is `READY_FOR_UPLOAD`. Read back each new file’s ID, parent and bytes before removing superseded logo copies for that Virtual ID, slot and variant. Keep the latest official copy and store user-requested alternatives separately.
 
 ## Final package
 
@@ -184,3 +189,4 @@ For an image update with unchanged product information, reuse the existing compl
 - 3 standard Main Image versions saved in the designated delivery location for the user to choose from
 - 2 additional images for a confirmed five-piece offer, the Gift Set Enhanced Front and a gallery-matched Gift Set introduction
 - 8 Side Images. Choose PT01–PT07 based on the specific PC’s researched selling points. PT08 is the required ports image.
+- Approved logo copies for eligible images, with side-by-side comparisons against their base images.

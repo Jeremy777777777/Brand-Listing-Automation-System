@@ -92,12 +92,14 @@ def apply_gift_logo_check(gift, slots, brief_dir, logo_review):
     plan_fields = ('required', 'brand', 'placement', 'path', 'sha256', 'design')
     logo = {key: source[key] for key in plan_fields if key in source}
     gift['oemLogo'] = logo
-    gift['checks'].append(f'单独复核赠品主图。屏内须完整保留一枚 {logo["brand"]} 整机品牌 Logo，'
+    gift['checks'].append(f'单独复核 with logo 中的赠品主图。屏内须完整保留一枚 {logo["brand"]} 整机品牌 Logo，'
                           '不得被赠品盒或触控笔遮挡、重复添加或用配件标识替代。')
     gift['checks'].append('查看叠加赠品后的最终 PNG，独立判断 Logo 与屏内主视觉、卖点和赠品的构图关系。'
                           '若赠品打乱视觉层次，调整合成后重新复核，不能沿用标准版结论。')
     if front['status'] != 'PLANNED':
-        # The gift planner already recorded the dependency on the blocked standard front.
+        if gift['status'] == 'PLANNED':
+            gift['blockers'].append('请先解决标准正面 Logo 副本的审核缺项。')
+            gift['status'] = 'REVIEW_REQUIRED'
         logo['reviewStatus'] = 'REVIEW_REQUIRED'
         return
     if logo_review is None:
@@ -186,7 +188,7 @@ def apply_logo_checks(product, slots, brief_dir, logo_review):
             if not area:
                 issues.append('附图须指定整机品牌 Logo 的 oemLogoPlacement：' + '、'.join(PT_PLACEMENTS))
             instruction = f'融入{area or "待定位置"}，作为次要标识，避开产品、卖点和端口引线。'
-        row['checks'].append(f'额外放置一枚 {brand} 整机品牌 Logo，{instruction}'
+        row['checks'].append(f'在 with logo 副本上保留或添加一枚独立的 {brand} 整机品牌 Logo，{instruction}'
                              '保持原色、比例及缩略图可读性。保留机身原标，机身标记、文字、配件和软硬件徽标均不能替代。')
         if logo_review is not None and not issues:
             review = reviews.get(slot)
@@ -201,3 +203,85 @@ def apply_logo_checks(product, slots, brief_dir, logo_review):
             row['blockers'].extend(issues)
             row['status'] = 'REVIEW_REQUIRED'
             logo['reviewStatus'] = 'REVIEW_REQUIRED'
+
+
+def logo_output_name(virtual_id, key, source_path, reviewed_path):
+    """Keep distinct source variants and give each an independent, stable delivery name."""
+    stem = Path(key).stem
+    if key in ENHANCED_SLOTS or (key.startswith('PT') and key[2:4].isdigit()):
+        stem = f'{virtual_id.strip()}_BRAND_{stem.removesuffix("-CANDIDATE")}'
+        source = Path(source_path).stem if source_path else ''
+        if (source.startswith(stem + '_') and '_WITH-LOGO' not in source.upper()
+                and '_WITH-GIFT-SET' not in source.upper()):
+            stem = source
+        elif key == ENHANCED_SLOTS[0]:
+            stem += '_WITH-OFFICE'
+    suffix = Path(reviewed_path).suffix.lower() if reviewed_path else '.png'
+    return f'{stem}_WITH-LOGO{suffix}'
+
+
+def plan_brand_deliveries(plan, product, brief_dir, review):
+    """Freeze the original gallery before adding any second-pass OEM instructions."""
+    slots = plan['slots']
+    gift = plan.get('giftSetFront')
+    rows = [(row['slot'], row) for row in slots]
+    for field in ('giftSetFront', 'giftSetInfo'):
+        if field in plan:
+            row = plan[field]
+            rows.append((row['outputFileName'], row))
+    originals = [
+        dict(key=key, deliveryFolder=row.get('deliveryFolder', plan['deliveryFolder']),
+             status=row['status'], checks=list(row['checks']), blockers=list(row['blockers']))
+        for key, row in rows
+    ]
+    plan['baseGallery'] = dict(addOemLogo=False, items=originals)
+    apply_logo_checks(product, slots, brief_dir, review)
+    if gift:
+        apply_gift_logo_check(gift, slots, brief_dir, review)
+
+    # A review can still be run in isolation. Only the full base inventory unlocks delivery.
+    sources = review.get('baseGallery') if review is not None else None
+    if review is not None and 'baseGallery' in review and not isinstance(sources, dict):
+        raise ValueError('baseGallery must be keyed by slot or gift file name')
+    directory = Path(brief_dir or '.')
+    blockers, items, paths = [], [], set()
+    for base in originals:
+        key = base['key']
+        if base['status'] != 'PLANNED':
+            blockers.append(f'{key}: 基础图计划仍待核实')
+        if sources is None:
+            continue
+        record = sources.get(key)
+        if (not isinstance(record, dict) or record.get('approved') is not True
+                or not verified_image(record, directory)):
+            blockers.append(f'{key}: 基础图缺失、已变更或未验收')
+            continue
+        path = (directory / record['path']).resolve()
+        if (path in paths or 'with logo' in (part.casefold() for part in path.parts)
+                or '_with-logo' in path.stem.casefold()):
+            blockers.append(f'{key}: 须使用独立的基础图原件')
+        paths.add(path)
+        base.update(path=record['path'], sha256=record['sha256'])
+
+    for base, (key, row) in zip(originals, rows):
+        logo = row.get('oemLogo')
+        if not logo:
+            continue
+        final = logo.get('imagePath')
+        if final and (directory / final).resolve() in paths:
+            blockers.append(f'{key}: Logo 成图与基础图路径重叠')
+        if logo['reviewStatus'] != 'PASSED':
+            blockers.append(f'{key}: Logo 副本须单独复核')
+        items.append(dict(reviewKey=key, sourceFolder=base['deliveryFolder'],
+                          outputFileName=logo_output_name(product['virtualId'], key, base.get('path'), final),
+                          reviewStatus=logo['reviewStatus']))
+    if not items:
+        status = 'NOT_APPLICABLE'
+    elif sources is None:
+        status = 'WAITING_FOR_BASE'
+    else:
+        status = 'REVIEW_REQUIRED' if blockers else 'READY_FOR_UPLOAD'
+    plan['withLogo'] = dict(deliveryFolder=plan['deliveryFolder'].rstrip('/') + '/with logo',
+                            dependsOn='baseGallery', preserveOriginals=True,
+                            retention='latest-verified-per-slot-and-variant', status=status,
+                            items=items, blockers=blockers)
