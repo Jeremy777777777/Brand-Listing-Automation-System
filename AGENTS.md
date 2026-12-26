@@ -14,7 +14,9 @@ For a Brand Excel revision, [replace the current workbook by its verified Drive 
 
 Follow the [Brand workflow](README.md) and the [Main Image badge rules](docs/main-image-badges.md). For Enhanced Front and Enhanced Three-Quarter, use product views and original feature icons from the [shared asset library](assets/branding/library/README.md) first, with concise labels for shared functions.
 
-Before production, build the [per-image gallery plan](docs/listing-gallery-plan.md) for the requested slots. Limit PT01–PT07 to verified functions shared by the intended variations, use shared catalog selection for visual references, and retain PT08 for the actual ports and their shared functions.
+Read the live [Drive 图片索引](docs/listing-image-reference-library.md) for each gallery plan and review. If the read or validation fails, stop the affected work and report the error. Only a successful search can establish that no suitable reference exists.
+
+Before production, build the [per-image gallery plan](docs/listing-gallery-plan.md) for the requested slots. Limit PT01–PT07 to verified functions shared by the intended variations and retain PT08 for the actual ports and their shared functions.
 
 For [Gaming](docs/listing-gallery-plan.md#gaming-参考与原创), use the Gaming rows of `Listing 图片参考索引` to design original screen artwork and supporting images. Exclude `主图风格图库` and its Spotlight wallpapers from the entire Gaming workflow, including fallback choices. If there is no suitable index match, create an original design for the verified target model. Keep the Business workflow unchanged.
 
@@ -30,4 +32,4 @@ After front review, apply the [approved introduction wording](docs/main-image-ba
 
 For convertible and verified 180° lay-flat laptops, [show the actual hinge position in all three Main Images](docs/main-image-badges.md#show-the-laptops-verified-hinge-range). Choose views that make the fold visible at thumbnail size, using the VL-1300 tent pose as a reference for supported 360° products.
 
-For [batch Amazon reference intake](docs/listing-image-reference-library.md#批量收录-amazon-链接), classify each link independently by use, source brand, and computer type. Pause only the ASIN groups with duplicates for the user's decision, and keep archiving and synchronizing the other groups.
+For [batch Amazon reference intake](docs/listing-image-reference-library.md#批量收录-amazon-链接), classify each link independently by use, source brand, and computer type. Update only the ASIN folders, 图片索引 and source register in Drive. Preserve each source position in order, reuse the same Drive link for identical images and skip positions already recorded. Intake requires no GitHub lookup, commit or pull request.

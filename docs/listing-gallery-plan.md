@@ -6,7 +6,7 @@
 python scripts/listing_gallery_plan.py --brief <work/gallery-brief.json> --output <work/gallery-plan.json>
 ```
 
-默认读取本项目的 `assets/listing-gallery-policy.json` 和已同步的图集目录。指定 `--output` 时必须用新路径，不会覆盖既有计划。两项目沿用同一套参考图检索和品牌素材库。Brand 的计划器按共同硬件功能生成可供变体共用的图集。每张加强主图自动包含卖家提供的 Windows 11 Pro 和 Microsoft Office 标识。每个 Virtual ID 的正面增强主图还要加上已核实的 CPU 和 GPU 系列徽标各一枚。
+每次规划和审阅图集时，按本项目的 `assets/listing-gallery-policy.json` 直接查询 Google Drive 的[图片索引](listing-image-reference-library.md)。读取或校验失败时，报告原因并暂停选图，不使用旧目录。只有成功查询后确实缺少合适参考，才采用相应图位的替代方案。指定 `--output` 时必须用新路径，不会覆盖既有计划。两项目沿用同一套参考图检索和品牌素材库。Brand 的计划器按共同硬件功能生成可供变体共用的图集。每张加强主图自动包含卖家提供的 Windows 11 Pro 和 Microsoft Office 标识。每个 Virtual ID 的正面增强主图还要加上已核实的 CPU 和 GPU 系列徽标各一枚。
 
 ## 准备 brief
 
@@ -19,7 +19,7 @@ python scripts/listing_gallery_plan.py --brief <work/gallery-brief.json> --outpu
 
 ## Gaming 参考与原创
 
-Gaming 电脑的增强主图和附图从 [Listing 图片参考索引](https://docs.google.com/spreadsheets/d/1kLrvpKyQnSODbkmOX-5gw078tTi7cFv41DaZCeTSBcU/edit) 的 `gaming` 分类取材。使用同步目录 `assets/listing-image-reference-library.json` 检索，打开选中编号对应的图片，观察构图、配色、光感和信息层级。结合本机的真实素材和已核实卖点重新创作。禁止使用「主图风格图库」或其中的 Spotlight 壁纸，包括无匹配时的备选。Business 的选图和壁纸规则保持原样。
+Gaming 电脑的增强主图和附图从 [Listing 图片参考索引](https://docs.google.com/spreadsheets/d/1kLrvpKyQnSODbkmOX-5gw078tTi7cFv41DaZCeTSBcU/edit) 的 `gaming` 分类取材。打开索引中选定编号对应的图片，观察构图、配色、光感和信息层级。结合本机的真实素材和已核实卖点重新创作。禁止使用「主图风格图库」或其中的 Spotlight 壁纸，包括无匹配时的备选。Business 的选图和壁纸规则保持原样。
 
 - 按具体机型和图位检索。用 `referenceUse` 说明借鉴什么，用 `method` 说明本机的新设计。增强图的 `graphicLayout` 分别说明各视角的布局。计划在 `references` 下记录索引、选中编号、链接、主题、配色和设计要求。
 - 斜角增强图缺少直接匹配时，`frontStyle` 只提供正面参考的配色和光感。按真实斜角和屏幕透视重排，斜角实物证据仍须独立核实。无合适参考时按本机与该图位的目标原创。Gaming 可省略 `referenceFallback`，旧值会被忽略。
@@ -169,7 +169,7 @@ python scripts/listing_gallery_plan.py --brief work/gallery-brief.json --logo-re
 
 ## 怎么选图和读结果
 
-工具先按用途、准确机型类别和图位检索。提供关键词时，按匹配词数量优先，再按品牌推荐、同来源品牌、跨品牌排序。同分保持目录顺序。需要翻折或平放的主图额外匹配对应姿态。每张记录一张选用的视觉参考、最多两张备选及其理由。没有合适候选时记录该图位的替代方案，例如已有用户认可的构图或经核实的本机原图。
+工具先按用途、准确机型类别和图位检索。提供关键词时，按匹配词数量优先，再按品牌推荐、同来源品牌、跨品牌排序。同分保持索引顺序。需要翻折或平放的主图额外匹配对应姿态。每张记录一张选用的视觉参考、最多两张备选及其理由。没有合适候选时记录该图位的替代方案，例如已有用户认可的构图或经核实的本机原图。
 
 打开候选图复核 `referenceUse`，核对构图、视角和内容是否与当前目标一致。图库中的产品、配件、文字和徽标只用于识别来源和提炼视觉参考。当前型号的机身、规格和声明来自本次核实的事实和产品素材。若图库条目与本项目规则冲突，限定可以借鉴的部分或重新确定候选。
 
