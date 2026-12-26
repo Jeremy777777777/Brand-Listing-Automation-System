@@ -3,6 +3,7 @@ import json
 import subprocess
 import sys
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -11,6 +12,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 
 from brand_gallery_logo import apply_logo_checks
 from enhanced_main_graphics import ENHANCED_SLOTS
+from listing_image_reference import HEADERS, SPREADSHEET_ID
 
 
 class LogoReviewTest(unittest.TestCase):
@@ -100,15 +102,21 @@ class LogoReviewTest(unittest.TestCase):
         brief = self.directory / 'brief.json'
         brief.write_text(json.dumps(self.product), encoding='utf-8')
         review = self.directory / 'review.json'
+        index_row = ['B0EXAMPLE1-01', 'gaming', 'Classic Laptop', 'Example', '', 'Audio', 'Gray', 'Layout',
+                     'https://drive.google.com/file/d/fictional-file/view', 'https://www.amazon.com/dp/B0EXAMPLE1',
+                     '1000 × 1000', 'PT01.png', 'B0EXAMPLE1-01', 'a' * 64]
+        data = {'spreadsheetId': SPREADSHEET_ID, 'readAt': datetime.now(timezone.utc).isoformat(),
+                'gridRows': 1000, 'valueRanges': [{'range': "'图片索引'!A4:N1000", 'values': [HEADERS, index_row]}]}
         for records, code, expected in [({}, 1, 'REVIEW_REQUIRED'), ({'PT01.png': self.side}, 0, 'PASSED')]:
             review.write_text(json.dumps({'virtualId': 'VL-TEST', 'slots': records}), encoding='utf-8')
             result = subprocess.run([sys.executable, '-B', '-X', 'utf8', str(ROOT / 'scripts/listing_gallery_plan.py'),
-                                     '--brief', str(brief), '--logo-review', str(review)],
-                                    capture_output=True, encoding='utf-8')
+                                     '--brief', str(brief), '--logo-review', str(review), '--index-stdin'],
+                                    input=json.dumps(data), capture_output=True, encoding='utf-8')
             self.assertEqual(result.returncode, code, result.stderr)
             if code:
                 self.assertIn('PT01.png', result.stderr)
             row = json.loads(result.stdout)['slots'][0]
+            self.assertEqual(row['references']['selected']['id'], index_row[0])
             self.assertEqual(row['oemLogo']['reviewStatus'], expected)
 
 

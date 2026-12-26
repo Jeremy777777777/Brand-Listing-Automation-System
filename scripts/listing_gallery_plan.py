@@ -1,4 +1,4 @@
-"""Build a preproduction image plan from researched product evidence and the shared catalog."""
+"""Build a preproduction image plan from researched product evidence and the live Drive image index."""
 
 import argparse
 import hashlib
@@ -14,11 +14,11 @@ from brand_variation_gallery import (
 )
 from enhanced_main_graphics import ENHANCED_SLOTS, SCREENLESS_TYPES, plan_graphics
 from listing_image_reference import (
-    CATEGORIES, COMPUTER_TYPES, DEFAULT_CATALOG, SLOTS, find_references, load_catalog,
+    CATEGORIES, COMPUTER_TYPES, LISTING_INDEX, SLOTS, add_index_argument, find_references, load_index,
 )
 
 
-DEFAULT_POLICY = DEFAULT_CATALOG.with_name('listing-gallery-policy.json')
+DEFAULT_POLICY = Path(__file__).resolve().parents[1] / 'assets/listing-gallery-policy.json'
 COMMON_ROLES = dict(zip((*SLOTS[:3], 'PT08.png'),
                         ('strict', 'enhanced-front', 'enhanced-angle', 'ports')))
 COMMON_CHECKS = {
@@ -29,7 +29,6 @@ COMMON_CHECKS = {
 }
 BRAND_RANK = {'recommended': 0, 'same-source': 1, 'cross-brand': 2, 'unclassified': 3}
 HINGE_TERMS = {'360': ('帐篷', '翻折', 'tent'), '180': ('平放', '平展', 'lay-flat', 'flat-open')}
-LISTING_INDEX = 'https://docs.google.com/spreadsheets/d/1kLrvpKyQnSODbkmOX-5gw078tTi7cFv41DaZCeTSBcU/edit'
 # Recognize the excluded Drive folder without publishing its ID.
 WALLPAPER_FOLDER_SHA256 = 'cbbb3293991a03c5014d108a2ac6484c970bfdfde9e54fa0c078a049f62d286d'
 
@@ -59,6 +58,11 @@ def lookup_references(catalog, product, slot, brief, *, gaming_index=False):
     ranked.sort(key=lambda candidate: (-len(candidate[1]),
                                        BRAND_RANK[candidate[0]['brandMatch']]))
 
+    # Rank source positions before collapsing aliases so the most relevant source wins.
+    unique = {}
+    for row, matches in ranked:
+        unique.setdefault(row.get('canonicalReferenceId', row['id']), (row, matches))
+    ranked = list(unique.values())
     references = [
         {'id': row['id'], 'sourceBrand': row['sourceBrand'], 'imageUrl': row['imageUrl'],
          'sourcePage': row['sourcePage'], 'catalogReuse': row['reuse'], 'catalogSlots': row['targetSlots'],
@@ -465,14 +469,14 @@ def build_plan(catalog, product, project_policy, registry=None, *, brief_dir=Non
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--brief', required=True, type=Path, help='Researched product and requested slot briefs')
-    parser.add_argument('--catalog', type=Path, default=DEFAULT_CATALOG)
+    add_index_argument(parser)
     parser.add_argument('--policy', type=Path, default=DEFAULT_POLICY)
     parser.add_argument('--registry', type=Path, default=Path(__file__).resolve().parents[1] / REGISTRY)
     parser.add_argument('--logo-review', type=Path, help='Check per-slot visual reviews before delivery')
     parser.add_argument('--output', type=Path, help='New JSON plan path, defaults to stdout')
     args = parser.parse_args()
     try:
-        _, catalog = load_catalog(args.catalog)
+        catalog = load_index(index_stdin=args.index_stdin)
         brief = json.loads(args.brief.read_text(encoding='utf-8'))
         policy = json.loads(args.policy.read_text(encoding='utf-8'))
         has_enhanced = set(brief['slots']).intersection(ENHANCED_SLOTS)
@@ -483,7 +487,8 @@ def main():
             if not isinstance(review, dict):
                 raise ValueError('Expected a logo review object')
         plan = build_plan(catalog, brief, policy, registry, brief_dir=args.brief.parent, logo_review=review)
-        plan['catalogDate'] = catalog.get('catalogDate')
+        plan['referenceIndex'] = LISTING_INDEX
+        plan['indexReadAt'] = catalog['readAt']
         output = json.dumps(plan, ensure_ascii=False, indent=2) + '\n'
         if args.output is None:
             print(output, end='')
