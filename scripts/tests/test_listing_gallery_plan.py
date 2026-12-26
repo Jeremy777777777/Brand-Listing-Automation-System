@@ -43,6 +43,21 @@ def policy(scope, scopes, roles=None):
 
 
 class GalleryPlanTest(unittest.TestCase):
+    def _assert_logo_sources(self, plan, sources):
+        delivery = plan['withLogo']
+        self.assertIs(plan['baseGallery']['addOemLogo'], False)
+        self.assertEqual(delivery['dependsOn'], 'baseGallery')
+        self.assertIs(delivery['preserveOriginals'], True)
+        self.assertEqual(delivery['deliveryFolder'], '02_IMAGES/brand/with logo')
+        self.assertEqual(delivery['status'], 'WAITING_FOR_BASE' if sources else 'NOT_APPLICABLE')
+        items = delivery['items']
+        self.assertCountEqual([item['reviewKey'] for item in items], sources)
+        self.assertEqual(len({item['outputFileName'] for item in items}), len(items))
+        for item in items:
+            self.assertEqual(item['sourceFolder'], sources[item['reviewKey']])
+            self.assertTrue(item['outputFileName'].endswith('_WITH-LOGO.png'))
+            self.assertIn('reviewStatus', item)
+
     def _logo_asset(self):
         folder = TemporaryDirectory()
         self.addCleanup(folder.cleanup)
@@ -210,6 +225,17 @@ class GalleryPlanTest(unittest.TestCase):
             self.assertNotIn('graphicsPlan', plan['slots'][0])
             self.assertNotIn('oemLogo', plan['slots'][0])
 
+    def test_non_brand_plan_keeps_its_existing_delivery_and_rejects_logo_review(self):
+        product = brief('seller', 'PT01.png')
+        rules = dict(policy('seller', ['shared']), project='Customization', deliveryFolder='02_IMAGES/customization')
+        plan = build_plan({'entries': []}, product, rules)
+        self.assertEqual(plan['deliveryFolder'], rules['deliveryFolder'])
+        self.assertNotIn('baseGallery', plan)
+        self.assertNotIn('withLogo', plan)
+        self.assertNotIn('oemLogo', plan['slots'][0])
+        with self.assertRaisesRegex(ValueError, 'Brand project policy'):
+            build_plan({'entries': []}, product, rules, logo_review={'virtualId': product['virtualId'], 'slots': {}})
+
     def test_brand_logo_is_required_on_each_pt_including_screenless_and_partial_runs(self):
         root = Path(__file__).resolve().parents[2]
         rules = json.loads((root / 'assets/listing-gallery-policy.json').read_text(encoding='utf-8'))
@@ -229,9 +255,11 @@ class GalleryPlanTest(unittest.TestCase):
         product['slots']['PT08.png'].update(role='ports', productSourceIds=['ports'])
 
         def plan():
-            return build_plan({'entries': []}, product, rules, brief_dir=path.parent)['slots']
+            return build_plan({'entries': []}, product, rules, brief_dir=path.parent)
 
-        rows = plan()
+        full = plan()
+        self._assert_logo_sources(full, {key: '02_IMAGES/brand' for key in product['selectedSlots']})
+        rows = full['slots']
         self.assertEqual([row['slot'] for row in rows], product['selectedSlots'])
         for row in rows:
             with self.subTest(slot=row['slot']):
@@ -244,12 +272,17 @@ class GalleryPlanTest(unittest.TestCase):
 
         del product['slots']['PT02.png']['oemLogoPlacement']
         product['slots']['PT08.png']['oemLogoPlacement'] = 'LCD'
-        blocked = [row['slot'] for row in plan() if row['status'] == 'REVIEW_REQUIRED' and row['blockers']]
+        blocked = [row['slot'] for row in plan()['slots'] if row['status'] == 'REVIEW_REQUIRED' and row['blockers']]
         self.assertEqual(blocked, ['PT02.png', 'PT08.png'])
         product['selectedSlots'] = ['PT03.png']
         product['slots'] = {'PT03.png': product['slots']['PT03.png']}
         del product['oemLogo']
-        self.assertEqual(plan()[0]['status'], 'REVIEW_REQUIRED')
+        partial = plan()
+        self.assertEqual(partial['slots'][0]['status'], 'REVIEW_REQUIRED')
+        self._assert_logo_sources(partial, {'PT03.png': '02_IMAGES/brand'})
+        self.assertEqual(partial['withLogo']['items'][0]['reviewStatus'], 'REVIEW_REQUIRED')
+        self.assertEqual([(item['key'], item['status']) for item in partial['baseGallery']['items']],
+                         [('PT03.png', 'PLANNED')])
 
     def test_brand_policy_adds_seller_software_to_both_enhanced_views(self):
         root = Path(__file__).resolve().parents[2]
@@ -313,6 +346,10 @@ class GalleryPlanTest(unittest.TestCase):
         self.assertNotIn('oemLogo', slots[strict])
         self.assertEqual(slots[strict]['status'], 'PLANNED')
         self.assertEqual(slots[strict]['onImageText'], [])
+        self.assertCountEqual([item['key'] for item in plan['baseGallery']['items']], [strict, front, angle])
+        self._assert_logo_sources(plan, {front: '02_IMAGES/brand/with office', angle: '02_IMAGES/brand'})
+        strict_only = dict(product, selectedSlots=[strict], slots={strict: product['slots'][strict]})
+        self._assert_logo_sources(build_plan({'entries': []}, strict_only, rules), {})
         product['slots'][strict]['oemLogoPlacement'] = 'LCD'
         with self.assertRaisesRegex(ValueError, strict):
             build_plan({'entries': []}, product, rules, registry)
@@ -457,7 +494,7 @@ class GalleryPlanTest(unittest.TestCase):
                 self.assertEqual(front['graphicsPlan']['oemLogo']['design'], design)
                 self.assertEqual(result['giftSetFront']['oemLogo']['design'], design)
 
-    def test_invalid_oem_artwork_blocks_the_front_and_dependent_gift_images(self):
+    def test_invalid_oem_artwork_blocks_only_logo_versions_of_the_front_and_gift(self):
         product, rules, registry = self._gift_inputs()
         product['giftSet']['variant'] = 'jtd'
         for change in ({'brand': 'JTD'}, {'brand': 'Intel'}, {'status': 'pending'},
@@ -465,9 +502,83 @@ class GalleryPlanTest(unittest.TestCase):
             with self.subTest(change=change):
                 variant = {**product, 'oemLogo': {**product['oemLogo'], **change}}
                 plan = build_plan({'entries': []}, variant, rules, registry)
-                for row in (plan['slots'][0], plan['giftSetFront'], plan['giftSetInfo']):
+                for row in (plan['slots'][0], plan['giftSetFront']):
                     self.assertEqual(row['status'], 'REVIEW_REQUIRED')
                     self.assertTrue(row['blockers'])
+                self.assertEqual(plan['giftSetInfo']['status'], 'PLANNED')
+                self.assertEqual(plan['giftSetInfo']['blockers'], [])
+                self.assertEqual(len(plan['baseGallery']['items']), 3)
+                for row in plan['baseGallery']['items']:
+                    self.assertEqual(row['status'], 'PLANNED')
+                    self.assertEqual(row['blockers'], [])
+                self.assertEqual([item['reviewStatus'] for item in plan['withLogo']['items']],
+                                 ['REVIEW_REQUIRED', 'REVIEW_REQUIRED'])
+
+    def test_logo_copies_use_base_folders_and_exclude_the_gift_introduction(self):
+        front = ENHANCED_SLOTS[0]
+        office, gifts = '02_IMAGES/brand/with office', '02_IMAGES/brand/with gift set'
+        for variant in (None, 'jtd', 'jtd-stylus'):
+            with self.subTest(variant=variant):
+                product, rules, registry = self._gift_inputs(stylus=variant == 'jtd-stylus')
+                if variant:
+                    product['giftSet']['variant'] = variant
+                plan = build_plan({'entries': []}, product, rules, registry)
+                gift, info = (plan[name]['outputFileName'] for name in ('giftSetFront', 'giftSetInfo'))
+                base = plan['baseGallery']['items']
+                self.assertCountEqual([item['key'] for item in base], [front, gift, info])
+                self.assertEqual({item['key']: item['deliveryFolder'] for item in base},
+                                 {front: office, gift: gifts, info: gifts})
+                for item in base:
+                    self.assertEqual(item['status'], 'PLANNED')
+                    self.assertEqual(item['blockers'], [])
+                    self.assertTrue(item['checks'])
+                self._assert_logo_sources(plan, {front: office, gift: gifts})
+                outputs = {item['reviewKey']: item for item in plan['withLogo']['items']}
+                self.assertEqual(outputs[front]['outputFileName'],
+                                 'VL-TEST_BRAND_MAIN-ENHANCED-FRONT_WITH-OFFICE_WITH-LOGO.png')
+                self.assertEqual(outputs[gift]['outputFileName'], Path(gift).stem + '_WITH-LOGO.png')
+                self.assertEqual(outputs[gift]['reviewStatus'], 'PENDING')
+                self.assertEqual(outputs[front]['reviewStatus'], 'PENDING')
+                base_checks = {item['key']: item['checks'] for item in base}
+                for key, row in ((front, plan['slots'][0]), (gift, plan['giftSetFront'])):
+                    self.assertTrue(set(base_checks[key]) < set(row['checks']))
+                self.assertEqual(base_checks[info], plan['giftSetInfo']['checks'])
+
+    def test_logo_delivery_waits_for_the_gift_card_but_never_brands_it(self):
+        product, rules, registry = self._gift_inputs(stylus=True)
+        root = Path(__file__).resolve().parents[2] / 'assets/branding'
+        master = product['oemLogo']
+        folder = Path(master['path']).parent
+        plan = build_plan({'entries': []}, product, rules, registry)
+        front = ENHANCED_SLOTS[0]
+        gift = plan['giftSetFront']['outputFileName']
+        info = plan['giftSetInfo']['outputFileName']
+
+        def image(name, source):
+            path = folder / name
+            data = (root / source).read_bytes()
+            path.write_bytes(data)
+            return dict(path=str(path), sha256=hashlib.sha256(data).hexdigest())
+
+        originals = {key: dict(image(key, 'windows-11-pro-lockup.png'), approved=True)
+                     for key in (front, gift, info)}
+        copies = {}
+        for item, asset in zip(plan['withLogo']['items'],
+                               ['windows-11-pro-lockup.png', 'library/microsoft-office-suite-logo.png']):
+            copies[item['reviewKey']] = dict(
+                image(item['outputFileName'], asset), brand='HP', placement='LCD', visible=True, addedCount=1,
+                logoSha256=master['sha256'], designIntegrated=True, integrationEvidence='Wordmark above the badges.')
+        review = dict(virtualId=product['virtualId'], baseGallery=originals, slots=copies)
+
+        def delivery():
+            return build_plan({'entries': []}, product, rules, registry, logo_review=review)['withLogo']
+
+        self.assertEqual(delivery()['status'], 'READY_FOR_UPLOAD')
+        self.assertNotIn(info, copies)
+        del originals[info]
+        blocked = delivery()
+        self.assertEqual(blocked['status'], 'REVIEW_REQUIRED')
+        self.assertIn(info, blocked['blockers'][0])
 
     def test_gift_front_requires_its_own_lcd_logo_review_for_each_variant(self):
         # Use different sample PNG bytes to distinguish the standard and gift outputs.
@@ -529,8 +640,11 @@ class GalleryPlanTest(unittest.TestCase):
                         else:
                             self.assertNotIn('integrationEvidence', reviewed)
                         status = 'PLANNED' if valid else 'REVIEW_REQUIRED'
-                        for key in ('giftSetFront', 'giftSetInfo'):
-                            self.assertEqual(result[key]['status'], status)
+                        self.assertEqual(result['giftSetFront']['status'], status)
+                        self.assertEqual(result['giftSetInfo']['status'], 'PLANNED')
+                        self.assertEqual(result['baseGallery']['items'], plan['baseGallery']['items'])
+                        copies = {item['reviewKey']: item['reviewStatus'] for item in result['withLogo']['items']}
+                        self.assertEqual(copies, {ENHANCED_SLOTS[0]: 'PASSED', name: expected})
 
     def test_screenless_gift_front_has_no_new_logo_requirement(self):
         product, rules, registry = self._gift_inputs()
@@ -540,6 +654,8 @@ class GalleryPlanTest(unittest.TestCase):
             product['computerType'] = computer
             result = build_plan({'entries': []}, product, rules, registry,
                                 logo_review={'virtualId': product['virtualId'], 'slots': {}})
+            self._assert_logo_sources(result, {})
+            self.assertEqual(len(result['baseGallery']['items']), 3)
             for key in ('giftSetFront', 'giftSetInfo'):
                 self.assertNotIn('oemLogo', result[key])
                 self.assertEqual(result[key]['status'], 'PLANNED')
@@ -625,6 +741,9 @@ class GalleryPlanTest(unittest.TestCase):
         self.assertEqual(pending['giftSetFront']['status'], 'REVIEW_REQUIRED')
         self.assertEqual(pending['giftSetFront']['assetLocator'], 'approved/set.png')
         self.assertEqual(pending['giftSetInfo']['status'], 'REVIEW_REQUIRED')
+        for item in pending['baseGallery']['items']:
+            self.assertEqual(item['status'], 'REVIEW_REQUIRED')
+            self.assertTrue(item['blockers'])
 
     def test_jtd_info_uses_approved_copy_in_prompt_and_review_for_both_sets(self):
         approved = [

@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from brand_assets import REGISTRY, read as read_brand_registry
-from brand_gallery_logo import apply_gift_logo_check, apply_logo_checks
+from brand_gallery_logo import plan_brand_deliveries
 from brand_variation_gallery import (
     plan_front_component_badges, plan_seller_software, validate_slot_content, validate_variation_scope,
 )
@@ -441,9 +441,7 @@ def build_plan(catalog, product, project_policy, registry=None, *, brief_dir=Non
                    'enhancedFront': project_policy.get('enhancedFront')}
     slots = [build_slot(catalog, product, slot_policy, slot, briefs[slot], registry)
              for slot in SLOTS if slot in briefs]
-    if project_policy['project'] == 'Brand':
-        apply_logo_checks(product, slots, brief_dir, logo_review)
-    elif logo_review is not None:
+    if project_policy['project'] != 'Brand' and logo_review is not None:
         raise ValueError('Logo review requires the Brand project policy')
     result = {'schemaVersion': 1, 'project': project_policy['project'], 'virtualId': product['virtualId'],
               'brand': product['brand'], 'model': product['model'], 'category': product['category'],
@@ -456,13 +454,14 @@ def build_plan(catalog, product, project_policy, registry=None, *, brief_dir=Non
         if gift_policy:
             gift_front = plan_gift_set_front(product, gift_policy, slots)
             if gift_front:
-                apply_gift_logo_check(gift_front, slots, brief_dir, logo_review)
                 result['giftSetFront'] = gift_front
                 if gift_policy.get('infoCard'):
                     info_policy = gift_info_policy(product['giftSet'], gift_policy)
                     result['giftSetInfo'] = plan_gift_set_info(product, info_policy, gift_front)
     else:
         result['configuration'] = resolve_facts(product['configurationFactIds'], product, route['allowedFactScopes'])
+    if project_policy['project'] == 'Brand':
+        plan_brand_deliveries(result, product, brief_dir, logo_review)
     return result
 
 
@@ -503,6 +502,9 @@ def main():
                 failed.append(gift['outputFileName'])
             if failed:
                 parser.exit(1, 'OEM logo review required: ' + ', '.join(failed) + '\n')
+            delivery = plan['withLogo']
+            if 'baseGallery' in review and delivery['status'] not in ('READY_FOR_UPLOAD', 'NOT_APPLICABLE'):
+                parser.exit(1, 'With logo delivery blocked: ' + ', '.join(delivery['blockers']) + '\n')
     except (KeyError, OSError, TypeError, ValueError) as error:
         parser.exit(1, f'{error}\n')
 

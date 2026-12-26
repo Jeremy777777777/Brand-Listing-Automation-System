@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
 
-from brand_gallery_logo import apply_logo_checks
+from brand_gallery_logo import apply_logo_checks, plan_brand_deliveries
 from enhanced_main_graphics import ENHANCED_SLOTS
 from listing_image_reference import HEADERS, SPREADSHEET_ID
 
@@ -68,6 +68,34 @@ class LogoReviewTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'virtualId'):
             self.check_slots()
 
+    def test_originals_are_verified_before_releasing_separate_copies(self):
+        def delivery():
+            rows = [dict(slot=key, status='PLANNED', checks=[], blockers=[], graphicsPlan={})
+                    for key in self.product['slots']]
+            plan = dict(slots=rows, deliveryFolder='02_IMAGES/brand')
+            plan_brand_deliveries(plan, self.product, self.directory, self.review)
+            return plan['withLogo']
+
+        self.assertEqual(delivery()['status'], 'WAITING_FOR_BASE')
+        sources = self.review['baseGallery'] = {}
+        for key, record in self.review['slots'].items():
+            self.assertEqual(delivery()['status'], 'REVIEW_REQUIRED')
+            name = 'VL-TEST_BRAND_PT01_OPTION-A.png' if key == 'PT01.png' else 'angle-original.png'
+            # An already compliant original may have identical bytes, but must have its own file.
+            (self.directory / name).write_bytes((self.directory / record['path']).read_bytes())
+            sources[key] = dict(path=name, sha256=record['sha256'], approved=True)
+        self.assertEqual(delivery()['status'], 'READY_FOR_UPLOAD')
+        self.assertEqual(delivery()['items'][0]['outputFileName'], 'VL-TEST_BRAND_PT01_OPTION-A_WITH-LOGO.png')
+        base = sources['PT01.png']
+        for change in ({'approved': False}, {'approved': 1}, {'path': './side.png'},
+                       {'path': 'missing.png'}, {'sha256': 'f' * 64}, sources[ENHANCED_SLOTS[1]]):
+            with self.subTest(change=change):
+                sources['PT01.png'] = {**base, **change}
+                self.assertEqual(delivery()['status'], 'REVIEW_REQUIRED')
+        sources['PT01.png'] = base
+        (self.directory / base['path']).write_bytes(b'base image changed')
+        self.assertEqual(delivery()['status'], 'REVIEW_REQUIRED')
+
     def test_visible_angle_logo_needs_a_design_and_a_visual_observation(self):
         slot = ENHANCED_SLOTS[1]
         for field in ('designIntegrated', 'integrationEvidence'):
@@ -107,15 +135,27 @@ class LogoReviewTest(unittest.TestCase):
                      '1000 × 1000', 'PT01.png', 'B0EXAMPLE1-01', 'a' * 64]
         data = {'spreadsheetId': SPREADSHEET_ID, 'readAt': datetime.now(timezone.utc).isoformat(),
                 'gridRows': 1000, 'valueRanges': [{'range': "'图片索引'!A4:N1000", 'values': [HEADERS, index_row]}]}
-        for records, code, expected in [({}, 1, 'REVIEW_REQUIRED'), ({'PT01.png': self.side}, 0, 'PASSED')]:
-            review.write_text(json.dumps({'virtualId': 'VL-TEST', 'slots': records}), encoding='utf-8')
+        original = {'path': self.angle['path'], 'sha256': self.angle['sha256'], 'approved': True}
+        complete = {'PT01.png': original}
+        for records, originals, code, expected, status in [
+            ({}, None, 1, 'REVIEW_REQUIRED', 'WAITING_FOR_BASE'),
+            ({'PT01.png': self.side}, None, 0, 'PASSED', 'WAITING_FOR_BASE'),
+            ({'PT01.png': self.side}, {}, 1, 'PASSED', 'REVIEW_REQUIRED'),
+            ({'PT01.png': self.side}, complete, 0, 'PASSED', 'READY_FOR_UPLOAD'),
+        ]:
+            payload = {'virtualId': 'VL-TEST', 'slots': records}
+            if originals is not None:
+                payload['baseGallery'] = originals
+            review.write_text(json.dumps(payload), encoding='utf-8')
             result = subprocess.run([sys.executable, '-B', '-X', 'utf8', str(ROOT / 'scripts/listing_gallery_plan.py'),
                                      '--brief', str(brief), '--logo-review', str(review), '--index-stdin'],
                                     input=json.dumps(data), capture_output=True, encoding='utf-8')
             self.assertEqual(result.returncode, code, result.stderr)
             if code:
                 self.assertIn('PT01.png', result.stderr)
-            row = json.loads(result.stdout)['slots'][0]
+            plan = json.loads(result.stdout)
+            self.assertEqual(plan['withLogo']['status'], status)
+            row = plan['slots'][0]
             self.assertEqual(row['references']['selected']['id'], index_row[0])
             self.assertEqual(row['oemLogo']['reviewStatus'], expected)
 
