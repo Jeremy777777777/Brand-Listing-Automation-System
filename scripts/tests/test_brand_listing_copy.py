@@ -130,7 +130,7 @@ class BrandListingCopyTest(unittest.TestCase):
                 if variant:
                     plan["giftSet"]["variant"] = variant
                 plan["brand_title"].update(
-                    ssd=ssd, model="Zenbook S14 UX5406AA", compact_display='14" 3K OLED Touch',
+                    ssd=ssd, model="Zenbook S14 UX5406AA", audience="business", compact_display='14" 3K OLED Touch',
                     features=[GIFT_SUFFIX, "Dual Thunderbolt 4", "Wi-Fi 7", "UX5406AA"],
                 )
                 report, output = self.save_listing(plan)
@@ -138,9 +138,10 @@ class BrandListingCopyTest(unittest.TestCase):
                 copy = report["brand_title"]
                 self.assertEqual(copy, preview_brand_title(plan))
                 name, highlight = copy["item_name"], copy["item_highlight"]
-                for detail in ("ASUS Zenbook S14", '14"', "3K OLED", "Ultra 9 386H", "32GB LPDDR5X", ssd):
+                for detail in ("ASUS Zenbook S14", "Business & Student", "Ultra 9 386H", "32GB LPDDR5X", ssd):
                     self.assertIn(detail, name)
-                self.assertIn("120Hz", highlight)
+                self.assertIn('14" 3K OLED 120Hz', highlight)
+                self.assertNotIn("Business", highlight)
                 self.assertNotIn("LPDDR5X RAM", name)
                 self.assertNotIn("LPDDR5X", highlight)
                 for text in (name, highlight, copy["full_title"]):
@@ -174,6 +175,101 @@ class BrandListingCopyTest(unittest.TestCase):
                 report = check_plan(self.rules, {**plan, **changes, "values": self.values})
                 self.assertEqual(report["brand_title"], standard)
                 self.assertFalse(report["errors"])
+
+    def test_audience_fits_in_item_name_across_form_factors_and_offers(self):
+        for kind in ("classic-laptop", "2-in-1-laptop", "all-in-one-desktop", "tower-desktop", "mini"):
+            for audience, label in (("Business", "Business & Student"), ("GAMING", "Gaming")):
+                for gift in (False, True):
+                    with self.subTest(kind=kind, audience=audience, gift=gift):
+                        plan = self.gift_plan()
+                        if not gift:
+                            del plan["giftSet"]
+                        plan["brand_title"].update(
+                            brand="HP", model="Pro", computer_type=kind, audience=audience,
+                            cpu="Intel N100", display="", color="Blue", memory_type="DDR5",
+                        )
+                        copy = preview_brand_title(plan)
+                        name, highlight = copy["item_name"], copy["item_highlight"]
+                        self.assertEqual(copy["full_title"].count(label), 1)
+                        self.assertEqual(name.count(label), 1)
+                        self.assertNotIn(label, highlight)
+                        for detail in ("N100", "32GB DDR5", "1TB SSD"):
+                            self.assertIn(detail, name)
+                        self.assertEqual(name.endswith(", Blue"), not gift)
+                        self.assertEqual(highlight.endswith(" " + GIFT_SUFFIX), gift)
+                        self.assertLessEqual(len(name), 75)
+                        self.assertLessEqual(len(highlight), 125)
+
+    def test_series_and_legacy_features_do_not_duplicate_the_audience(self):
+        for audience, model, label in (
+            ("gaming", "TUF GAMING A15", "Gaming"),
+            ("business", "ExpertBook Business", "Business & Student"),
+            ("business", "ExpertBook Business Laptop", "Business & Student"),
+            ("business", "ExpertBook Business & Student", "Business & Student"),
+        ):
+            with self.subTest(model=model):
+                plan = self.gift_plan()
+                plan["brand_title"].update(audience=audience, model=model, cpu="N100", display="",
+                                           features=[audience, label, "Wi-Fi 7"])
+                copy = preview_brand_title(plan)
+                for key in ("full_title", "item_name"):
+                    self.assertEqual(copy[key].count(label), 1)
+                    self.assertEqual(copy[key].casefold().count(audience), 1)
+                if audience == "gaming":
+                    self.assertIn("ASUS TUF Gaming A15", copy["item_name"])
+                self.assertNotIn(label, copy["item_highlight"])
+                self.assertIn("Wi-Fi 7", copy["item_highlight"])
+
+    def test_long_gift_names_reserve_prefix_and_suffix_in_saved_highlight(self):
+        for audience, label in (("business", "Business & Student"), ("gaming", "Gaming")):
+            with self.subTest(audience=audience):
+                plan = self.gift_plan()
+                product = plan["brand_title"]
+                product.update(model="Pro Max Tower Desktop T2 Premium SE", computer_type="tower-desktop",
+                               memory_type="DDR5", audience=audience)
+                fixed = f"{label}, {product['color']}, Windows 11 Pro, Microsoft 365 {GIFT_SUFFIX}"
+                feature = "X" * (125 - len(fixed) - 2)
+                product["features"] = [feature + "X", feature, "Wi-Fi 7"]
+                report, output = self.save_listing(plan)
+                self.assertEqual(report["status"], "checked_rules_pass")
+                with ZipFile(output) as package:
+                    saved = dict(TemplateWorkbook(package).rows("Template"))[8]
+                self.assertNotIn(label, saved["G"])
+                for detail in ("386H", "32GB DDR5", "1TB SSD"):
+                    self.assertIn(detail, saved["G"])
+                self.assertEqual(saved["H"], fixed.replace(f"{label}, ", f"{label}, {feature}, "))
+                self.assertEqual(len(saved["H"]), 125)
+                self.assertEqual(report["brand_title"]["full_title"].count(label), 1)
+                product["color"] += "X" * (126 - len(fixed))
+                with self.assertRaisesRegex(ValueError, "125 characters"):
+                    preview_brand_title(plan)
+
+    def test_gift_can_keep_processor_with_compact_spacing_and_audience_in_highlight(self):
+        plan = self.gift_plan()
+        plan["brand_title"].update(
+            brand="Dell", model="Pro Max Tower Desktop T2 Premium Black", computer_type="tower-desktop",
+            audience="business", memory_type="DDR5", fixed_memory=False,
+        )
+        copy = preview_brand_title(plan)
+        self.assertEqual(copy["full_title"].count("Tower Desktop"), 1)
+        self.assertTrue(copy["item_name"].endswith("Ultra 9 386H 32GB DDR5/1TB SSD"))
+        self.assertTrue(copy["item_highlight"].startswith("Business & Student, "))
+        self.assertNotIn("386H", copy["item_highlight"])
+        self.assertTrue(copy["item_highlight"].endswith(GIFT_SUFFIX))
+
+    def test_missing_audience_needs_review_and_conflicts_are_rejected(self):
+        plan = self.gift_plan()
+        report = check_plan(self.rules, plan)
+        self.assertEqual(report["status"], "review_required")
+        self.assertTrue(any("brand_title.audience" in note for note in report["review"]))
+        self.assertNotIn("Gaming", report["brand_title"]["full_title"])
+        self.assertNotIn("Business", report["brand_title"]["full_title"])
+        plan["brand_title"]["audience"] = "gamng"
+        with self.assertRaisesRegex(ValueError, "brand_title.audience"):
+            preview_brand_title(plan)
+        plan["brand_title"].update(audience="business", model="TUF Gaming A15")
+        with self.assertRaisesRegex(ValueError, "conflicting"):
+            preview_brand_title(plan)
 
     def test_hardware_codes_are_removed_but_product_family_and_processor_remain(self):
         plan = self.gift_plan()
@@ -315,6 +411,7 @@ class BrandListingCopyTest(unittest.TestCase):
             "AH8": f"{bullet}{phrase}.",
         }
         plan = {"values": values, "giftSet": offer, "brand_title": self.gift_plan()["brand_title"]}
+        plan["brand_title"]["audience"] = "business"
         report = check_plan(self.rules, plan)
         self.assertEqual(report["status"], "checked_rules_pass")
 
@@ -414,6 +511,8 @@ class BrandListingCopyTest(unittest.TestCase):
         self.assertIn("Snapdragon X Plus", report["defaults_applied"]["G8"])
         self.assertNotIn("X1P-42-100", report["defaults_applied"]["G8"])
         self.assertTrue(report["defaults_applied"]["G8"].endswith(", Zabriskie Beige"))
+        self.assertTrue(report["defaults_applied"]["H8"].startswith("Business & Student, "))
+        self.assertEqual(report["brand_title"]["full_title"].count("Business & Student"), 1)
         self.assertIn('14" WUXGA OLED', report["defaults_applied"]["H8"])
         self.assertIn("16GB LPDDR5X", report["defaults_applied"]["G8"])
         for key in ("full_title", "item_highlight"):
@@ -571,6 +670,7 @@ class BrandListingCopyTest(unittest.TestCase):
             "brand": "ASUS",
             "model": "Zenbook A14",
             "computer_type": "classic-laptop",
+            "audience": "gaming",
             "cpu": "Snapdragon X Plus X1P-42-100",
             "compact_cpu": "X1P-42-100",
             "memory_capacity": "16GB",
@@ -583,6 +683,8 @@ class BrandListingCopyTest(unittest.TestCase):
         self.assertEqual(report["status"], "checked_rules_pass")
         title = report["defaults_applied"]["G8"]
         self.assertEqual(len(title), 75)
+        self.assertNotIn("Gaming", title)
+        self.assertTrue(report["defaults_applied"]["H8"].startswith("Gaming, "))
         self.assertIn("Snapdragon X Plus", title)
         self.assertIn("16GB LPDDR5X", title)
         self.assertTrue(title.endswith(", Moonlight Silver"))
@@ -595,6 +697,7 @@ class BrandListingCopyTest(unittest.TestCase):
         manual = check_plan(self.rules, {"values": {**self.values, "G8": title}})
         self.assertEqual(manual["status"], "review_required")
         self.assertTrue(any("manufacturer color name" in note for note in manual["review"]))
+        self.assertTrue(any("Business & Student or Gaming" in note for note in manual["review"]))
         too_long = check_plan(self.rules, {"values": {**self.values, "G8": title + " X"}})
         self.assertEqual(too_long["status"], "errors_found")
         self.assertTrue(any("75-character limit" in error for error in too_long["errors"]))
