@@ -58,6 +58,10 @@ BRAND_TITLE_TYPES = {
     "mini": "Mini PC",
 }
 BRAND_TITLE_DISPLAY_TYPES = {"classic-laptop", "2-in-1-laptop", "all-in-one-desktop"}
+TITLE_AUDIENCES = {"business": "Business & Student", "gaming": "Gaming"}
+TITLE_AUDIENCE_RE = re.compile(
+    r"\b(?:(?P<business>Business(?:\s*(?:&|and)\s*Student)?)|(?P<gaming>Gaming))\b", re.IGNORECASE
+)
 BRAND_PRODUCTIVITY_SOFTWARE = "Microsoft 365"
 PRODUCT_ROW = 8
 REFERENCE_RE = re.compile(r"([A-Z]+)([0-9]+)$")
@@ -146,7 +150,13 @@ def clean_title_text(value, model_numbers=()):
     return re.sub(r"(?:\s*,\s*)+", ", ", " ".join(text.split())).strip(" ,")
 
 
-def gift_item_name(identity, cpu_names, memory_names, ssd, display, short_display, computer_type):
+def title_lead(identity, screen, audience, category=""):
+    lead = " ".join(filter(None, (identity, screen, audience, category)))
+    # "gram Max 17" with a 17-inch display should show the size once.
+    return re.sub(r'\b(\d{2}) \1"', r'\1"', lead)
+
+
+def gift_item_name(identity, cpu_names, memory_names, ssd, display, short_display, computer_type, audience):
     """Use the 75-character name for the display, processor and installed configuration."""
     limit = LISTING_TEXT_LIMITS["item_name"]
     if computer_type == "2-in-1-laptop" and "2-in-1" not in identity.casefold():
@@ -158,17 +168,19 @@ def gift_item_name(identity, cpu_names, memory_names, ssd, display, short_displa
         shorter = " ".join(shorter.split())
         if shorter and shorter not in screens:
             screens.append(shorter)
-    for screen in (*screens, ""):
-        lead = " ".join(filter(None, (identity, screen)))
-        # "gram Max 17" with a 17-inch display should show the size once.
-        lead = re.sub(r'\b(\d{2}) \1"', r'\1"', lead)
+    # Try both placements before using the existing long-series CPU fallback.
+    placements = tuple(dict.fromkeys((audience, "")))
+    for label, screen in cartesian_product(placements, (*screens, "")):
+        lead = title_lead(identity, screen, label)
         for memory, processor in cartesian_product(memory_names, cpu_names):
-            for separator in (", ", "/"):
-                name = f"{lead}, {processor}, {memory}{separator}{ssd}"
+            names = [f"{lead}, {processor}, {memory}, {ssd}", f"{lead}, {processor}, {memory}/{ssd}"]
+            if label or not screen:
+                names.append(f"{lead} {processor} {memory}/{ssd}")
+            for name in names:
                 if len(name) <= limit:
                     return name, screen, ()
-    for memory in memory_names:
-        name = f"{identity}, {memory}/{ssd}"
+    for label, memory in cartesian_product(placements, memory_names):
+        name = f"{title_lead(identity, '', label)}, {memory}/{ssd}"
         if len(name) <= limit:
             return name, "", (cpu_names[0],)
     raise ValueError("Item Name must fit the brand, series, memory capacity and type, and SSD in 75 characters.")
@@ -196,10 +208,11 @@ def brand_title_copy(product, sold_os, *, gift_suffix="", model_numbers=()):
     computer_type = phrase("computer_type")
     if computer_type not in BRAND_TITLE_TYPES:
         raise ValueError(f"Select a brand_title.computer_type from {', '.join(BRAND_TITLE_TYPES)}")
-    audience = phrase("audience")
+    audience = phrase("audience").casefold()
+    if audience and audience not in TITLE_AUDIENCES:
+        raise ValueError("Select business or gaming for brand_title.audience")
+    label = TITLE_AUDIENCES.get(audience, "")
     category = BRAND_TITLE_TYPES[computer_type]
-    if computer_type == "classic-laptop" and audience in {"business", "gaming"}:
-        category = f"{audience.title()} {category}"
     display = clean_title_text(phrase("display"), model_numbers) if computer_type in BRAND_TITLE_DISPLAY_TYPES else ""
     short_display = clean_title_text(phrase("compact_display"), model_numbers) if display else ""
     compact_cpu = clean_title_text(phrase("compact_cpu"))
@@ -226,12 +239,24 @@ def brand_title_copy(product, sold_os, *, gift_suffix="", model_numbers=()):
     if not isinstance(features, list) or any(not isinstance(value, str) or not value.strip() for value in features):
         raise ValueError("brand_title.features must be a list of verified selling points")
     features = [clean_title_text(value, model_numbers) for value in features]
+    if label:
+        # Standalone audience tags from older plans are handled by the title formatter.
+        features = [value for value in features if not TITLE_AUDIENCE_RE.fullmatch(value)]
+        if audience == "business":
+            # A trailing legacy "Business [Laptop]" is a descriptor, not the series.
+            model = re.sub(rf"\s+Business(?:\s*(?:&|and)\s*Student)?(?: {re.escape(category)})?$",
+                           "", model, flags=re.IGNORECASE)
+        # Keep the marketing series intact, including the word in "TUF Gaming A15".
+        model = TITLE_AUDIENCE_RE.sub(lambda match: TITLE_AUDIENCES[match.lastgroup], model)
     color = phrase("color")
     if not color:
         raise ValueError("brand_title.color must contain the verified manufacturer color name for the sold model")
     identity = model if model.casefold().startswith(brand.casefold() + " ") else f"{brand} {model}"
-    if identity.casefold().endswith(" " + category.partition(" ")[0].casefold()):
+    if re.search(rf"\b{re.escape(category)}\b", identity, re.IGNORECASE):
+        category = ""
+    elif identity.casefold().endswith(" " + category.partition(" ")[0].casefold()):
         category = category.partition(" ")[2]
+    extra_label = "" if TITLE_AUDIENCE_RE.search(identity) else label
     software = (sold_os, BRAND_PRODUCTIVITY_SOFTWARE)
     short_cpu = re.sub(r"^(?:Intel |AMD )", "", cpu, flags=re.IGNORECASE)
     short_ultra = re.sub(r"^Core (?=Ultra )", "", short_cpu, flags=re.IGNORECASE)
@@ -239,18 +264,19 @@ def brand_title_copy(product, sold_os, *, gift_suffix="", model_numbers=()):
     moved = ()
     if gift_suffix:
         item_name, screen_in_name, moved = gift_item_name(
-            identity, cpu_names, memory_names, ssd, display, short_display, computer_type
+            identity, cpu_names, memory_names, ssd, display, short_display, computer_type, extra_label
         )
     else:
         color_suffix = f", {color}"
         name_limit = LISTING_TEXT_LIMITS["item_name"] - len(color_suffix)
         variants = cartesian_product(
+            dict.fromkeys((extra_label, "")),
             memory_names,
             dict.fromkeys((display, short_display, "")),
             cpu_names,
         )
-        for memory_in_name, screen_in_name, cpu_in_name in variants:
-            lead = " ".join(filter(None, (identity, screen_in_name)))
+        for label_in_name, memory_in_name, screen_in_name, cpu_in_name in variants:
+            lead = title_lead(identity, screen_in_name, label_in_name)
             categorized_lead = " ".join(filter(None, (lead, category)))
             names = (
                 f"{categorized_lead}, {cpu_in_name}, {memory_in_name}, {ssd}",
@@ -267,13 +293,15 @@ def brand_title_copy(product, sold_os, *, gift_suffix="", model_numbers=()):
                 "Supply a shorter verified compact_cpu that keeps the processor model."
             )
 
+    prefix = f"{label}, " if label and not TITLE_AUDIENCE_RE.search(item_name) else ""
     required_highlights = (*moved, color, *software)
     ending = f" {gift_suffix}" if gift_suffix else ""
-    highlight_limit = LISTING_TEXT_LIMITS["title_differentiation"] - len(ending)
+    highlight_limit = LISTING_TEXT_LIMITS["title_differentiation"] - len(prefix) - len(ending)
     if len(", ".join(required_highlights)) > highlight_limit:
-        raise ValueError("Item Highlight must fit the required specifications, verified color and included software")
+        raise ValueError("Item Highlight must fit the audience, required specs, color, software "
+                         "and any gift suffix in 125 characters")
 
-    full_lead = re.sub(r'\b(\d{2}) \1"', r'\1"', " ".join(filter(None, (identity, display, category))))
+    full_lead = title_lead(identity, display, extra_label, category)
     full_title = ", ".join(filter(None, (full_lead, cpu, memory, bundle or ssd, *features, *software, color)))
     if GIFT_LABEL_RE.search(full_title):
         raise ValueError("Keep the JTD accessory label out of product specifications. Use giftSet instead.")
@@ -292,7 +320,11 @@ def brand_title_copy(product, sold_os, *, gift_suffix="", model_numbers=()):
             if len(candidate) <= highlight_limit:
                 picked.append(value)
                 seen.add(value.casefold())
-    item_highlight = ", ".join((*picked, *required_highlights)) + ending
+    item_highlight = prefix + ", ".join((*picked, *required_highlights)) + ending
+    if label:
+        for text in (full_title, f"{item_name}, {item_highlight}"):
+            if [match[0] for match in TITLE_AUDIENCE_RE.finditer(text)] != [label]:
+                raise ValueError(f"Check the series and features for conflicting or repeated audience text. Expected {label} once.")
     return {
         "full_title": full_title,
         "item_name": item_name,
@@ -649,9 +681,14 @@ def check_plan(rules, plan):
             errors.append(f"{address} ({field['label']}): enter an integer.")
         if field["definition"] is None:
             review.append(f"{address} ({field['label']}): confirm the field definition manually.")
-    if generated_title is None and "item_name" in listing_text:
-        color_field = "Item Highlight" if gift_suffix else "Item Name"
-        review.append(f"{color_field}: confirm the exact manufacturer color name for this sold model before delivery.")
+    if "item_name" in listing_text:
+        if generated_title is None:
+            color_field = "Item Highlight" if gift_suffix else "Item Name"
+            review.append(f"{color_field}: confirm the exact manufacturer color name for this sold model before delivery.")
+            review.append("Manual title: confirm the model's audience and check for Business & Student or Gaming "
+                          "once in Item Name or at the start of Item Highlight.")
+        elif not plan["brand_title"].get("audience", "").strip():
+            review.append("Verify the model's primary use and set brand_title.audience to business or gaming before delivery.")
     if description := listing_text.get("product_description"):
         sections = description.split(DESCRIPTION_BREAK * 2)
         if len(sections) < 2 or any(DESCRIPTION_BREAK not in section for section in sections[1:]):
@@ -718,7 +755,9 @@ def check_plan(rules, plan):
     report = {"status": status, "errors": errors, "review": review, "notes_below": notes,
             "defaults_applied": defaults, "normalized_copy": normalized_copy,
             "generic_keyword_bytes": generic_keyword_bytes,
-            "remaining_check": f"{title_check} Verify Item Name (75) and Item Highlight (125) including spaces. Keep computer model numbers out of both. Review description section breaks, Windows 11 Pro wording, keyword relevance, and all five bold bullet headings in Excel. Then check conditional requirements, Excel validation, and seller-owned fields."}
+            "remaining_check": f"{title_check} Verify Item Name (75) and Item Highlight (125) including spaces. "
+                               "Check for Business & Student or Gaming once in Item Name or at the start of Item Highlight. "
+                               "Keep computer model numbers out of both. Review description section breaks, Windows 11 Pro wording, keyword relevance, and all five bold bullet headings in Excel. Then check conditional requirements, Excel validation, and seller-owned fields."}
     if generated_title is not None:
         report["brand_title"] = generated_title
     return report

@@ -19,16 +19,16 @@ flowchart TD
     F -->|All-in-One, Tower, or Mini| H["Desktop category"]
     G --> X{"Image update with a completed brand Excel<br/>and unchanged listing information?"}
     H --> X
-    X -->|Yes| Y["Reuse the completed brand Excel"]
-    X -->|No| I["Research the PC and fill the three assigned Excel sections<br/>Explain candidate values for unverified required fields"]
-    I --> Q["Check product use cases, verified benefits, and five distinct bullets<br/>Review Item Highlight, Windows 11 Pro, formatting, and Generic Keyword"]
+    X -->|Yes| Y["Reuse the completed Brand Excel<br/>Confirm the model’s Business or Gaming audience for images"]
+    X -->|No| J{"2. Research the model’s primary use"}
+    J -->|Business| K["Use Business & Student"]
+    J -->|Gaming| L["Use Gaming"]
+    K --> I["Fill the three assigned Excel sections<br/>Explain candidate values for unverified required fields"]
+    L --> I
+    I --> Q["Check the title, use cases, verified benefits, and five distinct bullets<br/>Review Item Highlight, Windows 11 Pro, formatting, and Generic Keyword"]
     Q -->|Pass| U["Deliver the current .xlsm to 01_LISTING<br/>Use the existing Drive file ID for revisions"]
-    U --> J{"2. Classify as Business or Gaming<br/>based on the model’s most common use"}
-    Y --> J
-    J -->|Business| K["Business audience"]
-    J -->|Gaming| L["Gaming audience"]
-    K --> Z["Pick reference candidates by audience, computer type, and image topic<br/>and build the per-image plan with exact-model evidence"]
-    L --> Z
+    U --> Z["Pick reference candidates by audience, computer type, and image topic<br/>and build the per-image plan with exact-model evidence"]
+    Y --> Z
     Z --> M["Generate the base gallery · 3 Main Images and PT01–PT08"]
     M --> P["Review each base image and preserve factory marks and required badges"]
     P -->|Images that meet requirements| W["Upload Enhanced Front to 02_IMAGES/brand/with office<br/>Upload other Brand images to 02_IMAGES/brand"]
@@ -91,6 +91,8 @@ On the `Template` sheet, the listing assistant fills only the assigned fields in
 
 Generate the full review title, `Item Name` (`G8`) and `Item Highlight` (`H8`) from `brand_title`. Use the marketed series name in `brand_title.model` and retain CPU names and short model numbers such as `386H`, `258V` and `445`. For Snapdragon processors, omit only the long code so `Snapdragon X Plus X1P-42-100` appears as `Snapdragon X Plus`. Exclude computer model numbers, part numbers and SKUs from all three texts. Pass `brand_title.model_number` separately to remove a code from older copy. Preserve the template’s Model Number field. Keep the verified `brand_title.color`, **Windows 11 Pro** and **Microsoft 365** in the full review title and `H8`. Fill the Color attribute with the matching supported value and flag unmatched dropdown colors for review.
 
+Before writing the title, verify the exact model's primary use. Set `brand_title.audience` to `business` for **Business & Student** or `gaming` for **Gaming**. For every Brand computer type and offer, include the phrase once in the full review title and once across `G8` and `H8`. A series such as `TUF Gaming A15` already includes `Gaming`. Try `G8` first and shorten optional wording. If the phrase still cannot fit, keep the configuration and color placement and begin `H8` with the phrase followed by a comma and a space.
+
 Every `G8` must include the installed memory capacity and verified type. Verify `brand_title.memory_type` against the sold configuration independently of upgradeability. For example, use `16GB LPDDR5X` for fixed LPDDR5X memory and `16GB DDR5 RAM` for replaceable DDR5 memory. If space is tight, shorten optional wording or omit the word `RAM`. Keep the capacity and type together in `G8` even when `H8` has room.
 
 Keep `G8` within 75 characters including spaces. Lead with the brand and series, add the display or form factor as space permits, then list the CPU model and installed RAM and SSD. For standard offers, reserve space for the full manufacturer color in `G8`. For verified five-piece offers, put the color in `H8` instead and reserve 32 of its 125 characters for a space and the exact ending `w/ JTD 5-Piece Accessory Bundle`. Use the remaining space for important verified features after accounting for the color and software. Use the suffix once in `H8` only. Omit it entirely for offers without a confirmed set. [Brand title workflow and examples](docs/amazon-excel-template-guide.md#商品标题与-item-highlight) · [Amazon US title and highlight policy](https://sellercentral.amazon.com/seller-forums/discussions/t/2f40628c-eb97-4b24-b983-cb1e331e06dc)
@@ -107,7 +109,7 @@ Every Brand offer ships with the seller-provided **Windows 11 Pro**. Use that ex
 
 If a required field in any assigned section, including Safety & Compliance, cannot be verified after research, enter the best-supported candidate in the product cell when the evidence supports one. Put the candidate status and supporting evidence in the cell immediately below, in the same column. If cell validation restricts text, attach the explanation as an Excel note to that lower cell while preserving its existing validation. The user reviews the candidate and clears the temporary explanation before preparing the workbook for Amazon upload.
 
-Once a reviewed Excel is available, classify the PC as Business or Gaming based on the research into the specific model’s most common use. Use that classification together with the PC category to select the image style, then generate the images using the researched product details.
+Once a reviewed Excel is available, use the same Business or Gaming classification and the PC type to select the image style. For an image-only update, confirm the audience from the model research and reuse the unchanged workbook.
 
 ## Product image sources
 
@@ -178,7 +180,7 @@ For a Brand Excel revision, identify the active workbook for the exact Virtual I
 
 For an image update with unchanged product information, reuse the existing completed Brand Excel as model evidence. Check the Windows 11 Pro rule before using a prior workbook as the active sale listing. Generate, review, and upload a versioned file for each image that changes. Keep the other images in place.
 
-1. Before delivering each new or revised listing Excel, read back `G8` and `H8`. Check the `G8` memory capacity and type, CPU wording, manufacturer color, `H8` ending for confirmed sets, absence of computer identifiers, and limits of 75 and 125 characters including spaces. Once the workbook passes review, deliver it to `20_PRODUCTS/<Virtual ID>/01_LISTING/` and proceed to image generation as applicable.
+1. Before delivering each new or revised listing Excel, read back `G8` and `H8`. Verify the audience phrase appears once in `G8` or, if space is tight, at the start of `H8`. Check the `G8` memory capacity and type, CPU wording, manufacturer color, `H8` ending for confirmed sets, absence of computer identifiers, and limits of 75 and 125 characters including spaces. Once the workbook passes review, deliver it to `20_PRODUCTS/<Virtual ID>/01_LISTING/` and proceed to image generation as applicable.
 2. Prepare 11 standard base images for the initial listing. Review each available image and upload those that pass to its folder above, even if another image is still pending. On Enhanced Front also verify the four component and software marks, the transparent Office treatment, and the file’s exact Virtual ID and Drive parent. Review and upload any pending image once it is ready. For a revision, upload only the approved images that changed.
 3. For a confirmed five-piece offer, make and review the gift-set front after saving the standard front in `with office`. Then create the background-matched introduction image from the approved Gift Set master. Upload both gift PNGs as separate new files in `with gift set`. Verify their contents and destination and leave the standard front and existing originals in their folders.
 4. Verify the complete saved base gallery first. Create and [review each logo copy](docs/listing-gallery-plan.md#整机品牌-logo) independently, keeping all valid variants separate. Upload once `withLogo.status` is `READY_FOR_UPLOAD`. Read back each new file’s ID, parent and bytes before removing superseded logo copies for that Virtual ID, slot and variant. Keep the latest official copy and store user-requested alternatives separately.
