@@ -10,6 +10,11 @@
     "listingPhrase": "a set of five accessories",
     "highlightSuffix": "w/ JTD 5-Piece Accessory Bundle",
     "deliveryFolder": "02_IMAGES/brand/with gift set",
+    "withLogoFraming": {
+      "targetFillPercent": [92, 94],
+      "minMarginPercent": 2.5,
+      "maxCenterOffsetPercent": 1
+    },
     "referenceAsset": "deliverable/gift set/Gift Set Sticker.png",
     "items": ["Mouse", "Mouse Pad", "7-in-1 USB-C Hub", "Multi-Charging Cable", "USB-C Cable"],
     "infoCard": {
