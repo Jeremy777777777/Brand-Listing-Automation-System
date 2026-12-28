@@ -39,8 +39,8 @@ class LogoReviewTest(unittest.TestCase):
         self.side = dict(fixture('side.png', 'windows-11-pro-lockup.png'), brand='Example',
                          placement='FEATURE_HEADER', addedCount=1, visible=True, logoSha256=master['sha256'])
         self.angle = {**self.side, **fixture('angle.png', 'library/microsoft-office-suite-logo.png'),
-                      'placement': 'LCD', 'designIntegrated': True,
-                      'integrationEvidence': 'The diagonal highlight leads from the wordmark to the title.'}
+                      'placement': 'LCD', 'designIntegrated': True, 'noDarkBacking': True,
+                      'integrationEvidence': 'The diagonal highlight continues through the letters to the title.'}
         self.review = {'virtualId': 'VL-TEST', 'slots': {'PT01.png': self.side, ENHANCED_SLOTS[1]: self.angle}}
 
     def check_slots(self):
@@ -86,6 +86,10 @@ class LogoReviewTest(unittest.TestCase):
             sources[key] = dict(path=name, sha256=record['sha256'], approved=True)
         self.assertEqual(delivery()['status'], 'READY_FOR_UPLOAD')
         self.assertEqual(delivery()['items'][0]['outputFileName'], 'VL-TEST_BRAND_PT01_OPTION-A_WITH-LOGO.png')
+        self.assertNotIn('backgroundRule', delivery()['items'][0])
+        self.angle['noDarkBacking'] = False
+        self.assertEqual(delivery()['status'], 'REVIEW_REQUIRED')
+        self.angle['noDarkBacking'] = True
         base = sources['PT01.png']
         for change in ({'approved': False}, {'approved': 1}, {'path': './side.png'},
                        {'path': 'missing.png'}, {'sha256': 'f' * 64}, sources[ENHANCED_SLOTS[1]]):
@@ -98,12 +102,13 @@ class LogoReviewTest(unittest.TestCase):
 
     def test_visible_angle_logo_needs_a_design_and_a_visual_observation(self):
         slot = ENHANCED_SLOTS[1]
-        for field in ('designIntegrated', 'integrationEvidence'):
+        for field in ('designIntegrated', 'noDarkBacking', 'integrationEvidence'):
             record = self.angle.copy()
             del record[field]
             self.review['slots'][slot] = record
             self.assertEqual(self.check_slots(), ['PASSED', 'REVIEW_REQUIRED'])
         for change in ({'designIntegrated': False}, {'designIntegrated': 'true'}, {'designIntegrated': 1},
+                       {'noDarkBacking': False}, {'noDarkBacking': 'true'}, {'noDarkBacking': 1},
                        {'integrationEvidence': True}, {'integrationEvidence': '  '}, {'integrationEvidence': 'PASS'},
                        {'integrationEvidence': '可见'}, {'integrationEvidence': 'Logo 清晰可见。'}):
             with self.subTest(change=change):
