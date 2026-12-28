@@ -360,6 +360,8 @@ class GalleryPlanTest(unittest.TestCase):
         self.assertEqual(slots[strict]['onImageText'], [])
         self.assertCountEqual([item['key'] for item in plan['baseGallery']['items']], [strict, front, angle])
         self._assert_logo_sources(plan, {front: '02_IMAGES/brand/with office', angle: '02_IMAGES/brand'})
+        for item in plan['withLogo']['items']:
+            self.assertIn('黑印', item['backgroundRule'])
         strict_only = dict(product, selectedSlots=[strict], slots={strict: product['slots'][strict]})
         self._assert_logo_sources(build_plan({'entries': []}, strict_only, rules), {})
         product['slots'][strict]['oemLogoPlacement'] = 'LCD'
@@ -377,6 +379,8 @@ class GalleryPlanTest(unittest.TestCase):
                 self.assertTrue(any('HP' in check and 'LCD' in check for check in row['checks']))
                 self.assertEqual(row['graphicsPlan']['oemLogo']['placement'], 'LCD')
                 self.assertEqual(row['graphicsPlan']['oemLogo']['sha256'], product['oemLogo']['sha256'])
+                self.assertIn('黑印', row['graphicsPlan']['oemLogo']['backgroundRule'])
+                self.assertNotIn('noDarkBacking', row['oemLogo'])
                 design = CENTERED_LOGO if slot == front else INLINE_LOGO
                 self.assertEqual(row['oemLogo']['design'], design)
                 self.assertEqual(row['graphicsPlan']['oemLogo']['design'], design)
@@ -551,6 +555,11 @@ class GalleryPlanTest(unittest.TestCase):
                 self.assertEqual(outputs[gift]['outputFileName'], Path(gift).stem + '_WITH-LOGO.png')
                 self.assertEqual(outputs[gift]['reviewStatus'], 'PENDING')
                 self.assertEqual(outputs[front]['reviewStatus'], 'PENDING')
+                self.assertIn('黑印', outputs[gift]['backgroundRule'])
+                self.assertIn('黑印', plan['giftSetFront']['oemLogo']['backgroundRule'])
+                self.assertNotIn('noDarkBacking', plan['giftSetFront']['oemLogo'])
+                self.assertNotIn('backgroundRule', plan['giftSetInfo'])
+                self.assertTrue(all('backgroundRule' not in item for item in base))
                 self.assertNotIn('framing', outputs[front])
                 self.assertNotIn('framing', plan['giftSetInfo'])
                 self.assertTrue(all('framing' not in item for item in base))
@@ -591,13 +600,28 @@ class GalleryPlanTest(unittest.TestCase):
                                ['windows-11-pro-lockup.png', 'library/microsoft-office-suite-logo.png']):
             copies[item['reviewKey']] = dict(
                 image(item['outputFileName'], asset), brand='HP', placement='LCD', visible=True, addedCount=1,
-                logoSha256=master['sha256'], designIntegrated=True, integrationEvidence='Wordmark above the badges.')
+                logoSha256=master['sha256'], designIntegrated=True, noDarkBacking=True,
+                integrationEvidence='The original gradient runs through the wordmark above the badges.')
         review = dict(virtualId=product['virtualId'], baseGallery=originals, slots=copies)
 
         def reviewed_plan():
             return build_plan({'entries': []}, product, rules, registry, logo_review=review)
 
         return reviewed_plan, review, gift, info
+
+    def test_front_and_gift_require_separate_background_reviews_before_upload(self):
+        reviewed_plan, review, gift, _ = self._gift_delivery('jtd-stylus')
+        self.assertEqual(reviewed_plan()['withLogo']['status'], 'READY_FOR_UPLOAD')
+        for key in (ENHANCED_SLOTS[0], gift):
+            with self.subTest(key=key):
+                record = review['slots'][key]
+                del record['noDarkBacking']
+                plan = reviewed_plan()
+                self.assertEqual(plan['withLogo']['status'], 'REVIEW_REQUIRED')
+                row = plan['giftSetFront'] if key == gift else plan['slots'][0]
+                self.assertEqual(row['oemLogo']['reviewStatus'], 'REVIEW_REQUIRED')
+                self.assertNotIn('noDarkBacking', row['oemLogo'])
+                record['noDarkBacking'] = True
 
     def test_logo_delivery_waits_for_the_gift_card_but_never_brands_it(self):
         reviewed_plan, review, _, info = self._gift_delivery('jtd-stylus')
@@ -642,7 +666,7 @@ class GalleryPlanTest(unittest.TestCase):
             evidence = ('The petals frame the logo without touching the badge row.' if name == ENHANCED_SLOTS[0]
                         else 'The gift box leaves the logo framed by the petals and the badge row clear.')
             return dict(brand='HP', placement='LCD', visible=True, addedCount=1, logoSha256=master['sha256'],
-                        designIntegrated=True, integrationEvidence=evidence,
+                        designIntegrated=True, noDarkBacking=True, integrationEvidence=evidence,
                         path=str(path), sha256=hashlib.sha256(data).hexdigest())
 
         standard_png = (Path(__file__).resolve().parents[2] / 'assets/branding/windows-11-pro-lockup.png').read_bytes()
@@ -669,10 +693,13 @@ class GalleryPlanTest(unittest.TestCase):
                 revision = record(product['oemLogo'], name.replace('.png', '_v2.png'), sample)
                 copied = record(product['oemLogo'], name.replace('.png', '_v3.png'), standard_png)
                 unconfirmed = {k: v for k, v in final.items() if k != 'designIntegrated'}
+                unchecked = {k: v for k, v in final.items() if k != 'noDarkBacking'}
                 undocumented = {k: v for k, v in final.items() if k != 'integrationEvidence'}
                 for candidate in (None, front, intro, copied, dict(final, brand='JTD'), dict(final, visible=False),
                                   dict(final, addedCount=2), dict(final, placement='SAFE_AREA'),
                                   unconfirmed, undocumented, dict(final, designIntegrated=False),
+                                  unchecked, dict(final, noDarkBacking=False), dict(final, noDarkBacking='true'),
+                                  dict(final, noDarkBacking=1),
                                   dict(final, designIntegrated='true'), dict(final, integrationEvidence='已融合'),
                                   dict(final, integrationEvidence='  '), dict(final, integrationEvidence=True),
                                   dict(final, path='missing.png'), final, revision):
@@ -683,6 +710,7 @@ class GalleryPlanTest(unittest.TestCase):
                         result = build_plan({'entries': []}, product, rules, registry, logo_review=review)
                         standard = result['slots'][0]['oemLogo']
                         self.assertEqual(standard['reviewStatus'], 'PASSED')
+                        self.assertIs(standard['noDarkBacking'], True)
                         self.assertEqual(standard['integrationEvidence'], front['integrationEvidence'])
                         self.assertEqual(result['slots'][0]['status'], 'PLANNED')
                         valid = candidate is final or candidate is revision
@@ -690,8 +718,10 @@ class GalleryPlanTest(unittest.TestCase):
                         reviewed = result['giftSetFront']['oemLogo']
                         self.assertEqual(reviewed['reviewStatus'], expected)
                         if valid:
+                            self.assertIs(reviewed['noDarkBacking'], True)
                             self.assertEqual(reviewed['integrationEvidence'], candidate['integrationEvidence'])
                         else:
+                            self.assertNotIn('noDarkBacking', reviewed)
                             self.assertNotIn('integrationEvidence', reviewed)
                         status = 'PLANNED' if valid else 'REVIEW_REQUIRED'
                         self.assertEqual(result['giftSetFront']['status'], status)

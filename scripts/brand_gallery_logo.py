@@ -15,6 +15,12 @@ PT_PLACEMENTS = {
     'FEATURE_HEADER': '功能标题旁',
 }
 
+MAIN_LOGO_BACKGROUND = (
+    '用透明底整机 Logo 自然融入屏幕，保留标志周围、字间和镂空处的原有纹理及明暗。'
+    '禁止在 Logo 背后另加黑印、暗色底板、投影、暗晕或局部压暗。保留原稿中的黑色和背景本身的深色。'
+    '对比度不足时调整位置或选用品牌认可的深浅色版本。对照底图检查原尺寸及缩略图，逐张确认 noDarkBacking。'
+)
+
 
 def verified_image(record, directory, *, master=False):
     """Bind the review to the original bytes. Brand identity is checked visually."""
@@ -69,6 +75,8 @@ def check_review(review, logo, directory):
     if logo['placement'] == 'LCD':
         if review.get('designIntegrated') is not True:
             return '必须看图确认 Logo 融入增强主图整体构图。仅贴放一枚可见标识不能通过。'
+        if review.get('noDarkBacking') is not True:
+            return '请对照底图复核整机 Logo，去除额外黑印、暗底和暗晕后再确认 noDarkBacking 为 true。'
         if not design_description(review.get('integrationEvidence')):
             return '请在 integrationEvidence 中说明成图上 Logo 与背景、卖点或视觉焦点的具体关系。'
     if review.get('sha256') == logo['sha256'] or not verified_image(review, directory):
@@ -79,7 +87,8 @@ def check_review(review, logo, directory):
 def record_approval(logo, review):
     logo.update(reviewStatus='PASSED', imagePath=review['path'], imageSha256=review['sha256'])
     if logo['placement'] == 'LCD':
-        logo.update(designIntegrated=True, integrationEvidence=review['integrationEvidence'].strip())
+        logo.update(designIntegrated=True, noDarkBacking=True,
+                    integrationEvidence=review['integrationEvidence'].strip())
 
 
 def measure_gift_frame(image):
@@ -139,9 +148,10 @@ def apply_gift_logo_check(gift, slots, brief_dir, logo_review, gift_policy):
     if source is None:
         return  # Screenless main images have no added display logo.
 
-    plan_fields = ('required', 'brand', 'placement', 'path', 'sha256', 'design')
+    plan_fields = ('required', 'brand', 'placement', 'path', 'sha256', 'design', 'backgroundRule')
     logo = {key: source[key] for key in plan_fields if key in source}
     gift['oemLogo'] = logo
+    gift['checks'].append(logo['backgroundRule'])
     if 'stylus' not in gift:
         if not gift_policy or 'withLogoFraming' not in gift_policy:
             raise ValueError('Brand gift logo review requires giftSetFront.withLogoFraming in the gallery policy')
@@ -229,6 +239,8 @@ def apply_logo_checks(product, slots, brief_dir, logo_review):
         else:
             issues.append(f'需核实 {brand} 整机品牌 Logo 的原稿、品牌、文件路径和 SHA256。')
         if enhanced:
+            logo['backgroundRule'] = MAIN_LOGO_BACKGROUND
+            row['checks'].append(MAIN_LOGO_BACKGROUND)
             design = brief.get('oemLogoDesign')
             if not (isinstance(design, dict) and design_description(design.get('role'))
                     and design_description(design.get('composition'))):
@@ -238,7 +250,7 @@ def apply_logo_checks(product, slots, brief_dir, logo_review):
             # Keep the maker's logo independent of the existing hardware/software selling points.
             row['graphicsPlan']['oemLogo'] = (
                 {'brand': brand, 'placement': 'LCD', 'path': master['path'], 'sha256': master['sha256'],
-                 'design': logo.get('design')}
+                 'design': logo.get('design'), 'backgroundRule': MAIN_LOGO_BACKGROUND}
                 if valid_master else None
             )
             if placement != 'LCD':
@@ -338,8 +350,9 @@ def plan_brand_deliveries(plan, product, brief_dir, review, *, gift_policy=None)
         items.append(dict(reviewKey=key, sourceFolder=base['deliveryFolder'],
                           outputFileName=logo_output_name(product['virtualId'], key, base.get('path'), final),
                           reviewStatus=logo['reviewStatus']))
-        if 'framing' in logo:
-            items[-1]['framing'] = logo['framing']
+        for field in ('framing', 'backgroundRule'):
+            if field in logo:
+                items[-1][field] = logo[field]
     if not items:
         status = 'NOT_APPLICABLE'
     elif sources is None:
