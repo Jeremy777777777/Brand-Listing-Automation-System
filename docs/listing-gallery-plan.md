@@ -143,6 +143,14 @@ python scripts/listing_gallery_plan.py --brief work/gallery-brief.json --logo-re
 
 通用赠品版保持原画布、机身大小与位置，并将五件实物放在触控板一侧。JTD 版把整个赠品盒靠近触控板左侧或右侧的机身前角，完整露出键盘和触控板，需要时为赠品版留出白底空间。台式机或触控板未露出的姿态将赠品放在靠近机身底部的一侧。核对机身和原有画面。使用新文件名将 PNG 放进该型号的 `02_IMAGES/brand/with gift set/`，保留标准版及原图。
 
+### 标准赠品正面 Logo 版留白
+
+仅对 `*_BRAND_MAIN-ENHANCED-FRONT_WITH-GIFT-SET_WITH-LOGO.png` 执行。适用于 `jtd` 和未填变体的普通五件套。基础图、无赠品正面、斜角、附图和介绍图均保持原构图。带笔版沿用独立的触控笔构图。
+
+1. 在 `withLogo.items` 找到对应礼盒图的 `framing`。将电脑和赠品当成一组，按两者最外侧的可见边缘取框。比较外框宽度占画布宽度的比例与外框高度占画布高度的比例，取较大值。目标为 **93%**，允许 **92%–94%**。2000 × 2000 图的主体长边应为 1840–1880 像素。
+2. 保持原画布尺寸，整组等比缩放并居中。每边白边至少 **2.5%**，横纵中心偏差分别不超过对应画布尺寸的 **1%**。2000 像素时分别为 50 和 20 像素。横向帐篷姿态允许上下留白较多，纵向构图允许左右留白较多。只调整外围白底，保持电脑与礼盒的相对位置、大小比例、屏内文字、Logo 和配件细节。已合格的构图无需再次放大。
+3. `--logo-review` 从已核对 SHA256 的最终 PNG 读取像素。透明区域按白底计算，任一 RGB 通道低于 242 的像素计入外框。查看 `framing.measured` 的 `fillPercent`、`marginPercent` 和 `centerOffsetPercent`。超限时该副本标记为 `REVIEW_REQUIRED`，调整后更新复核文件的哈希并重跑。在原尺寸、400 和 200 像素预览中检查机身及赠品完整、无遮挡，注意深色阴影或杂点对外框的影响。
+
 ### 赠品介绍图
 
 若赠品主图有待核实的缺项，介绍图也标记为 `REVIEW_REQUIRED`。赠品主图审核通过后，按 `giftSetInfo` 制作一张独立的 Gift Set 介绍图。从 `deliverable/gift set/` 选取与实际赠品一致的底稿。通用版默认用 `Gift Set.png`，JTD 线材版用 `Gift Set JTD.png`，带笔版用 `Gift Set JTD - Stylus Pen.png`。两版 JTD 都要核对鼠标垫的 JTD 标志和黑色锁边。其他品牌或其他位置的获批底稿可用 `giftSet.infoAssetLocator` 指定。

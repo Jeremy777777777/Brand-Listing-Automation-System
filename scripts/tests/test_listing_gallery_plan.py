@@ -3,6 +3,7 @@ import json
 import sys
 import unittest
 from base64 import b64decode
+from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
@@ -40,6 +41,17 @@ def brief(scope, slot, **kwargs):
 def policy(scope, scopes, roles=None):
     return {'project': 'Example', 'deliveryFolder': '02_IMAGES/example',
             'configurations': {scope: {'allowedFactScopes': scopes, 'fixedRoles': roles or {}}}}
+
+
+def gift_png(left, top, right, bottom):
+    """Two separate test rectangles with known combined bounds on a white 1000 px square."""
+    from PIL import Image
+    image = Image.new('RGB', (1000, 1000), 'white')
+    image.paste('black', (left, top, right - 70, bottom - 200))
+    image.paste('navy', (right - 240, bottom - 180, right, bottom))
+    buffer = BytesIO()
+    image.save(buffer, 'PNG')
+    return buffer.getvalue()
 
 
 class GalleryPlanTest(unittest.TestCase):
@@ -539,13 +551,25 @@ class GalleryPlanTest(unittest.TestCase):
                 self.assertEqual(outputs[gift]['outputFileName'], Path(gift).stem + '_WITH-LOGO.png')
                 self.assertEqual(outputs[gift]['reviewStatus'], 'PENDING')
                 self.assertEqual(outputs[front]['reviewStatus'], 'PENDING')
+                self.assertNotIn('framing', outputs[front])
+                self.assertNotIn('framing', plan['giftSetInfo'])
+                self.assertTrue(all('framing' not in item for item in base))
+                if variant == 'jtd-stylus':
+                    self.assertNotIn('framing', outputs[gift])
+                else:
+                    framing = outputs[gift]['framing']
+                    self.assertEqual(framing['targetFillPercent'], [92, 94])
+                    self.assertEqual(framing['minMarginPercent'], 2.5)
+                    self.assertEqual(framing['maxCenterOffsetPercent'], 1)
+                    self.assertNotIn('measured', framing)
                 base_checks = {item['key']: item['checks'] for item in base}
                 for key, row in ((front, plan['slots'][0]), (gift, plan['giftSetFront'])):
                     self.assertTrue(set(base_checks[key]) < set(row['checks']))
                 self.assertEqual(base_checks[info], plan['giftSetInfo']['checks'])
 
-    def test_logo_delivery_waits_for_the_gift_card_but_never_brands_it(self):
-        product, rules, registry = self._gift_inputs(stylus=True)
+    def _gift_delivery(self, variant):
+        product, rules, registry = self._gift_inputs(stylus=variant == 'jtd-stylus')
+        product['giftSet']['variant'] = variant
         root = Path(__file__).resolve().parents[2] / 'assets/branding'
         master = product['oemLogo']
         folder = Path(master['path']).parent
@@ -570,21 +594,50 @@ class GalleryPlanTest(unittest.TestCase):
                 logoSha256=master['sha256'], designIntegrated=True, integrationEvidence='Wordmark above the badges.')
         review = dict(virtualId=product['virtualId'], baseGallery=originals, slots=copies)
 
-        def delivery():
-            return build_plan({'entries': []}, product, rules, registry, logo_review=review)['withLogo']
+        def reviewed_plan():
+            return build_plan({'entries': []}, product, rules, registry, logo_review=review)
 
-        self.assertEqual(delivery()['status'], 'READY_FOR_UPLOAD')
-        self.assertNotIn(info, copies)
-        del originals[info]
-        blocked = delivery()
+        return reviewed_plan, review, gift, info
+
+    def test_logo_delivery_waits_for_the_gift_card_but_never_brands_it(self):
+        reviewed_plan, review, _, info = self._gift_delivery('jtd-stylus')
+        self.assertEqual(reviewed_plan()['withLogo']['status'], 'READY_FOR_UPLOAD')
+        self.assertNotIn(info, review['slots'])
+        del review['baseGallery'][info]
+        blocked = reviewed_plan()['withLogo']
         self.assertEqual(blocked['status'], 'REVIEW_REQUIRED')
         self.assertIn(info, blocked['blockers'][0])
 
+    def test_gift_logo_framing_checks_actual_combined_bounds_before_delivery(self):
+        reviewed_plan, review, gift, _ = self._gift_delivery('jtd')
+        copy = review['slots'][gift]
+        for case, bounds, valid in [
+            ('wide tent', (30, 155, 970, 845), True),
+            ('tall laptop', (50, 40, 950, 960), True),
+            ('excess whitespace', (100, 120, 900, 880), False),
+            ('too large', (25, 150, 975, 850), False),
+            ('off center', (35, 120, 965, 830), False),
+            ('left margin under 2.5%', (22, 155, 962, 845), False),
+        ]:
+            with self.subTest(case=case):
+                data = gift_png(*bounds)
+                Path(copy['path']).write_bytes(data)
+                copy['sha256'] = hashlib.sha256(data).hexdigest()
+                plan = reviewed_plan()
+                delivery = plan['withLogo']
+                item = next(row for row in delivery['items'] if row['reviewKey'] == gift)
+                expected = 'PASSED' if valid else 'REVIEW_REQUIRED'
+                self.assertEqual(plan['giftSetFront']['oemLogo']['reviewStatus'], expected)
+                self.assertEqual(item['reviewStatus'], expected)
+                self.assertEqual(delivery['status'], 'READY_FOR_UPLOAD' if valid else 'REVIEW_REQUIRED')
+                self.assertEqual(plan['slots'][0]['oemLogo']['reviewStatus'], 'PASSED')
+                left, top, right, bottom = bounds
+                self.assertEqual(item['framing']['measured']['fillPercent'], max(right - left, bottom - top) / 10)
+
     def test_gift_front_requires_its_own_lcd_logo_review_for_each_variant(self):
         # Use different sample PNG bytes to distinguish the standard and gift outputs.
-        def record(master, name, sample):
+        def record(master, name, data):
             path = Path(master['path']).with_name(name)
-            data = (Path(__file__).resolve().parents[2] / 'assets/branding' / sample).read_bytes()
             path.write_bytes(data)
             evidence = ('The petals frame the logo without touching the badge row.' if name == ENHANCED_SLOTS[0]
                         else 'The gift box leaves the logo framed by the petals and the badge row clear.')
@@ -592,6 +645,8 @@ class GalleryPlanTest(unittest.TestCase):
                         designIntegrated=True, integrationEvidence=evidence,
                         path=str(path), sha256=hashlib.sha256(data).hexdigest())
 
+        standard_png = (Path(__file__).resolve().parents[2] / 'assets/branding/windows-11-pro-lockup.png').read_bytes()
+        sample = gift_png(35, 55, 965, 945)
         for variant in (None, 'jtd', 'jtd-stylus'):
             with self.subTest(variant=variant):
                 product, rules, registry = self._gift_inputs(stylus=variant == 'jtd-stylus')
@@ -608,12 +663,11 @@ class GalleryPlanTest(unittest.TestCase):
                 self.assertNotIn('oemLogo', plan['giftSetInfo'])
 
                 name = gift['outputFileName']
-                front = record(product['oemLogo'], ENHANCED_SLOTS[0], 'windows-11-pro-lockup.png')
-                sample = 'library/microsoft-office-suite-logo.png'
+                front = record(product['oemLogo'], ENHANCED_SLOTS[0], standard_png)
                 final = record(product['oemLogo'], name, sample)
                 intro = record(product['oemLogo'], plan['giftSetInfo']['outputFileName'], sample)
                 revision = record(product['oemLogo'], name.replace('.png', '_v2.png'), sample)
-                copied = record(product['oemLogo'], name.replace('.png', '_v3.png'), 'windows-11-pro-lockup.png')
+                copied = record(product['oemLogo'], name.replace('.png', '_v3.png'), standard_png)
                 unconfirmed = {k: v for k, v in final.items() if k != 'designIntegrated'}
                 undocumented = {k: v for k, v in final.items() if k != 'integrationEvidence'}
                 for candidate in (None, front, intro, copied, dict(final, brand='JTD'), dict(final, visible=False),

@@ -82,7 +82,57 @@ def record_approval(logo, review):
         logo.update(designIntegrated=True, integrationEvidence=review['integrationEvidence'].strip())
 
 
-def apply_gift_logo_check(gift, slots, brief_dir, logo_review):
+def measure_gift_frame(image):
+    """Measure the whole visible group on white, including a detached gift box."""
+    from PIL import Image, ImageChops
+
+    if 'A' in image.getbands() or 'transparency' in image.info:
+        image = Image.alpha_composite(Image.new('RGBA', image.size, 'white'), image.convert('RGBA'))
+    red, green, blue = image.convert('RGB').split()
+    # Ignore near-white antialiasing and faint shadows, including hidden RGB in transparent pixels.
+    darkest = ImageChops.darker(ImageChops.darker(red, green), blue)
+    bounds = darkest.point(lambda value: 255 if value < 242 else 0).getbbox()
+    if not bounds:
+        return None
+    width, height = image.size
+    x0, y0, x1, y1 = bounds
+    margins = dict(left=100 * x0 / width, right=100 * (width - x1) / width,
+                   top=100 * y0 / height, bottom=100 * (height - y1) / height)
+    fill = max(100 * (x1 - x0) / width, 100 * (y1 - y0) / height)
+    offset = max(abs(margins['left'] - margins['right']), abs(margins['top'] - margins['bottom'])) / 2
+    return dict(fillPercent=round(fill, 3), centerOffsetPercent=round(offset, 3),
+                marginPercent={side: round(value, 3) for side, value in margins.items()})
+
+
+def check_gift_frame(review, directory, framing):
+    """Only inspect the reviewed PNG. Keep the base gallery and all image files unchanged."""
+    from PIL import Image
+
+    try:
+        raw = (directory / review['path']).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != review['sha256']:
+            return '礼盒主图已变更，请重新复核。'
+        with Image.open(io.BytesIO(raw)) as image:
+            if image.format != 'PNG':
+                return '请使用实际的礼盒正面 PNG。'
+            measured = measure_gift_frame(image)
+    except (OSError, ValueError, SyntaxError):
+        return '无法读取礼盒主图，请重新导出 PNG。'
+    if not measured:
+        return '白底中未检测到电脑和赠品，请检查礼盒主图。'
+    framing['measured'] = measured
+    low, high = framing['targetFillPercent']
+    fill = measured['fillPercent']
+    margin = min(measured['marginPercent'].values())
+    offset = measured['centerOffsetPercent']
+    if (not low <= fill <= high or margin < framing['minMarginPercent']
+            or offset > framing['maxCenterOffsetPercent']):
+        return (f'礼盒主图占比 {fill:g}%，最窄白边 {margin:g}%，中心偏差 {offset:g}%。'
+                + framing['instruction'])
+    return None
+
+
+def apply_gift_logo_check(gift, slots, brief_dir, logo_review, gift_policy):
     """Reuse the standard front's logo artwork, never its final-image approval."""
     front = next(row for row in slots if row['slot'] == gift['sourceSlot'])
     source = front.get('oemLogo')
@@ -92,6 +142,17 @@ def apply_gift_logo_check(gift, slots, brief_dir, logo_review):
     plan_fields = ('required', 'brand', 'placement', 'path', 'sha256', 'design')
     logo = {key: source[key] for key in plan_fields if key in source}
     gift['oemLogo'] = logo
+    if 'stylus' not in gift:
+        if not gift_policy or 'withLogoFraming' not in gift_policy:
+            raise ValueError('Brand gift logo review requires giftSetFront.withLogoFraming in the gallery policy')
+        framing = logo['framing'] = dict(gift_policy['withLogoFraming'])
+        low, high = framing['targetFillPercent']
+        framing['instruction'] = (
+            f'仅调整 with logo 礼盒正面副本。电脑和赠品整体等比缩放并居中，宽、高占比取较大值，目标 {low}–{high}%。'
+            f'每边至少留白 {framing["minMarginPercent"]}%，横纵中心偏差各不超过 {framing["maxCenterOffsetPercent"]}%。'
+            '保留原画布尺寸和短边自然留白，勿拉伸或裁掉机身、礼盒、文字或标识。'
+        )
+        gift['checks'].append(framing['instruction'])
     gift['checks'].append(f'单独复核 with logo 中的赠品主图。屏内须完整保留一枚 {logo["brand"]} 整机品牌 Logo，'
                           '不得被赠品盒或触控笔遮挡、重复添加或用配件标识替代。')
     gift['checks'].append('查看叠加赠品后的最终 PNG，独立判断 Logo 与屏内主视觉、卖点和赠品的构图关系。'
@@ -118,6 +179,8 @@ def apply_gift_logo_check(gift, slots, brief_dir, logo_review):
             failure = '请复核对应版本的 WITH-GIFT-SET 加强正面主图 PNG。'
         elif any(review['sha256'] == row.get('oemLogo', {}).get('imageSha256') for row in slots):
             failure = '赠品主图须复核叠加赠品后的独立成图，不能沿用标准主图或附图文件。'
+        elif 'framing' in logo:
+            failure = check_gift_frame(review, Path(brief_dir or '.'), logo['framing'])
     if failure:
         gift['blockers'].append(failure)
         gift['status'] = logo['reviewStatus'] = 'REVIEW_REQUIRED'
@@ -220,7 +283,7 @@ def logo_output_name(virtual_id, key, source_path, reviewed_path):
     return f'{stem}_WITH-LOGO{suffix}'
 
 
-def plan_brand_deliveries(plan, product, brief_dir, review):
+def plan_brand_deliveries(plan, product, brief_dir, review, *, gift_policy=None):
     """Freeze the original gallery before adding any second-pass OEM instructions."""
     slots = plan['slots']
     gift = plan.get('giftSetFront')
@@ -237,7 +300,7 @@ def plan_brand_deliveries(plan, product, brief_dir, review):
     plan['baseGallery'] = dict(addOemLogo=False, items=originals)
     apply_logo_checks(product, slots, brief_dir, review)
     if gift:
-        apply_gift_logo_check(gift, slots, brief_dir, review)
+        apply_gift_logo_check(gift, slots, brief_dir, review, gift_policy)
 
     # A review can still be run in isolation. Only the full base inventory unlocks delivery.
     sources = review.get('baseGallery') if review is not None else None
@@ -275,6 +338,8 @@ def plan_brand_deliveries(plan, product, brief_dir, review):
         items.append(dict(reviewKey=key, sourceFolder=base['deliveryFolder'],
                           outputFileName=logo_output_name(product['virtualId'], key, base.get('path'), final),
                           reviewStatus=logo['reviewStatus']))
+        if 'framing' in logo:
+            items[-1]['framing'] = logo['framing']
     if not items:
         status = 'NOT_APPLICABLE'
     elif sources is None:

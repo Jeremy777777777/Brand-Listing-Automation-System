@@ -461,7 +461,8 @@ def build_plan(catalog, product, project_policy, registry=None, *, brief_dir=Non
     else:
         result['configuration'] = resolve_facts(product['configurationFactIds'], product, route['allowedFactScopes'])
     if project_policy['project'] == 'Brand':
-        plan_brand_deliveries(result, product, brief_dir, logo_review)
+        plan_brand_deliveries(result, product, brief_dir, logo_review,
+                              gift_policy=project_policy.get('giftSetFront'))
     return result
 
 
